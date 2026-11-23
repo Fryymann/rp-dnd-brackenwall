@@ -1,0 +1,15 @@
+# Secrets and local tool config. The repo is public: never commit these.
+.env
+.env.*
+!.env.example
+.docker/
+
+# Notion snapshots can hold DM-only campaign text. Regenerated locally, not committed.
+hud/data/snapshot.js
+hud/data/*.local.*
+
+# OS and editor noise
+.DS_Store
+Thumbs.db
+*.swp
+node_modules/

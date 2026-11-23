@@ -1,0 +1,11 @@
+DM ONLY — PACK QA
+
+PASS: 10 base maps; required footprints are within the brief.
+PASS: 12 player scene/prop PNGs at 2160 x 1944, with matching SVGs.
+PASS: Player text scan for spoiler terms; SVGs have no hidden metadata/layers/scripts.
+PASS: PNGs contain no text or EXIF chunks.
+PASS: Initial gallery excludes lower-room reveal and DM assets; local links resolve.
+PASS: DM overlay links resolve.
+Visual QA: overview, player scene contact sheet, full lower-room plan, full wilderness plan and DM contact sheet inspected; adjusted tag sizing, road grid visibility, counter position, wall crossings and street orientation.
+Manual geometry: north stays up; inn/home street south; manor main door south and service door east; square manor exit northeast; ordinary doors 1 square and manor entrance 2 squares. Lower stair attachment is a separately documented proposal.
+Limits: These are scene diagrams, not encounter balance or finalized ritual mechanics. Distance, terrain rulings, pantry access and ritual staging remain proposals.
