@@ -15,7 +15,7 @@ GitHub**, so treat it as readable by anyone: no tokens or credentials, ever.
 | --- | --- | --- |
 | Campaign data in Notion, continuity, live table help | Noti | Notion is canon. Nothing in this repo is canon. Clyde and Codex may also edit and add to Notion within their own areas (see below). |
 | Visual assets, `assets/`, `assets/ASSET-INDEX.md`, and the data those assets depend on | Codex | Maps, portraits, scene art, briefs, prompts, map coordinates. Codex may change the Notion data its assets depend on, such as the settlement and map specification. |
-| Orchestration: repo layout, coordination between agents, `hud/`, `docs/`, tooling, this file | Clyde | Ian's orchestrator. Picks up any work that is not Noti's or Codex's. Builds the HTML tools. |
+| Orchestration: repo layout, coordination between agents, `hud/`, `docs/`, tooling, this file | Clyde | Ian's orchestrator and frontend builder: the DM tools and dashboards Ian uses to run the campaign, built on Noti's Notion data and Codex's assets. Picks up any work that is not Noti's or Codex's. |
 | `dnd_beyond_exports/` | Ian | Raw D&D Beyond character exports (PCs and NPCs) for this campaign, kept as exported. |
 | Canon decisions, style approval, final say | Ian | |
 
