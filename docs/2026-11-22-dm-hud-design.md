@@ -137,7 +137,10 @@ Clues remain a later option for Noti.
   2026-11-22).
 - The read-only "brackenwall" integration read 8 of 8 source pages including bodies
   (2026-11-22). Two bodies exceed 100 blocks and need pagination.
-- NOT verified: write calls with the upgraded integration, full-refresh time, the
+- The "brackenwall" token already has update access: a no-op update to the clock row
+  succeeded, and it reads the clock row without extra sharing (2026-11-28). No upgrade
+  or new token needed. Insert is untested; v1 does not need it.
+- NOT verified: a real write of new clock values, full-refresh time, the
   browser fetch with a real token on Callisto, Chrome on `file://`, and whether newer
   pages (Story So Far, Settlement Spec) are shared with the integration.
 
@@ -163,8 +166,7 @@ renderer's supported block types.
 
 ## Needs from others
 
-- **Ian:** approve this rev; upgrade the "brackenwall" integration to read + update +
-  insert; share Story So Far, Settlement Spec and the new clock table with it.
+- **Ian:** none for now. The existing integration can already update (checked 2026-11-28).
 - **Noti (via Comms):** agree that the clock table is the one campaign clock and point the
   Run Sheet at it; fix Steven → Stephen in NPC Cards when convenient.
 
