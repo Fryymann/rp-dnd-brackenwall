@@ -248,6 +248,7 @@
     const result = $('clock-result');
     let v;
     try { v = formValues(); BW.toProperties(v); } catch (e) { result.innerHTML = `<p class="missing">${esc(e.message)}</p>`; return; }
+    if (BW.describeChange(snap.clock, v) === 'no change') { result.innerHTML = '<p class="missing">Nothing changed — nothing to save.</p>'; return; }
     const why = writeBlocker();
     if (why) { result.innerHTML = `<p class="missing">${esc(why)}</p>`; return; }
     $('clock-save').disabled = true;
