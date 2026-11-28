@@ -1,0 +1,73 @@
+// Minimal Notion API client. Sequential requests, 429/5xx retry, pagination, block trees.
+// The HUD may write to exactly one row: the campaign clock. Any other write is refused here.
+(function (root, factory) {
+  const isNode = typeof module === 'object' && module.exports;
+  const api = factory(isNode ? require('./blocks.js') : root.BW);
+  if (isNode) module.exports = api; else root.BW = Object.assign(root.BW || {}, api);
+})(typeof self !== 'undefined' ? self : this, function (B) {
+  'use strict';
+  const API = 'https://api.notion.com/v1/';
+  const VERSION = '2022-06-28';
+  const CLOCK_ROW_ID = '426fe8ecae8f81b8a5b1c33e9dcae8eb';
+  const WRITABLE = ['pages/' + CLOCK_ROW_ID];
+
+  function makeClient({ token, fetchImpl, sleep, maxRetries = 4 } = {}) {
+    if (!token) throw new Error('Notion token missing');
+    const f = fetchImpl || ((...a) => fetch(...a));
+    const wait = sleep || ((ms) => new Promise((r) => setTimeout(r, ms)));
+
+    async function request(method, path, body) {
+      if (method !== 'GET' && !WRITABLE.includes(path)) {
+        throw new Error(`Refusing to write ${method} ${path}: the HUD only writes the campaign clock row`);
+      }
+      for (let attempt = 0; ; attempt++) {
+        const res = await f(API + path, {
+          method,
+          headers: { Authorization: `Bearer ${token}`, 'Notion-Version': VERSION, 'Content-Type': 'application/json' },
+          body: body === undefined ? undefined : JSON.stringify(body),
+        });
+        if ((res.status === 429 || res.status >= 500) && attempt < maxRetries) {
+          const ra = Number(res.headers.get('retry-after'));
+          await wait(ra > 0 ? ra * 1000 : 500 * 2 ** attempt);
+          continue;
+        }
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          const e = new Error(`Notion ${res.status} ${data.code || ''}: ${data.message || ''}`.trim());
+          e.status = res.status;
+          e.code = data.code;
+          throw e;
+        }
+        return data;
+      }
+    }
+
+    async function listChildren(id) {
+      const out = [];
+      let cursor = null;
+      do {
+        const d = await request('GET', `blocks/${id}/children?page_size=100${cursor ? `&start_cursor=${cursor}` : ''}`);
+        out.push(...d.results);
+        cursor = d.has_more ? d.next_cursor : null;
+      } while (cursor);
+      return out;
+    }
+
+    // Normalized block tree. onStep() is called once per block list fetched (for progress).
+    async function fetchTree(id, onStep) {
+      const raw = await listChildren(id);
+      if (onStep) onStep();
+      const nodes = [];
+      for (const r of raw) {
+        const n = B.normalizeBlock(r);
+        if (r.has_children && r.type !== 'child_page' && r.type !== 'child_database') n.children = await fetchTree(r.id, onStep);
+        nodes.push(n);
+      }
+      return nodes;
+    }
+
+    return { request, listChildren, fetchTree, getPage: (id) => request('GET', `pages/${id}`) };
+  }
+
+  return { makeClient, CLOCK_ROW_ID };
+});
