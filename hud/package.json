@@ -1,0 +1,9 @@
+{
+  "name": "brackenwall-hud",
+  "private": true,
+  "description": "Brackenwall DM HUD. No dependencies.",
+  "scripts": {
+    "test": "node --test \"test/*.test.js\"",
+    "snapshot": "node scripts/build-snapshot.js"
+  }
+}
