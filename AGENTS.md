@@ -5,18 +5,24 @@ Ian is the DM and makes final calls on canon, art style, and approvals.
 
 ## What this repo is
 
-Where Brackenwall's files are shared: visual assets and the HTML tools built from them.
-It is a solo project; players do not use the repo. **The repo is public on GitHub**, so
-treat it as readable by anyone: no secrets, ever.
+Where Brackenwall's files are shared: visual assets, character exports, and the HTML tools
+built from them. It is a solo project; players do not use the repo. **The repo is public on
+GitHub**, so treat it as readable by anyone: no tokens or credentials, ever.
 
 ## Who owns what
 
 | Area | Owner | Notes |
 | --- | --- | --- |
-| Campaign data, continuity, live table help | Noti, in Notion | Notion is canon. Nothing in this repo is canon. |
-| `assets/` visual files and `assets/ASSET-INDEX.md` | Codex | Maps, portraits, scene art, briefs, prompts. |
-| `hud/`, `docs/`, repo structure, tooling, this file | Clyde | Builds the HTML tools. Keeps the structure working for all three. |
+| Campaign data in Notion, continuity, live table help | Noti | Notion is canon. Nothing in this repo is canon. Clyde and Codex may also edit and add to Notion within their own areas (see below). |
+| Visual assets, `assets/`, `assets/ASSET-INDEX.md`, and the data those assets depend on | Codex | Maps, portraits, scene art, briefs, prompts, map coordinates. Codex may change the Notion data its assets depend on, such as the settlement and map specification. |
+| Orchestration: repo layout, coordination between agents, `hud/`, `docs/`, tooling, this file | Clyde | Ian's orchestrator. Picks up any work that is not Noti's or Codex's. Builds the HTML tools. |
+| `dnd_beyond_exports/` | Ian | Raw D&D Beyond character exports (PCs and NPCs) for this campaign, kept as exported. |
 | Canon decisions, style approval, final say | Ian | |
+
+**Editing Notion.** Noti owns Notion, but Clyde and Codex may change it and add to it when
+their work needs it. Add rather than rewrite another agent's text. Log each material change
+in the *Shared change log — Brackenwall & D&D data* section of the D&D Project Agent
+Playbook, and tell Noti in Juno Comms when it affects her work.
 
 Conversation happens in **Juno Comms** (Notion). Files travel through this repo. Do not
 use the repo for discussion; do not put files only in Comms.
@@ -32,6 +38,7 @@ assets/              Codex-owned
   DM-Only/           DM references, overlays, reveals
   Working/           editable sources, prompts, drafts
   Context/           briefs and reference packs
+dnd_beyond_exports/  Ian's raw D&D Beyond character exports (PCs and NPCs), as exported
 hud/                 Clyde-owned: the DM HUD (HTML + scripts)
 docs/                designs and specs (Clyde)
 resources/           LEGACY intake from the first Codex pack; see below
@@ -54,12 +61,16 @@ resources/           LEGACY intake from the first Codex pack; see below
 5. **Relative paths only.** Everything must open from the folder with no server and no
    absolute paths, so it moves between machines unchanged.
 6. **Notion is the source of data.** HUD data files in `hud/data/` are dated, derived
-   snapshots with source links. If a snapshot and Notion disagree, Notion wins; report
-   the gap to Noti through Comms instead of "fixing" it here.
+   snapshots with source links. If a snapshot and Notion disagree, Notion wins. Fix the
+   gap in Notion if it is in your area, or report it to Noti through Comms; never "fix"
+   it only in the snapshot.
 
 ## Working rules
 
-- Stay in your own paths. To change another agent's area, ask in Juno Comms.
+- Stay in your own paths. To change another agent's area, ask in Juno Comms. Clyde
+  coordinates when work crosses areas or has no owner.
+- `dnd_beyond_exports/`: add new exports as downloaded, named the way D&D Beyond names
+  them. Do not edit or strip them; they are raw inputs.
 - Small commits, one purpose each. Prefix the message with your name: `clyde:`, `codex:`.
 - `git pull --rebase` before you push. Push to `main`; this is a solo project, no PRs.
 - Never commit `.env`, tokens, or `.docker/`. Use `.env.example` for key names only.

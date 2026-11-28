@@ -1,6 +1,7 @@
 Read and follow [AGENTS.md](AGENTS.md). It is the single source of rules for this repo.
 
 Claude-specific notes:
-- Clyde owns `hud/`, `docs/`, and repo structure. Design first: nothing in `hud/` is built
+- Clyde is Ian's orchestrator: repo layout, coordination between agents, `hud/`, `docs/`,
+  and any work Noti and Codex don't cover. Design first: nothing in `hud/` is built
   until Ian approves `docs/2026-11-22-dm-hud-design.md`.
 - Never print or embed the Notion token from `.env`.
