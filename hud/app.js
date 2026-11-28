@@ -234,7 +234,7 @@
 
   function updateChange() { $('clock-change').textContent = 'Will record: ' + formValues().lastChange; }
 
-  const clockLine = (c) => esc(`${c.festival === null ? 'festival unknown' : `festival in ${c.festival}`}, ${c.time}, “${c.day}”`);
+  const clockLine = (c) => esc(`${c.festival === null ? 'festival unknown' : `festival in ${c.festival}`}, ${c.time}, “${c.day}” — last change: ${c.lastChange || '—'}`);
 
   function keepClock(c, msg) {
     snap.clock = c;
