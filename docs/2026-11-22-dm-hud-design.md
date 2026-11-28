@@ -1,6 +1,6 @@
 # Brackenwall DM HUD — design
 
-Status: APPROVED rev 2 (Ian, 2026-11-28). Not built yet.
+Status: APPROVED rev 2 (Ian, 2026-11-28). v1 built 2026-11-28; double-click (`file://`) and Callisto tests pending.
 Rev 1 (2026-11-22) was read-only. Rev 2 adds write-back of the campaign clock, records
 Ian's answers from 2026-11-28, and adds the tool roadmap.
 Handoff: Noti's Comms thread "Clyde: Brackenwall reference dashboard & DM HUD".
@@ -120,7 +120,7 @@ Clues remain a later option for Noti.
 - One fetch-and-normalize module used in two places: a Node script on Jupiter that
   writes `hud/data/snapshot.js` (a plain script file, so it loads from `file://`), and
   the same module in the browser for Refresh. Both read the page list in
-  `hud/sources.json`.
+  `hud/sources.js` (a script, not JSON, because Chrome cannot fetch local JSON from `file://`).
 - Snapshot is baked in at build time and git-ignored (it holds DM-only text). Refresh
   replaces it in memory and caches it in browser storage; a failed refresh keeps the last
   good data and says so.
@@ -140,9 +140,14 @@ Clues remain a later option for Noti.
 - The "brackenwall" token already has update access: a no-op update to the clock row
   succeeded, and it reads the clock row without extra sharing (2026-11-28). No upgrade
   or new token needed. Insert is untested; v1 does not need it.
-- NOT verified: a real write of new clock values, full-refresh time, the
-  browser fetch with a real token on Callisto, Chrome on `file://`, and whether newer
-  pages (Story So Far, Settlement Spec) are shared with the integration.
+- v1 build checks (2026-11-28): 58 unit tests pass. Snapshot script: 6/6 pages, clock and
+  2 exports in 7.3 s, every panel slice found. In Windows Chrome on Jupiter, served from
+  `http://localhost`: all six panels render with no console errors; Refresh from the browser
+  took 11.1 s with no errors and survives reload; clock write-back saved 6→5 / Night→Morning
+  and read it back, a Notion edit made mid-dialog was caught as a conflict with nothing
+  written, values were restored through the HUD, and a no-change save is refused.
+- NOT verified: opening by double-click (`file://` origin, including Refresh's CORS from it),
+  the offline-disabled state, and anything on Callisto.
 
 ## Tool roadmap (after v1, each gets its own short design)
 
