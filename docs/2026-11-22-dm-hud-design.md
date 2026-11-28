@@ -1,7 +1,9 @@
 # Brackenwall DM HUD — design (for Ian's approval)
 
-Status: DRAFT, awaiting approval. Nothing below is built yet.
-Handoff: Noti's Comms thread "Clyde: Brackenwall reference dashboard & DM HUD" (2026-11-23).
+Status: DRAFT rev 2 (2026-11-28), awaiting approval. Nothing below is built yet.
+Rev 1 (2026-11-22) was read-only. Rev 2 adds write-back of the campaign clock, records
+Ian's answers from 2026-11-28, and adds the tool roadmap.
+Handoff: Noti's Comms thread "Clyde: Brackenwall reference dashboard & DM HUD".
 
 ## Intent
 
@@ -12,117 +14,162 @@ generator, and not a second source of canon. Notion stays authoritative.
 
 Primary qualities (Ian's words): speed, and no interruption to the flow at the table.
 
-## Goals
+## Decisions from Ian (2026-11-28)
+
+- Clyde builds the frontend tools and dashboards; Noti owns the Notion data; Codex owns
+  visual assets and the data they depend on. Clyde may edit Notion within this scope.
+- **Write-back is in v1.**
+- Callisto browser: **Chrome**. Ian will paste the Notion token into it once.
+- Tools after the HUD, in order: **rules lookup**, **interactive city map**, **NPC improv
+  cards**. A player recap screen is not on the list for now.
+
+## Goals (v1)
 
 - One HTML page that opens by double-click on Callisto. No server, no dev environment,
   no absolute paths. Works offline from a baked-in snapshot.
-- One-click **Refresh** that pulls the source pages from Notion in a few seconds and
-  redraws. Shows "last refreshed" and a link back to every source page.
+- One-click **Refresh** that pulls the source pages from Notion and redraws. Shows "last
+  refreshed" and a link back to every source page.
 - Panels: **Resume / Now**, **Time**, **Party**, **People & Places** (searchable),
   **Clues** (held evidence / testimony / suspicion / DM-only truth kept visibly apart),
   **History** (confirmed events, separate from unused prep).
-- Interactive map(s) in a **second stage**, using Codex's map files from the shared folder.
+- **Campaign clock write-back:** advance the day / set festival days remaining from the
+  Time panel, saved to Notion.
 
 ## Non-goals and anti-goals
 
 - No combat tracker, initiative, per-monster state, accounts, multiplayer or VTT.
   The old tracker experiment stays historical.
-- The HUD never writes to Notion. The integration is read-only.
+- The HUD writes **only** to its own small Notion table (below). It never edits canon
+  pages (Run Sheet, NPC Cards, Mystery Spine, character pages).
 - It never fills gaps from the original outline. Unknown stays unknown and is flagged.
   Testimony is never shown as proven fact.
+- Advancing the day changes the day and countdown only. It does not move NPCs, advance
+  plot, or record events.
 - No player-facing view in v1. Any later player export is built by stripping, never by
   hiding a panel with CSS.
+
+## Write-back design
+
+**One clock, not two.** Noti's handoff warns against a second, silently divergent
+campaign clock. So the HUD does not keep its own clock: a single Notion row becomes *the*
+campaign clock, read and written by both the HUD and Noti. Today the clock is prose on
+the Run Sheet ("six days away that morning; stakeout that night"). On creation I seed the
+row from that text and Noti points the Run Sheet at the row. Until Noti agrees, the HUD
+shows the row and the Run Sheet text side by side and flags any mismatch.
+
+**Table: `Campaign Clock — Brackenwall`** (new Notion database, created by Clyde under
+DM Headquarters, logged in the Shared change log). One row per campaign; Brackenwall has
+one row. Plain columns:
+
+| Column | Type | Meaning |
+| --- | --- | --- |
+| Name | title | "Brackenwall" |
+| In-world day | text | Free text, for example "Day 2 of festival week". Calendar date stays unset until Ian sets it |
+| Time of day | select | Dawn, Morning, Afternoon, Evening, Night, Unknown |
+| Festival days remaining | number | Empty means unknown, never 0 |
+| Last change | text | What the last edit was, for example "Advanced one day (HUD)" |
+| Last edited | last edited time | Automatic |
+
+**At the table:** the Time panel shows the row. "Advance day" opens a small confirm
+("Festival 6 → 5 days, Night → Morning. Save to Notion?"). On confirm the HUD:
+1. Re-reads the row and checks *Last edited* has not changed since the last refresh. If
+   it has (Noti or Ian edited it), it stops, shows both values, and asks.
+2. Writes the new values and *Last change*.
+3. Reads the row back and shows "Saved" only if the read-back matches. Otherwise it
+   shows the failure and keeps the old value on screen.
+
+Offline: the control is disabled with "Offline — not saved", so nothing appears to save
+when it didn't.
+
+**Map pins** are write-back too, but they arrive with the interactive map tool, in their
+own table (map ID, anchor ID, x/y as percent of image, label, note, visibility, status).
+Not in v1.
+
+## Access and credentials
+
+- One Notion integration, "brackenwall", upgraded by Ian from read-only to **read +
+  update + insert content**. Ian shares the source pages and the clock table with it.
+  The integration could technically edit anything shared with it; the HUD's code only
+  ever writes to the clock table (one function, one table ID, enforced in code).
+- On Jupiter the token lives only in `.env`. On Callisto, Ian pastes it once into the
+  HUD in Chrome; it is kept in that browser's storage. It is never written into any HTML,
+  data file, or the repo.
+- `.env` must be excluded from Syncthing (`.stignore`). Paths and sync config are
+  unverified; I will not change sync settings without Ian confirming scope.
 
 ## Constraints
 
 - Source precedence: Run Sheet "CURRENT PLAYED STATE" beats original prep and the NPC
   Cards. Known conflict: NPC Cards say "Steven"; Ian's correction is **Stephen (PH)**.
-  The HUD shows the page text and flags the conflict; Notion corrections go through Noti.
-- The Notion token lives only in `.env` on Jupiter and, on Callisto, in the browser's
-  own storage after Ian pastes it once. It is never written into any HTML or data file.
-- `.env` must be excluded from Syncthing (`.stignore`) so the token does not copy to
-  Callisto or anywhere else. Folder paths and sync config are unverified; I will not
-  change sync settings without Ian confirming scope.
-- No public publishing. No Notion schema changes. No edits to NotiOS or memory stores.
+  The HUD shows the page text and flags the conflict; the card fix goes to Noti.
+- No public publishing. No edits to NotiOS or memory stores. Notion changes limited to
+  creating the clock table and seeding its one row.
 
-## Approaches considered
+## Approach
 
-1. **Generic block renderer, sliced by heading (recommended).** The HUD fetches each
-   source page's blocks and renders them as HTML. Each panel is a named slice of a page
-   (for example the "CURRENT PLAYED STATE" section, or one NPC's heading section).
-   Trade-off: panels look like the Notion text, not custom widgets, but it works with the
-   pages exactly as Ian and Noti edit them today, and a wording change cannot break it.
-2. **Parse prose into typed data** (NPC objects, clue statuses). Trade-off: nicer panels
-   and filters, but brittle against free-text pages, and it invites the HUD to invent
-   structure Noti never wrote.
-3. **Noti maintains a small structured HUD page or database**, which the HUD reads.
-   Trade-off: cleanest data, but a schema change and ongoing upkeep for Noti and Ian.
-   Reasonable later; not needed to start.
+**Generic block renderer, sliced by heading.** The HUD fetches each source page's blocks
+and renders them as HTML. Each panel is a named slice of a page (for example the
+"CURRENT PLAYED STATE" section, or one NPC's heading section). Panels look like the
+Notion text rather than custom widgets, but it works with the pages as Ian and Noti edit
+them today, and a wording change cannot break it. Rejected for v1: parsing prose into
+typed data (brittle, invites invented structure). Structured Notion tables for People and
+Clues remain a later option for Noti.
 
-Chosen: 1 for v1. The festival countdown and last confirmed time are prose today, so for
-v1 the Time panel shows the Notion text plus a clearly labeled **local-only** "advance
-day" control that changes nothing in Notion. Whether Noti should add one structured
-"HUD time" line is an open question for Noti (see below), not a build dependency.
-
-## How it works (my calls, not agreed with Ian)
+## How it works
 
 - One fetch-and-normalize module used in two places: a Node script on Jupiter that
   writes `hud/data/snapshot.js` (a plain script file, so it loads from `file://`), and
-  the same module running in the browser for the Refresh button. Both read the
-  same page list in `hud/sources.json`.
-- Snapshot is baked in at build time. Refresh replaces it in memory and caches the result
-  in browser storage; a failed refresh keeps the last good data and says so.
+  the same module in the browser for Refresh. Both read the page list in
+  `hud/sources.json`.
+- Snapshot is baked in at build time and git-ignored (it holds DM-only text). Refresh
+  replaces it in memory and caches it in browser storage; a failed refresh keeps the last
+  good data and says so.
 - Fetch follows pagination and child blocks. Requests are sequential and rate-limit
   aware; progress shows while refreshing.
-- Text is rendered through a small safe renderer (escaped text plus supported
-  formatting), never raw HTML from Notion.
+- Text goes through a small safe renderer (escaped text plus supported formatting),
+  never raw HTML from Notion.
 - Layout: dark, game-menu style, a left rail of panels, one panel open at a time,
   keyboard shortcuts, and a search box that filters People & Places.
 
 ## Verified so far
 
-- Browser-style cross-origin requests to Notion's API are allowed (preflight checked).
-- The "brackenwall" read-only integration authenticated and read 8 of 8 source pages,
-  including bodies. Two bodies exceed 100 blocks and need pagination.
-- NOT verified: full-refresh time, behavior of the browser fetch with a real token on
-  Callisto, whether every needed page is shared with the integration, and Chrome/Edge
-  behavior on `file://`.
+- Browser-style cross-origin requests to Notion's API are allowed (preflight checked,
+  2026-11-22).
+- The read-only "brackenwall" integration read 8 of 8 source pages including bodies
+  (2026-11-22). Two bodies exceed 100 blocks and need pagination.
+- NOT verified: write calls with the upgraded integration, full-refresh time, the
+  browser fetch with a real token on Callisto, Chrome on `file://`, and whether newer
+  pages (Story So Far, Settlement Spec) are shared with the integration.
 
-## Someday (not scoped, not built)
+## Tool roadmap (after v1, each gets its own short design)
 
-- **Live map for players.** Players view the map on their own laptops while Ian moves
-  pins and reveals areas. Ian's idea: run a small web server on Jupiter (WebSockets for
-  live updates) on the home Wi-Fi, so everyone connects over the local network.
-  Nothing in v1 depends on it, and v1 stays a double-click file with no server.
-  Groundwork we keep open now, at little cost:
-  - Map state is one small plain-data object: map ID, pins with x/y as a percentage of
-    the image, and a Visibility value on each (DM-only or revealed).
-  - Every change goes through one function (for example "move pin", "reveal area"), so a
-    network message can be added there later.
-  - The player view is built by stripping: only revealed pins and player-safe images are
-    sent. DM data never reaches a player's browser.
-  - Player layer uses only the player-safe maps already separated in the project folder.
-  Open for later: a local server is an always-on process on Jupiter, so it needs its own
-  design (what runs it, local-network exposure, what players can reach) before any build.
-- **Player character sheets (HTML)** alongside a player-facing Notion wiki, building on
-  the existing `dnd-sheets` work. Separate files from the DM HUD, built from player-safe
-  data only. D&D Beyond stays the primary source for players.
+1. **Rules lookup.** Fast search over Spells — Unified Library, Open5e Items and Open5e
+   Bestiary; shows edition and source, links back to Notion. Snapshot + Refresh like the
+   HUD. Read-only.
+2. **Interactive city map.** Codex's map A from `assets/ASSET-INDEX.md` and its coords
+   file; zoom, landmark pins, DM-only. Movable pins saved to a Notion pin table.
+3. **NPC improv cards.** NPC Cards plus the NPC & Social Toolkit as quick cards: name,
+   voice, want, what they know. Read-only.
+
+Someday, not scoped: live player map over the home network; player character sheets
+building on `dnd-sheets`; a player recap screen. Groundwork kept open: map state is one
+plain-data object with per-pin visibility, every change goes through one function, and
+player views are built by stripping.
 
 ## Left to the builder
 
 Visual styling details, panel order, exact slice boundaries per source page, and the
 renderer's supported block types.
 
-## Open questions
+## Needs from others
 
-- For Ian: which browser on Callisto, and is it fine to paste the token into it once?
-- For Noti (via Comms, after approval): one structured line for "last confirmed
-  in-world time / festival days remaining"; and whether Stephen vs Steven is corrected
-  in the NPC Cards.
-- For Ian and Codex: folder layout and where `hud/` lives inside the shared folder.
-  I will not move or sync anything until paths are confirmed.
+- **Ian:** approve this rev; upgrade the "brackenwall" integration to read + update +
+  insert; share Story So Far, Settlement Spec and the new clock table with it.
+- **Noti (via Comms):** agree that the clock table is the one campaign clock and point the
+  Run Sheet at it; fix Steven → Stephen in NPC Cards when convenient.
 
 ## First milestone
 
-Snapshot build script plus a static page with the Resume, Party and People panels, then
-the Refresh button, tested on Jupiter. Callisto test follows once paths are confirmed.
+Snapshot build script plus a static page with Resume, Party and People panels, then
+Refresh, then the Time panel with clock write-back, tested on Jupiter. Callisto test in
+Chrome follows once Syncthing paths are confirmed.
