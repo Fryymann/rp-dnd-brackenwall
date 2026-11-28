@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brackenwall DM HUD</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>Brackenwall</h1>
+  <input id="search" type="search" placeholder="Search people &amp; places   /" aria-label="Search people and places" autocomplete="off">
+  <span id="status" class="status"></span>
+  <button id="refresh" type="button">Refresh</button>
+  <button id="settings-btn" type="button">Token</button>
+</header>
+<div class="shell">
+  <nav id="rail" class="rail" aria-label="Panels"></nav>
+  <main id="panel" class="panel" tabindex="-1"></main>
+</div>
+
+<dialog id="settings">
+  <form method="dialog">
+    <h2>Notion token</h2>
+    <p id="settings-msg" class="why"></p>
+    <label for="token">Token for the “brackenwall” integration</label>
+    <input id="token" type="password" autocomplete="off" spellcheck="false">
+    <p class="why">Kept only in this browser’s storage. Never put it in a file.</p>
+    <div class="row">
+      <button type="button" id="token-clear">Forget token</button>
+      <button value="cancel">Cancel</button>
+      <button value="save">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="clock-dialog">
+  <form method="dialog">
+    <h2 id="clock-title">Campaign clock</h2>
+    <label for="f-day">In-world day</label>
+    <input id="f-day" type="text" autocomplete="off">
+    <label for="f-time">Time of day</label>
+    <select id="f-time"></select>
+    <label for="f-festival">Festival days remaining (blank = unknown)</label>
+    <input id="f-festival" type="number" min="0" step="1">
+    <p id="clock-change" class="why"></p>
+    <div id="clock-result"></div>
+    <div class="row">
+      <button value="cancel">Cancel</button>
+      <button type="button" id="clock-save">Save to Notion</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="data/snapshot.js"></script>
+<script src="sources.js"></script>
+<script src="lib/blocks.js"></script>
+<script src="lib/render.js"></script>
+<script src="lib/notion.js"></script>
+<script src="lib/clock.js"></script>
+<script src="lib/panels.js"></script>
+<script src="lib/snapshot.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
