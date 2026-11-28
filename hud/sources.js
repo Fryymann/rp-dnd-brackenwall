@@ -1,0 +1,63 @@
+// Which Notion pages the HUD reads, and which heading sections make up each panel.
+// Heading matching is case-insensitive and by prefix. Edit here when a page heading is renamed;
+// the snapshot script reports any slice it cannot find.
+(function (root, factory) {
+  const isNode = typeof module === 'object' && module.exports;
+  const api = factory();
+  if (isNode) module.exports = api; else root.BW = Object.assign(root.BW || {}, api);
+})(typeof self !== 'undefined' ? self : this, function () {
+  'use strict';
+  const sources = {
+    clockDbUrl: 'https://app.notion.com/p/426fe8ecae8f81bca242f6cb9d6a9a29',
+    pages: [
+      { key: 'runSheet', id: 'b1efe8ecae8f82b3a9ef01ffdbe9c484', title: 'Run Sheet — The Town Beneath the Festival' },
+      { key: 'npc', id: '4adfe8ecae8f83dea8b981bb912bc074', title: 'Brackenwall — NPC Cards' },
+      { key: 'mystery', id: '577fe8ecae8f8252bf1601ea94fe2330', title: 'Mystery Spine — The Hermit & the Mayor' },
+      { key: 'story', id: '40dfe8ecae8f8243b0d08177dfc40b82', title: 'Brackenwall — The Story So Far' },
+      { key: 'campaign', id: '3b5fe8ecae8f824082e881582e5ae422', title: 'Campaign — Brackenwall' },
+      { key: 'settlement', id: 'ac2fe8ecae8f835d94ff011e1aa493a7', title: 'Brackenwall — Settlement Data & Map Specification' },
+    ],
+    panels: {
+      resume: [
+        { group: 'Where play stopped', slices: [
+          { page: 'runSheet', heading: 'What happened' },
+          { page: 'runSheet', heading: 'Resume checklist' },
+        ] },
+      ],
+      time: { page: 'runSheet', heading: 'CURRENT PLAYED STATE' },
+      party: [
+        { group: 'From Notion', slices: [
+          { page: 'campaign', heading: 'Overview' },
+          { page: 'npc', heading: 'Edrin Hale' },
+        ] },
+      ],
+      people: { page: 'npc', level: 2, exclude: ['Cast at a glance', 'Shared social numbers', 'Use with Claude'] },
+      places: [
+        { group: 'Places', slices: [
+          { page: 'settlement', heading: '5 — Existing locations' },
+          { page: 'mystery', heading: 'Approved outer sites' },
+          { page: 'runSheet', heading: 'Geography continuity' },
+        ] },
+      ],
+      clues: [
+        { group: 'Played: evidence and what the party knows', slices: [
+          { page: 'runSheet', heading: 'Evidence and knowledge boundary' },
+        ] },
+        { group: 'DM-only truth — not proven to the players', dmOnly: true, slices: [
+          { page: 'mystery', heading: 'Ian’s premise' },
+          { page: 'mystery', heading: 'The mayor’s scheme' },
+          { page: 'mystery', heading: 'Optional clue network' },
+          { page: 'mystery', heading: 'Discovery rules' },
+        ] },
+      ],
+      history: [
+        { group: 'Confirmed — what has happened', slices: [{ page: 'story', whole: true }] },
+        { group: 'Prep — not yet played', prep: true, slices: [{ page: 'runSheet', heading: 'Warehouse and workshop' }] },
+      ],
+    },
+    conflicts: [
+      { panel: 'people', match: 'Steven', note: 'NPC Cards say “Steven”. Ian’s correction is Stephen (PH). The card fix is with Noti.' },
+    ],
+  };
+  return { sources };
+});
