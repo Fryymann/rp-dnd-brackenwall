@@ -1,6 +1,6 @@
-# Brackenwall DM HUD — design (for Ian's approval)
+# Brackenwall DM HUD — design
 
-Status: DRAFT rev 2 (2026-11-28), awaiting approval. Nothing below is built yet.
+Status: APPROVED rev 2 (Ian, 2026-11-28). Not built yet.
 Rev 1 (2026-11-22) was read-only. Rev 2 adds write-back of the campaign clock, records
 Ian's answers from 2026-11-28, and adds the tool roadmap.
 Handoff: Noti's Comms thread "Clyde: Brackenwall reference dashboard & DM HUD".
