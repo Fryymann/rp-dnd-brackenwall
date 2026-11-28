@@ -7,6 +7,30 @@ Columns: **ID** (stable map or asset key) · **Variant** · **Kind** · **Visibi
 (`dm-only` | `player-safe`) · **Status** (`draft` | `approved` | `superseded` | `unreviewed`)
 · **Version** · **Path** · **Source** (prompt, brief or Notion link) · **Notes**
 
+## Brackenwall city map for tools
+
+Use Map A v4 for the city. Paths below are relative to this index and work in
+the local repository without a server.
+
+| For | Use |
+| --- | --- |
+| Illustrated overview | [Illustrated city PNG](Working/A-v4-brackenwall-illustrated.png). Use it as a display image or a scene handout after approval. |
+| Interactive map | [Standalone atlas HTML](Working/A-v4-interactive-map.html). Link to it or embed it in an iframe with scripts enabled for pan, zoom, search, and walking routes. |
+| Custom map layer and pins | [Street atlas SVG](Working/A-v4-street-atlas.svg) with the matching [address and route JSON](DM-Only/A-v4-street-atlas.coords.json). |
+| Static street reference | [Street atlas PNG](DM-Only/A-v4-street-atlas.png), with the same coordinates as the editable SVG. |
+
+The coordinate data uses pixels from the top-left of the 1580 × 1060 street
+atlas. Distances use feet. Join Notion building rows to `buildings[].id` and
+features to `anchors[].id`. For example, `BW-N04-02` locates the public library
+and `BW-B02` locates Festival Square. Place exact pins on the street atlas.
+The illustration has its own composition and uses artistic placement.
+
+After a map-data or SVG update, run
+`node assets/Working/A-v4-interactive-map.build.cjs` from the repo root to
+refresh the embedded data and artwork in the standalone HTML. The
+[Notion Building Index](https://app.notion.com/p/426fe8ecae8f81818095cd361b60ac4d)
+holds venue changes for future refreshes.
+
 ## Legacy intake — first Codex pack (unreviewed)
 
 Delivered as found in `resources/`. Visibility is as labeled by the pack's own folder
@@ -52,3 +76,17 @@ DM references under `assets/DM-Only/`, and editable sources and prompts under
 
 | ID | Variant | Kind | Visibility | Status | Version | Path | Source | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| A | river-city concept | map | dm-only | draft | 2 | `assets/DM-Only/A-v2-river-city.png` | [Settlement spec 0.5](https://app.notion.com/p/ac2fe8ecae8f835d94ff011e1aa493a7) | Phase 1 review preview. |
+| A | river-city editable source | map source | dm-only | draft | 2 | `assets/Working/A-v2-river-city.svg` | [Settlement spec 0.5](https://app.notion.com/p/ac2fe8ecae8f835d94ff011e1aa493a7) | Editable footprint and district-scale sketch. |
+| A | river-city coordinates | map data | dm-only | draft | 2 | `assets/DM-Only/A-v2-river-city.coords.json` | [Settlement spec 0.5](https://app.notion.com/p/ac2fe8ecae8f835d94ff011e1aa493a7) | Scale, measured footprint and provisional bridge pins. |
+| A | street map preview | map | dm-only | draft | 3 | `assets/DM-Only/A-v3-street-map.png` | [Settlement spec](https://app.notion.com/p/ac2fe8ecae8f835d94ff011e1aa493a7) | Both-bank street network and route distances in feet. |
+| A | editable street map | map source | dm-only | draft | 3 | `assets/Working/A-v3-street-map.svg` | [Settlement spec](https://app.notion.com/p/ac2fe8ecae8f835d94ff011e1aa493a7) | Individual building outlines and stable IDs. |
+| A | street and building index | map data | dm-only | draft | 3 | `assets/DM-Only/A-v3-street-map.coords.json` | [Settlement spec](https://app.notion.com/p/ac2fe8ecae8f835d94ff011e1aa493a7) | Route graph, anchor IDs, front doors and scale in feet. |
+| A | named street atlas | map | dm-only | draft | 4 | `assets/DM-Only/A-v4-street-atlas.png` | [Settlement spec](https://app.notion.com/p/ac2fe8ecae8f835d94ff011e1aa493a7) | Named streets, measured routes, and eleven amenity pins. |
+| A | editable street atlas | map source | dm-only | draft | 4 | `assets/Working/A-v4-street-atlas.svg` | [Settlement spec](https://app.notion.com/p/ac2fe8ecae8f835d94ff011e1aa493a7) | Named street segments and building outlines keyed by stable ID. |
+| A | street atlas data | map data | dm-only | draft | 4 | `assets/DM-Only/A-v4-street-atlas.coords.json` | [Settlement spec](https://app.notion.com/p/ac2fe8ecae8f835d94ff011e1aa493a7) | Street directory, walking routes, and building records with proposed services and open addresses. |
+| A | amenity directory | map reference | dm-only | draft | 4 | `assets/Working/A-v4-amenities.md` | [Settlement spec](https://app.notion.com/p/ac2fe8ecae8f835d94ff011e1aa493a7) | Service directory keyed to buildings and preview pins. |
+| A | interactive atlas | map | dm-only | draft | 4 | `assets/Working/A-v4-interactive-map.html` | [Settlement spec](https://app.notion.com/p/ac2fe8ecae8f835d94ff011e1aa493a7) | Standalone offline map with search, address selection, and walking routes. |
+| A | interactive atlas refresh script | map source | dm-only | draft | 4 | `assets/Working/A-v4-interactive-map.build.cjs` | [Settlement spec](https://app.notion.com/p/ac2fe8ecae8f835d94ff011e1aa493a7) | Re-embeds normal street and building data from the current SVG and JSON. |
+| A | illustrated city map | map illustration | player-safe | draft | 4 | `assets/Working/A-v4-brackenwall-illustrated.png` | [Street atlas](DM-Only/A-v4-street-atlas.png) · [Prompt](Working/A-v4-illustration-prompt.md) | Unlabeled overhead city illustration. |
+| A | illustrated city map prompt | map source | dm-only | draft | 4 | `assets/Working/A-v4-illustration-prompt.md` | [Street atlas](DM-Only/A-v4-street-atlas.png) | ImageGen prompt and visual constraints. |

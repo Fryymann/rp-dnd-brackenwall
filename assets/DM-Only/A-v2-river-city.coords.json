@@ -1,0 +1,69 @@
+{
+  "map_id": "A",
+  "version": 2,
+  "spec_revision": "0.5",
+  "phase": "city footprint concept",
+  "status": "draft",
+  "source": "https://app.notion.com/p/ac2fe8ecae8f835d94ff011e1aa493a7",
+  "image": "A-v2-river-city.png",
+  "canvas": {
+    "width_px": 1240,
+    "height_px": 856
+  },
+  "map_frame": {
+    "x_px": 24,
+    "y_px": 111,
+    "width_px": 902,
+    "height_px": 686
+  },
+  "origin": "Top-left of PNG. X increases right, Y increases down. North is up.",
+  "scale": {
+    "unit": "ft",
+    "px_per_unit": 0.16764
+  },
+  "footprint": {
+    "status": "proposed",
+    "land_area_acres": 149.56,
+    "north_bank_acres": 79.47,
+    "south_bank_acres": 70.08,
+    "east_west_extent_ft": 3245,
+    "north_south_extent_ft": 2863,
+    "basis": "Area of the two bank polygons in the editable SVG. River and harbor excluded. Extents span both banks and include the gap between them."
+  },
+  "population_planning_baseline": 4000,
+  "anchors": [
+    {
+      "id": "BW-B01",
+      "name": "Quay Bridge",
+      "kind": "bridge",
+      "x": 353,
+      "y": 400,
+      "visibility": "player-safe",
+      "status": "proposed"
+    },
+    {
+      "id": "BW-B02",
+      "name": "Market Bridge",
+      "kind": "bridge",
+      "x": 530,
+      "y": 406,
+      "visibility": "player-safe",
+      "status": "proposed"
+    },
+    {
+      "id": "BW-B03",
+      "name": "Freight Bridge",
+      "kind": "bridge",
+      "x": 682,
+      "y": 402,
+      "visibility": "player-safe",
+      "status": "proposed"
+    }
+  ],
+  "notes": [
+    "The city frame represents approximately 5,380 ft by 4,090 ft. The remainder of the PNG is the title, legend and margins.",
+    "Area fills show broad land uses. Individual buildings, district boundaries and landmark pins are deferred.",
+    "The harbor shelter, bridge positions, gate positions and current river widths are concept geometry. Depth, tides, clearances and harbor defenses remain open.",
+    "The port concept keeps seagoing vessels downstream of all three bridges. Upstream navigation is for small craft."
+  ]
+}

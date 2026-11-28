@@ -1,0 +1,18 @@
+# Brackenwall illustrated city map
+
+Generated with the built-in ImageGen tool using [Map A v4](../DM-Only/A-v4-street-atlas.png) as the layout reference. The [illustration](A-v4-brackenwall-illustrated.png) is a player-safe draft. The street atlas remains the reference for exact routes and building addresses.
+
+## Generation prompt
+
+```text
+Use case: illustration-story
+Asset type: a richly illustrated, player-facing city map of Brackenwall, an original D&D port city. Use the attached Map A v4 street atlas as the geometry reference. Its left map panel is the drawing underlay. The sidebar, labels, numbers, pins, title and scale bar are reference UI only. Produce a single wide landscape artwork.
+
+Redraw the plan as an expressive hand-painted overhead city illustration, like premium adult fantasy animation background art in the broad vein of The Mighty Nein and The Legend of Vox Machina. Use confident ink contours, strong simplified shapes, painted stone and water, soft atmospheric depth, a few hard cel-like shadows, warm timber and terracotta against cool blue-green water, deep leafy greens, and lively warm midday sunlight. Original Brackenwall designs only. Keep the view near-orthographic overhead, a little depth at eaves and walls, no horizon. North remains at the top. Keep all of both banks and the open western harbor in frame. The city should fill the picture with readable streets from above.
+
+Map invariants: Trace the atlas's silhouette, major streets, both quays and crossing positions before adding detail. The sea and harbor are entirely on the LEFT / west. One broad river enters from the RIGHT / east, flows roughly straight west between the two built-up banks, and opens into the harbor. Exactly THREE bridges cross it, left to right: a modest Quay Bridge over the broader mouth, a monumental light-stone Market Bridge widening midway into an open festival plaza, and a robust Freight Bridge farther east. Keep water visible between all three. Place seagoing sailing ships at the northwest merchant quays west of the first bridge; fishing boats at the southwest landing; a few small low barges upriver. The north bank has the older market streets, modest civic terrace and mayoral stone manor within the neighborhood. The south bank has working waterside yards and full residential streets. Both banks have substantial city walls, the main eastern land gate on the right side of the north bank, and a smaller southeast land gate leading into woods. No castle, no surrounding crop fields, no second river.
+
+Fill the gaps intentionally: compact back gardens and kitchen plots within the city, hedges and orchard trees in the courtyard voids, leafy pocket squares, stair lanes and low retaining walls on gentle inland slopes, wells and water troughs, uneven flagstones, washing lines, shutters, climbing plants, wood piles and wares. Give ordinary roofs varied muted clay, slate and warm wood while keeping the main street lines clear. Show fish racks and net yards on the southwest shore, barrels and grain carts at the northwest quays, landscaped nooks among rowhouses. At the central bridge plaza use striped awnings, market stalls, bunting, and a visible open passage through the festivities. Townspeople and carts are tiny scale cues. Keep nearby woodland framing the eastern approaches. Depict a bustling city for roughly four thousand people with densely built blocks on both banks and plenty of small-lived-in spaces, not a few supersized landmarks.
+
+No text or labels, no UI, no border or infographic, no hidden or supernatural elements. Readable map-first composition with layered illustration detail from street to rooftop.
+```

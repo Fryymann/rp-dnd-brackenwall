@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="856" viewBox="0 0 1240 856" role="img" aria-labelledby="title desc">
+<title id="title">Brackenwall — city footprint</title>
+<desc id="desc">North-up concept plan showing a walled city on two riverbanks near a sheltered western harbor.</desc>
+<defs>
+  <pattern id="woods" width="22" height="22" patternUnits="userSpaceOnUse">
+    <path d="m6 13 4-6 4 6m-4-1v4" fill="none" stroke="#69816b" stroke-width="1" opacity=".55"/>
+  </pattern>
+  <marker id="flow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0 0 10 5 0 10 2 5Z" fill="#296478"/>
+  </marker>
+  <clipPath id="map-frame"><rect x="24" y="111" width="902" height="686" rx="9"/></clipPath>
+  <style>
+    text { font-family: 'Segoe UI', Arial, sans-serif; fill: #233e3a; }
+    .caps { font-size: 13px; font-weight: 700; letter-spacing: 2px; }
+    .label { font-size: 16px; font-weight: 700; }
+    .small { font-size: 13px; }
+    .water { fill: #245769; }
+    .halo { paint-order: stroke; stroke: #f0eee2; stroke-width: 4px; stroke-linejoin: round; }
+    .road { fill: none; stroke: #816e56; stroke-width: 3; stroke-dasharray: 6 5; stroke-linecap: round; }
+    .wall { fill: none; stroke: #304340; stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; }
+    .quay { fill: none; stroke: #896b46; stroke-width: 5; stroke-linecap: round; }
+    .bridge { stroke: #6d5338; stroke-width: 6; stroke-linecap: round; }
+  </style>
+</defs>
+<rect width="1240" height="856" fill="#f5f3eb"/>
+<text x="27" y="58" font-size="39" font-weight="750">Brackenwall</text>
+<text x="29" y="86" font-size="17">City footprint · Phase 1 concept</text>
+<text x="1215" y="57" class="caps" text-anchor="end">MAP A · V2 DRAFT</text>
+
+<g clip-path="url(#map-frame)">
+  <rect x="24" y="111" width="902" height="686" fill="#c4dfe2"/>
+  <!-- Land and the rocky arms of the inlet -->
+  <path d="M127 111H926V388L864 385 816 381 772 377 704 373 622 382 549 385 474 379 397 366 321 350 275 346 241 353 215 350 187 331 165 326 138 337 110 365 85 373 72 362 88 341 107 316 124 278 111 238 89 201 108 152Z" fill="#e6e9d9"/>
+  <path d="M926 443V797H92L76 757 95 719 131 683 140 642 123 609 100 592 93 568 112 565 145 579 170 582 201 552 222 495 243 473 264 453 324 449 401 439 474 428 548 431 621 433 703 425 772 425 821 435 878 445Z" fill="#e6e9d9"/>
+  <path d="M640 111H926V345L854 339 801 294 754 206 690 174Z M802 488 926 483V797H488L521 701 633 673 750 586Z" fill="url(#woods)"/>
+  <path d="M130 334 104 359 82 382 79 407" stroke="#f5efe0" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <path d="M130 334 104 359 82 382 79 407" stroke="#62766b" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <text x="95" y="297" class="small" text-anchor="middle">Proposed</text>
+  <text x="95" y="313" class="small" text-anchor="middle">harbor arm</text>
+  <text x="49" y="442" class="caps water">SEA</text>
+  <text x="164" y="401" class="label water" text-anchor="middle">Sheltered</text>
+  <text x="164" y="422" class="label water" text-anchor="middle">western harbor</text>
+  <path d="M154 438H87" stroke="#296478" stroke-width="2" marker-end="url(#flow)"/>
+  <text x="145" y="462" class="small water" text-anchor="middle">Seaward approach</text>
+
+  <!-- The land area is measured from these two polygons. -->
+  <polygon id="north-bank" points="241,353 250,257 309,195 421,164 585,159 697,197 769,269 785,339 772,377 704,373 622,382 549,385 474,379 397,366 321,350 275,346" fill="#e7d4ad"/>
+  <polygon id="south-bank" points="264,453 324,449 401,439 474,428 548,431 621,433 703,425 772,425 784,479 752,538 683,595 575,630 440,639 335,598 270,536" fill="#e9dabc"/>
+
+  <!-- Broad activity areas, with deliberately soft boundaries -->
+  <path d="M246 337 253 283Q307 251 385 280L461 341 449 375 397 366 321 350 275 346 241 353Z" fill="#cfb78a"/>
+  <path d="M419 205Q476 177 553 181T666 220L638 261 470 260Z" fill="#d5c19d"/>
+  <path d="M464 285Q525 263 586 278L655 317 622 368 548 378 491 364Z" fill="#eec28e"/>
+  <path d="M266 457 324 449 403 438 423 477 388 521 308 540 276 522Z" fill="#cbbf93"/>
+  <path d="M424 441 474 428 548 431 621 433 703 425 765 427 770 476 721 500 585 488 473 481Z" fill="#d3bd98"/>
+
+  <!-- Branch connections and major city approaches -->
+  <path class="road" d="M894 259 864 294 822 310 780 320 M895 258 868 218 811 170 M895 258 925 277"/>
+  <path class="road" d="M759 525 814 546 851 590 869 656 903 717"/>
+  <path class="road" d="M780 320 695 333 627 322 545 275 460 271 409 294 395 324 353 342 M683 330 682 424 669 472 584 511 511 538 431 518 M537 332 530 432 511 538 M353 342 353 445 365 483 M760 523 719 525 668 506 617 500"/>
+
+  <!-- Defended outer perimeter and working waterfront -->
+  <path class="wall" d="M241 353 250 257 309 195 421 164 585 159 697 197 769 269 777 307 M783 331 785 339 772 377"/>
+  <path class="wall" d="M264 453 270 536 335 598 440 639 575 630 683 595 752 538 755 532 M766 513 784 479 772 425"/>
+  <path class="quay" d="M246 350 275 346 321 350 344 355 M272 452 324 449 344 446 M373 443 401 439 465 429"/>
+  <path class="quay" stroke-width="3" d="M268 347 265 364 M292 349 288 372 M317 352 312 371 M284 451 285 437 M308 450 308 434"/>
+  <path class="bridge" d="M353 350 353 448 M530 380 530 435 M682 376 682 428"/>
+  <circle cx="780" cy="320" r="6" fill="#304340" stroke="#f5f3eb" stroke-width="2"/>
+  <circle cx="760" cy="523" r="6" fill="#304340" stroke="#f5f3eb" stroke-width="2"/>
+  <path d="M899 416 792 401" fill="none" stroke="#296478" stroke-width="2.5" marker-end="url(#flow)"/>
+  <text x="848" y="388" class="small water" text-anchor="middle">River from uplands</text>
+
+  <g text-anchor="middle">
+    <text x="331" y="311" class="label">Merchant quays</text>
+    <text x="331" y="329" class="small">Grain stores</text>
+    <text x="520" y="216" class="label">Civic terrace</text>
+    <text x="520" y="234" class="small">Mayor’s manor</text>
+    <text x="557" y="303" class="label">Old town</text>
+    <text x="557" y="322" class="small">Festival square</text>
+    <text x="666" y="256" class="label">North-bank homes</text>
+    <text x="725" y="291" class="small halo">The Bent Nail</text>
+    <text x="340" y="485" class="label">Fisheries</text>
+    <text x="340" y="503" class="small">Boat repair</text>
+    <text x="581" y="454" class="label halo">Workshops and freight</text>
+    <text x="519" y="554" class="label">South-bank neighborhoods</text>
+    <text x="519" y="574" class="small">Homes, shops and local market</text>
+  </g>
+  <g fill="#f7f3e4" stroke="#6d5338" stroke-width="1.5">
+    <rect x="334" y="389" width="38" height="22" rx="5"/>
+    <rect x="511" y="395" width="38" height="22" rx="5"/>
+    <rect x="663" y="391" width="38" height="22" rx="5"/>
+  </g>
+  <g class="small" text-anchor="middle" font-weight="700">
+    <text x="353" y="404">B01</text><text x="530" y="410">B02</text><text x="682" y="406">B03</text>
+  </g>
+
+  <text x="801" y="193" class="small halo">To mining country</text>
+  <text x="842" y="243" class="small halo">Branch road</text>
+  <text x="799" y="333" class="small halo">Eastern Gate</text>
+  <text x="782" y="508" class="small halo">Southeast gate</text>
+  <text x="742" y="601" class="small halo">Woodland road</text>
+  <text x="736" y="618" class="small halo">toward the graveyard</text>
+
+  <g transform="translate(64 163)">
+    <text y="-13" class="caps" text-anchor="middle">N</text>
+    <path d="M0 0 8 24 0 19-8 24Z" fill="#304340"/>
+  </g>
+  <g transform="translate(49 759)">
+    <rect x="-9" y="-27" width="170" height="48" rx="6" fill="#f5f3eb"/>
+    <path d="M0 0H125.73 M0-5V5 M41.91-5V5 M83.82-5V5 M125.73-5V5" fill="none" stroke="#304340" stroke-width="2"/>
+    <text y="-9" class="small">0</text><text x="41.91" y="-9" class="small" text-anchor="middle">250</text>
+    <text x="83.82" y="-9" class="small" text-anchor="middle">500</text>
+    <text x="125.73" y="-9" class="small" text-anchor="middle">750 ft</text>
+  </g>
+</g>
+<rect x="24" y="111" width="902" height="686" rx="9" fill="none" stroke="#b2beb2"/>
+
+<g transform="translate(950 111)">
+  <rect width="266" height="686" rx="9" fill="#ece9dc" stroke="#cbcabc"/>
+  <text x="20" y="35" class="caps">PROPOSED FOOTPRINT</text>
+  <text x="20" y="89" font-size="42" font-weight="750">~150 acres</text>
+  <text x="22" y="113" class="small">Defended land area, both banks</text>
+  <text x="22" y="153" font-size="19" font-weight="700">3,250 ft east–west</text>
+  <text x="22" y="180" font-size="19" font-weight="700">2,860 ft north–south</text>
+  <text x="22" y="210" class="small">~4,000 permanent residents</text>
+
+  <path d="M20 238H246 M20 395H246 M20 542H246" stroke="#c1c2b5"/>
+  <text x="20" y="270" class="caps">MAP KEY</text>
+  <path class="wall" d="M22 295h33"/><text x="68" y="300" class="small">Defended perimeter</text>
+  <path class="road" d="M22 328h33"/><text x="68" y="333" class="small">Major route concept</text>
+  <path class="quay" d="M22 361h33"/><text x="68" y="366" class="small">Working waterfront</text>
+
+  <text x="20" y="425" class="caps">PROPOSED CROSSINGS</text>
+  <text x="22" y="454" class="small"><tspan font-weight="700">B01</tspan><tspan dx="12">Quay Bridge</tspan></text>
+  <text x="22" y="482" class="small"><tspan font-weight="700">B02</tspan><tspan dx="12">Market Bridge</tspan></text>
+  <text x="22" y="510" class="small"><tspan font-weight="700">B03</tspan><tspan dx="12">Freight Bridge</tspan></text>
+
+  <text x="20" y="573" class="caps">HARBOR ACCESS</text>
+  <text x="22" y="602" class="small">Seagoing berths west of B01</text>
+  <text x="22" y="627" class="small">Small craft upstream</text>
+</g>
+<text x="26" y="829" class="small">Sword Coast · Neverwinter south · Luskan north</text>
+<text x="1215" y="829" class="small" text-anchor="end">Settlement spec 0.5 · Layout for review</text>
+</svg>
