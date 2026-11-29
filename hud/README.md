@@ -6,7 +6,9 @@ Build plan: [../docs/2026-11-28-dm-hud-v1-plan.md](../docs/2026-11-28-dm-hud-v1-
 ## Use
 
 - Open `index.html` in Chrome (double-click). No server needed.
-- Keys: `1`–`6` panels, `/` search people and places, `Esc` clear search.
+- Keys: `1`–`6` story panels, `7` Encounters, `8` Rules; `/` search people and places, `Esc` clear search.
+- **Encounters** shows Noti's City Encounters; **Roll d12** picks a roaming card. Nothing is recorded.
+- **Rules** shows Spells (Unified Library), Items and Bestiary (Open5e) with full text.
 - **Refresh** pulls the source pages from Notion. It needs the token, pasted once with **Token**;
   it is stored in this Chrome's local storage, which all `file://` pages in this Chrome share.
 - **Time → Advance day / Edit** saves the campaign clock to Notion. It checks for changes made
@@ -19,6 +21,15 @@ Build plan: [../docs/2026-11-28-dm-hud-v1-plan.md](../docs/2026-11-28-dm-hud-v1-
 Writes `data/snapshot.js` (git-ignored, DM-only) from Notion and `../dnd_beyond_exports/`, and
 prints every panel slice as `ok` or `MISSING`. A `MISSING` line means a Notion heading changed;
 update the heading in `sources.js`.
+
+## Build the rules data
+
+    cd hud && npm run rules
+
+Writes `data/rules.js` (git-ignored; holds D&D Beyond text). The first run fetches about 1,000
+page bodies (about 4 minutes); later runs re-fetch only pages edited since, in seconds.
+`npm run rules -- --rows-only` refreshes lists and stats only; cards without text then load it
+from Notion when opened online.
 
 ## Test
 

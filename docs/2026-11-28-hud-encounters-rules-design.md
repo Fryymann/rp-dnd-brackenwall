@@ -1,6 +1,6 @@
 # HUD: Encounters and Rules panels — design
 
-Status: APPROVED (Ian, 2026-11-28). Not built yet.
+Status: APPROVED (Ian, 2026-11-28). Built 2026-11-28; Callisto and double-click tests pending.
 Extends the approved HUD v1 (`docs/2026-11-22-dm-hud-design.md`). It replaces the roadmap's
 separate "rules lookup" tool with two HUD panels, per Ian's answers below.
 
@@ -83,3 +83,19 @@ interactive map tool). No initiative or combat tracking. No editing rules data. 
 4. Rules panel: tabs, search, filters, cards, live fallback.
 5. Checked in Chrome as before, then docs and a Comms note to Noti answering her encounter
    access check.
+
+## Verified (2026-11-28, Jupiter, Windows Chrome served from localhost)
+
+- 76 unit tests pass.
+- Snapshot: 24 encounters, 12 on the roaming d12, all 12 linked buildings readable.
+- Rules build: 1,017 entries; the full text fetch took 214 s, and a re-run reused everything in about 3 s.
+- Encounters panel: the filters and search work; Roll d12 opened the matching roaming card;
+  the DM-only Situation section shows.
+- Rules panel: counts 483/203/331, search, filters and the 100-match cap work; cards show stats
+  and full text, with no unsupported blocks.
+- With a card's text removed in memory, the live fallback fetched it from Notion in 0.6 s.
+- No console errors, and the existing panels still render.
+- Change during build: spell summaries show the edition, because the Unified Library has
+  same-name spells (for example two Fireball rows).
+- Not verified: double-click (`file://`) and Callisto. Magic items: none in Open5e Items
+  (as expected).
