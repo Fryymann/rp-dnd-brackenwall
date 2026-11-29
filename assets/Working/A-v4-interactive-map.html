@@ -148,6 +148,7 @@
     .detail p { margin: 7px 0 0; line-height: 1.4; font-size: .82rem; }
     .detail .detail-address { color: var(--muted); font-size: .77rem; }
     .detail .distance { font-weight: 650; }
+    .detail .travel-rounds { color: var(--muted); }
     .detail-actions { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 11px; }
     .walk { background: var(--teal); border-color: var(--teal); color: white; }
     .walk:hover { background: #194c4f; }
@@ -287,6 +288,7 @@
         <p class="detail-address" id="detail-address"></p>
         <p id="detail-use"></p>
         <p class="distance" id="detail-distance"></p>
+        <p class="travel-rounds" id="detail-rounds" hidden></p>
         <div class="detail-actions">
           <button type="button" class="walk" id="walk">Show walking route</button>
           <button type="button" class="favorite" id="favorite" aria-pressed="false" hidden>
@@ -2676,6 +2678,7 @@
   const view = { x: home.x, y: home.y, zoom: 1, width: home.width, height: home.height };
   const favoritesKey = "brackenwall.mapA.favorites.v1";
   const favorites = new Set();
+  const feetPerRound = 30;
   let directoryMode = "places";
   let selected;
   let activeRoof;
@@ -2908,7 +2911,7 @@
       end = previous.get(end);
       points.unshift(data.nodes[end]);
     }
-    return { feet: Math.round(feet / 10) * 10, points: points.concat(tail) };
+    return { feet, points: points.concat(tail) };
   }
 
   const pointString = points => points.map(point => point.join(",")).join(" ");
@@ -2967,7 +2970,13 @@
       if (focus) move(location[0], location[1], Math.max(3.25, view.zoom));
     }
     walkingRoute = kind === "street" ? null : routeTo(kind, item);
-    $("detail-distance").textContent = walkingRoute ? feetLabel(walkingRoute.feet) + " on foot from Festival Square" : "";
+    const walkingFeet = walkingRoute ? Math.ceil(walkingRoute.feet) : 0;
+    $("detail-distance").textContent = walkingRoute ? feetLabel(walkingFeet) + " on foot from Festival Square" : "";
+    const rounds = Math.ceil(walkingFeet / feetPerRound);
+    $("detail-rounds").hidden = rounds === 0;
+    $("detail-rounds").textContent = rounds > 0 ?
+      "About " + rounds.toLocaleString("en-US") + (rounds === 1 ? " round" : " rounds") +
+      " at " + feetPerRound + " ft per round" : "";
     $("walk").hidden = !walkingRoute || walkingRoute.feet === 0;
     $("walk").textContent = "Show walking route";
     $("favorite").hidden = kind === "street";

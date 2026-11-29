@@ -34,6 +34,8 @@ holds venue changes for future refreshes.
 Choose **Favorite** on a building or landmark to pin it and list it in the
 **Favorites** tab. Favorites are saved by the browser for the atlas at that
 address. They do not travel with Git updates or between computers.
+Walking routes from Festival Square show estimated travel in rounds at
+30 feet per round, rounded up to a whole round.
 
 ## Legacy intake — first Codex pack (unreviewed)
 
