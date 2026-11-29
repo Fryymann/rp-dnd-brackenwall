@@ -1,6 +1,6 @@
 # HUD: Custom Cards — design
 
-Status: APPROVED (Ian, 2026-11-28). Not built; waiting on Noti's database.
+Status: APPROVED (Ian, 2026-11-28). HUD side built and tested with sample cards (c193fe5); waiting on Noti's database id for `cards.db` in hud/sources.js.
 Follows Noti's "Necrotic Wall custom hazard card" handoff in the HUD Comms thread.
 
 ## Decisions from Ian (2026-11-28)
