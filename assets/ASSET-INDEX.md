@@ -36,6 +36,9 @@ Choose **Favorite** on a building or landmark to pin it and list it in the
 address. They do not travel with Git updates or between computers.
 Walking routes from Festival Square show estimated travel in rounds at
 30 feet per round, rounded up to a whole round.
+The interactive atlas is DM-only. The build uses explicit `dm_name` and
+`dm_marker` fields where provided. Player exports should use the ordinary
+building name and omit these fields. Notion session notes stay in Notion.
 
 ## Legacy intake — first Codex pack (unreviewed)
 

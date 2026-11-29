@@ -1427,7 +1427,7 @@
     {"id":"BW-S42-06","block_id":"BW-S42","street_id":"SR5","street_segment":"S-5-02--S-5-03","kind":"standard","entrance_px":[441.61,782.1],"name":null,"use":null},
     {"id":"BW-S42-07","block_id":"BW-S42","street_id":"SR5","street_segment":"S-5-02--S-5-03","kind":"standard","entrance_px":[450.89,784.34],"name":null,"use":null},
     {"id":"BW-S42-08","block_id":"BW-S42","street_id":"SR5","street_segment":"S-5-02--S-5-03","kind":"standard","entrance_px":[460.99,786.76],"name":null,"use":null},
-    {"id":"BW-S42-09","block_id":"BW-S42","street_id":"SR6","street_segment":"S-6-02--S-6-03","kind":"standard","entrance_px":[441.67,812.98],"name":null,"use":null},
+    {"id":"BW-S42-09","block_id":"BW-S42","street_id":"SR6","street_segment":"S-6-02--S-6-03","kind":"standard","entrance_px":[441.67,812.98],"name":"Private residence","use":"Residence","use_status":"established","dm_name":"Stephen’s house","dm_marker":true},
     {"id":"BW-S42-10","block_id":"BW-S42","street_id":"SR6","street_segment":"S-6-02--S-6-03","kind":"standard","entrance_px":[452.15,815.02],"name":null,"use":null},
     {"id":"BW-S42-11","block_id":"BW-S42","street_id":"SR6","street_segment":"S-6-02--S-6-03","kind":"standard","entrance_px":[462.14,816.98],"name":null,"use":null},
     {"id":"BW-S42-12","block_id":"BW-S42","street_id":"SR6","street_segment":"S-6-02--S-6-03","kind":"standard","entrance_px":[469.98,820.98],"name":null,"use":null},

@@ -1,6 +1,6 @@
 # Brackenwall amenities
 
-Map A v4 lists uses for 100 of its 856 buildings. New city services remain proposals while approved public uses and established story venues are recorded in the building data. The other 756 addresses remain available for play. Numbers match the pins in the atlas.
+This directory lists 100 services and venues in Map A v4. New city services remain proposals while approved public uses and established story venues are recorded in the building data. There are 755 unassigned addresses available for play. Numbers match the service pins in the atlas.
 
 ## Civic and safety
 

@@ -30,7 +30,7 @@ for (const building of city.buildings) {
   assert(segmentIds.has(building.street_segment), "No route segment for " + building.id);
 }
 
-// Project only the public address information the offline viewer uses.
+// The DM atlas uses explicit map labels. Keep Notion session notes outside the viewer data.
 const atlas = {
   scale: city.scale.px_per_unit,
   start: city.walking_routes.origin,
@@ -38,8 +38,9 @@ const atlas = {
   streets: city.streets.map(({ id, name }) => ({ id, name })),
   nodes: city.street_nodes_px,
   segments: city.street_segments.map(({ id, street_id, from, to, feet }) => ({ id, street: street_id, from, to, feet })),
-  buildings: city.buildings.map(({ id, name, use, street_id, street_segment, entrance_px, map_pin }) => ({
-    id, name, use, street: street_id, segment: street_segment, door: entrance_px, marker: Boolean(map_pin)
+  buildings: city.buildings.map(({ id, name, use, street_id, street_segment, entrance_px, map_pin, dm_name, dm_marker }) => ({
+    id, name: dm_name ?? name, use, street: street_id, segment: street_segment, door: entrance_px,
+    marker: Boolean(map_pin || dm_marker)
   }))
 };
 
