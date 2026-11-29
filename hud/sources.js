@@ -66,9 +66,9 @@
         { group: 'Prep — not yet played', prep: true, slices: [{ page: 'runSheet', heading: 'Warehouse and workshop' }] },
       ],
     },
-    conflicts: [
-      { panel: 'people', match: 'Steven', note: 'NPC Cards say “Steven”. Ian’s correction is Stephen (PH). The card fix is with Noti.' },
-    ],
+    // Known source conflicts to flag in a panel: { panel, match, note }. None open now
+    // (Steven → Stephen was fixed in NPC Cards by Noti, 2026-11-28).
+    conflicts: [],
   };
   return { sources };
 });

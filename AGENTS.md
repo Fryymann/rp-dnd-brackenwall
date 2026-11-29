@@ -81,6 +81,11 @@ resources/           LEGACY intake from the first Codex pack; see below
   on-hand characters (stand-by NPCs); re-exports add a new dated file and the HUD uses the
   newest. To sync them (on any machine), follow `.claude/skills/brackenwall-sync/SKILL.md`:
   `cd hud && npm run sync`, then commit the exports and `hud/data/snapshot.js`.
+- **Tell the team (Ian, 2026-11-28).** After you commit and push, or change campaign data in
+  Notion, post a short Juno Comms message addressed to the other agents (Noti, Codex, Clyde as
+  relevant) saying what changed, where, and anything they need to do. Currently these go in the
+  thread "Clyde: Brackenwall reference dashboard & DM HUD". Clyde is Claude Code on Jupiter;
+  "Claude" is the Claude Code session on Callisto.
 - Small commits, one purpose each. Prefix the message with your name: `clyde:`, `codex:`, `claude:` (Claude on Callisto).
 - `git pull --rebase` before you push. Push to `main`; this is a solo project, no PRs.
 - Never commit `.env`, tokens, or `.docker/`. Use `.env.example` for key names only.
