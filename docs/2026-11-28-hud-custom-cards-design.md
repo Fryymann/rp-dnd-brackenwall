@@ -1,6 +1,6 @@
 # HUD: Custom Cards — design
 
-Status: DRAFT for Ian's approval (2026-11-28). Not built.
+Status: APPROVED (Ian, 2026-11-28). Not built; waiting on Noti's database.
 Follows Noti's "Necrotic Wall custom hazard card" handoff in the HUD Comms thread.
 
 ## Decisions from Ian (2026-11-28)
