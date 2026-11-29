@@ -1,6 +1,6 @@
 # HUD: Custom Cards — design
 
-Status: APPROVED (Ian, 2026-11-28). HUD side built and tested with sample cards (c193fe5); waiting on Noti's database id for `cards.db` in hud/sources.js.
+Status: APPROVED (Ian, 2026-11-28). Built and connected 2026-11-28.
 Follows Noti's "Necrotic Wall custom hazard card" handoff in the HUD Comms thread.
 
 ## Decisions from Ian (2026-11-28)
@@ -70,3 +70,14 @@ now). No player-facing version. No automatic import from the toolkit pages.
    with fakes.
 2. Cards in `buildSnapshot` and Refresh, re-fetching text only for changed cards.
 3. `ui-cards.js` panel. Checked in Chrome, then a Comms note to Noti.
+
+## Verified (2026-11-28)
+
+- Noti created the database (`d32fe8ecae8f829f8851016226970702`, data source
+  `3cdfe8ec-ae8f-837b-a528-07ea34427876`) with the agreed properties. The Necrotic Wall is the
+  first card.
+- The "brackenwall" integration reads the rows and the card body. The snapshot script reported
+  1 card, text fetched for 1, 0 unreadable.
+- In Windows Chrome on Jupiter (served from localhost), a live Refresh loads the card, and the
+  panel shows it as Hazard, Approved, untested, DC 14, with its full text. No console errors.
+- 85 unit tests pass. Not yet tested: Callisto.

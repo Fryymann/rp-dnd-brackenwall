@@ -153,16 +153,13 @@
       html += `<div class="actions"><button type="button" id="advance"${dis}>Advance day…</button><button type="button" id="edit-clock"${dis}>Edit…</button>${why ? `<span class="why">${esc(why)}</span>` : ''}</div>`;
     }
     const sec = BW.resolveSlice(snap, S.panels.time, S);
-    html += '<h3 class="group-title">Run Sheet says</h3>';
+    // The Run Sheet points at the clock row for live state (Noti, 2026-11-28); its countdown
+    // sentence is a historical baseline, shown for context only, never compared or flagged.
+    html += '<h3 class="group-title">Run Sheet baseline — historical; the clock above is live</h3>';
     if (sec.missing) return html + `<p class="missing">${esc(sec.missing)}</p>`;
     const mentions = BW.festivalMentions(sec.blocks.map(BW.plainText).join(' '));
     if (!mentions.length) return html + '<p class="why">No festival countdown sentence found in the Run Sheet’s current played state.</p>';
-    return html + mentions.map((m) => {
-      const differs = c && m.days !== c.festival;
-      return `<section class="slice"><p>${esc(m.sentence)}</p>` + (differs
-        ? `<div class="banner warn">Differs from the clock (${c.festival === null ? 'unknown' : c.festival}). The Run Sheet is prose; once Noti points it at the clock this note goes away.</div>`
-        : '<p class="why">Matches the clock.</p>') + '</section>';
-    }).join('');
+    return html + mentions.map((m) => `<section class="slice"><p>${esc(m.sentence)}</p></section>`).join('');
   }
 
   const RENDER = {
