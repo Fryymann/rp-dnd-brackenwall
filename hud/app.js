@@ -9,7 +9,7 @@
   const CACHE_KEY = 'bw.snapshot';
   const CLOCK_KEY = 'bw.clock';
   const PANEL_KEY = 'bw.panel';
-  const PANELS = [
+  const BASE_PANELS = [
     { id: 'resume', label: 'Resume / Now', key: '1' },
     { id: 'time', label: 'Time', key: '2' },
     { id: 'party', label: 'Party', key: '3' },
@@ -17,6 +17,9 @@
     { id: 'clues', label: 'Clues', key: '5' },
     { id: 'history', label: 'History', key: '6' },
   ];
+  // Panels registered by ui-*.js files: { id, label, key, render(ctx), after(el, ctx) }.
+  const EXTRA = BW.extraPanels || [];
+  const PANELS = BASE_PANELS.concat(EXTRA.map((p) => ({ id: p.id, label: p.label, key: p.key })));
 
   // Browser storage can be blocked; every access is wrapped and the page works without it.
   const store = {
@@ -159,7 +162,13 @@
       $('panel').innerHTML = '<div class="banner">No data yet. On Jupiter run <code>npm run snapshot</code> in <code>hud/</code>, or set the token and press Refresh.</div>';
       return;
     }
-    $('panel').innerHTML = errorBanner() + conflictBanners(current) + RENDER[current]();
+    const ext = EXTRA.find((p) => p.id === current);
+    $('panel').innerHTML = errorBanner() + conflictBanners(current) + (ext ? ext.render(ctx()) : RENDER[current]());
+    if (ext && ext.after) ext.after($('panel'), ctx());
+  }
+
+  function ctx() {
+    return { snap, S, token: () => store.get(TOKEN_KEY), online: () => navigator.onLine, redraw: drawPanel };
   }
 
   function show(id) {
@@ -186,6 +195,7 @@
       const old = snap || { pages: {}, party: [] };
       for (const e of fresh.errors) {
         if (e.key === 'clock') { if (old.clock) fresh.clock = Object.assign({}, old.clock, { stale: true }); }
+        else if (e.key === 'encounters') { if (old.encounters) fresh.encounters = Object.assign({}, old.encounters, { stale: true }); }
         else if (old.pages[e.key]) fresh.pages[e.key] = Object.assign({}, old.pages[e.key], { stale: true });
       }
       fresh.party = old.party || [];
