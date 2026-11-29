@@ -7,7 +7,7 @@ Build plan: [../docs/2026-11-28-dm-hud-v1-plan.md](../docs/2026-11-28-dm-hud-v1-
 
 - Open `index.html` in Chrome (double-click). No server needed.
 - Keys: `1`–`6` story panels, `7` Encounters, `8` Rules, `9` Cards, `0` Damage, `w` Wild Shape; `/` search people and places, `Esc` clear search.
-- **Encounters** shows Noti's City Encounters; **Roll d12** picks a roaming card. Nothing is recorded.
+- **Encounters** has two views. **Investigation** runs the investigation by zone (pick a location, Day / Night, resume the pinned live scene, mark beats, clues and connections, ritual chambers). It saves only in this Chrome, writes nothing to Notion and never touches the clock. Design: [../docs/2026-11-28-hud-investigation-zones-design.md](../docs/2026-11-28-hud-investigation-zones-design.md). **City cards** shows Noti's City Encounters; **Roll d12** picks a roaming card and records nothing.
 - **Rules** shows Spells (Unified Library), Items and Bestiary (Open5e) with full text.
 - **Refresh** pulls live from Notion: story pages, clock, encounters, and the rules lists and stats
   (about 17 s). Rules text is reused for unchanged pages; a changed page loads its text when opened.
