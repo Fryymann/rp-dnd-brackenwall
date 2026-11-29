@@ -9,16 +9,7 @@ const { buildSnapshot } = require('../lib/snapshot.js');
 const { checkSlices } = require('../lib/panels.js');
 const { readParty } = require('../lib/party.js');
 const { sources } = require('../sources.js');
-
-const ROOT = path.resolve(__dirname, '..', '..');
-
-function loadToken() {
-  if (process.env.NOTION_TOKEN) return process.env.NOTION_TOKEN.trim();
-  const envFile = path.join(ROOT, '.env');
-  if (!fs.existsSync(envFile)) return '';
-  const line = fs.readFileSync(envFile, 'utf8').split(/\r?\n/).find((l) => /^NOTION_TOKEN=/.test(l));
-  return line ? line.slice('NOTION_TOKEN='.length).trim().replace(/^["']|["']$/g, '') : '';
-}
+const { ROOT, loadToken } = require('./env.js');
 
 async function main() {
   const token = loadToken();
@@ -36,6 +27,7 @@ async function main() {
   const report = checkSlices(snap, sources);
   console.log(`Wrote ${path.relative(ROOT, out)} in ${((Date.now() - t0) / 1000).toFixed(1)}s`);
   console.log(`Pages: ${Object.keys(snap.pages).length}/${sources.pages.length}. Clock: ${snap.clock ? `festival ${snap.clock.festival === null ? 'unknown' : snap.clock.festival}, ${snap.clock.time}` : 'NOT LOADED'}. Exports: ${snap.party.length}.`);
+  if (snap.encounters) console.log(`Encounters: ${snap.encounters.cards.length} cards, ${snap.encounters.cards.filter((c) => c.roll !== null).length} on the roaming d12, ${snap.encounters.cards.filter((c) => c.buildings.some((b) => b.missing)).length} with an unreadable building.`);
   for (const e of snap.errors) console.log(`ERROR ${e.title}: ${e.message}`);
   for (const f of report.found) console.log(`  ok   ${f}`);
   for (const m of report.missing) console.log(`  MISSING ${m}`);

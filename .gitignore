@@ -13,3 +13,5 @@ hud/data/*.local.*
 Thumbs.db
 *.swp
 node_modules/
+hud/data/rules.js
+hud/data/rules.js.tmp
