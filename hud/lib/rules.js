@@ -20,7 +20,7 @@
 
   const KINDS = {
     spells: {
-      tag: (f) => [f.Level === 0 ? 'Cantrip' : typeof f.Level === 'number' ? `Level ${f.Level}` : '', f.School].filter(Boolean).join(' · '),
+      tag: (f) => [f.Level === 0 ? 'Cantrip' : typeof f.Level === 'number' ? `Level ${f.Level}` : '', f.School, f.Edition].filter(Boolean).join(' · '),
       stats: (f) => [['Level', levelLabel(f.Level)], ['School', f.School], ['Casting time', f['Casting Time']], ['Range', f.Range],
         ['Components', f.Components], ['Duration', f.Duration], ['Concentration', yes(f.Concentration)], ['Ritual', yes(f.Ritual)],
         ['Classes', list(f['Classes (source)'])], ['Edition', f.Edition], ['Source', f.Source], ['Preferred source', f['Preferred Source']],

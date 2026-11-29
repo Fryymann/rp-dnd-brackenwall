@@ -16,12 +16,12 @@ test('toRuleEntry builds a spell card and drops empty stats', () => {
   const e = spell('s1', 'Fireball', 3);
   assert.equal(e.kind, 'spells');
   assert.equal(e.name, 'Fireball');
-  assert.equal(e.tag, 'Level 3 · Evocation');
+  assert.equal(e.tag, 'Level 3 · Evocation · 2024');
   assert.equal(e.body, null);
   assert.deepEqual(e.stats, [['Level', '3'], ['School', 'Evocation'], ['Casting time', '1 action'], ['Range', '150 feet'],
     ['Components', 'V, S, M'], ['Duration', 'Instantaneous'], ['Classes', 'Wizard'], ['Edition', '2024'],
     ['Preferred source', 'Open5e'], ['Match status', 'Unverified']]);
-  assert.equal(spell('s2', 'Light', 0).tag, 'Cantrip · Evocation');
+  assert.equal(spell('s2', 'Light', 0).tag, 'Cantrip · Evocation · 2024');
 });
 
 test('toRuleEntry formats bestiary CR and ability modifiers', () => {
