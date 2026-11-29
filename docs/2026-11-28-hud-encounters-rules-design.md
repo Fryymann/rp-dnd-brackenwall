@@ -1,6 +1,6 @@
 # HUD: Encounters and Rules panels — design
 
-Status: DRAFT for Ian's approval (2026-11-28). Not built.
+Status: APPROVED (Ian, 2026-11-28). Not built yet.
 Extends the approved HUD v1 (`docs/2026-11-22-dm-hud-design.md`). It replaces the roadmap's
 separate "rules lookup" tool with two HUD panels, per Ian's answers below.
 
