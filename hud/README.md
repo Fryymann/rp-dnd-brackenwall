@@ -9,7 +9,9 @@ Build plan: [../docs/2026-11-28-dm-hud-v1-plan.md](../docs/2026-11-28-dm-hud-v1-
 - Keys: `1`–`6` story panels, `7` Encounters, `8` Rules; `/` search people and places, `Esc` clear search.
 - **Encounters** shows Noti's City Encounters; **Roll d12** picks a roaming card. Nothing is recorded.
 - **Rules** shows Spells (Unified Library), Items and Bestiary (Open5e) with full text.
-- **Refresh** pulls the source pages from Notion. It needs the token, pasted once with **Token**;
+- **Refresh** pulls live from Notion: story pages, clock, encounters, and the rules lists and stats
+  (about 17 s). Rules text is reused for unchanged pages; a changed page loads its text when opened.
+  The Party table (D&D Beyond exports) updates with `git pull`. The npm scripts are optional. It needs the token, pasted once with **Token**;
   it is stored in this Chrome's local storage, which all `file://` pages in this Chrome share.
 - **Time → Advance day / Edit** saves the campaign clock to Notion. It checks for changes made
   in Notion first and shows "Saved" only after reading the row back. It is the HUD's only write.

@@ -86,3 +86,28 @@ test('reuseBodies keeps text only when the page has not changed', () => {
   assert.equal(b.body, null);
   assert.equal(L.reuseBodies([a], null), 0);
 });
+
+test('loadRules reads every kind, reuses unchanged text and keeps the previous kind on failure', async () => {
+  const row = (id, name) => rawRow(id, { Name: P.title(name), Level: P.num(1) });
+  const client = {
+    queryDatabase: async (db, step) => {
+      if (step) step();
+      if (db === 'bad') throw new Error('Notion 404 object_not_found');
+      return [row('s1', 'B'), row('s2', 'A')];
+    },
+  };
+  const prevItems = { title: 'Items', url: 'u', entries: [{ id: 'i1', name: 'Rope', body: null }] };
+  const previous = { kinds: {
+    spells: { entries: [Object.assign(L.toRuleEntry('spells', R.readRow(row('s1', 'B'))), { body: [{ type: 'paragraph' }] })] },
+    items: prevItems,
+  } };
+  let steps = 0;
+  const d = await L.loadRules(client, { spells: { db: 'good', title: 'Spells' }, items: { db: 'bad', title: 'Items' } }, previous, () => steps++);
+  assert.deepEqual(d.kinds.spells.entries.map((e) => e.name), ['A', 'B']);
+  assert.equal(d.kinds.spells.entries[0].body, null);
+  assert.deepEqual(d.kinds.spells.entries[1].body, [{ type: 'paragraph' }]);
+  assert.equal(d.kinds.items, prevItems);
+  assert.deepEqual(d.errors, [{ kind: 'items', message: 'Notion 404 object_not_found' }]);
+  assert.equal(d.reused, 1);
+  assert.equal(steps, 2);
+});

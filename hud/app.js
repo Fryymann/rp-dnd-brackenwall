@@ -8,6 +8,7 @@
   const TOKEN_KEY = 'bw.notionToken';
   const CACHE_KEY = 'bw.snapshot';
   const CLOCK_KEY = 'bw.clock';
+  const RULES_KEY = 'bw.rules';
   const PANEL_KEY = 'bw.panel';
   const BASE_PANELS = [
     { id: 'resume', label: 'Resume / Now', key: '1' },
@@ -30,6 +31,16 @@
   const readJson = (k) => { try { return JSON.parse(store.get(k) || 'null'); } catch (e) { return null; } };
 
   let snap = pickSnapshot();
+
+  // Rules: the newer of the committed rules.js and the rows cached by the last Refresh. The cache
+  // holds no text; text is reused from rules.js for pages that have not changed since.
+  (function pickRules() {
+    const cached = readJson(RULES_KEY);
+    const baked = window.BW_RULES || null;
+    if (!cached || !cached.kinds || (baked && cached.builtAt <= baked.builtAt)) return;
+    BW.reuseBodies(Object.values(cached.kinds).flatMap((k) => k.entries), baked);
+    window.BW_RULES = cached;
+  })();
   let current = PANELS.some((p) => p.id === store.get(PANEL_KEY)) ? store.get(PANEL_KEY) : 'resume';
   let note = '';
   let refreshing = false;
@@ -180,6 +191,17 @@
   }
 
   // ---------- refresh
+  // Rules lists and stats come live from Notion on every Refresh. Text is reused from the
+  // committed rules.js where a page is unchanged; changed pages load their text when opened.
+  async function refreshRules(client) {
+    const rules = await BW.loadRules(client, S.rules, window.BW_RULES || null, () => { note = 'Refreshing… rules'; drawStatus(); });
+    delete rules.reused;
+    window.BW_RULES = rules;
+    const rowsOnly = Object.assign({}, rules, { kinds: {} });
+    for (const [k, v] of Object.entries(rules.kinds)) rowsOnly.kinds[k] = Object.assign({}, v, { entries: v.entries.map((e) => Object.assign({}, e, { body: null })) });
+    store.set(RULES_KEY, JSON.stringify(rowsOnly));
+  }
+
   async function refresh() {
     const token = store.get(TOKEN_KEY);
     if (!token) { openSettings('Paste the Notion token, then press Refresh again.'); return; }
@@ -188,9 +210,11 @@
     note = 'Refreshing…';
     drawStatus();
     try {
-      const fresh = await BW.buildSnapshot(BW.makeClient({ token }), S, {
+      const client = BW.makeClient({ token });
+      const fresh = await BW.buildSnapshot(client, S, {
         onProgress: (p) => { note = `Refreshing… ${p.steps} calls (${p.page})`; drawStatus(); },
       });
+      if (S.rules) await refreshRules(client);
       if (!Object.keys(fresh.pages).length && !fresh.clock) throw new Error(fresh.errors.map((e) => e.message).join('; ') || 'nothing loaded');
       const old = snap || { pages: {}, party: [] };
       for (const e of fresh.errors) {
@@ -203,7 +227,8 @@
       snap = fresh;
       note = store.set(CACHE_KEY, JSON.stringify(snap)) ? '' : 'Could not cache in browser storage';
       if (snap.clock && !snap.clock.stale) store.set(CLOCK_KEY, JSON.stringify(snap.clock));
-      if (fresh.errors.length) note = [note, `${fresh.errors.length} source(s) failed`].filter(Boolean).join('; ');
+      const ruleErrors = window.BW_RULES && window.BW_RULES.errors ? window.BW_RULES.errors.length : 0;
+      if (fresh.errors.length + ruleErrors) note = [note, `${fresh.errors.length + ruleErrors} source(s) failed`].filter(Boolean).join('; ');
     } catch (e) {
       note = `Refresh failed — kept last good data (${e.message})`;
     } finally {

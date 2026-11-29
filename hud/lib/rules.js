@@ -1,7 +1,7 @@
 // Rules entries for the Rules panel: stat lines, filter facets, search keys and body reuse.
 (function (root, factory) {
   const isNode = typeof module === 'object' && module.exports;
-  const api = factory(isNode ? require('./blocks.js') : root.BW);
+  const api = factory(isNode ? Object.assign({}, require('./blocks.js'), require('./rows.js')) : root.BW);
   if (isNode) module.exports = api; else root.BW = Object.assign(root.BW || {}, api);
 })(typeof self !== 'undefined' ? self : this, function (B) {
   'use strict';
@@ -101,5 +101,24 @@
     return n;
   }
 
-  return { toRuleEntry, filterRules, filterOptions, reuseBodies, crLabel, abilityLabel };
+  // Read every rules database's rows (fast: about 21 calls). Text is copied from `previous` for
+  // unchanged pages; changed or new pages get body null and load live when opened. A kind that
+  // fails keeps its previous entries. Used by Refresh in the browser and by build-rules.js.
+  async function loadRules(client, rulesCfg, previous, step) {
+    const data = { builtAt: new Date().toISOString(), rowsOnly: true, kinds: {}, errors: [] };
+    for (const [kind, cfg] of Object.entries(rulesCfg)) {
+      try {
+        const entries = (await client.queryDatabase(cfg.db, step)).map(B.readRow).map((r) => toRuleEntry(kind, r))
+          .sort((a, b) => a.name.localeCompare(b.name));
+        data.kinds[kind] = { title: cfg.title, url: B.pageUrl(cfg.db), entries };
+      } catch (e) {
+        data.errors.push({ kind, message: e.message });
+        if (previous && previous.kinds && previous.kinds[kind]) data.kinds[kind] = previous.kinds[kind];
+      }
+    }
+    data.reused = reuseBodies(Object.values(data.kinds).flatMap((k) => k.entries), previous);
+    return data;
+  }
+
+  return { toRuleEntry, filterRules, filterOptions, reuseBodies, loadRules, crLabel, abilityLabel };
 });

@@ -6,9 +6,7 @@
 const fs = require('fs');
 const path = require('path');
 const { makeClient } = require('../lib/notion.js');
-const { readRow } = require('../lib/rows.js');
-const { pageUrl } = require('../lib/blocks.js');
-const { toRuleEntry, reuseBodies } = require('../lib/rules.js');
+const { loadRules } = require('../lib/rules.js');
 const { sources } = require('../sources.js');
 const { loadToken } = require('./env.js');
 
@@ -35,22 +33,13 @@ async function main() {
   if (!token) { console.error('No NOTION_TOKEN in the environment or .env'); process.exit(2); }
   const client = makeClient({ token });
   const t0 = Date.now();
-  const data = { builtAt: new Date().toISOString(), rowsOnly, kinds: {}, errors: [] };
-
-  for (const [kind, cfg] of Object.entries(sources.rules)) {
-    try {
-      const entries = (await client.queryDatabase(cfg.db)).map(readRow).map((r) => toRuleEntry(kind, r))
-        .sort((a, b) => a.name.localeCompare(b.name));
-      data.kinds[kind] = { title: cfg.title, url: pageUrl(cfg.db), entries };
-      console.log(`${kind}: ${entries.length} rows`);
-    } catch (e) {
-      data.errors.push({ kind, message: e.message });
-      console.log(`ERROR ${kind}: ${e.message}`);
-    }
-  }
-
+  const data = await loadRules(client, sources.rules, readPrevious());
+  data.rowsOnly = rowsOnly;
+  for (const [kind, k] of Object.entries(data.kinds)) console.log(`${kind}: ${k.entries.length} rows`);
+  for (const e of data.errors) console.log(`ERROR ${e.kind}: ${e.message}`);
   const all = Object.values(data.kinds).flatMap((k) => k.entries);
-  const reused = reuseBodies(all, readPrevious());
+  const reused = data.reused;
+  delete data.reused;
   let fetched = 0;
   if (!rowsOnly) {
     const todo = all.filter((e) => !e.body);
