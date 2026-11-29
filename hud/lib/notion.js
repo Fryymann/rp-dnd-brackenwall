@@ -17,7 +17,8 @@
     const wait = sleep || ((ms) => new Promise((r) => setTimeout(r, ms)));
 
     async function request(method, path, body) {
-      if (method !== 'GET' && !WRITABLE.includes(path)) {
+      const isQuery = method === 'POST' && /^databases\/[0-9a-f]{32}\/query$/.test(path);
+      if (method !== 'GET' && !isQuery && !WRITABLE.includes(path)) {
         throw new Error(`Refusing to write ${method} ${path}: the HUD only writes the campaign clock row`);
       }
       for (let attempt = 0; ; attempt++) {
@@ -53,6 +54,19 @@
       return out;
     }
 
+    // All rows of a database (raw pages). onStep() is called once per page of results.
+    async function queryDatabase(id, onStep) {
+      const out = [];
+      let cursor = null;
+      do {
+        const d = await request('POST', `databases/${id}/query`, cursor ? { page_size: 100, start_cursor: cursor } : { page_size: 100 });
+        if (onStep) onStep();
+        out.push(...d.results);
+        cursor = d.has_more ? d.next_cursor : null;
+      } while (cursor);
+      return out;
+    }
+
     // Normalized block tree. onStep() is called once per block list fetched (for progress).
     async function fetchTree(id, onStep) {
       const raw = await listChildren(id);
@@ -66,7 +80,7 @@
       return nodes;
     }
 
-    return { request, listChildren, fetchTree, getPage: (id) => request('GET', `pages/${id}`) };
+    return { request, listChildren, fetchTree, queryDatabase, getPage: (id) => request('GET', `pages/${id}`) };
   }
 
   return { makeClient, CLOCK_ROW_ID };

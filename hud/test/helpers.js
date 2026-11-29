@@ -47,4 +47,19 @@ function clockPage({ day = 'Night of the stakeout', time = 'Night', festival = 6
   };
 }
 
-module.exports = { node, h2, h3, p, fakeFetch, fakeResponse, clockPage };
+// Raw Notion database property builders, for row tests.
+const P = {
+  title: (s) => ({ type: 'title', title: [{ plain_text: s }] }),
+  text: (s) => ({ type: 'rich_text', rich_text: s ? [{ plain_text: s }] : [] }),
+  num: (n) => ({ type: 'number', number: n }),
+  sel: (s) => ({ type: 'select', select: s ? { name: s } : null }),
+  multi: (a) => ({ type: 'multi_select', multi_select: a.map((name) => ({ name })) }),
+  check: (b) => ({ type: 'checkbox', checkbox: b }),
+  rel: (ids) => ({ type: 'relation', relation: ids.map((id) => ({ id })) }),
+  formula: (type, v) => ({ type: 'formula', formula: { type, [type]: v } }),
+};
+function rawRow(id, properties, edited = '2026-11-28T10:00:00.000Z') {
+  return { object: 'page', id, last_edited_time: edited, properties };
+}
+
+module.exports = { node, h2, h3, p, fakeFetch, fakeResponse, clockPage, P, rawRow };

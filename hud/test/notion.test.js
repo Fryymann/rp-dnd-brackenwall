@@ -67,3 +67,20 @@ test('allows a write to the clock row', async () => {
   assert.equal(f.calls.length, 1);
   assert.equal(f.calls[0].opts.body, '{"properties":{}}');
 });
+
+test('queryDatabase pages through results with POST', async () => {
+  const id = 'a'.repeat(32);
+  const f = fakeFetch({ [`POST databases/${id}/query`]: [
+    { body: { results: [{ id: 'r1' }], has_more: true, next_cursor: 'c2' } },
+    { body: { results: [{ id: 'r2' }], has_more: false } },
+  ] });
+  let steps = 0;
+  const rows = await client(f).queryDatabase(id, () => steps++);
+  assert.deepEqual(rows.map((r) => r.id), ['r1', 'r2']);
+  assert.equal(steps, 2);
+  assert.equal(f.calls[1].opts.body, '{"page_size":100,"start_cursor":"c2"}');
+});
+
+test('a database query with a malformed id is refused as a write', async () => {
+  await assert.rejects(client(fakeFetch({})).request('POST', 'databases/abc/query', {}), /Refusing to write/);
+});
