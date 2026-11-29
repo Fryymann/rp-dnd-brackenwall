@@ -148,8 +148,28 @@
     .detail p { margin: 7px 0 0; line-height: 1.4; font-size: .82rem; }
     .detail .detail-address { color: var(--muted); font-size: .77rem; }
     .detail .distance { font-weight: 650; }
-    .walk { margin-top: 11px; background: var(--teal); border-color: var(--teal); color: white; }
+    .detail-actions { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 11px; }
+    .walk { background: var(--teal); border-color: var(--teal); color: white; }
     .walk:hover { background: #194c4f; }
+    .favorite {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 9px;
+      border: 1px solid #a6c1b7;
+      border-radius: 9px;
+      background: #fffdf5;
+      font-size: .8rem;
+      font-weight: 650;
+    }
+    .favorite:hover, .favorite[aria-pressed="true"] {
+      color: #65400c;
+      background: #ffedbd;
+      border-color: #c79b49;
+    }
+    .favorite[aria-pressed="true"] svg { fill: #df9f31; }
+    .favorite-mark { margin-left: auto; flex: none; color: #8d550e; font-size: .96rem; }
+    .storage-warning { margin: 0; color: #774818; font-size: .78rem; }
     .map-pane {
       position: relative;
       min-width: 0;
@@ -169,7 +189,7 @@
       cursor: grab;
     }
     #atlas.dragging { cursor: grabbing; }
-    #atlas [data-building], #atlas .street-hit { cursor: pointer; }
+    #atlas [data-building], #atlas [data-favorite-id], #atlas .street-hit { cursor: pointer; }
     #atlas.dragging * { cursor: grabbing !important; }
     #atlas [data-building].active { fill: #ffc96e; stroke: #6f4a14; stroke-width: 1.45; }
     #atlas [data-building]:hover { fill: #f8d694; stroke: #72531f; }
@@ -267,12 +287,20 @@
         <p class="detail-address" id="detail-address"></p>
         <p id="detail-use"></p>
         <p class="distance" id="detail-distance"></p>
-        <button type="button" class="walk" id="walk">Show walking route</button>
+        <div class="detail-actions">
+          <button type="button" class="walk" id="walk">Show walking route</button>
+          <button type="button" class="favorite" id="favorite" aria-pressed="false" hidden>
+            <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linejoin="round" d="m10 2 2.5 5.1 5.6.8-4 4 .9 5.6L10 15l-5 2.5.9-5.6-4-4 5.6-.8Z"/></svg>
+            Favorite
+          </button>
+        </div>
       </section>
       <div class="tabs" aria-label="Browse map directory">
         <button type="button" id="places-tab" aria-pressed="true">Places</button>
         <button type="button" id="addresses-tab" aria-pressed="false">All addresses</button>
+        <button type="button" id="favorites-tab" aria-pressed="false">Favorites</button>
       </div>
+      <p class="storage-warning" id="favorite-storage-warning" role="status" hidden>This browser can only keep favorites until the atlas closes.</p>
       <section aria-label="Map search results">
         <p class="result-count" id="result-count" aria-live="polite"></p>
         <ul class="results" id="results"></ul>
@@ -1462,6 +1490,7 @@
         <g id="route-layer" pointer-events="none"></g>
         <g id="service-layer"></g>
         <g id="selected-layer" pointer-events="none"></g>
+        <g id="favorite-layer"></g>
       </svg>
       <div class="layer-toggle" aria-label="Map layers">
         <label><input type="checkbox" id="services" checked> Service markers</label>
@@ -2645,6 +2674,8 @@
   const segments = new Map(data.segments.map(segment => [segment.id, segment]));
   const home = { x: 670, y: 536, width: 1205, height: 835 };
   const view = { x: home.x, y: home.y, zoom: 1, width: home.width, height: home.height };
+  const favoritesKey = "brackenwall.mapA.favorites.v1";
+  const favorites = new Set();
   let directoryMode = "places";
   let selected;
   let activeRoof;
@@ -2808,9 +2839,13 @@
     if (pointers.size > 0) return;
     atlas.classList.remove("dragging");
     if (gestureMoved || cancelled) return;
+    const favorite = tapTarget.closest("[data-favorite-id]");
     const roof = tapTarget.closest("[data-building]");
     const street = tapTarget.closest("[data-street]");
-    if (roof) select("building", roof.dataset.building, false);
+    if (favorite) {
+      const item = favoriteItems.get(favorite.dataset.favoriteId);
+      if (item) select(item.kind, item.id, false);
+    } else if (roof) select("building", roof.dataset.building, false);
     else if (street) select("street", street.dataset.street, false);
   }
   atlas.addEventListener("pointerup", event => endPointer(event, false));
@@ -2935,6 +2970,8 @@
     $("detail-distance").textContent = walkingRoute ? feetLabel(walkingRoute.feet) + " on foot from Festival Square" : "";
     $("walk").hidden = !walkingRoute || walkingRoute.feet === 0;
     $("walk").textContent = "Show walking route";
+    $("favorite").hidden = kind === "street";
+    $("favorite").setAttribute("aria-pressed", String(favorites.has(id)));
     $("directory").scrollTop = 0;
     renderResults();
     if (focus) $("detail-name").focus({ preventScroll: true });
@@ -2967,16 +3004,65 @@
     kind: "street", id: item.id, name: item.name, secondary: "Street", search: item.name
   }));
   const searchable = [...streetItems, ...placeItems.filter(item => item.kind === "anchor"), ...addressItems];
+  const favoriteItems = new Map(searchable.filter(item => item.kind !== "street").map(item => [item.id, item]));
+
+  function renderFavoritePins() {
+    const layer = $("favorite-layer");
+    layer.replaceChildren();
+    for (const id of favorites) {
+      const item = favoriteItems.get(id);
+      const point = item.kind === "building" ? buildings.get(id).door : data.anchors.find(anchor => anchor.id === id);
+      const [x, y] = Array.isArray(point) ? point : [point.x, point.y];
+      const pin = svgElement("g", {
+        transform: "translate(" + x + " " + y + ")",
+        "data-favorite-id": id
+      });
+      const title = svgElement("title", {});
+      title.textContent = "Favorite · " + item.name;
+      pin.append(title,
+        svgElement("circle", { r: 8.4, fill: "#ffd98b", stroke: "#8d550e", "stroke-width": 1.55 }),
+        svgElement("path", { d: "m0-5 1.45 2.95 3.25.48-2.35 2.3.55 3.25L0 2.45-2.9 3.98l.55-3.25L-4.7-1.57l3.25-.48Z", fill: "#75450e", "pointer-events": "none" })
+      );
+      layer.append(pin);
+    }
+  }
+
+  try {
+    const saved = JSON.parse(localStorage.getItem(favoritesKey) || "[]");
+    if (Array.isArray(saved)) {
+      for (const id of saved) if (favoriteItems.has(id)) favorites.add(id);
+    }
+  } catch {
+    $("favorite-storage-warning").hidden = false;
+  }
+  renderFavoritePins();
+
+  $("favorite").addEventListener("click", () => {
+    if (!selected || !favoriteItems.has(selected.id)) return;
+    const id = selected.id;
+    if (favorites.has(id)) favorites.delete(id);
+    else favorites.add(id);
+    $("favorite").setAttribute("aria-pressed", String(favorites.has(id)));
+    try {
+      localStorage.setItem(favoritesKey, JSON.stringify([...favorites]));
+      $("favorite-storage-warning").hidden = true;
+    } catch {
+      $("favorite-storage-warning").hidden = false;
+    }
+    renderFavoritePins();
+    renderResults();
+  });
 
   function filterResults() {
     const phrase = normalize($("query").value.trim());
     const words = phrase.split(/\s+/).filter(Boolean);
-    if (!words.length) return directoryMode === "places" ? placeItems : addressItems;
+    const saved = directoryMode === "favorites" ? [...favorites].map(id => favoriteItems.get(id)) : null;
+    if (!words.length) return saved ?? (directoryMode === "places" ? placeItems : addressItems);
     const score = name => {
       const label = normalize(name);
       return label === phrase ? 0 : label.startsWith(phrase) ? 1 : 2;
     };
-    return searchable.filter(item => words.every(word => normalize(item.search).includes(word)))
+    return (saved ?? searchable).filter(item => words.every(word => normalize(item.search).includes(word)))
       .sort((a, b) => score(a.name) - score(b.name) || Number(a.name === a.id) - Number(b.name === b.id) || a.name.localeCompare(b.name));
   }
 
@@ -3011,13 +3097,24 @@
       secondary.textContent = item.secondary;
       body.append(name, secondary);
       button.append(icon, body);
+      if (favorites.has(item.id)) {
+        const mark = document.createElement("span");
+        mark.className = "favorite-mark";
+        mark.textContent = "★";
+        mark.setAttribute("aria-label", "Favorite");
+        button.append(mark);
+      }
       button.addEventListener("click", () => select(item.kind, item.id));
       row.append(button);
       results.append(row);
     }
     const count = matches.length;
     $("result-count").textContent = $("query").value.trim() ? count + (count === 1 ? " match" : " matches") :
-      count + (directoryMode === "places" ? " places" : " building addresses");
+      count + (directoryMode === "favorites" ? (count === 1 ? " favorite" : " favorites") :
+        directoryMode === "places" ? " places" : " building addresses");
+    $("empty").textContent = directoryMode === "favorites" && !$("query").value.trim() ?
+      "Select a building or landmark and choose Favorite to save it here." :
+      "No matches. Try a different place, street, or building ID.";
     $("empty").hidden = count > 0;
     $("more").hidden = count <= resultLimit;
   }
@@ -3028,11 +3125,13 @@
     $("query").value = "";
     $("places-tab").setAttribute("aria-pressed", String(mode === "places"));
     $("addresses-tab").setAttribute("aria-pressed", String(mode === "addresses"));
+    $("favorites-tab").setAttribute("aria-pressed", String(mode === "favorites"));
     renderResults();
   }
 
   $("places-tab").addEventListener("click", () => setMode("places"));
   $("addresses-tab").addEventListener("click", () => setMode("addresses"));
+  $("favorites-tab").addEventListener("click", () => setMode("favorites"));
   $("query").addEventListener("input", () => { resultLimit = 14; renderResults(); });
   $("search-form").addEventListener("submit", event => {
     event.preventDefault();

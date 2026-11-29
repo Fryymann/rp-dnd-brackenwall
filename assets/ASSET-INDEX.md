@@ -15,7 +15,7 @@ the local repository without a server.
 | For | Use |
 | --- | --- |
 | Illustrated overview | [Illustrated city PNG](Working/A-v4-brackenwall-illustrated.png). Use it as a display image or a scene handout after approval. |
-| Interactive map | [Standalone atlas HTML](Working/A-v4-interactive-map.html). Link to it or embed it in an iframe with scripts enabled for pan, zoom, search, and walking routes. |
+| Interactive map | [Standalone atlas HTML](Working/A-v4-interactive-map.html). Link to it or embed it in an iframe with scripts enabled for pan, zoom, search, walking routes, and favorites. |
 | Custom map layer and pins | [Street atlas SVG](Working/A-v4-street-atlas.svg) with the matching [address and route JSON](DM-Only/A-v4-street-atlas.coords.json). |
 | Static street reference | [Street atlas PNG](DM-Only/A-v4-street-atlas.png), with the same coordinates as the editable SVG. |
 
@@ -30,6 +30,10 @@ After a map-data or SVG update, run
 refresh the embedded data and artwork in the standalone HTML. The
 [Notion Building Index](https://app.notion.com/p/426fe8ecae8f81818095cd361b60ac4d)
 holds venue changes for future refreshes.
+
+Choose **Favorite** on a building or landmark to pin it and list it in the
+**Favorites** tab. Favorites are saved by the browser for the atlas at that
+address. They do not travel with Git updates or between computers.
 
 ## Legacy intake — first Codex pack (unreviewed)
 
