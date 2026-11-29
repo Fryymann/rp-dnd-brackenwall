@@ -35,3 +35,8 @@ test('custom cards database is unset or 32 hex characters', () => {
   assert.ok(sources.cards, 'sources.cards exists');
   assert.ok(sources.cards.db === null || /^[0-9a-f]{32}$/.test(sources.cards.db));
 });
+
+test('collateral damage database is 32 hex characters', () => {
+  const { sources } = require('../sources.js');
+  assert.match(sources.damage.db, /^[0-9a-f]{32}$/);
+});

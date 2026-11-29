@@ -71,3 +71,17 @@ test('buildSnapshot skips custom cards while no database is configured', async (
   assert.equal(s.cards, null);
   assert.deepEqual(s.errors, []);
 });
+
+test('buildSnapshot loads collateral damage when a database is configured', async () => {
+  const c = Object.assign(client(), { queryDatabase: async () => [] });
+  const s = await buildSnapshot(c, Object.assign({ damage: { db: 'd'.repeat(32) } }, sources));
+  assert.deepEqual(s.damage, { url: 'https://app.notion.com/p/' + 'd'.repeat(32), incidents: [], savedAt: null });
+});
+
+test('a collateral damage failure is recorded and the rest still loads', async () => {
+  const c = Object.assign(client(), { queryDatabase: async () => { throw new Error('Notion 404 object_not_found'); } });
+  const s = await buildSnapshot(c, Object.assign({ damage: { db: 'd'.repeat(32) } }, sources));
+  assert.equal(s.damage, null);
+  assert.deepEqual(s.errors.map((e) => e.key), ['damage']);
+  assert.deepEqual(Object.keys(s.pages), ['a', 'b']);
+});

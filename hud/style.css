@@ -72,3 +72,9 @@ table.stats th { white-space: nowrap; }
   .rail kbd { display: none; }
   .panel { padding: 12px 16px 48px; }
 }
+
+/* Damage panel (ui-damage.js) */
+.banner.ok { color: #cfe8c3; background: #16241a; border-color: #4d6b3f; }
+#dmg-new label { display: block; margin: 10px 0 4px; color: var(--dim); }
+#dmg-new label.inline { display: inline-flex; gap: 4px; margin: 0; color: var(--ink); }
+#dmg-new input[type=text], #dmg-new input[type=number], #dmg-new select, #dmg-new textarea { width: 100%; padding: 6px; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 4px; font: inherit; }

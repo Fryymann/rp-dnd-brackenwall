@@ -13,10 +13,15 @@
     // is an on-hand character (stand-by NPCs and helpers). Add a PC's ID here when they export one.
     playerCharacterIds: [
       '173864588', // Merriweather the Socially Oblivious (Ryan)
-      '174113810', // Josh's level 5 druid; D&D Beyond copy "Copy of Hollenjo's Character", in-world name pending
+      '174113810', // Barklar, Josh's level 5 Tiefling druid; D&D Beyond copy "Copy of Hollenjo's Character"
     ],
     // Noti's "Brackenwall — Custom Cards" database. null until it exists; the Cards panel says so.
     cards: { db: 'd32fe8ecae8f829f8851016226970702', title: 'Brackenwall — Custom Cards' },
+    // Collateral Damage tracker (Ian approved 2026-11-28). The HUD reads it, adds rows and changes Status.
+    damage: { db: '427fe8ecae8f819c9677f56de0f73d2e', title: 'Brackenwall — Collateral Damage' },
+    // Wild Shape (Barklar). House rule: beasts of CR 1/2 or lower with no fly or swim speed.
+    // extraForms are allowed anyway, by bestiary name. Black Bear swims (30 ft.); Ian added it 2026-11-28.
+    wildShape: { druid: 'Barklar', extraForms: ['Black Bear'] },
     encounters: { db: '57efe8ecae8f83a99efe813a39edecd1', title: 'Brackenwall — City Encounters' },
     rules: {
       spells: { db: '448fe8ecae8f82cdb21f81d5168a8f54', title: 'Spells — Unified Library (Pilot)' },

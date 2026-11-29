@@ -9,6 +9,7 @@
   const CACHE_KEY = 'bw.snapshot';
   const CLOCK_KEY = 'bw.clock';
   const RULES_KEY = 'bw.rules';
+  const DAMAGE_KEY = 'bw.damage';
   const PANEL_KEY = 'bw.panel';
   const BASE_PANELS = [
     { id: 'resume', label: 'Resume / Now', key: '1' },
@@ -54,6 +55,9 @@
     if (s && s === cached && baked && !s.party) s.party = baked.party;
     const savedClock = readJson(CLOCK_KEY);
     if (s && savedClock && (!s.clock || savedClock.lastEdited > s.clock.lastEdited)) s.clock = savedClock;
+    // Damage saved from this HUD after the snapshot was built is newer than the snapshot's copy.
+    const savedDamage = readJson(DAMAGE_KEY);
+    if (s && savedDamage && savedDamage.savedAt > s.builtAt) s.damage = savedDamage;
     return s;
   }
 
@@ -182,7 +186,20 @@
   }
 
   function ctx() {
-    return { snap, S, token: () => store.get(TOKEN_KEY), online: () => navigator.onLine, redraw: drawPanel };
+    return {
+      snap, S, token: () => store.get(TOKEN_KEY), online: () => navigator.onLine, redraw: drawPanel,
+      // Collateral Damage writes: a client limited to that database, a reason not to write, and a
+      // way to keep the saved list in memory and in this browser.
+      damageClient: () => BW.makeClient({ token: store.get(TOKEN_KEY), damageDb: S.damage && S.damage.db }),
+      damageBlocker: () => (!navigator.onLine ? 'Offline — not saved' : !store.get(TOKEN_KEY) ? 'No token — set it with the Token button'
+        : snap.damage && snap.damage.stale ? 'Damage list is stale — Refresh first' : ''),
+      keepDamage(d) {
+        snap.damage = Object.assign({}, d, { stale: false, savedAt: new Date().toISOString() });
+        store.set(DAMAGE_KEY, JSON.stringify(snap.damage));
+        drawStatus();
+      },
+      say(msg) { note = msg; drawStatus(); },
+    };
   }
 
   function show(id) {
@@ -224,6 +241,7 @@
       for (const e of fresh.errors) {
         if (e.key === 'clock') { if (old.clock) fresh.clock = Object.assign({}, old.clock, { stale: true }); }
         else if (e.key === 'encounters') { if (old.encounters) fresh.encounters = Object.assign({}, old.encounters, { stale: true }); }
+        else if (e.key === 'damage') { if (old.damage) fresh.damage = Object.assign({}, old.damage, { stale: true }); }
         else if (e.key === 'cards') { if (old.cards) fresh.cards = Object.assign({}, old.cards, { stale: true }); }
         else if (old.pages[e.key]) fresh.pages[e.key] = Object.assign({}, old.pages[e.key], { stale: true });
       }
@@ -232,6 +250,7 @@
       snap = fresh;
       note = store.set(CACHE_KEY, JSON.stringify(snap)) ? '' : 'Could not cache in browser storage';
       if (snap.clock && !snap.clock.stale) store.set(CLOCK_KEY, JSON.stringify(snap.clock));
+      store.del(DAMAGE_KEY); // the fresh load is newer than any local copy
       const ruleErrors = window.BW_RULES && window.BW_RULES.errors ? window.BW_RULES.errors.length : 0;
       if (fresh.errors.length + ruleErrors) note = [note, `${fresh.errors.length + ruleErrors} source(s) failed`].filter(Boolean).join('; ');
     } catch (e) {

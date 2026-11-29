@@ -1,5 +1,7 @@
 // Minimal Notion API client. Sequential requests, 429/5xx retry, pagination, block trees.
-// The HUD may write to exactly one row: the campaign clock. Any other write is refused here.
+// The HUD may write the campaign clock row, and add or change rows in the Collateral Damage
+// database (createDamageRow / updateDamageRow, which check the database). Any other write is
+// refused here.
 (function (root, factory) {
   const isNode = typeof module === 'object' && module.exports;
   const api = factory(isNode ? require('./blocks.js') : root.BW);
@@ -11,7 +13,7 @@
   const CLOCK_ROW_ID = '426fe8ecae8f81b8a5b1c33e9dcae8eb';
   const WRITABLE = ['pages/' + CLOCK_ROW_ID];
 
-  function makeClient({ token, fetchImpl, sleep, maxRetries = 4 } = {}) {
+  function makeClient({ token, fetchImpl, sleep, maxRetries = 4, damageDb } = {}) {
     if (!token) throw new Error('Notion token missing');
     const f = fetchImpl || ((...a) => fetch(...a));
     const wait = sleep || ((ms) => new Promise((r) => setTimeout(r, ms)));
@@ -19,8 +21,12 @@
     async function request(method, path, body) {
       const isQuery = method === 'POST' && /^databases\/[0-9a-f]{32}\/query$/.test(path);
       if (method !== 'GET' && !isQuery && !WRITABLE.includes(path)) {
-        throw new Error(`Refusing to write ${method} ${path}: the HUD only writes the campaign clock row`);
+        throw new Error(`Refusing to write ${method} ${path}: the HUD only writes the campaign clock row and Collateral Damage rows`);
       }
+      return send(method, path, body);
+    }
+
+    async function send(method, path, body) {
       for (let attempt = 0; ; attempt++) {
         const res = await f(API + path, {
           method,
@@ -80,7 +86,28 @@
       return nodes;
     }
 
-    return { request, listChildren, fetchTree, queryDatabase, getPage: (id) => request('GET', `pages/${id}`) };
+    const dbId = String(damageDb || '').replace(/-/g, '');
+    const needDb = () => { if (!/^[0-9a-f]{32}$/.test(dbId)) throw new Error('Refusing to write: no Collateral Damage database is configured'); };
+
+    // Adds a row to the Collateral Damage database, and nowhere else.
+    async function createDamageRow(properties, children) {
+      needDb();
+      const body = { parent: { database_id: dbId }, properties };
+      if (children && children.length) body.children = children;
+      return send('POST', 'pages', body);
+    }
+
+    // Changes a row only after checking that it belongs to the Collateral Damage database.
+    async function updateDamageRow(pageId, properties) {
+      needDb();
+      if (!/^[0-9a-f-]{32,36}$/.test(String(pageId))) throw new Error('Refusing to write: bad page id');
+      const page = await send('GET', `pages/${pageId}`);
+      const parent = page.parent && page.parent.database_id ? String(page.parent.database_id).replace(/-/g, '') : '';
+      if (parent !== dbId) throw new Error('Refusing to write: that page is not in the Collateral Damage database');
+      return send('PATCH', `pages/${pageId}`, { properties });
+    }
+
+    return { request, listChildren, fetchTree, queryDatabase, createDamageRow, updateDamageRow, getPage: (id) => request('GET', `pages/${id}`) };
   }
 
   return { makeClient, CLOCK_ROW_ID };

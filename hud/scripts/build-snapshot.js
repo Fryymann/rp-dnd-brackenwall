@@ -30,6 +30,7 @@ async function main() {
   console.log(`Pages: ${Object.keys(snap.pages).length}/${sources.pages.length}. Clock: ${snap.clock ? `festival ${snap.clock.festival === null ? 'unknown' : snap.clock.festival}, ${snap.clock.time}` : 'NOT LOADED'}. Exports: ${snap.party.length}.`);
   if (!sources.cards || !sources.cards.db) console.log('Custom cards: no database configured yet (sources.cards.db).');
   else if (snap.cards) console.log(`Custom cards: ${snap.cards.cards.length} cards, text fetched for ${snap.cards.fetched}, ${snap.cards.cards.filter((c) => c.error).length} with unreadable text.`);
+  if (snap.damage) console.log(`Collateral damage: ${snap.damage.incidents.length} incidents.`);
   if (snap.encounters) console.log(`Encounters: ${snap.encounters.cards.length} cards, ${snap.encounters.cards.filter((c) => c.roll !== null).length} on the roaming d12, ${snap.encounters.cards.filter((c) => c.buildings.some((b) => b.missing)).length} with an unreadable building.`);
   for (const e of snap.errors) console.log(`ERROR ${e.title}: ${e.message}`);
   for (const f of report.found) console.log(`  ok   ${f}`);

@@ -84,3 +84,39 @@ test('queryDatabase pages through results with POST', async () => {
 test('a database query with a malformed id is refused as a write', async () => {
   await assert.rejects(client(fakeFetch({})).request('POST', 'databases/abc/query', {}), /Refusing to write/);
 });
+
+const DB = 'd'.repeat(32);
+const damageClient = (f) => N.makeClient({ token: 't', fetchImpl: f, sleep: async () => {}, damageDb: DB });
+
+test('createDamageRow posts a page whose parent is the damage database', async () => {
+  const f = fakeFetch({ 'POST pages': { body: { id: 'new' } } });
+  await damageClient(f).createDamageRow({ Name: {} }, [{ type: 'paragraph' }]);
+  assert.deepEqual(JSON.parse(f.calls[0].opts.body), { parent: { database_id: DB }, properties: { Name: {} }, children: [{ type: 'paragraph' }] });
+});
+
+test('damage writes are refused when no damage database is configured', async () => {
+  const f = fakeFetch({});
+  await assert.rejects(client(f).createDamageRow({}), /no Collateral Damage database/);
+  await assert.rejects(client(f).updateDamageRow('a'.repeat(32), {}), /no Collateral Damage database/);
+  assert.equal(f.calls.length, 0);
+});
+
+test('updateDamageRow patches a row that belongs to the damage database', async () => {
+  const id = 'a'.repeat(32);
+  const f = fakeFetch({ [`GET pages/${id}`]: { body: { parent: { database_id: DB } } }, [`PATCH pages/${id}`]: { body: {} } });
+  await damageClient(f).updateDamageRow(id, { Status: {} });
+  assert.deepEqual(f.calls.map((c) => c.key), [`GET pages/${id}`, `PATCH pages/${id}`]);
+});
+
+test('updateDamageRow refuses a page from any other database, without patching', async () => {
+  const id = 'a'.repeat(32);
+  const f = fakeFetch({ [`GET pages/${id}`]: { body: { parent: { database_id: 'e'.repeat(32) } } } });
+  await assert.rejects(damageClient(f).updateDamageRow(id, {}), /not in the Collateral Damage database/);
+  assert.deepEqual(f.calls.map((c) => c.key), [`GET pages/${id}`]);
+});
+
+test('request still refuses writes to damage paths, so only the two methods can write', async () => {
+  const f = fakeFetch({});
+  await assert.rejects(damageClient(f).request('POST', 'pages', {}), /Refusing to write/);
+  assert.equal(f.calls.length, 0);
+});
