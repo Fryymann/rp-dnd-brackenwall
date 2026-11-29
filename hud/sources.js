@@ -11,7 +11,10 @@
     clockDbUrl: 'https://app.notion.com/p/426fe8ecae8f81bca242f6cb9d6a9a29',
     // D&D Beyond character IDs of the player characters. Every other export in dnd_beyond_exports/
     // is an on-hand character (stand-by NPCs and helpers). Add a PC's ID here when they export one.
-    playerCharacterIds: ['173864588'], // Merriweather the Socially Oblivious (Ryan)
+    playerCharacterIds: [
+      '173864588', // Merriweather the Socially Oblivious (Ryan)
+      '174113810', // Josh's level 5 druid; D&D Beyond copy "Copy of Hollenjo's Character", in-world name pending
+    ],
     // Noti's "Brackenwall — Custom Cards" database. null until it exists; the Cards panel says so.
     cards: { db: 'd32fe8ecae8f829f8851016226970702', title: 'Brackenwall — Custom Cards' },
     encounters: { db: '57efe8ecae8f83a99efe813a39edecd1', title: 'Brackenwall — City Encounters' },
