@@ -24,3 +24,9 @@ test('every slice points at a listed page and names a heading or the whole page'
 test('every group has a label', () => {
   for (const k of GROUP_PANELS) for (const g of sources.panels[k]) assert.ok(g.group, k);
 });
+
+test('encounter and rules databases are 32 hex characters', () => {
+  assert.match(sources.encounters.db, /^[0-9a-f]{32}$/);
+  assert.deepEqual(Object.keys(sources.rules), ['spells', 'items', 'bestiary']);
+  for (const r of Object.values(sources.rules)) assert.match(r.db, /^[0-9a-f]{32}$/);
+});

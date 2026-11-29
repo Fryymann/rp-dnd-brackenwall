@@ -43,3 +43,18 @@ test('buildSnapshot records a failed clock', async () => {
   assert.equal(s.clock, null);
   assert.deepEqual(s.errors, [{ key: 'clock', title: 'Campaign clock', message: 'clock gone' }]);
 });
+
+test('buildSnapshot loads encounters when configured', async () => {
+  const c = client();
+  c.queryDatabase = async (id, step) => { step(); return []; };
+  const s = await buildSnapshot(c, Object.assign({ encounters: { db: 'e'.repeat(32) } }, sources));
+  assert.deepEqual(s.encounters, { url: 'https://app.notion.com/p/' + 'e'.repeat(32), cards: [] });
+});
+
+test('buildSnapshot records a failed encounters load', async () => {
+  const c = client();
+  c.queryDatabase = async () => { throw new Error('Notion 404 object_not_found'); };
+  const s = await buildSnapshot(c, Object.assign({ encounters: { db: 'e'.repeat(32) } }, sources));
+  assert.equal(s.encounters, null);
+  assert.deepEqual(s.errors, [{ key: 'encounters', title: 'City encounters', message: 'Notion 404 object_not_found' }]);
+});

@@ -9,6 +9,12 @@
   'use strict';
   const sources = {
     clockDbUrl: 'https://app.notion.com/p/426fe8ecae8f81bca242f6cb9d6a9a29',
+    encounters: { db: '57efe8ecae8f83a99efe813a39edecd1', title: 'Brackenwall — City Encounters' },
+    rules: {
+      spells: { db: '448fe8ecae8f82cdb21f81d5168a8f54', title: 'Spells — Unified Library (Pilot)' },
+      items: { db: '425fe8ecae8f81219220e0ae2e363de6', title: 'Open5e Items' },
+      bestiary: { db: '425fe8ecae8f81939e8ffc2c6ac8171a', title: 'Open5e Bestiary' },
+    },
     pages: [
       { key: 'runSheet', id: 'b1efe8ecae8f82b3a9ef01ffdbe9c484', title: 'Run Sheet — The Town Beneath the Festival' },
       { key: 'npc', id: '4adfe8ecae8f83dea8b981bb912bc074', title: 'Brackenwall — NPC Cards' },

@@ -2,12 +2,12 @@
 // A page that fails is recorded in `errors`; the rest still load.
 (function (root, factory) {
   const isNode = typeof module === 'object' && module.exports;
-  const api = factory(isNode ? Object.assign({}, require('./blocks.js'), require('./clock.js')) : root.BW);
+  const api = factory(isNode ? Object.assign({}, require('./blocks.js'), require('./clock.js'), require('./encounters.js')) : root.BW);
   if (isNode) module.exports = api; else root.BW = Object.assign(root.BW || {}, api);
 })(typeof self !== 'undefined' ? self : this, function (BW) {
   'use strict';
   async function buildSnapshot(client, sources, { onProgress, now } = {}) {
-    const snap = { builtAt: (now ? now() : new Date()).toISOString(), pages: {}, clock: null, errors: [] };
+    const snap = { builtAt: (now ? now() : new Date()).toISOString(), pages: {}, clock: null, encounters: null, errors: [] };
     let steps = 0;
     let current = '';
     const step = () => { steps++; if (onProgress) onProgress({ steps, page: current }); };
@@ -28,6 +28,14 @@
       step();
     } catch (e) {
       snap.errors.push({ key: 'clock', title: 'Campaign clock', message: e.message });
+    }
+    if (sources.encounters) {
+      current = 'City encounters';
+      try {
+        snap.encounters = await BW.loadEncounters(client, sources.encounters, step);
+      } catch (e) {
+        snap.errors.push({ key: 'encounters', title: 'City encounters', message: e.message });
+      }
     }
     return snap;
   }
