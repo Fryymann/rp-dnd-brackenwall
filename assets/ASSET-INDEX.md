@@ -34,7 +34,10 @@ holds venue changes for future refreshes.
 Choose **Favorite** on a building or landmark to pin it and list it in the
 **Favorites** tab. Favorites are saved by the browser for the atlas at that
 address. They do not travel with Git updates or between computers.
-Walking routes from Festival Square show estimated travel in rounds at
+Walking routes start at the party marker, which defaults to Festival Square.
+Choose **Move party here** on a building or landmark. Right-click the map or
+choose **Place party** to set a point on the nearest connected street. The
+party location is saved in the browser. Routes show feet and an estimate at
 30 feet per round, rounded up to a whole round.
 The interactive atlas is DM-only. The build uses explicit `dm_name` and
 `dm_marker` fields where provided. Player exports should use the ordinary

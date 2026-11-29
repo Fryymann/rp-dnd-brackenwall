@@ -130,7 +130,7 @@
     .result-name, .result-address { display: block; overflow-wrap: anywhere; }
     .result-name { font-weight: 680; font-size: .91rem; }
     .result-address { color: var(--muted); margin-top: 2px; font-size: .74rem; }
-    .more, .walk, .close {
+    .more, .walk, .close, .move-party {
       border: 1px solid #bed3cb;
       border-radius: 9px;
       padding: 8px 12px;
@@ -152,6 +152,8 @@
     .detail-actions { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 11px; }
     .walk { background: var(--teal); border-color: var(--teal); color: white; }
     .walk:hover { background: #194c4f; }
+    .move-party:hover { background: var(--wash); }
+    .move-party:disabled { color: var(--muted); cursor: default; }
     .favorite {
       display: inline-flex;
       align-items: center;
@@ -192,6 +194,7 @@
     #atlas.dragging { cursor: grabbing; }
     #atlas [data-building], #atlas [data-favorite-id], #atlas .street-hit { cursor: pointer; }
     #atlas.dragging * { cursor: grabbing !important; }
+    #atlas.placing-party, #atlas.placing-party * { cursor: crosshair; }
     #atlas [data-building].active { fill: #ffc96e; stroke: #6f4a14; stroke-width: 1.45; }
     #atlas [data-building]:hover { fill: #f8d694; stroke: #72531f; }
     #atlas .street-hit { stroke-width: 6; }
@@ -204,7 +207,7 @@
       font: 650 5.75px "Segoe UI", sans-serif;
       text-anchor: middle;
     }
-    .layer-toggle, .map-controls, .compass, .scale-box {
+    .layer-toggle, .party-tools, .map-controls, .compass, .scale-box {
       position: absolute;
       z-index: 1;
       background: #fffdf5f5;
@@ -225,6 +228,26 @@
     }
     .layer-toggle label { display: flex; align-items: center; gap: 5px; cursor: pointer; }
     .layer-toggle input { accent-color: var(--teal); margin: 0; }
+    .party-tools {
+      left: 14px;
+      bottom: 66px;
+      max-width: calc(100% - 73px);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px 10px;
+      padding: 8px 10px;
+      font-size: .79rem;
+    }
+    .party-location { display: block; color: var(--teal); font-weight: 700; overflow-wrap: anywhere; }
+    .party-tools button {
+      padding: 5px 8px;
+      border: 1px solid #afc9c2;
+      border-radius: 7px;
+      background: #f1f5ee;
+      font-weight: 650;
+    }
+    .party-tools button:hover, .party-tools button[aria-pressed="true"] { background: var(--wash); }
     .map-controls { right: 14px; bottom: 14px; display: grid; overflow: hidden; }
     .map-controls button { border: 0; background: transparent; width: 41px; height: 39px; }
     .map-controls button + button { border-top: 1px solid #d8e4dd; }
@@ -291,6 +314,7 @@
         <p class="travel-rounds" id="detail-rounds" hidden></p>
         <div class="detail-actions">
           <button type="button" class="walk" id="walk">Show walking route</button>
+          <button type="button" class="move-party" id="move-party" hidden>Move party here</button>
           <button type="button" class="favorite" id="favorite" aria-pressed="false" hidden>
             <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linejoin="round" d="m10 2 2.5 5.1 5.6.8-4 4 .9 5.6L10 15l-5 2.5.9-5.6-4-4 5.6-.8Z"/></svg>
             Favorite
@@ -303,6 +327,7 @@
         <button type="button" id="favorites-tab" aria-pressed="false">Favorites</button>
       </div>
       <p class="storage-warning" id="favorite-storage-warning" role="status" hidden>This browser can only keep favorites until the atlas closes.</p>
+      <p class="storage-warning" id="party-storage-warning" role="status" hidden>This browser can only keep the party location until the atlas closes.</p>
       <section aria-label="Map search results">
         <p class="result-count" id="result-count" aria-live="polite"></p>
         <ul class="results" id="results"></ul>
@@ -1493,6 +1518,7 @@
         <g id="service-layer"></g>
         <g id="selected-layer" pointer-events="none"></g>
         <g id="favorite-layer"></g>
+        <g id="party-layer" pointer-events="none"></g>
       </svg>
       <div class="layer-toggle" aria-label="Map layers">
         <label><input type="checkbox" id="services" checked> Service markers</label>
@@ -1502,6 +1528,11 @@
         <svg width="16" height="21" viewBox="0 0 16 21" aria-hidden="true"><path d="M8 1 15 20 8 16 1 20Z" fill="#285b5c"/></svg>
       </div>
       <div class="scale-box" aria-label="Scale in feet"><span id="scale-label"></span><div class="scale-rule" id="scale-rule"></div></div>
+      <div class="party-tools" aria-label="Party location">
+        <span class="party-location" id="party-location" role="status"></span>
+        <button type="button" id="place-party" aria-pressed="false" title="Choose a new spot, or right-click the map">Place party</button>
+        <button type="button" id="reset-party" title="Move the party back to Festival Square" hidden>Reset party</button>
+      </div>
       <div class="map-controls" aria-label="Map controls">
         <button class="zoom-button" type="button" id="zoom-in" aria-label="Zoom in" title="Zoom in">+</button>
         <button class="zoom-button" type="button" id="zoom-out" aria-label="Zoom out" title="Zoom out">−</button>
@@ -2672,17 +2703,23 @@
   const data = JSON.parse($("atlas-data").textContent.split("\n").filter(line => !line.trim().startsWith("<!--")).join("\n"));
   const svgNamespace = "http://www.w3.org/2000/svg";
   const buildings = new Map(data.buildings.map(building => [building.id, building]));
+  const anchors = new Map(data.anchors.map(anchor => [anchor.id, anchor]));
   const streets = new Map(data.streets.map(street => [street.id, street]));
   const segments = new Map(data.segments.map(segment => [segment.id, segment]));
   const home = { x: 670, y: 536, width: 1205, height: 835 };
   const view = { x: home.x, y: home.y, zoom: 1, width: home.width, height: home.height };
   const favoritesKey = "brackenwall.mapA.favorites.v1";
+  const partyKey = "brackenwall.mapA.party.v1";
   const favorites = new Set();
   const feetPerRound = 30;
   let directoryMode = "places";
   let selected;
   let activeRoof;
   let walkingRoute;
+  let party;
+  let partyPosition;
+  let partyRoutes;
+  let placingParty = false;
   let resultLimit = 14;
   let matches = [];
   let pendingFrame = 0;
@@ -2730,6 +2767,7 @@
     const fit = Math.max(home.width / rect.width, home.height / rect.height) / view.zoom;
     view.width = rect.width * fit;
     view.height = rect.height * fit;
+    $("party-icon")?.setAttribute("transform", "scale(" + fit + ")");
     const x = view.x - view.width / 2;
     const y = view.y - view.height / 2;
     atlas.setAttribute("viewBox", [x, y, view.width, view.height].join(" "));
@@ -2842,6 +2880,10 @@
     if (pointers.size > 0) return;
     atlas.classList.remove("dragging");
     if (gestureMoved || cancelled) return;
+    if (placingParty) {
+      placePartyFromMap(event, tapTarget);
+      return;
+    }
     const favorite = tapTarget.closest("[data-favorite-id]");
     const roof = tapTarget.closest("[data-building]");
     const street = tapTarget.closest("[data-street]");
@@ -2854,6 +2896,10 @@
   atlas.addEventListener("pointerup", event => endPointer(event, false));
   atlas.addEventListener("pointercancel", event => endPointer(event, true));
   atlas.addEventListener("lostpointercapture", event => endPointer(event, true));
+  atlas.addEventListener("contextmenu", event => {
+    event.preventDefault();
+    placePartyFromMap(event, event.target);
+  });
 
   const graph = new Map();
   for (const segment of segments.values()) {
@@ -2862,56 +2908,180 @@
     graph.get(segment.from).push([segment.to, segment.feet]);
     graph.get(segment.to).push([segment.from, segment.feet]);
   }
-  const origin = data.start;
-  const distanceTo = new Map([[origin, 0]]);
-  const previous = new Map();
-  const unsettled = new Set(graph.keys());
-  while (unsettled.size) {
-    let best;
-    let minimum = Infinity;
-    for (const node of unsettled) {
-      const distance = distanceTo.get(node);
-      if (distance !== undefined && distance < minimum) {
-        best = node;
-        minimum = distance;
+  function shortestPaths(links) {
+    const distanceTo = new Map(links);
+    const previous = new Map();
+    const unsettled = new Set(graph.keys());
+    while (unsettled.size) {
+      let best;
+      let minimum = Infinity;
+      for (const node of unsettled) {
+        const distance = distanceTo.get(node);
+        if (distance !== undefined && distance < minimum) {
+          best = node;
+          minimum = distance;
+        }
+      }
+      if (best === undefined) break;
+      unsettled.delete(best);
+      for (const [node, length] of graph.get(best)) {
+        const distance = minimum + length;
+        if (distance < (distanceTo.get(node) ?? Infinity)) {
+          distanceTo.set(node, distance);
+          previous.set(node, best);
+        }
       }
     }
-    if (best === undefined) break;
-    unsettled.delete(best);
-    for (const [node, length] of graph.get(best)) {
-      const distance = minimum + length;
-      if (distance < (distanceTo.get(node) ?? Infinity)) {
-        distanceTo.set(node, distance);
-        previous.set(node, best);
+    return { distanceTo, previous };
+  }
+
+  const defaultParty = { kind: "anchor", id: data.anchors.find(anchor => anchor.node === data.start).id };
+  const connectedNodes = shortestPaths([[data.start, 0]]).distanceTo;
+  const walkableSegments = data.segments.filter(segment => connectedNodes.has(segment.from));
+
+  function segmentFraction(segment, point) {
+    const a = data.nodes[segment.from], b = data.nodes[segment.to];
+    const dx = b[0] - a[0], dy = b[1] - a[1];
+    return Math.min(1, Math.max(0, ((point[0] - a[0]) * dx + (point[1] - a[1]) * dy) / (dx * dx + dy * dy)));
+  }
+
+  function segmentPosition(segment, t, door) {
+    const a = data.nodes[segment.from], b = data.nodes[segment.to];
+    const frontage = [a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1])];
+    const point = door ?? frontage;
+    const access = Math.hypot(point[0] - frontage[0], point[1] - frontage[1]) / data.scale;
+    return {
+      point, frontage, segment, t, access,
+      links: [[segment.from, access + t * segment.feet], [segment.to, access + (1 - t) * segment.feet]]
+    };
+  }
+
+  function positionFor(location) {
+    if (location?.kind === "anchor") {
+      const anchor = anchors.get(location.id);
+      return anchor ? {
+        point: data.nodes[anchor.node], links: [[anchor.node, 0]],
+        name: anchor.node === data.start ? "Festival Square" : anchor.name
+      } : null;
+    }
+    if (location?.kind === "building") {
+      const building = buildings.get(location.id);
+      const segment = building && segments.get(building.segment);
+      return segment ? {
+        ...segmentPosition(segment, segmentFraction(segment, building.door), building.door),
+        name: building.name ? building.name : address(building)
+      } : null;
+    }
+    if (location?.kind === "segment") {
+      const segment = segments.get(location.id);
+      if (segment && connectedNodes.has(segment.from) && Number.isFinite(location.t) && location.t >= 0 && location.t <= 1) {
+        return { ...segmentPosition(segment, location.t), name: streets.get(segment.street).name };
       }
     }
+    return null;
   }
 
   function routeTo(kind, item) {
-    let end = item.node;
-    let extra = 0;
-    const tail = [];
-    if (kind === "building") {
-      const segment = segments.get(item.segment);
-      if (!segment) return null;
-      const a = data.nodes[segment.from], b = data.nodes[segment.to];
-      const dx = b[0] - a[0], dy = b[1] - a[1];
-      const t = Math.min(1, Math.max(0, ((item.door[0] - a[0]) * dx + (item.door[1] - a[1]) * dy) / (dx * dx + dy * dy)));
-      const frontage = [a[0] + t * dx, a[1] + t * dy];
-      const fromCost = (distanceTo.get(segment.from) ?? Infinity) + t * segment.feet;
-      const toCost = (distanceTo.get(segment.to) ?? Infinity) + (1 - t) * segment.feet;
-      end = fromCost <= toCost ? segment.from : segment.to;
-      extra = (end === segment.from ? t : 1 - t) * segment.feet + Math.hypot(item.door[0] - frontage[0], item.door[1] - frontage[1]) / data.scale;
-      tail.push(frontage, item.door);
+    const destination = positionFor({ kind, id: item.id });
+    if (!destination) return null;
+    if (kind === party.kind && item.id === party.id) return { feet: 0, points: [destination.point] };
+
+    let end;
+    let feet = Infinity;
+    for (const [node, cost] of destination.links) {
+      const total = (partyRoutes.distanceTo.get(node) ?? Infinity) + cost;
+      if (total < feet) {
+        end = node;
+        feet = total;
+      }
     }
-    if (!distanceTo.has(end)) return null;
-    const feet = distanceTo.get(end) + extra;
-    const points = [data.nodes[end]];
-    while (previous.has(end)) {
-      end = previous.get(end);
-      points.unshift(data.nodes[end]);
+    // Two entrances on the same block can walk straight along their shared street segment.
+    if (partyPosition.segment && partyPosition.segment.id === destination.segment?.id) {
+      const direct = partyPosition.access + destination.access +
+        Math.abs(partyPosition.t - destination.t) * destination.segment.feet;
+      if (direct <= feet) return {
+        feet: direct,
+        points: [partyPosition.point, partyPosition.frontage, destination.frontage, destination.point]
+      };
     }
-    return { feet, points: points.concat(tail) };
+    if (end === undefined) return null;
+    const points = [];
+    for (let node = end; node !== undefined; node = partyRoutes.previous.get(node)) points.unshift(data.nodes[node]);
+    if (partyPosition.frontage) points.unshift(partyPosition.point, partyPosition.frontage);
+    if (destination.frontage) points.push(destination.frontage, destination.point);
+    return { feet, points };
+  }
+
+  function renderParty() {
+    const [x, y] = partyPosition.point;
+    const icon = svgElement("g", { id: "party-icon" });
+    icon.append(
+      svgElement("path", { d: "M0 0 -8 -10A10 10 0 1 1 8 -10Z", fill: "#443381", stroke: "#fffdf5", "stroke-width": 1.5 }),
+      svgElement("circle", { cx: 0, cy: -16, r: 2.4, fill: "#fffdf5" }),
+      svgElement("path", { d: "M-5 -9q0-4 5-4t5 4M-6 -14h-2m14 0h2", fill: "none", stroke: "#fffdf5", "stroke-width": 1.5, "stroke-linecap": "round" })
+    );
+    const marker = svgElement("g", { transform: "translate(" + x + " " + y + ")" });
+    marker.append(icon);
+    $("party-layer").replaceChildren(marker);
+    $("party-location").textContent = "Party · " + partyPosition.name;
+    $("reset-party").hidden = party.kind === defaultParty.kind && party.id === defaultParty.id;
+    scheduleView();
+  }
+
+  function setPlacingParty(active) {
+    placingParty = active;
+    atlas.classList.toggle("placing-party", active);
+    $("place-party").setAttribute("aria-pressed", String(active));
+    $("place-party").textContent = active ? "Cancel" : "Place party";
+    $("party-location").textContent = active ? "Click or tap the map to place the party" : "Party · " + partyPosition.name;
+  }
+
+  function setParty(location, save = true) {
+    const position = positionFor(location);
+    if (!position) return;
+    party = location;
+    partyPosition = position;
+    partyRoutes = shortestPaths(position.links);
+    if (save) {
+      try {
+        localStorage.setItem(partyKey, JSON.stringify(location));
+        $("party-storage-warning").hidden = true;
+      } catch {
+        $("party-storage-warning").hidden = false;
+      }
+    }
+    setPlacingParty(false);
+    renderParty();
+    updateTrip();
+  }
+
+  function placePartyFromMap(event, target) {
+    const roof = target.closest("[data-building]");
+    const saved = target.closest("[data-favorite-id]");
+    if (roof) {
+      setParty({ kind: "building", id: roof.dataset.building });
+      return;
+    }
+    if (saved) {
+      const item = favoriteItems.get(saved.dataset.favoriteId);
+      if (item) setParty({ kind: item.kind, id: item.id });
+      return;
+    }
+    const matrix = atlas.getScreenCTM();
+    if (!matrix) return;
+    const point = new DOMPoint(event.clientX, event.clientY).matrixTransform(matrix.inverse());
+    let nearest;
+    let distance = Infinity;
+    for (const segment of walkableSegments) {
+      const t = segmentFraction(segment, [point.x, point.y]);
+      const [x, y] = segmentPosition(segment, t).point;
+      const separation = Math.hypot(point.x - x, point.y - y);
+      if (separation < distance) {
+        distance = separation;
+        nearest = { kind: "segment", id: segment.id, t };
+      }
+    }
+    if (nearest) setParty(nearest);
   }
 
   const pointString = points => points.map(point => point.join(",")).join(" ");
@@ -2930,18 +3100,46 @@
       $("walk").textContent = "Show walking route";
       return;
     }
+    drawWalkingRoute();
+    fitPoints(walkingRoute.points);
+  }
+
+  function drawWalkingRoute() {
+    const layer = $("route-layer");
     drawLine(layer, walkingRoute.points, "#fffdf5", 7.5);
     drawLine(layer, walkingRoute.points, "#187a70", 4.3);
     const [x, y] = walkingRoute.points[0];
     layer.append(svgElement("circle", { cx: x, cy: y, r: 4, fill: "#187a70", stroke: "#fffdf5", "stroke-width": 1.4 }));
     $("walk").textContent = "Hide walking route";
-    fitPoints(walkingRoute.points);
+  }
+
+  function updateTrip() {
+    if (!selected) return;
+    const { kind, id } = selected;
+    const destination = kind === "building" ? buildings.get(id) : kind === "anchor" ? anchors.get(id) : null;
+    walkingRoute = destination ? routeTo(kind, destination) : null;
+    const walkingFeet = walkingRoute ? Math.ceil(walkingRoute.feet) : 0;
+    const rounds = Math.ceil(walkingFeet / feetPerRound);
+    $("detail-distance").textContent = walkingRoute ?
+      (walkingFeet ? feetLabel(walkingFeet) + " on foot from " + partyPosition.name : "Party is here") : "";
+    $("detail-rounds").hidden = rounds === 0;
+    $("detail-rounds").textContent = rounds > 0 ?
+      "About " + rounds.toLocaleString("en-US") + (rounds === 1 ? " round" : " rounds") +
+      " at " + feetPerRound + " ft per round" : "";
+    $("walk").hidden = walkingFeet === 0;
+    $("walk").textContent = "Show walking route";
+    $("move-party").hidden = !destination;
+    $("move-party").disabled = !walkingFeet && Boolean(walkingRoute);
+    const layer = $("route-layer");
+    const wasShown = layer.childElementCount > 0;
+    layer.replaceChildren();
+    if (wasShown && walkingFeet) drawWalkingRoute();
   }
 
   function select(kind, id, focus = true) {
     clearSelection(false);
     selected = { kind, id };
-    const item = kind === "building" ? buildings.get(id) : kind === "street" ? streets.get(id) : data.anchors.find(anchor => anchor.id === id);
+    const item = kind === "building" ? buildings.get(id) : kind === "street" ? streets.get(id) : anchors.get(id);
     if (!item) return;
     $("detail").hidden = false;
     $("detail-name").textContent = item.name || "Unassigned building";
@@ -2969,16 +3167,7 @@
       anchor.append(svgElement("circle", { cx: location[0], cy: location[1], r: 5, fill: "#da8a24", stroke: "#fffdf5", "stroke-width": 1.8 }));
       if (focus) move(location[0], location[1], Math.max(3.25, view.zoom));
     }
-    walkingRoute = kind === "street" ? null : routeTo(kind, item);
-    const walkingFeet = walkingRoute ? Math.ceil(walkingRoute.feet) : 0;
-    $("detail-distance").textContent = walkingRoute ? feetLabel(walkingFeet) + " on foot from Festival Square" : "";
-    const rounds = Math.ceil(walkingFeet / feetPerRound);
-    $("detail-rounds").hidden = rounds === 0;
-    $("detail-rounds").textContent = rounds > 0 ?
-      "About " + rounds.toLocaleString("en-US") + (rounds === 1 ? " round" : " rounds") +
-      " at " + feetPerRound + " ft per round" : "";
-    $("walk").hidden = !walkingRoute || walkingRoute.feet === 0;
-    $("walk").textContent = "Show walking route";
+    updateTrip();
     $("favorite").hidden = kind === "street";
     $("favorite").setAttribute("aria-pressed", String(favorites.has(id)));
     $("directory").scrollTop = 0;
@@ -2999,6 +3188,20 @@
 
   $("walk").addEventListener("click", showWalkingRoute);
   $("close-detail").addEventListener("click", () => clearSelection());
+  $("move-party").addEventListener("click", () => {
+    if (selected) setParty(selected);
+  });
+  $("place-party").addEventListener("click", () => {
+    setPlacingParty(!placingParty);
+    if (placingParty) atlas.focus({ preventScroll: true });
+  });
+  $("reset-party").addEventListener("click", () => setParty(defaultParty));
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && placingParty) {
+      setPlacingParty(false);
+      $("place-party").focus();
+    }
+  });
 
   const placeItems = [
     ...data.anchors.map(item => ({ kind: "anchor", id: item.id, name: item.name, secondary: item.id, search: item.name + " " + item.id })),
@@ -3152,6 +3355,13 @@
     renderResults();
     $("results").children[firstNew]?.firstElementChild.focus();
   });
+  let savedParty;
+  try {
+    savedParty = JSON.parse(localStorage.getItem(partyKey) || "null");
+  } catch {
+    $("party-storage-warning").hidden = false;
+  }
+  setParty(positionFor(savedParty) ? savedParty : defaultParty, false);
   renderResults();
   scheduleView();
 </script>
