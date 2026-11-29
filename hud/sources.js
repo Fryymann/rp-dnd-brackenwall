@@ -12,6 +12,8 @@
     // D&D Beyond character IDs of the player characters. Every other export in dnd_beyond_exports/
     // is an on-hand character (stand-by NPCs and helpers). Add a PC's ID here when they export one.
     playerCharacterIds: ['173864588'], // Merriweather the Socially Oblivious (Ryan)
+    // Noti's "Brackenwall — Custom Cards" database. null until it exists; the Cards panel says so.
+    cards: { db: null, title: 'Brackenwall — Custom Cards' },
     encounters: { db: '57efe8ecae8f83a99efe813a39edecd1', title: 'Brackenwall — City Encounters' },
     rules: {
       spells: { db: '448fe8ecae8f82cdb21f81d5168a8f54', title: 'Spells — Unified Library (Pilot)' },

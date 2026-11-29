@@ -9,13 +9,14 @@ const { buildSnapshot } = require('../lib/snapshot.js');
 const { checkSlices } = require('../lib/panels.js');
 const { readParty } = require('../lib/party.js');
 const { sources } = require('../sources.js');
-const { ROOT, loadToken } = require('./env.js');
+const { ROOT, loadToken, readSnapshot } = require('./env.js');
 
 async function main() {
   const token = loadToken();
   if (!token) { console.error('No NOTION_TOKEN in the environment or .env'); process.exit(2); }
   const t0 = Date.now();
   const snap = await buildSnapshot(makeClient({ token }), sources, {
+    previous: readSnapshot(),
     onProgress: ({ steps, page }) => process.stderr.write(`\r${steps} calls · ${page}`.padEnd(70)),
   });
   process.stderr.write('\n');
@@ -27,6 +28,8 @@ async function main() {
   const report = checkSlices(snap, sources);
   console.log(`Wrote ${path.relative(ROOT, out)} in ${((Date.now() - t0) / 1000).toFixed(1)}s`);
   console.log(`Pages: ${Object.keys(snap.pages).length}/${sources.pages.length}. Clock: ${snap.clock ? `festival ${snap.clock.festival === null ? 'unknown' : snap.clock.festival}, ${snap.clock.time}` : 'NOT LOADED'}. Exports: ${snap.party.length}.`);
+  if (!sources.cards || !sources.cards.db) console.log('Custom cards: no database configured yet (sources.cards.db).');
+  else if (snap.cards) console.log(`Custom cards: ${snap.cards.cards.length} cards, text fetched for ${snap.cards.fetched}, ${snap.cards.cards.filter((c) => c.error).length} with unreadable text.`);
   if (snap.encounters) console.log(`Encounters: ${snap.encounters.cards.length} cards, ${snap.encounters.cards.filter((c) => c.roll !== null).length} on the roaming d12, ${snap.encounters.cards.filter((c) => c.buildings.some((b) => b.missing)).length} with an unreadable building.`);
   for (const e of snap.errors) console.log(`ERROR ${e.title}: ${e.message}`);
   for (const f of report.found) console.log(`  ok   ${f}`);

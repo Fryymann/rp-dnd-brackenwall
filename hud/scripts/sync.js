@@ -3,22 +3,15 @@
 // Run after dropping new or re-exported D&D Beyond characters into dnd_beyond_exports/.
 // Rebuilds the HUD snapshot (Notion + exports) and reports what changed in the party tables.
 // It does not touch git; commit and push afterwards (see .claude/skills/brackenwall-sync).
-const fs = require('fs');
 const path = require('path');
 const { spawnSync } = require('child_process');
-const { ROOT } = require('./env.js');
+const { ROOT, readSnapshot } = require('./env.js');
 const { readParty } = require('../lib/party.js');
 const { sources } = require('../sources.js');
 
-const SNAP = path.join(__dirname, '..', 'data', 'snapshot.js');
-
 function previousParty() {
-  try {
-    const t = fs.readFileSync(SNAP, 'utf8');
-    return JSON.parse(t.slice(t.indexOf('=') + 1).replace(/;\s*$/, '')).party || [];
-  } catch (e) {
-    return [];
-  }
+  const snap = readSnapshot();
+  return (snap && snap.party) || [];
 }
 
 const before = new Map(previousParty().filter((c) => c.characterId).map((c) => [String(c.characterId), c]));

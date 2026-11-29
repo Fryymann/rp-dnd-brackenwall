@@ -218,6 +218,7 @@
     try {
       const client = BW.makeClient({ token });
       const fresh = await BW.buildSnapshot(client, S, {
+        previous: snap,
         onProgress: (p) => { note = `Refreshing… ${p.steps} calls (${p.page})`; drawStatus(); },
       });
       if (S.rules) await refreshRules(client);
@@ -226,6 +227,7 @@
       for (const e of fresh.errors) {
         if (e.key === 'clock') { if (old.clock) fresh.clock = Object.assign({}, old.clock, { stale: true }); }
         else if (e.key === 'encounters') { if (old.encounters) fresh.encounters = Object.assign({}, old.encounters, { stale: true }); }
+        else if (e.key === 'cards') { if (old.cards) fresh.cards = Object.assign({}, old.cards, { stale: true }); }
         else if (old.pages[e.key]) fresh.pages[e.key] = Object.assign({}, old.pages[e.key], { stale: true });
       }
       fresh.party = old.party || [];

@@ -2,12 +2,12 @@
 // A page that fails is recorded in `errors`; the rest still load.
 (function (root, factory) {
   const isNode = typeof module === 'object' && module.exports;
-  const api = factory(isNode ? Object.assign({}, require('./blocks.js'), require('./clock.js'), require('./encounters.js')) : root.BW);
+  const api = factory(isNode ? Object.assign({}, require('./blocks.js'), require('./clock.js'), require('./encounters.js'), require('./cards.js')) : root.BW);
   if (isNode) module.exports = api; else root.BW = Object.assign(root.BW || {}, api);
 })(typeof self !== 'undefined' ? self : this, function (BW) {
   'use strict';
-  async function buildSnapshot(client, sources, { onProgress, now } = {}) {
-    const snap = { builtAt: (now ? now() : new Date()).toISOString(), pages: {}, clock: null, encounters: null, errors: [] };
+  async function buildSnapshot(client, sources, { onProgress, now, previous } = {}) {
+    const snap = { builtAt: (now ? now() : new Date()).toISOString(), pages: {}, clock: null, encounters: null, cards: null, errors: [] };
     let steps = 0;
     let current = '';
     const step = () => { steps++; if (onProgress) onProgress({ steps, page: current }); };
@@ -35,6 +35,14 @@
         snap.encounters = await BW.loadEncounters(client, sources.encounters, step);
       } catch (e) {
         snap.errors.push({ key: 'encounters', title: 'City encounters', message: e.message });
+      }
+    }
+    if (sources.cards && sources.cards.db) {
+      current = 'Custom cards';
+      try {
+        snap.cards = await BW.loadCards(client, sources.cards, previous && previous.cards, step);
+      } catch (e) {
+        snap.errors.push({ key: 'cards', title: 'Custom cards', message: e.message });
       }
     }
     return snap;

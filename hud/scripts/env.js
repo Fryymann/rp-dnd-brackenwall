@@ -14,4 +14,16 @@ function loadToken() {
   return line ? line.slice('NOTION_TOKEN='.length).trim().replace(/^["']|["']$/g, '') : '';
 }
 
-module.exports = { ROOT, loadToken };
+const SNAPSHOT = path.join(ROOT, 'hud', 'data', 'snapshot.js');
+
+// The last written hud/data/snapshot.js as an object, or null.
+function readSnapshot() {
+  try {
+    const t = fs.readFileSync(SNAPSHOT, 'utf8');
+    return JSON.parse(t.slice(t.indexOf('=') + 1).replace(/;\s*$/, ''));
+  } catch (err) {
+    return null;
+  }
+}
+
+module.exports = { ROOT, SNAPSHOT, loadToken, readSnapshot };

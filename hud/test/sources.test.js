@@ -30,3 +30,8 @@ test('encounter and rules databases are 32 hex characters', () => {
   assert.deepEqual(Object.keys(sources.rules), ['spells', 'items', 'bestiary']);
   for (const r of Object.values(sources.rules)) assert.match(r.db, /^[0-9a-f]{32}$/);
 });
+
+test('custom cards database is unset or 32 hex characters', () => {
+  assert.ok(sources.cards, 'sources.cards exists');
+  assert.ok(sources.cards.db === null || /^[0-9a-f]{32}$/.test(sources.cards.db));
+});

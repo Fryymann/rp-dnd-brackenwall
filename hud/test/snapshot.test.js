@@ -58,3 +58,16 @@ test('buildSnapshot records a failed encounters load', async () => {
   assert.equal(s.encounters, null);
   assert.deepEqual(s.errors, [{ key: 'encounters', title: 'City encounters', message: 'Notion 404 object_not_found' }]);
 });
+
+test('buildSnapshot loads custom cards when a database is configured, reusing previous text', async () => {
+  const c = client();
+  c.queryDatabase = async (id, step) => { step(); return []; };
+  const s = await buildSnapshot(c, Object.assign({ cards: { db: 'f'.repeat(32) } }, sources), { previous: { cards: { cards: [] } } });
+  assert.deepEqual(s.cards, { url: 'https://app.notion.com/p/' + 'f'.repeat(32), cards: [], fetched: 0 });
+});
+
+test('buildSnapshot skips custom cards while no database is configured', async () => {
+  const s = await buildSnapshot(client(), Object.assign({ cards: { db: null } }, sources));
+  assert.equal(s.cards, null);
+  assert.deepEqual(s.errors, []);
+});
