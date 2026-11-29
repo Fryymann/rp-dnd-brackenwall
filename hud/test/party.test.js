@@ -14,7 +14,7 @@ test('readParty summarises exports and ignores other files', () => {
   }));
   fs.writeFileSync(path.join(dir, 'notes.txt'), 'ignored');
   assert.deepEqual(readParty(dir), [{
-    file: 'a.json', name: 'Merriweather', species: 'Dwarf', classes: 'Ranger 5', baseHp: 34,
+    file: 'a.json', characterId: '123', name: 'Merriweather', species: 'Dwarf', classes: 'Ranger 5', baseHp: 34,
     exportedAt: '2026-11-28T16:43:02.886Z', url: 'https://www.dndbeyond.com/characters/123',
   }]);
 });

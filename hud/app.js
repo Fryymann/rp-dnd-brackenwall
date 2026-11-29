@@ -97,13 +97,19 @@
 
   function partyHtml() {
     const party = snap.party || [];
-    if (!party.length) return '<div class="banner warn">No D&amp;D Beyond exports in the snapshot. Add them to <code>dnd_beyond_exports/</code> and rebuild the snapshot.</div>';
-    const rows = party.map((c) => c.error
+    if (!party.length) return '<div class="banner warn">No D&amp;D Beyond exports in the snapshot. Add them to <code>dnd_beyond_exports/</code>, then rebuild the snapshot and commit.</div>';
+    const pcIds = (S.playerCharacterIds || []).map(String);
+    const row = (c) => (c.error
       ? `<tr><td colspan="5">Could not read ${esc(c.file)}: ${esc(c.error)}</td></tr>`
-      : `<tr><td>${c.url ? `<a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.name)}</a>` : esc(c.name)}</td><td>${esc(c.species)}</td><td>${esc(c.classes)}</td><td>${c.baseHp === null ? '—' : esc(String(c.baseHp))}</td><td>${esc((c.exportedAt || '').slice(0, 10))}</td></tr>`).join('');
-    return '<h3 class="group-title">D&amp;D Beyond exports (PCs and NPCs, as exported)</h3>' +
-      `<section class="slice"><table><tr><th>Name</th><th>Species</th><th>Class</th><th>Base HP*</th><th>Exported</th></tr>${rows}</table>` +
-      '<p class="why">*Base hit points from the export, before Constitution and other bonuses. Not max HP; check D&amp;D Beyond for live numbers. Refresh does not update this table; rebuild the snapshot after a new export.</p></section>';
+      : `<tr><td>${c.url ? `<a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.name)}</a>` : esc(c.name)}</td><td>${esc(c.species)}</td><td>${esc(c.classes)}</td><td>${c.baseHp === null ? '—' : esc(String(c.baseHp))}</td><td>${esc((c.exportedAt || '').slice(0, 10))}</td></tr>`);
+    const table = (title, list, empty) => `<h3 class="group-title">${title}</h3><section class="slice">` + (list.length
+      ? `<table><tr><th>Name</th><th>Species</th><th>Class</th><th>Base HP*</th><th>Exported</th></tr>${list.map(row).join('')}</table>`
+      : `<p class="why">${empty}</p>`) + '</section>';
+    const pcs = party.filter((c) => pcIds.includes(c.characterId));
+    const onHand = party.filter((c) => !pcIds.includes(c.characterId));
+    return table('Player characters (D&amp;D Beyond)', pcs, 'No player-character exports yet. Add their D&amp;D Beyond ID to <code>playerCharacterIds</code> in <code>hud/sources.js</code>.') +
+      table('On-hand characters — stand-by NPCs and helpers', onHand, 'None yet.') +
+      '<p class="why">*Base hit points from the export, before Constitution and other bonuses. Not max HP; check D&amp;D Beyond for live numbers. These tables update with <code>git pull</code> after a new export is committed.</p>';
   }
 
   function cardHtml(c, open) {

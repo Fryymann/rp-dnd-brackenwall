@@ -9,6 +9,9 @@
   'use strict';
   const sources = {
     clockDbUrl: 'https://app.notion.com/p/426fe8ecae8f81bca242f6cb9d6a9a29',
+    // D&D Beyond character IDs of the player characters. Every other export in dnd_beyond_exports/
+    // is an on-hand character (stand-by NPCs and helpers). Add a PC's ID here when they export one.
+    playerCharacterIds: ['173864588'], // Merriweather the Socially Oblivious (Ryan)
     encounters: { db: '57efe8ecae8f83a99efe813a39edecd1', title: 'Brackenwall — City Encounters' },
     rules: {
       spells: { db: '448fe8ecae8f82cdb21f81d5168a8f54', title: 'Spells — Unified Library (Pilot)' },

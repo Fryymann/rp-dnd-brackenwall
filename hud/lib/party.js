@@ -11,6 +11,7 @@ function readParty(dir) {
       const c = (o.character && (o.character.data || o.character)) || {};
       return {
         file,
+        characterId: o.characterId ? String(o.characterId) : null,
         name: c.name || '(unnamed)',
         species: (c.race && c.race.fullName) || '',
         classes: (c.classes || []).map((k) => `${(k.definition && k.definition.name) || '?'} ${k.level}`).join(' / '),
