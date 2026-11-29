@@ -77,8 +77,11 @@ resources/           LEGACY intake from the first Codex pack; see below
 - Stay in your own paths. To change another agent's area, ask in Juno Comms. Clyde
   coordinates when work crosses areas or has no owner.
 - `dnd_beyond_exports/`: add new exports as downloaded, named the way D&D Beyond names
-  them. Do not edit or strip them; they are raw inputs.
-- Small commits, one purpose each. Prefix the message with your name: `clyde:`, `codex:`.
+  them. Do not edit or strip them; they are raw inputs. They hold player characters and
+  on-hand characters (stand-by NPCs); re-exports add a new dated file and the HUD uses the
+  newest. To sync them (on any machine), follow `.claude/skills/brackenwall-sync/SKILL.md`:
+  `cd hud && npm run sync`, then commit the exports and `hud/data/snapshot.js`.
+- Small commits, one purpose each. Prefix the message with your name: `clyde:`, `codex:`, `claude:` (Claude on Callisto).
 - `git pull --rebase` before you push. Push to `main`; this is a solo project, no PRs.
 - Never commit `.env`, tokens, or `.docker/`. Use `.env.example` for key names only.
 - Do not delete or rewrite another agent's files. Move work to `superseded` in the index.

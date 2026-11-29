@@ -5,6 +5,7 @@
   "scripts": {
     "test": "node --test \"test/*.test.js\"",
     "snapshot": "node scripts/build-snapshot.js",
-    "rules": "node scripts/build-rules.js"
+    "rules": "node scripts/build-rules.js",
+    "sync": "node scripts/sync.js"
   }
 }
