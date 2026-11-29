@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 'use strict';
-// Bake rules data into hud/data/rules.js (git-ignored; holds D&D Beyond text, never public).
+// Bake rules data into hud/data/rules.js (committed with the repo).
 // Usage: npm run rules            rows + every page body (slow first run, then only changes)
 //        npm run rules -- --rows-only   rows only; keeps unchanged text from the last build
 const fs = require('fs');

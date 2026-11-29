@@ -18,7 +18,7 @@ Build plan: [../docs/2026-11-28-dm-hud-v1-plan.md](../docs/2026-11-28-dm-hud-v1-
 
     cd hud && npm run snapshot
 
-Writes `data/snapshot.js` (git-ignored, DM-only) from Notion and `../dnd_beyond_exports/`, and
+Writes `data/snapshot.js` (committed, so a `git pull` brings the latest data) from Notion and `../dnd_beyond_exports/`, and
 prints every panel slice as `ok` or `MISSING`. A `MISSING` line means a Notion heading changed;
 update the heading in `sources.js`.
 
@@ -26,7 +26,7 @@ update the heading in `sources.js`.
 
     cd hud && npm run rules
 
-Writes `data/rules.js` (git-ignored; holds D&D Beyond text). The first run fetches about 1,000
+Writes `data/rules.js` (committed). The first run fetches about 1,000
 page bodies (about 4 minutes); later runs re-fetch only pages edited since, in seconds.
 `npm run rules -- --rows-only` refreshes lists and stats only; cards without text then load it
 from Notion when opened online.

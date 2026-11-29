@@ -4,8 +4,7 @@
 !.env.example
 .docker/
 
-# Notion snapshots can hold DM-only campaign text. Regenerated locally, not committed.
-hud/data/snapshot.js
+# Local-only scratch files. (HUD data files ARE committed on purpose; see AGENTS.md.)
 hud/data/*.local.*
 
 # OS and editor noise
@@ -13,5 +12,4 @@ hud/data/*.local.*
 Thumbs.db
 *.swp
 node_modules/
-hud/data/rules.js
 hud/data/rules.js.tmp

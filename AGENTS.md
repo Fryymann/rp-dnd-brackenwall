@@ -9,6 +9,13 @@ Where Brackenwall's files are shared: visual assets, character exports, and the 
 built from them. It is a solo project; players do not use the repo. **The repo is public on
 GitHub**, so treat it as readable by anyone: no tokens or credentials, ever.
 
+**Ian's decision (2026-11-28): DM-only campaign content belongs in this repo, public.** Maps,
+snapshots (`hud/data/`), rules data, story secrets and character exports are committed on
+purpose so everything is in one place and a `git pull` is all a machine needs. The players are
+a small group of adult friends. Do not flag DM-only content as a reason to keep something out
+of the repo, and do not propose scrubbing or ignoring it. The only things that stay out are
+tokens and credentials (`.env`).
+
 ## Who owns what
 
 | Area | Owner | Notes |

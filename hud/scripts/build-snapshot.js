@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 'use strict';
-// Bake Notion data into hud/data/snapshot.js (git-ignored; holds DM-only text).
+// Bake Notion data into hud/data/snapshot.js (committed with the repo).
 // Reads NOTION_TOKEN from the environment or the repo's .env. Never prints the token.
 const fs = require('fs');
 const path = require('path');
