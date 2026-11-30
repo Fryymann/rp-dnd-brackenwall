@@ -195,7 +195,7 @@ and the contract is whatever she publishes:
 | Property | Type | Meaning |
 | --- | --- | --- |
 | Name | title | Short name: "Lower stores key", "Vale runner tries the back door" |
-| Kind | select | **Find**, **Could happen**, **Person**, **Secret** (no fixed place: drop it wherever it fits), **Now** (something now true here, after play), **Portent** (a step a front takes; section 2c), **Template** |
+| Kind | select | **Find**, **Could happen**, **Person**, **Secret** (no fixed place: drop it wherever it fits), **Now** (something now true here, after play), **Portent** (a step a front takes; section 2c), **Atmosphere** (a short sensory prompt for a place or floor), **Feature** (something to interact with: an object, exit or ordinary thing worth poking at), **Template** |
 | Front | relation → Fronts | For a Portent: the front it belongs to |
 | Step | number | For a Portent: its order within the front (1, 2, 3…) |
 | Building | relation → Building Index | The exact building, when it has one |
@@ -203,13 +203,15 @@ and the contract is whatever she publishes:
 | When | select | Day, Night, Any |
 | Thread | select | Story (moves the plot) or Random |
 | Plays as | multi-select | Combat, Social, Stealth, Investigation, Exploration, Skill check |
-| Spot | text | Where inside the place: "clerk's desk", "coat on the hook" |
+| Floor | text | For buildings with interior maps: the floor or scene-map ID it belongs to (e.g. `J`, `K`, "Floor 3") |
+| Spot | text | Where inside the place, or what action reveals it: "clerk's desk", "coat on the hook" |
 | Check | text | Skill or ability: "Investigation", "Perception", "in plain sight" |
 | DC | number | |
-| Hook | text | What the players see or hear, ready to say aloud |
+| Result | text | For a Find: what the party learns or gets |
+| Hook | text | What the players see or hear, as a prompt to riff on (Ian describes it himself; not boxed narration) |
 | Ties to | text | The connections, worked out in prep: people, factions, other clues |
 | Points to | relation → Leads | The lead(s) this clue, person or event points the party toward |
-| Core | checkbox | A core clue: found by anyone who looks here; no roll can block it (GUMSHOE's rule). Check and DC then only decide how much extra they learn |
+| Core | checkbox | A core clue, shown as **No roll**: found by anyone who takes a fitting action here; no roll can block it (GUMSHOE's rule). Check and DC then only decide how much extra they learn |
 | Twist | text | Optional escalation |
 | Wants | text | For a Person: what they want right now, so they act on the party |
 | Creatures | relation → Open5e Bestiary | Stock stat blocks |
@@ -344,26 +346,48 @@ Secrets and Find rows, Place Prep by area, Person rows, Creatures, and the Leads
   Membership comes from the map geometry, so Noti needs no Building → Area relation and redrawing
   a circle needs no Notion edits. A building in two overlapping circles belongs to both.
 
-### 4. The map as the console (Codex builds; Clyde supplies data and the shared card)
+### 4. The map as the console (Codex builds; Clyde supplies data and the HUD link)
+
+Shaped with Noti's "table workflow proposal" (HUD Comms thread, 2026-11-29), adopted by Ian the
+same day: the map shows what's here and lets Ian act; **full cards and stat blocks open in the
+HUD window**, so the two stay separate windows Ian Alt-Tabs between.
 
 - **Party marker and time of day** as now, plus the clock's time of day shown from the service.
   A **Day/Night preview** toggle lets Ian look at the night without changing the clock; changing
   the actual time goes through the clock control (the one write).
 - **Area circles** are shaded when they hold Ready rows for the time being viewed.
 - **"What's here" panel** for a selected building or area, laid out like a published keyed
-  entry and ordered by what comes up first at the table: **Now** (what has changed here), the
-  place's hook, then short tables **To find**, **People here**, **Could happen**, filtered by the
-  time being viewed, each row showing its hook, Core mark, Story/Random and Plays-as marks, and
-  key words in bold for scanning. Opening a row shows the full card. A Layout row opens the scene
-  map. The panel fits one screen without scrolling where possible.
+  entry and ordered by what comes up first at the table:
+  1. **Now** (what has changed here);
+  2. **Atmosphere:** two to four short prompts (light, sound, layout, something distinctive).
+     Not boxed narration: Ian describes places himself;
+  3. **Things to interact with:** visible objects, people, exits, ordinary things worth poking
+     at, not only plot clues;
+  4. **Finds:** *Clue or item | where, or what action reveals it | check and DC, or **No roll** |
+     result*, with exact handout text one click away. Core clues show **No roll** when a fitting
+     action is enough; a DC decides extra detail;
+  5. **People here** and **Could happen**.
+
+  Filtered by the time being viewed; each row shows its hook, Story/Random and Plays-as marks,
+  with key words in bold. **Open in HUD** on any row jumps the HUD window to its full card with
+  stat blocks. The panel fits one screen without scrolling where possible.
+- **Enter a building** that has interior maps (scene-map IDs from the asset index): the map
+  switches to the interior, with **floor up/down** or a direct floor choice, and the "what's
+  here" panel follows the floor shown. **Back to city** returns to the street atlas. For the
+  warehouse, map J is the ground floor and map K the tunnel and workshop below.
 - **Side lists, always available:** **Fronts** (section 2c), **Secrets to drop**, **Open
   leads**, and **Suggested next** (section 2b).
 - **Travel:** after the route is chosen, **Go** (or "Travel options") lists:
   - **At the destination:** the building's and its area's Could happen rows.
   - **On the way:** Could happen rows of areas the route passes through, plus citywide rows.
 
-  Grouped, filtered by time of day, Story rows marked. A **Roll** button picks one at random only
-  when Ian presses it. Nothing is chosen, recorded or triggered on its own.
+  Grouped, filtered by time of day, Story rows marked; story beats only where they fit the
+  party's actual progress (their leads). Combat rows show a difficulty estimate for the party's
+  level and size, from the creatures' CR and the HUD's party data. **Travel uneventfully** is
+  always the first choice. A **Roll** button picks one at random only when Ian presses it; he may
+  also roll his own die or choose freely. **Run encounter** opens its card in the HUD. Previewing
+  or opening an option never moves the party, advances time, starts combat or marks anything
+  played. HP and initiative stay on Ian's whiteboard.
 - **Live:** when the service pushes a change, the open panel updates in place.
 - Layout, styling and interaction details are Codex's.
 
@@ -389,17 +413,23 @@ what's at an area and to add what's in an area… mark things as found"):
   The service knows nothing about streets or shapes.
 - **Clyde supplies a small client script** (`shared/bw-client.js`, name is the builder's) for
   the map and the HUD: fetch prep rows by IDs, subscribe to live updates, show the offline or
-  "service not running" banner. Codex includes it and calls it. Clyde also supplies the card.
+  "service not running" banner, and **open a card in the HUD**. Codex includes it and calls it.
+- **The map-to-HUD link:** "Open in HUD" sends the card's ID; the HUD window jumps to that card.
+  With the service running, the service relays it over the live-update stream. Before the
+  service exists (the first slice, see Phases), both files opened by double-click in the **same
+  Chrome** share browser storage: the map writes an "open card" entry and the HUD reacts to the
+  browser's storage event. To verify on Callisto first; it fails if the map and HUD are open in
+  different browsers (the atlas was tested in Edge).
 - **Draft rows** (Clyde's call): shown, labelled "draft", so migrated or half-finished prep never
   silently disappears; **Roll** draws only from Ready rows. Area shading counts Ready rows.
 
-### 5. The shared card (Clyde)
+### 5. The prep card, in the HUD (Clyde)
 
-One browser module, `shared/prep-card.js` (path is the builder's call), that renders a Place
-Prep row as a card: hook, spot, check and DC, ties to, twist, wants, situation (marked DM
-only), page body, and **the stat blocks** of its Creatures and Custom creatures inline. The map
-and the HUD both use it, so a stat block looks and works the same everywhere. Codex places it in
-the map's layout; Clyde owns the module.
+The HUD renders a Place Prep row as a full card: hook, spot, check and DC or No roll, result,
+ties to, twist, wants, situation (marked DM only), page body and handout, and **the stat blocks**
+of its Creatures and Custom creatures inline. A combat card shows creature counts and **one stat
+block per creature type**; a short scene shows hook, choices and payoff. The map never renders
+full cards; it opens them here. One renderer, so a stat block looks the same everywhere.
 
 ### 6. HUD changes
 
@@ -411,7 +441,7 @@ the map's layout; Clyde owns the module.
   and "CR up to"; spells by Level and Class. Ian didn't find them at the table, so: show them as
   one-click chips instead of dropdowns. Exact form agreed with Ian when built.
 - **Encounters panel** (City cards and Investigation views) reads Place Prep and uses the
-  shared card.
+  prep card. It also opens any card the map sends ("Open in HUD").
 - **Bestiary and spell filters already exist** (Type, CR up to; Level, Class), and Claude on
   Callisto added a Wild Shape panel for Barklar. What is left is making the filters easy to see
   at a glance, confirmed with Ian when built.
@@ -460,17 +490,24 @@ A project skill, `brackenwall-table`, for the Claude session beside Ian:
    section 4. Clyde's call on where marks save: **Notion, through the service**, so Noti sees
    them and they survive any machine or browser.
 
+3. **Noti's table workflow proposal is folded in** (2026-11-29): full cards and stat blocks open
+   in the HUD from the map; buildings with interior maps can be entered floor by floor; the
+   panel uses atmosphere prompts, things to interact with, and a finds table with No roll and
+   results; travel offers Travel uneventfully and party-scaled combat; and the work starts with
+   a small slice on the warehouse before any new database or service.
+
 ## Phases
 
 | # | Phase | Who | Depends on |
 | --- | --- | --- | --- |
 | 0 | HUD: People/Places A–Z (done); rules filter chips | Clyde | nothing |
-| 1 | Place Prep, Leads, Fronts and Areas databases; migrate City Encounters and `hud/data/zones.js`; map the existing mystery into Leads and its threats into Fronts with portents; first prep for the warehouse area | Noti (Clyde writes the request) | Ian approves this design |
-| 2 | Local service: store, background sync, live push, HUD on the service, `/map/` served | Clyde | 1 for prep data; can start with existing data |
-| 3 | Shared card module; HUD Encounters on Place Prep | Clyde | 1, 2 |
-| 4 | Map: what's-here panel, area circles, day/night preview, travel options | Codex | 2, 3 |
-| 5 | `brackenwall-table` skill and templates; first session run on it | Clyde, Noti | 1–4 |
-| later | Player pages on the home Wi-Fi | | 2 |
+| 1 | **First slice, the warehouse** (Noti's "smallest test", moved from Carters' Hall because only the warehouse has interior maps today): Enter the warehouse from the atlas, switch between J and K, see the panel follow the floor, preview one trip with Travel uneventfully or a quick city beat, and Open in HUD one card without searching. Uses a small, clearly labelled sample of prep taken from existing Notion text (the Run Sheet's warehouse prep), the committed snapshot, and the same-Chrome storage link. No new databases or write-back. Verified on Callisto | Codex (enter, floors, travel), Clyde (sample data, HUD link, card), Noti (checks the sample against canon) | Ian approves this design |
+| 2 | Place Prep, Leads, Fronts and Areas databases; migrate City Encounters and `hud/data/zones.js`; map the existing mystery into Leads and its threats into Fronts with portents; replace the slice's sample with real rows | Noti (Clyde writes the request) | 1 shows the shape works |
+| 3 | Local service: store, background sync, live push, writes, HUD on the service, `/map/` served, link over the service | Clyde | 2 for prep data; can start with existing data |
+| 4 | Prep card for all kinds; HUD Encounters on Place Prep | Clyde | 2, 3 |
+| 5 | Map: full what's-here panel, area circles, side lists, mark and add, day/night preview, travel options, fronts prompt | Codex | 3, 4 |
+| 6 | `brackenwall-table` skill and templates; first session run on it | Clyde, Noti | 2–5 |
+| later | Player pages on the home Wi-Fi | | 3 |
 
 ## Success looks like
 
