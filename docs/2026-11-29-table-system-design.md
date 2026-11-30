@@ -59,7 +59,8 @@ How they fold in:
 - **The service's Notion writes are the HUD's writes today:** the clock row and Collateral
   Damage rows, each with the existing guards. Nothing else.
 - Wild Shape and Collateral Damage stay HUD panels.
-- The outcome flags and the pinned live scene raise an open question (below).
+- Its outcome flags become the single "used at table" tick set from the map, and its pinned
+  live scene is the map's party marker.
 
 ## Goals
 
@@ -78,9 +79,8 @@ How they fold in:
 ## Non-goals (for now)
 
 - Player pages on the LAN. Only the groundwork in "Visibility" below.
-- A full session tracker. Notion's session logs remain the record of play. (Whether light
-  outcome flags, like the Investigation view's "clue found", belong on the map is open; see
-  "Open for Ian".)
+- A full session tracker. Notion's session logs remain the record of play. The one play state
+  is a single "used at table" tick per prep row, set from the map (section 4).
 - Building out the city and the story's connective tissue. That is Ian and Noti's work; this
   design gives it a place to land.
 - Moving NPCs from the NPC Cards page into a database. Possible later; Noti's call.
@@ -147,9 +147,15 @@ How they fold in:
     unreachable, keep serving the cache and show "offline since HH:MM" on both pages.
 - **Live push:** pages subscribe to a server-sent event stream and redraw what changed. No
   reload, and the HUD keeps its open panel and search.
-- **Writes:** the service writes to Notion **only what the HUD writes today**: the campaign
-  clock row (conflict check, read-back) and Collateral Damage rows (guarded to that database).
-  Claude on Callisto writes prep with its own Notion tools; the service just notices.
+- **Writes:** the service writes to Notion only these, each guarded in code like the HUD's
+  writes today:
+  - the campaign clock row (conflict check, read-back);
+  - Collateral Damage rows (guarded to that database);
+  - **Place Prep, narrowly:** create a row from the map's Add form (Source = Table), and set
+    or clear a row's **Used at table** and **Table note**. It never edits a row's prep text,
+    never deletes, and never writes any other database or page.
+
+  Claude on Callisto writes larger prep with its own Notion tools; the service just notices.
 - **Committed fallback snapshot:** `hud/data/snapshot.js` and `rules.js` stay committed so a
   `git pull` brings data to a machine. The service rewrites them only on an explicit
   `npm run snapshot`, not continuously, so the working tree stays clean.
@@ -187,7 +193,9 @@ and the contract is whatever she publishes:
 | Roaming d12 | number | Its number on the citywide roaming table, if any |
 | Card ID | text | Stable key, never changed on rename |
 | Prep Status | select | Draft, Ready |
-| Source | select | Prep, or Table (added during play by Claude on Callisto, for Noti to tidy afterwards) |
+| Source | select | Prep, or Table (added during play from the map or by Claude on Callisto, for Noti to tidy afterwards) |
+| Used at table | checkbox | Ticked from the map: found, happened or met. The only play state |
+| Table note | text | Optional one line from the map when ticking, e.g. "Merriweather pocketed it" |
 | Player-safe | checkbox | Groundwork: this row's Hook (and, for a Find, its handout) may be shown to players |
 
 - **The page body** holds long text: the handout as found ("the note says…"), read-aloud text,
@@ -233,6 +241,19 @@ and the contract is whatever she publishes:
   when Ian presses it. Nothing is chosen, recorded or triggered on its own.
 - **Live:** when the service pushes a change, the open panel updates in place.
 - Layout, styling and interaction details are Codex's.
+
+**Marking and adding at the map** (Ian, 2026-11-29: "more power at the interactive map to see
+what's at an area and to add what's in an area… mark things as found"):
+
+- **Mark:** one tick per row, labelled for its kind: **Found** (Find), **Happened** (Could
+  happen), **Met** (Person), with an optional one-line note. Un-ticking clears it. A marked row
+  stays visible, dimmed, and leaves the Roll. This is the whole tracker: no chains of flags, no
+  quest states.
+- **Add:** a quick form on the "what's here" panel for the selected building or area: Kind,
+  Name, Hook, and optionally Check, DC, When (defaults to the time being viewed). It creates a
+  Place Prep row with Source = Table and Prep Status Ready, linked to that building or area, and
+  it shows at once. Bigger additions (a stat block, a handout) stay with Claude on Callisto.
+- Both go through the service to Notion, so Noti sees them and tidies Table rows afterwards.
 
 **Division of work between the map and the service** (Clyde's call):
 
@@ -300,16 +321,16 @@ A project skill, `brackenwall-table`, for the Claude session beside Ian:
   is Clyde's. Areas join the stable-ID contracts.
 - `hud/README.md` and a new `server/README.md` say how to start it.
 
-## Open for Ian
+## Decided by Ian (2026-11-29)
 
-1. **Day and night.** The clock has Dawn, Morning, Afternoon, Evening and Night. Prep rows say
-   Day, Night or Any. Proposed: Dawn, Morning and Afternoon show Day rows; Evening and Night show
-   Night rows; "Any" always shows; an Unknown time shows everything. The alternative is for prep
-   rows to use the clock's five times directly: finer, but more for Noti to fill in.
-2. **Light outcome flags at the table.** At the first session Ian had Claude add "clue found",
-   "connection understood" and a pinned live scene, saved in one browser only. Should the map
-   carry flags like these for Place Prep rows (for example "found" on a Find row), and if so,
-   saved where: this machine only, the local service's cache, or Notion?
+1. **Day and night stay simple.** Dawn, Morning and Afternoon show Day rows; Evening and Night
+   show Night rows; "Any" always shows; an Unknown clock time shows everything. Prep rows keep
+   Day / Night / Any. "If we get too crazy with it, too video game-like, I end up looking things
+   up a lot again."
+2. **The map is where Ian marks and adds things.** He DMs from the map, so marking and adding
+   happen there; the HUD stays the information shelf. See "Marking and adding at the map" in
+   section 4. Clyde's call on where marks save: **Notion, through the service**, so Noti sees
+   them and they survive any machine or browser.
 
 ## Phases
 
@@ -339,7 +360,8 @@ card (script tag or module). Codex decides the map's panel layout and interactio
 
 ## Verification (each phase)
 
-- Unit tests for the store, the sync's change detection (including the minute-rounded
+- Unit tests for the write guards (only the allowed Place Prep properties and new Table rows;
+  anything else refused), the store, the sync's change detection (including the minute-rounded
   timestamps), the visibility split, the rows-by-ID query with its time-of-day and Draft rules,
   and the client script. Codex tests the route-to-area geometry in the map.
 - On **Callisto**, not only Jupiter: service start from the shortcut, both pages served, a row
