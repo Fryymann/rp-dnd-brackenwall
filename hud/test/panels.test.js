@@ -51,7 +51,43 @@ test('peopleCards makes one card per person, skips excluded sections and carries
 test('filterCards matches every word anywhere in a card', () => {
   const cards = P.peopleCards(snap, sources).cards.concat(P.placeCards(snap, sources));
   assert.deepEqual(P.filterCards(cards, 'warm voss').map((c) => c.title), ['Aldren Voss — mayor']);
-  assert.deepEqual(P.filterCards(cards, 'RIVER').map((c) => c.kind), ['place']);
+  assert.deepEqual(P.filterCards(cards, 'RIVER').map((c) => c.kind), ['place notes']);
+});
+
+test('peopleCards come sorted A–Z by name', () => {
+  const s2 = { pages: { npc: { title: 'NPC Cards', blocks: [h2('Pip Brindle'), p('a'), h2('Edrin Hale'), p('b'), h2('aldo'), p('c')] } } };
+  assert.deepEqual(P.peopleCards(s2, sources).cards.map((c) => c.title), ['aldo', 'Edrin Hale', 'Pip Brindle']);
+});
+
+// A table node shaped like lib/blocks.js output: header row first.
+const cell = (t) => [{ text: t, b: false, i: false, s: false, u: false, c: false, href: null }];
+const tbl = (rows) => ({ id: 't', type: 'table', rich: [], header: true,
+  children: rows.map((r, i) => ({ id: `tr${i}`, type: 'table_row', rich: [], children: [], cells: r.map(cell) })) });
+const placeSources = Object.assign({}, sources, { panels: Object.assign({}, sources.panels, {
+  places: [{ group: 'Places', slices: [{ page: 'run', heading: 'Sites' }, { page: 'run', heading: 'Geography' }] }],
+  placeNameColumns: ['Public site', 'Established location / relationship'],
+}) });
+const placeSnap = { pages: { run: { title: 'Run Sheet', blocks: [
+  h2('Sites'), p('DM only. Six sites.'),
+  tbl([['Position', 'Public site', 'Address'], ['North', 'Brackenwall Public Library', 'BW-N04-02'], ['South', 'The Bent Nail; inn, Mara Venn', 'BW-L001']]),
+  h2('Geography continuity'), p('river'),
+] } } };
+
+test('placeCards makes one card per table row, named from the name column, sorted A–Z ignoring “The”', () => {
+  const cards = P.placeCards(placeSnap, placeSources);
+  const places = cards.filter((c) => c.kind === 'place');
+  assert.deepEqual(places.map((c) => c.title), ['The Bent Nail', 'Brackenwall Public Library']);
+  const nail = places[0];
+  assert.deepEqual(nail.blocks.map((b) => b.rich.map((r) => r.text).join('')),
+    ['Position: South', 'Public site: The Bent Nail; inn, Mara Venn', 'Address: BW-L001']);
+  assert.match(nail.text, /mara venn/);
+  assert.equal(nail.section, 'Sites');
+});
+
+test('placeCards keeps the rest of each section as a place-notes card', () => {
+  const notes = P.placeCards(placeSnap, placeSources).filter((c) => c.kind === 'place notes');
+  assert.deepEqual(notes.map((c) => c.title), ['Sites', 'Geography continuity']);
+  assert.deepEqual(notes[0].blocks.map((b) => b.type), ['paragraph']);
 });
 
 test('conflictsFor returns the panel’s notes', () => {

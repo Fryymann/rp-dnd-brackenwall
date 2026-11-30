@@ -58,6 +58,8 @@
           { page: 'runSheet', heading: 'Geography continuity' },
         ] },
       ],
+      // Table columns that name a place: each row of such a table becomes its own Places card.
+      placeNameColumns: ['Established location / relationship', 'Public site'],
       clues: [
         { group: 'Played: evidence and what the party knows', slices: [
           { page: 'runSheet', heading: 'Evidence and knowledge boundary' },

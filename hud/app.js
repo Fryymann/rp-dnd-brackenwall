@@ -128,9 +128,14 @@
     const people = BW.peopleCards(snap, S);
     const all = people.cards.concat(BW.placeCards(snap, S));
     const shown = q ? BW.filterCards(all, q) : all;
-    const head = q ? `<p class="why">${shown.length} of ${all.length} cards match “${esc(q)}”. Esc clears.</p>` : `<p class="why">${all.length} cards. Press / to search.</p>`;
+    const head = q ? `<p class="why">${shown.length} of ${all.length} cards match “${esc(q)}”. Esc clears.</p>` : `<p class="why">${all.length} cards, A–Z. Press / to search.</p>`;
     const missing = people.missing ? `<p class="missing">${esc(people.missing)}</p>` : '';
-    return head + missing + shown.map((c) => cardHtml(c, q && shown.length <= 3)).join('');
+    const open = q && shown.length <= 3;
+    const group = (title, kind) => {
+      const list = shown.filter((c) => c.kind === kind);
+      return list.length ? `<h3 class="group-title">${title} (${list.length})</h3>` + list.map((c) => cardHtml(c, open)).join('') : '';
+    };
+    return head + missing + group('People', 'person') + group('Places', 'place') + group('Place notes', 'place notes');
   }
 
   function writeBlocker() {

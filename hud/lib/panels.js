@@ -37,14 +37,43 @@
     const url = B.pageUrl(meta.id);
     const cards = B.splitSections(page.blocks, cfg.level)
       .filter((s) => !exclude.some((e) => B.textKey(s.title).startsWith(e)))
-      .map((s) => ({ kind: 'person', title: s.title, blocks: s.blocks, url, stale: !!page.stale, text: cardText(s.title, s.blocks) }));
+      .map((s) => ({ kind: 'person', title: s.title, blocks: s.blocks, url, stale: !!page.stale, text: cardText(s.title, s.blocks) }))
+      .sort(byName);
     return { cards };
   }
 
+  // A–Z for lookup at the table; a leading “The” doesn't count.
+  const sortKey = (title) => B.textKey(title).replace(/^the /, '');
+  const byName = (a, b) => sortKey(a.title).localeCompare(sortKey(b.title));
+
+  const richText = (rich) => (rich || []).map((r) => r.text).join('');
+  const labelled = (label, rich) => ({ id: `${label}`, type: 'paragraph', children: [],
+    rich: [{ text: `${label}: `, b: true, i: false, s: false, u: false, c: false, href: null }].concat(rich || []) });
+
+  // Places live as rows of tables in the place sections. A table whose header has one of
+  // sources.panels.placeNameColumns gives one card per row, named from that column up to the
+  // first “;”. Everything else in the section stays together as a “place notes” card.
   function placeCards(snap, sources) {
-    return resolveGroups(snap, sources.panels.places, sources)
-      .flatMap((g) => g.sections)
-      .map((s) => Object.assign({ kind: 'place', text: cardText(s.title, s.blocks) }, s));
+    const nameCols = (sources.panels.placeNameColumns || []).map(B.textKey);
+    const places = [];
+    const notes = [];
+    for (const s of resolveGroups(snap, sources.panels.places, sources).flatMap((g) => g.sections)) {
+      const rest = [];
+      for (const b of s.blocks) {
+        const rows = b.type === 'table' ? (b.children || []).filter((r) => r.type === 'table_row') : [];
+        const head = rows.length ? rows[0].cells.map((c) => richText(c)) : [];
+        const col = head.findIndex((h) => nameCols.includes(B.textKey(h)));
+        if (col < 0) { rest.push(b); continue; }
+        for (const r of rows.slice(1)) {
+          const title = richText(r.cells[col]).split(';')[0].trim();
+          if (!title) continue;
+          const blocks = r.cells.map((c, i) => labelled(head[i] || `Column ${i + 1}`, c)).filter((x) => richText(x.rich.slice(1)).trim());
+          places.push({ kind: 'place', title, blocks, url: s.url, stale: s.stale, section: s.title, text: cardText(title, blocks) });
+        }
+      }
+      if (rest.length || s.missing) notes.push(Object.assign({}, s, { kind: 'place notes', blocks: rest, text: cardText(s.title, rest) }));
+    }
+    return places.sort(byName).concat(notes);
   }
 
   function filterCards(cards, query) {
