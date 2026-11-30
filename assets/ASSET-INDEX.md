@@ -24,6 +24,8 @@ atlas. Distances use feet. Join Notion building rows to `buildings[].id` and
 features to `anchors[].id`. For example, `BW-N04-02` locates the public library
 and `BW-B02` locates Festival Square. Place exact pins on the street atlas.
 The illustration has its own composition and uses artistic placement.
+The street atlas shows courtyards, gardens, and working yards between building
+rows. Both wall walks connect to the walking network.
 
 After a map-data or SVG update, run
 `node assets/Working/A-v4-interactive-map.build.cjs` from the repo root to
