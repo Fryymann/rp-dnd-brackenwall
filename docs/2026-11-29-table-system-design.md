@@ -35,6 +35,32 @@ So the prep shifts from "what will happen" to "what could happen, here".
 | **Claude on Callisto** | Ian's coding agent beside him during play: adds what comes up (a stat block for an invented NPC, a new "to find" row) so it appears on screen. | Changing canon pages. |
 | **Codex** | The map's panels, area circles, day/night and travel. | |
 
+## Already built at the table (Claude on Callisto, 2026-11-28)
+
+During the first session, Claude on Callisto added to the HUD on Ian's requests. This is the
+"coding agent on the side" pattern working, and this design builds on it:
+
+- **Investigation by zone** (`docs/2026-11-28-hud-investigation-zones-design.md`): an
+  Investigation view in Encounters. Per location: opening beat, people and what they know,
+  clues and where they point, a Day/Night view toggle, Surface and Below cards for the six
+  ritual sites, colour-coded zones, a pinned live scene, and outcome flags (entrance found, clue
+  found, connection understood) saved in this browser only. West Quay is written end to end.
+  Its prep is hand-written in `hud/data/zones.js` with source tags, **not in Notion**.
+- **Collateral Damage** database and HUD panel: a second, narrowly scoped HUD write.
+- **Wild Shape panel** for Barklar (Josh's druid), from `hud/data/wildshape.js`.
+
+How they fold in:
+
+- **zones.js is Place Prep in prototype form.** Its beats, clues ("where they point" = Ties
+  to), people ("what they know") and Day/Night map directly onto Place Prep rows. In phase 1 Noti
+  moves its content into Place Prep (West Quay first; the Proposed items go in as Draft for Ian
+  to adopt or drop), and the Investigation view reads Place Prep. Its zone colours become Areas
+  or a tag, and its ring overlay becomes a DM-only map layer (Codex).
+- **The service's Notion writes are the HUD's writes today:** the clock row and Collateral
+  Damage rows, each with the existing guards. Nothing else.
+- Wild Shape and Collateral Damage stay HUD panels.
+- The outcome flags and the pinned live scene raise an open question (below).
+
 ## Goals
 
 1. At the table, Ian never opens Notion. Everything prepped for where the party is sits **one
@@ -52,8 +78,9 @@ So the prep shifts from "what will happen" to "what could happen, here".
 ## Non-goals (for now)
 
 - Player pages on the LAN. Only the groundwork in "Visibility" below.
-- Recording what happened (marking a clue found, an encounter played). The tools stay prep and
-  reference. Notion's session logs remain the record.
+- A full session tracker. Notion's session logs remain the record of play. (Whether light
+  outcome flags, like the Investigation view's "clue found", belong on the map is open; see
+  "Open for Ian".)
 - Building out the city and the story's connective tissue. That is Ian and Noti's work; this
   design gives it a place to land.
 - Moving NPCs from the NPC Cards page into a database. Possible later; Noti's call.
@@ -120,9 +147,9 @@ So the prep shifts from "what will happen" to "what could happen, here".
     unreachable, keep serving the cache and show "offline since HH:MM" on both pages.
 - **Live push:** pages subscribe to a server-sent event stream and redraw what changed. No
   reload, and the HUD keeps its open panel and search.
-- **Writes:** the service writes to Notion **only the campaign clock row**, exactly as the HUD
-  does today (conflict check, read-back). Claude on Callisto writes prep with its own Notion
-  tools; the service just notices.
+- **Writes:** the service writes to Notion **only what the HUD writes today**: the campaign
+  clock row (conflict check, read-back) and Collateral Damage rows (guarded to that database).
+  Claude on Callisto writes prep with its own Notion tools; the service just notices.
 - **Committed fallback snapshot:** `hud/data/snapshot.js` and `rules.js` stay committed so a
   `git pull` brings data to a machine. The service rewrites them only on an explicit
   `npm run snapshot`, not continuously, so the working tree stays clean.
@@ -236,9 +263,12 @@ the map's layout; Clyde owns the module.
   of those sections stays as Place notes. (Approved in conversation and **built 2026-11-29**.)
 - **Rules filters easier to find.** The bestiary already filters by Type (14 types, clean data)
   and "CR up to"; spells by Level and Class. Ian didn't find them at the table, so: show them as
-  one-click chips instead of dropdowns, and add a **Wild Shape** shortcut (Beasts, CR up to the
-  druid's limit). Exact form agreed with Ian when built.
-- **Encounters panel** reads Place Prep and uses the shared card.
+  one-click chips instead of dropdowns. Exact form agreed with Ian when built.
+- **Encounters panel** (City cards and Investigation views) reads Place Prep and uses the
+  shared card.
+- **Bestiary and spell filters already exist** (Type, CR up to; Level, Class), and Claude on
+  Callisto added a Wild Shape panel for Barklar. What is left is making the filters easy to see
+  at a glance, confirmed with Ian when built.
 - **On the service:** data from the API, live updates, no token prompt. Double-click fallback
   unchanged.
 
@@ -270,12 +300,23 @@ A project skill, `brackenwall-table`, for the Claude session beside Ian:
   is Clyde's. Areas join the stable-ID contracts.
 - `hud/README.md` and a new `server/README.md` say how to start it.
 
+## Open for Ian
+
+1. **Day and night.** The clock has Dawn, Morning, Afternoon, Evening and Night. Prep rows say
+   Day, Night or Any. Proposed: Dawn, Morning and Afternoon show Day rows; Evening and Night show
+   Night rows; "Any" always shows; an Unknown time shows everything. The alternative is for prep
+   rows to use the clock's five times directly: finer, but more for Noti to fill in.
+2. **Light outcome flags at the table.** At the first session Ian had Claude add "clue found",
+   "connection understood" and a pinned live scene, saved in one browser only. Should the map
+   carry flags like these for Place Prep rows (for example "found" on a Find row), and if so,
+   saved where: this machine only, the local service's cache, or Notion?
+
 ## Phases
 
 | # | Phase | Who | Depends on |
 | --- | --- | --- | --- |
-| 0 | HUD: People/Places A–Z; rules chips and Wild Shape shortcut | Clyde | nothing |
-| 1 | Place Prep and Areas databases; migrate City Encounters; first prep for the warehouse area | Noti (Clyde writes the request) | Ian approves this design |
+| 0 | HUD: People/Places A–Z (done); rules filter chips | Clyde | nothing |
+| 1 | Place Prep and Areas databases; migrate City Encounters and `hud/data/zones.js`; first prep for the warehouse area | Noti (Clyde writes the request) | Ian approves this design |
 | 2 | Local service: store, background sync, live push, HUD on the service, `/map/` served | Clyde | 1 for prep data; can start with existing data |
 | 3 | Shared card module; HUD Encounters on Place Prep | Clyde | 1, 2 |
 | 4 | Map: what's-here panel, area circles, day/night preview, travel options | Codex | 2, 3 |
