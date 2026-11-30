@@ -26,14 +26,19 @@ So the prep shifts from "what will happen" to "what could happen, here".
 
 ## Roles (Ian, 2026-11-29)
 
-| Piece | Job | Not its job |
-| --- | --- | --- |
-| **Interactive map** (Codex's atlas) | The table console. Where the party is, what could happen around them, day or night, travel between places. | Deciding what happens. |
-| **HUD** (Clyde) | Lookup and reference for everything: rules, spells, Wild Shapes, species, bestiary, people, places, cards. | Running the session. |
-| **Notion** (Noti) | The backend: canon, all data, prep. Noti oversees the databases and the prep. | Being read at the table. |
-| **Local service** (Clyde, new) | Keeps one local copy of the data in sync with Notion in the background, and serves the map and the HUD. | Being canon. |
-| **Claude on Callisto** | Ian's coding agent beside him during play: adds what comes up (a stat block for an invented NPC, a new "to find" row) so it appears on screen. | Changing canon pages. |
-| **Codex** | The map's panels, area circles, day/night and travel. | |
+- **Interactive map** (Codex's atlas): **where Ian runs the session.** It shows where the party
+  is, what could happen around them by day or night, and travel between places. Ian marks and
+  adds things here. It offers options; Ian decides what happens.
+- **HUD** (Clyde): **lookup and reference** for everything: rules, spells, Wild Shapes, species,
+  bestiary, people, places, cards. Ian reads it; he doesn't run the session from it.
+- **Notion** (Noti): **the backend.** Canon, all data, prep. Noti oversees the databases and the
+  prep. Ian doesn't open it at the table.
+- **Local service** (Clyde, new): keeps one local copy of the data in sync with Notion in the
+  background, and serves the map and the HUD. Notion stays canon.
+- **Claude on Callisto:** Ian's coding agent beside him during play. It adds what comes up (a
+  stat block for an invented NPC, a new "to find" row) so it appears on screen. It doesn't
+  change canon pages.
+- **Codex:** builds the map's panels, area circles, day/night and travel.
 
 ## Already built at the table (Claude on Callisto, 2026-11-28)
 
