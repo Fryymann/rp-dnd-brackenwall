@@ -1,0 +1,307 @@
+# Brackenwall at the table: local service, place prep, and the map as the console — design
+
+Status: DRAFT, for Ian's approval. Written by Clyde, 2026-11-29, from the post-session review of
+the first table session (2026-11-28).
+
+## Why
+
+**Ian's goal: no interruptions to play for looking things up.** At the first session the
+interactive atlas was the tool he used most, because it kept him present at the table: it showed
+where the party was. Things broke down when he had to leave it:
+
+- **Digging through Notion chat.** He asked Noti for encounters and improvised content during
+  play. The answers were good but stayed in the chat window, so finding them again meant
+  scrolling history. "What was that note that was supposed to be found in this room? Now
+  they're finally here."
+- **Notion pages are walls of text.** Prep exists, but not in a form he can read at a glance.
+- **People & Places in the HUD** mixed two kinds of card in no clear order, so he used Ctrl+F.
+
+How Ian runs a game (his words, paraphrased): he is good at riffing off something concrete and at
+improvising from what the players do, but not at inventing a whole situation and its connections
+from nothing at the table. So the tools must hand him **prepared possibilities with seeds to
+riff on**, never a script. "I don't want the system to run the game for me. I want it to support
+me in making my decisions." The city is open: the party goes where it wants.
+
+So the prep shifts from "what will happen" to "what could happen, here".
+
+## Roles (Ian, 2026-11-29)
+
+| Piece | Job | Not its job |
+| --- | --- | --- |
+| **Interactive map** (Codex's atlas) | The table console. Where the party is, what could happen around them, day or night, travel between places. | Deciding what happens. |
+| **HUD** (Clyde) | Lookup and reference for everything: rules, spells, Wild Shapes, species, bestiary, people, places, cards. | Running the session. |
+| **Notion** (Noti) | The backend: canon, all data, prep. Noti oversees the databases and the prep. | Being read at the table. |
+| **Local service** (Clyde, new) | Keeps one local copy of the data in sync with Notion in the background, and serves the map and the HUD. | Being canon. |
+| **Claude on Callisto** | Ian's coding agent beside him during play: adds what comes up (a stat block for an invented NPC, a new "to find" row) so it appears on screen. | Changing canon pages. |
+| **Codex** | The map's panels, area circles, day/night and travel. | |
+
+## Goals
+
+1. At the table, Ian never opens Notion. Everything prepped for where the party is sits **one
+   click away on the map**.
+2. Prep is organised **by place**: what can be found, what could happen, who is around, each as
+   a short table row with a hook to riff on.
+3. Travelling from A to B on the map offers **options** (story-linked and random, combat and
+   not), filtered by the time of day. Ian picks one or none.
+4. Opening an option shows its **stat blocks** right there.
+5. Something Claude on Callisto adds to Notion mid-game **appears on the open map and HUD within
+   seconds, with no refresh**.
+6. The HUD and the map read **one local copy** of the data, not separate Notion pulls.
+7. Groundwork for a later **player page** on the home Wi-Fi, without building it now.
+
+## Non-goals (for now)
+
+- Player pages on the LAN. Only the groundwork in "Visibility" below.
+- Recording what happened (marking a clue found, an encounter played). The tools stay prep and
+  reference. Notion's session logs remain the record.
+- Building out the city and the story's connective tissue. That is Ian and Noti's work; this
+  design gives it a place to land.
+- Moving NPCs from the NPC Cards page into a database. Possible later; Noti's call.
+- A hosted (internet) deployment.
+
+## Anti-goals (a failure even if it works)
+
+- The system picks or rolls what happens without Ian asking.
+- One road: prep phrased as "when they get here, X happens".
+- DM-only material reaching a player screen, or being hidden only with CSS.
+- The service becoming a second source of truth that drifts from Notion.
+- Ian having to start, babysit or fix infrastructure mid-session.
+
+## Approaches considered
+
+**Where the data lives at the table** (Ian chose A, 2026-11-29):
+
+- **A. Local service (chosen).** A small program on the machine Ian DMs from keeps one local
+  copy, syncs it with Notion in the background, serves the HUD and the map, and pushes changes to
+  open pages. Mid-game additions appear by themselves. Costs one start-up step and retires the
+  "no server" rule. Also the base for player pages on the home Wi-Fi later, which Ian wants.
+- **B. One shared data file, no service.** One sync command writes a file both pages read.
+  Simpler, keeps double-click, but every mid-game addition needs a sync plus a Refresh in both
+  windows: exactly the interruption Ian wants gone.
+- **C. Each page pulls Notion itself (today).** Two copies that drift, two token copies in the
+  browser, and a 17 s Refresh.
+
+**How prep is stored in Notion** (Ian chose one database, 2026-11-29):
+
+- **One "Place Prep" database (chosen).** Every row is something to find, something that could
+  happen, or someone who's around, linked to a building or an area. One place for Noti to prep,
+  one place for the map to read.
+- **Spread across existing databases** (encounters, items, NPCs, each given building links).
+  Rejected: NPCs are headings on one page, not rows, so the map could not place them, and the
+  map would join four sources.
+
+## Design
+
+### 1. The local service
+
+- **Where:** a new top-level `server/` folder, owned by Clyde. Node 24, no dependencies, like
+  `hud/`. It reuses `hud/lib/` (the Notion client, block and row readers, loaders) rather than
+  copying it.
+- **Start:** `npm start` in `server/`, plus a desktop shortcut on Callisto and Jupiter. It binds
+  to `127.0.0.1` only (see Visibility for the later LAN mode).
+- **Serves:** the HUD at `/hud/`, the map at `/map/`, and a JSON API. Both pages keep working
+  from relative paths so the same files also open by double-click (fallback below).
+- **Token:** read from the repo's `.env` on the machine. It never reaches the browser while the
+  service runs.
+- **The store:** one in-memory model of everything the HUD and map read (story page slices,
+  NPC Cards, the clock, Place Prep rows, Areas, Building Index rows that prep refers to, Custom
+  Cards, rules lists, D&D Beyond party data), persisted to a gitignored cache folder so a restart
+  is instant and works offline.
+- **Background sync:**
+  - On start: load the cache, then a full pull.
+  - Every ~10 s: query each prep-related database for rows edited since the last sync. Notion's
+    `last_edited_time` is rounded to the minute, so the query window overlaps by two minutes and
+    rows are compared before an update is announced.
+  - Every ~30 s: check `last_edited_time` of the story pages; re-fetch a page only when it
+    changed.
+  - Rules libraries (about 1,000 rows): on start and every ~10 min, reusing unchanged text as
+    `npm run rules` does now.
+  - Respect Notion's rate limit (the existing client is sequential with 429 retry). If Notion is
+    unreachable, keep serving the cache and show "offline since HH:MM" on both pages.
+- **Live push:** pages subscribe to a server-sent event stream and redraw what changed. No
+  reload, and the HUD keeps its open panel and search.
+- **Writes:** the service writes to Notion **only the campaign clock row**, exactly as the HUD
+  does today (conflict check, read-back). Claude on Callisto writes prep with its own Notion
+  tools; the service just notices.
+- **Committed fallback snapshot:** `hud/data/snapshot.js` and `rules.js` stay committed so a
+  `git pull` brings data to a machine. The service rewrites them only on an explicit
+  `npm run snapshot`, not continuously, so the working tree stays clean.
+- **Double-click fallback:** if the service isn't running, the HUD and the map open by
+  double-click as today, from the committed snapshot. The HUD keeps its in-browser Refresh for
+  this mode during the transition. The map shows streets and buildings without prep data and
+  says "start the Brackenwall service for prep".
+
+### 2. Place Prep database (Noti creates and owns)
+
+"Brackenwall — Place Prep", under DM Headquarters. Proposed properties; Noti may adjust names,
+and the contract is whatever she publishes:
+
+| Property | Type | Meaning |
+| --- | --- | --- |
+| Name | title | Short name: "Lower stores key", "Vale runner tries the back door" |
+| Kind | select | **Find**, **Could happen**, **Person**, **Template** |
+| Building | relation → Building Index | The exact building, when it has one |
+| Area | relation → Areas | The area, for street-level rows and travel. Building and Area both blank = citywide |
+| When | select | Day, Night, Any |
+| Thread | select | Story (moves the plot) or Random |
+| Plays as | multi-select | Combat, Social, Stealth, Investigation, Exploration, Skill check |
+| Spot | text | Where inside the place: "clerk's desk", "coat on the hook" |
+| Check | text | Skill or ability: "Investigation", "Perception", "in plain sight" |
+| DC | number | |
+| Hook | text | What the players see or hear, ready to say aloud |
+| Ties to | text | The connections, worked out in prep: people, factions, other clues |
+| Twist | text | Optional escalation |
+| Wants | text | For a Person: what they want right now, so they act on the party |
+| Creatures | relation → Open5e Bestiary | Stock stat blocks |
+| Custom creatures | relation → Custom Cards | Homebrew stat blocks |
+| Creature notes | text | Counts and tweaks: "3 bandits, 1 thug (the foreman)" |
+| Layout | text | Scene-map ID from the asset index, e.g. `J`, `K` |
+| Situation | text | DM-only notes and prep choices |
+| Roaming d12 | number | Its number on the citywide roaming table, if any |
+| Card ID | text | Stable key, never changed on rename |
+| Prep Status | select | Draft, Ready |
+| Source | select | Prep, or Table (added during play by Claude on Callisto, for Noti to tidy afterwards) |
+| Player-safe | checkbox | Groundwork: this row's Hook (and, for a Find, its handout) may be shown to players |
+
+- **The page body** holds long text: the handout as found ("the note says…"), read-aloud text,
+  or tactics.
+- **Templates:** rows of Kind Template (a quick NPC, a street event, a "what's in the drawer"
+  find, stat-block stand-ins by CR) that Claude on Callisto or Noti duplicates and fills in.
+  They never appear on the map.
+- **Migration:** Noti moves the 24 City Encounters into Place Prep as Could happen rows, keeping
+  Card IDs and the roaming d12 numbers, and converts the relevant entries of the Mystery
+  Spine's "Optional clue network" into Find rows. The old database is marked superseded but kept.
+  The HUD's Encounters panel switches to Place Prep.
+- **People:** Person rows say where and when someone is around and what they want. Their full
+  card stays on NPC Cards; the HUD matches by name.
+
+### 3. Areas: a new stable-ID contract
+
+- A small **"Brackenwall — Areas"** database (Noti): Area ID (`AR-01`…, never reused), Name,
+  Bank, a one-line feel.
+- **Codex** gives each Area ID its geometry in the atlas data (a circle: centre and radius in
+  map pixels, or a polygon later), as with building IDs today. Area IDs follow the AGENTS.md
+  map-ID rules: stable, never reused, a redraw is a new version.
+- Which areas exist is Ian and Noti's call during city build-out. Until then, there are none, and
+  the map simply shows buildings and citywide rows.
+- **A building belongs to every area whose shape contains its entrance point** (Clyde's call).
+  Membership comes from the map geometry, so Noti needs no Building → Area relation and redrawing
+  a circle needs no Notion edits. A building in two overlapping circles belongs to both.
+
+### 4. The map as the console (Codex builds; Clyde supplies data and the shared card)
+
+- **Party marker and time of day** as now, plus the clock's time of day shown from the service.
+  A **Day/Night preview** toggle lets Ian look at the night without changing the clock; changing
+  the actual time goes through the clock control (the one write).
+- **Area circles** are shaded when they hold Ready rows for the time being viewed.
+- **"What's here" panel** for a selected building or area: three short tables, **To find**,
+  **Could happen**, **People here**, filtered by the time being viewed, each row showing its
+  hook and its Story/Random and Plays-as marks. Opening a row shows the full card. A Layout row
+  opens the scene map.
+- **Travel:** after the route is chosen, **Go** (or "Travel options") lists:
+  - **At the destination:** the building's and its area's Could happen rows.
+  - **On the way:** Could happen rows of areas the route passes through, plus citywide rows.
+
+  Grouped, filtered by time of day, Story rows marked. A **Roll** button picks one at random only
+  when Ian presses it. Nothing is chosen, recorded or triggered on its own.
+- **Live:** when the service pushes a change, the open panel updates in place.
+- Layout, styling and interaction details are Codex's.
+
+**Division of work between the map and the service** (Clyde's call):
+
+- `/map/` serves Codex's built atlas file as it is. Codex keeps owning it and its build script.
+- **The map does the geometry.** It already computes routes from the street graph. It works out
+  the destination building, the building's areas (entrance inside the shape) and the areas the
+  route passes through. It then asks the service for prep rows by those building and area IDs.
+  The service knows nothing about streets or shapes.
+- **Clyde supplies a small client script** (`shared/bw-client.js`, name is the builder's) for
+  the map and the HUD: fetch prep rows by IDs, subscribe to live updates, show the offline or
+  "service not running" banner. Codex includes it and calls it. Clyde also supplies the card.
+- **Draft rows** (Clyde's call): shown, labelled "draft", so migrated or half-finished prep never
+  silently disappears; **Roll** draws only from Ready rows. Area shading counts Ready rows.
+
+### 5. The shared card (Clyde)
+
+One browser module, `shared/prep-card.js` (path is the builder's call), that renders a Place
+Prep row as a card: hook, spot, check and DC, ties to, twist, wants, situation (marked DM
+only), page body, and **the stat blocks** of its Creatures and Custom creatures inline. The map
+and the HUD both use it, so a stat block looks and works the same everywhere. Codex places it in
+the map's layout; Clyde owns the module.
+
+### 6. HUD changes
+
+- **People and Places as separate lists, each A–Z.** One panel with sections People, Places,
+  Place notes; `/` search still covers all. Each row of the two place tables (Settlement spec
+  "Existing locations", Mystery Spine "Approved outer sites") is now its own place card; the rest
+  of those sections stays as Place notes. (Approved in conversation and **built 2026-11-29**.)
+- **Rules filters easier to find.** The bestiary already filters by Type (14 types, clean data)
+  and "CR up to"; spells by Level and Class. Ian didn't find them at the table, so: show them as
+  one-click chips instead of dropdowns, and add a **Wild Shape** shortcut (Beasts, CR up to the
+  druid's limit). Exact form agreed with Ian when built.
+- **Encounters panel** reads Place Prep and uses the shared card.
+- **On the service:** data from the API, live updates, no token prompt. Double-click fallback
+  unchanged.
+
+### 7. Claude on Callisto during play
+
+A project skill, `brackenwall-table`, for the Claude session beside Ian:
+
+- Add what comes up as **Place Prep rows** (Source = Table, Prep Status Ready) or **Custom
+  Cards** (a stat block for an invented NPC), starting from a Template where one fits, linked to
+  the building or area. The service shows them within seconds.
+- Never edit canon pages, the Run Sheet, NPC Cards or other agents' text during play. Noti
+  turns Table rows into proper prep afterwards.
+- Answer lookups from the local service, not by searching Notion, when it is running.
+
+### 8. Visibility: groundwork for player pages
+
+- Every item in the store carries a visibility: **dm** by default; **player** only where Notion
+  says so (Player-safe, or a player-safe asset per the asset index).
+- The API is split now: `/api/dm/…` and `/api/player/…`. The player API builds its responses
+  by **copying only player-safe fields**, never by filtering on the page. It returns little
+  today (the player-safe illustrated map, Player-safe hooks), but the split exists from day one.
+- **LAN mode, later:** binding to the home network is a deliberate switch, and when it is on,
+  DM routes answer only to the DM machine (or a passcode). Not built now.
+
+### 9. Changes to the repo rules
+
+- AGENTS.md: the tools now run on the local service. The "opens from the folder with no
+  server" rule becomes "also opens from the folder with no server, as a fallback". `server/`
+  is Clyde's. Areas join the stable-ID contracts.
+- `hud/README.md` and a new `server/README.md` say how to start it.
+
+## Phases
+
+| # | Phase | Who | Depends on |
+| --- | --- | --- | --- |
+| 0 | HUD: People/Places A–Z; rules chips and Wild Shape shortcut | Clyde | nothing |
+| 1 | Place Prep and Areas databases; migrate City Encounters; first prep for the warehouse area | Noti (Clyde writes the request) | Ian approves this design |
+| 2 | Local service: store, background sync, live push, HUD on the service, `/map/` served | Clyde | 1 for prep data; can start with existing data |
+| 3 | Shared card module; HUD Encounters on Place Prep | Clyde | 1, 2 |
+| 4 | Map: what's-here panel, area circles, day/night preview, travel options | Codex | 2, 3 |
+| 5 | `brackenwall-table` skill and templates; first session run on it | Clyde, Noti | 1–4 |
+| later | Player pages on the home Wi-Fi | | 2 |
+
+## Success looks like
+
+- In a session, Ian doesn't open Notion or a chat history to find prep.
+- From the party's position on the map, anything prepped for that place is one click away, and
+  travel offers options without choosing for him.
+- Something Claude on Callisto adds mid-game appears on the open map and HUD in under ~15 s.
+- With the service stopped, both tools still open by double-click with the last committed data.
+
+## Left to the builder
+
+Port, poll intervals, cache format, folder names inside `server/`, the event-stream protocol,
+how the HUD module code is shared between `hud/` and `server/`, and how the map loads the shared
+card (script tag or module). Codex decides the map's panel layout and interactions.
+
+## Verification (each phase)
+
+- Unit tests for the store, the sync's change detection (including the minute-rounded
+  timestamps), the visibility split, the rows-by-ID query with its time-of-day and Draft rules,
+  and the client script. Codex tests the route-to-area geometry in the map.
+- On **Callisto**, not only Jupiter: service start from the shortcut, both pages served, a row
+  added in Notion appearing on both pages without reload, Notion unreachable (cache served,
+  offline banner), service stopped (double-click fallback).
+- The player API returns no field that isn't marked player-safe (test with a DM-only row).
