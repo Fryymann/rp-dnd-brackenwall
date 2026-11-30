@@ -24,6 +24,20 @@ me in making my decisions." The city is open: the party goes where it wants.
 
 So the prep shifts from "what will happen" to "what could happen, here".
 
+**What we are building (Ian, 2026-11-29): a campaign module, run interactively.** It is laid out
+like a published adventure module: a keyed map, keyed entries per place, NPC and monster
+appendices. But it is linked rather than cross-referenced, it shows what is relevant to where the
+party is now, and its authors keep it current as play moves on. Its format borrows from published
+modules across tabletop games; see `docs/2026-11-29-module-format-research.md`.
+
+| In a printed module | Here |
+| --- | --- |
+| The keyed map | The interactive map, keyed from Place Prep |
+| Keyed entries: read-aloud, what's here, checks, developments | The map's "what's here" panel |
+| Monster appendix, NPC sidebars | The HUD, plus stat blocks on the card |
+| The manuscript | Notion |
+| The author | Noti before the session, Claude on Callisto during it |
+
 ## Roles (Ian, 2026-11-29)
 
 - **Interactive map** (Codex's atlas): **where Ian runs the session.** It shows where the party
@@ -156,9 +170,11 @@ How they fold in:
   writes today:
   - the campaign clock row (conflict check, read-back);
   - Collateral Damage rows (guarded to that database);
-  - **Place Prep, narrowly:** create a row from the map's Add form (Source = Table), and set
-    or clear a row's **Used at table** and **Table note**. It never edits a row's prep text,
-    never deletes, and never writes any other database or page.
+  - **Place Prep, narrowly:** create a row from the map's Add form (Source = Table), set or
+    clear a row's **Used at table** and **Table note**, and accept a Suggested row (Prep Status
+    Draft → Ready). It never edits a row's prep text, never deletes, and never writes any other
+    database or page;
+  - **Leads, narrowly:** set a lead's Status to Reached or back to Open.
 
   Claude on Callisto writes larger prep with its own Notion tools; the service just notices.
 - **Committed fallback snapshot:** `hud/data/snapshot.js` and `rules.js` stay committed so a
@@ -177,7 +193,7 @@ and the contract is whatever she publishes:
 | Property | Type | Meaning |
 | --- | --- | --- |
 | Name | title | Short name: "Lower stores key", "Vale runner tries the back door" |
-| Kind | select | **Find**, **Could happen**, **Person**, **Template** |
+| Kind | select | **Find**, **Could happen**, **Person**, **Secret** (no fixed place: drop it wherever it fits), **Now** (something now true here, after play), **Template** |
 | Building | relation → Building Index | The exact building, when it has one |
 | Area | relation → Areas | The area, for street-level rows and travel. Building and Area both blank = citywide |
 | When | select | Day, Night, Any |
@@ -188,6 +204,8 @@ and the contract is whatever she publishes:
 | DC | number | |
 | Hook | text | What the players see or hear, ready to say aloud |
 | Ties to | text | The connections, worked out in prep: people, factions, other clues |
+| Points to | relation → Leads | The lead(s) this clue, person or event points the party toward |
+| Core | checkbox | A core clue: found by anyone who looks here; no roll can block it (GUMSHOE's rule). Check and DC then only decide how much extra they learn |
 | Twist | text | Optional escalation |
 | Wants | text | For a Person: what they want right now, so they act on the party |
 | Creatures | relation → Open5e Bestiary | Stock stat blocks |
@@ -197,8 +215,8 @@ and the contract is whatever she publishes:
 | Situation | text | DM-only notes and prep choices |
 | Roaming d12 | number | Its number on the citywide roaming table, if any |
 | Card ID | text | Stable key, never changed on rename |
-| Prep Status | select | Draft, Ready |
-| Source | select | Prep, or Table (added during play from the map or by Claude on Callisto, for Noti to tidy afterwards) |
+| Prep Status | select | Draft, Ready, **No longer possible** (set when play has made it moot; hidden at the table) |
+| Source | select | Prep, Table (added during play from the map), or Suggested (drafted by Claude on Callisto after something happened; Draft until Ian accepts it) |
 | Used at table | checkbox | Ticked from the map: found, happened or met. The only play state |
 | Table note | text | Optional one line from the map when ticking, e.g. "Merriweather pocketed it" |
 | Player-safe | checkbox | Groundwork: this row's Hook (and, for a Find, its handout) may be shown to players |
@@ -214,11 +232,69 @@ and the contract is whatever she publishes:
   The HUD's Encounters panel switches to Place Prep.
 - **People:** Person rows say where and when someone is around and what they want. Their full
   card stays on NPC Cards; the HUD matches by name.
+- **Secrets** (from *Return of the Lazy Dungeon Master*): about ten per session, with no place.
+  The map keeps a short "Secrets to drop" list visible, so a clue the party missed in one place
+  can surface wherever they are.
+- **Now** rows record what play changed ("back office burned, night 3", "Tavi owes the party a
+  favour"). They sit at the top of the place's panel and on the person's HUD card.
+
+### 2a. Leads (Noti creates and owns)
+
+The plot's connective tissue: the conclusions the party can reach, each a node in the story.
+Ian's first-session problem was exactly this: how the plot links together and how the players
+find the events had got messy.
+
+"Brackenwall — Leads", a small database:
+
+| Property | Type | Meaning |
+| --- | --- | --- |
+| Lead | title | The conclusion, as the party would state it: "Vale Logistics moves people through the river landing" |
+| Question | text | What the party is trying to find out: "Where do the missing go?" |
+| Status | select | Open, Reached (ticked from the map's Leads list or by Claude on Callisto) |
+| Opens | relation → Leads | Leads that make sense to pursue once this one is reached. Information, not a gate |
+| Plays out at | relations → Building Index, Areas | Where acting on it takes the party |
+| Truth | text | DM-only: what is really going on |
+
+- **Clues point to leads** through Place Prep's *Points to*. A lead's clues are found anywhere:
+  places, people, events, secrets.
+- **The three-clue check** (the Alexandrian's Three Clue Rule): every Open lead should have at
+  least three Ready, unused rows pointing to it, ideally in different places. The service
+  computes this and the HUD shows a **Prep check** list before a session ("Who hired Stephen?
+  1 clue left"). It is a prep aid for Ian and Noti, not shown during play.
+- **At the table** the map shows the Open leads in a side list with their remaining clues, so
+  Ian can see which threads are live and steer clues toward them.
+
+### 2b. Closing the loop during play (Ian chose 1 + 3, 2026-11-29)
+
+So that the map accounts for what just happened, without pre-wired branches:
+
+1. **Ian records what changed:** ticks (found, happened, met), a one-line note, a **Now** row from
+   the quick form, or a lead marked Reached.
+2. **Claude on Callisto keeps the module current:** it sees those changes through the service (or
+   Ian says what happened in a sentence), then marks rows that no longer make sense as **No
+   longer possible**, adds **Now** rows, and drafts **one to three Suggested rows** that build on
+   what just happened and point at open leads. They appear on the map in a **Suggested next**
+   strip, marked as drafts. Ian accepts one with a click (it becomes Ready) or ignores it.
+3. **After the session** Noti uses the ticks, Now rows, accepted suggestions and leads to write
+   the session log and restock the prep.
+
+Rejected: prep rows that open or close each other automatically (a choose-your-own-adventure
+book). It railroads, and it only works where the outcome was predicted.
+
+### 2c. Prep standard (Noti)
+
+Before each session, prep is complete when it covers the eight steps of *Return of the Lazy
+Dungeon Master*: review the characters, strong start, possible scenes, secrets and clues (about
+ten), fantastic locations, important NPCs, relevant monsters, rewards. Each step has a home here:
+Secrets and Find rows, Place Prep by area, Person rows, Creatures, and the Leads check.
 
 ### 3. Areas: a new stable-ID contract
 
 - A small **"Brackenwall — Areas"** database (Noti): Area ID (`AR-01`…, never reused), Name,
-  Bank, a one-line feel.
+  Bank, a one-line feel, and a **landmark**. Areas work like the districts of an urban crawl:
+  each has its own table of Could happen rows, mixing generic city scenes, the area's notable
+  people, and spill-over from neighbouring areas. Used rows drop out, so the Prep check also
+  lists areas with fewer than three unused Could happen rows for Noti to restock.
 - **Codex** gives each Area ID its geometry in the atlas data (a circle: centre and radius in
   map pixels, or a polygon later), as with building IDs today. Area IDs follow the AGENTS.md
   map-ID rules: stable, never reused, a redraw is a new version.
@@ -234,10 +310,14 @@ and the contract is whatever she publishes:
   A **Day/Night preview** toggle lets Ian look at the night without changing the clock; changing
   the actual time goes through the clock control (the one write).
 - **Area circles** are shaded when they hold Ready rows for the time being viewed.
-- **"What's here" panel** for a selected building or area: three short tables, **To find**,
-  **Could happen**, **People here**, filtered by the time being viewed, each row showing its
-  hook and its Story/Random and Plays-as marks. Opening a row shows the full card. A Layout row
-  opens the scene map.
+- **"What's here" panel** for a selected building or area, laid out like a published keyed
+  entry and ordered by what comes up first at the table: **Now** (what has changed here), the
+  place's hook, then short tables **To find**, **People here**, **Could happen**, filtered by the
+  time being viewed, each row showing its hook, Core mark, Story/Random and Plays-as marks, and
+  key words in bold for scanning. Opening a row shows the full card. A Layout row opens the scene
+  map. The panel fits one screen without scrolling where possible.
+- **Side lists, always available:** **Secrets to drop**, **Open leads**, and **Suggested next**
+  (section 2b).
 - **Travel:** after the route is chosen, **Go** (or "Travel options") lists:
   - **At the destination:** the building's and its area's Could happen rows.
   - **On the way:** Could happen rows of areas the route passes through, plus citywide rows.
@@ -305,6 +385,9 @@ A project skill, `brackenwall-table`, for the Claude session beside Ian:
 - Add what comes up as **Place Prep rows** (Source = Table, Prep Status Ready) or **Custom
   Cards** (a stat block for an invented NPC), starting from a Template where one fits, linked to
   the building or area. The service shows them within seconds.
+- **Close the loop** (section 2b): watch the service's recent table activity, record Now rows,
+  mark moot rows No longer possible, and draft one to three Suggested rows that build on what
+  just happened and point at open leads. Never mark anything Ready on Ian's behalf.
 - Never edit canon pages, the Run Sheet, NPC Cards or other agents' text during play. Noti
   turns Table rows into proper prep afterwards.
 - Answer lookups from the local service, not by searching Notion, when it is running.
@@ -342,7 +425,7 @@ A project skill, `brackenwall-table`, for the Claude session beside Ian:
 | # | Phase | Who | Depends on |
 | --- | --- | --- | --- |
 | 0 | HUD: People/Places A–Z (done); rules filter chips | Clyde | nothing |
-| 1 | Place Prep and Areas databases; migrate City Encounters and `hud/data/zones.js`; first prep for the warehouse area | Noti (Clyde writes the request) | Ian approves this design |
+| 1 | Place Prep, Leads and Areas databases; migrate City Encounters and `hud/data/zones.js`; map the existing mystery into Leads; first prep for the warehouse area | Noti (Clyde writes the request) | Ian approves this design |
 | 2 | Local service: store, background sync, live push, HUD on the service, `/map/` served | Clyde | 1 for prep data; can start with existing data |
 | 3 | Shared card module; HUD Encounters on Place Prep | Clyde | 1, 2 |
 | 4 | Map: what's-here panel, area circles, day/night preview, travel options | Codex | 2, 3 |
