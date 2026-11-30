@@ -25,6 +25,13 @@ me in making my decisions." The city is open: the party goes where it wants.
 
 So the prep shifts from "what will happen" to "what could happen, here".
 
+**The test for every feature: does it empower Ian's improv?** (Ian, 2026-11-29: run the table
+"from the focal point of that interactive map… and empowering the improv".) A feature earns its
+place if it hands Ian something concrete to riff on at the moment he needs it (a hook, a twist,
+an atmosphere prompt, a person who wants something, a secret to drop, a suggested next beat) or
+takes a lookup off his plate. It fails the test if it asks him to follow a script, fill in a
+form, or stop playing to manage the tool.
+
 **What we are building (Ian, 2026-11-29): a campaign module, run interactively.** It is laid out
 like a published adventure module: a keyed map, keyed entries per place, NPC and monster
 appendices. But it is linked rather than cross-referenced, it shows what is relevant to where the
@@ -519,6 +526,7 @@ architecture leaves room for it.
 
 ## Success looks like
 
+- Ian says the tools made his improv easier: there was always something to riff on.
 - In a session, Ian doesn't open Notion or a chat history to find prep.
 - From the party's position on the map, anything prepped for that place is one click away;
   travel offers options without choosing for him.
