@@ -69,8 +69,8 @@ rulebook text, so details are as reported there.
   passes or the party acts, and drops one when events derail it. Blades in the Dark ticks
   faction clocks during downtime and lets player actions push them.
 - **We already have one:** the festival countdown on the campaign clock.
-- **What it would add:** proactive NPCs and a city that changes while the party is busy, which
-  also helps close the loop. **Not in the design yet; a question for Ian** (below).
+- **What it adds:** proactive NPCs and a city that changes while the party is busy, which also
+  helps close the loop. **Ian added fronts to this version (2026-11-29)**; see design section 2c.
 
 ### 7. Session prep (Sly Flourish, *Return of the Lazy Dungeon Master*)
 
@@ -78,7 +78,7 @@ rulebook text, so details are as reported there.
   fantastic locations, important NPCs, relevant monsters, rewards.
 - **Secrets and clues** are the core step: about ten per session, **not tied to a place**, so
   they surface wherever the party goes.
-- **We take:** the Secret kind and Noti's prep standard (design sections 2 and 2c).
+- **We take:** the Secret kind and Noti's prep standard (design sections 2 and 2d).
 
 ### 8. The event-driven city adventure (*Waterdeep: Dragon Heist*)
 
@@ -110,14 +110,7 @@ rulebook text, so details are as reported there.
 | Handouts, numbered | Row page bodies with IDs | Call of Cthulhu |
 | What changed | Now rows, ticks | (ours) |
 | Session prep checklist | Noti's standard | Lazy DM eight steps |
-| Fronts and clocks | Not yet | Apocalypse World, Blades in the Dark |
-
-## Question for Ian
-
-Do you want **fronts**? For example, three to five threats (Voss's ritual, Vale Logistics,
-Stephen), each with three to six portents. You tick a portent when time passes or the party
-ignores the threat; the next portent shows on the map as something that could happen now. It
-makes the city act on its own, but it is one more thing to keep track of.
+| Fronts and clocks | Fronts + Portent rows | Apocalypse World, Blades in the Dark |
 
 ## Sources
 

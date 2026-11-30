@@ -174,7 +174,9 @@ How they fold in:
     clear a row's **Used at table** and **Table note**, and accept a Suggested row (Prep Status
     Draft → Ready). It never edits a row's prep text, never deletes, and never writes any other
     database or page;
-  - **Leads, narrowly:** set a lead's Status to Reached or back to Open.
+  - **Leads, narrowly:** set a lead's Status to Reached or back to Open;
+  - **Fronts, narrowly:** set a front's Status (Active, Stopped, Done). Ticking a portent is the
+    Place Prep "Used at table" write above.
 
   Claude on Callisto writes larger prep with its own Notion tools; the service just notices.
 - **Committed fallback snapshot:** `hud/data/snapshot.js` and `rules.js` stay committed so a
@@ -193,7 +195,9 @@ and the contract is whatever she publishes:
 | Property | Type | Meaning |
 | --- | --- | --- |
 | Name | title | Short name: "Lower stores key", "Vale runner tries the back door" |
-| Kind | select | **Find**, **Could happen**, **Person**, **Secret** (no fixed place: drop it wherever it fits), **Now** (something now true here, after play), **Template** |
+| Kind | select | **Find**, **Could happen**, **Person**, **Secret** (no fixed place: drop it wherever it fits), **Now** (something now true here, after play), **Portent** (a step a front takes; section 2c), **Template** |
+| Front | relation → Fronts | For a Portent: the front it belongs to |
+| Step | number | For a Portent: its order within the front (1, 2, 3…) |
 | Building | relation → Building Index | The exact building, when it has one |
 | Area | relation → Areas | The area, for street-level rows and travel. Building and Area both blank = citywide |
 | When | select | Day, Night, Any |
@@ -281,7 +285,43 @@ So that the map accounts for what just happened, without pre-wired branches:
 Rejected: prep rows that open or close each other automatically (a choose-your-own-adventure
 book). It railroads, and it only works where the outcome was predicted.
 
-### 2c. Prep standard (Noti)
+### 2c. Fronts (Ian, 2026-11-29: in this version)
+
+From *Apocalypse World* fronts and *Blades in the Dark* clocks: the threats that move whether or
+not the party deals with them, so the city acts on its own and NPCs come to the party. Clocks
+are "a bid on the future, not a script": Ian advances them, and drops one when play derails it.
+
+"Brackenwall — Fronts", a small database (Noti):
+
+| Property | Type | Meaning |
+| --- | --- | --- |
+| Front | title | The threat: "Voss's ritual", "Vale Logistics", "Stephen" |
+| Impulse | text | What it wants, in one line |
+| Doom | text | What happens if every portent comes to pass |
+| Status | select | Active, Stopped (the party derailed it), Done (the doom arrived) |
+| Cast | text | Who acts for it |
+| Truth | text | DM-only |
+
+- **Portents are Place Prep rows** (Kind Portent, with Front and Step), three to six per front.
+  So a portent can have a place or area, a hook, creatures and leads like any other row, and it
+  lives in the same one prep database.
+- **The current portent** is the lowest Step not yet ticked. Ticking it (Used at table, labelled
+  **Happened**) advances the front. A portent that play has made moot is set No longer possible,
+  and the next one becomes current.
+- **On the map:** a **Fronts** side list shows each Active front with its progress (●●○○○) and
+  its current portent. A current portent with a place also appears in that place's Could happen
+  table, marked with its front, so the party can run into it.
+- **Advancing is Ian's choice, prompted:** when Ian advances the clock (a new time of day or a
+  new day), the map shows the Active fronts' current portents and asks which, if any, happened
+  while the party was busy. Nothing advances on its own.
+- **The festival countdown** on the campaign clock is the doom timer of Voss's ritual front; the
+  Fronts list shows it beside that front.
+- **Claude on Callisto** may suggest ticking a portent when play makes it likely ("they left the
+  warehouse unguarded overnight"), and drafts Suggested rows from fronts too. It never ticks one.
+- **After the session** Noti reviews fronts as part of restocking: rewrite upcoming portents
+  that play has overtaken, stop or add fronts.
+
+### 2d. Prep standard (Noti)
 
 Before each session, prep is complete when it covers the eight steps of *Return of the Lazy
 Dungeon Master*: review the characters, strong start, possible scenes, secrets and clues (about
@@ -316,8 +356,8 @@ Secrets and Find rows, Place Prep by area, Person rows, Creatures, and the Leads
   time being viewed, each row showing its hook, Core mark, Story/Random and Plays-as marks, and
   key words in bold for scanning. Opening a row shows the full card. A Layout row opens the scene
   map. The panel fits one screen without scrolling where possible.
-- **Side lists, always available:** **Secrets to drop**, **Open leads**, and **Suggested next**
-  (section 2b).
+- **Side lists, always available:** **Fronts** (section 2c), **Secrets to drop**, **Open
+  leads**, and **Suggested next** (section 2b).
 - **Travel:** after the route is chosen, **Go** (or "Travel options") lists:
   - **At the destination:** the building's and its area's Could happen rows.
   - **On the way:** Could happen rows of areas the route passes through, plus citywide rows.
@@ -425,7 +465,7 @@ A project skill, `brackenwall-table`, for the Claude session beside Ian:
 | # | Phase | Who | Depends on |
 | --- | --- | --- | --- |
 | 0 | HUD: People/Places A–Z (done); rules filter chips | Clyde | nothing |
-| 1 | Place Prep, Leads and Areas databases; migrate City Encounters and `hud/data/zones.js`; map the existing mystery into Leads; first prep for the warehouse area | Noti (Clyde writes the request) | Ian approves this design |
+| 1 | Place Prep, Leads, Fronts and Areas databases; migrate City Encounters and `hud/data/zones.js`; map the existing mystery into Leads and its threats into Fronts with portents; first prep for the warehouse area | Noti (Clyde writes the request) | Ian approves this design |
 | 2 | Local service: store, background sync, live push, HUD on the service, `/map/` served | Clyde | 1 for prep data; can start with existing data |
 | 3 | Shared card module; HUD Encounters on Place Prep | Clyde | 1, 2 |
 | 4 | Map: what's-here panel, area circles, day/night preview, travel options | Codex | 2, 3 |
