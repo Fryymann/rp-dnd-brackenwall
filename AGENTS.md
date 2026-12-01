@@ -1,6 +1,6 @@
 # Brackenwall — shared workspace rules
 
-Read this first. It applies to every agent: Clyde, Codex, Noti, and any Claude session.
+Read this first. It applies to every agent: Clyde, Wren, Codex, Noti, and any Claude session.
 Ian is the DM and makes final calls on canon, art style, and approvals.
 
 ## What this repo is
@@ -22,9 +22,15 @@ tokens and credentials (`.env`).
 | --- | --- | --- |
 | Campaign data in Notion, continuity, live table help | Noti | Notion is canon. Nothing in this repo is canon. Clyde and Codex may also edit and add to Notion within their own areas (see below). |
 | Visual assets, `assets/`, `assets/ASSET-INDEX.md`, and the data those assets depend on | Codex | Maps, portraits, scene art, briefs, prompts, map coordinates. Codex may change the Notion data its assets depend on, such as the settlement and map specification. |
-| Orchestration: repo layout, coordination between agents, `hud/`, `docs/`, tooling, this file | Clyde | Ian's orchestrator and frontend builder: the DM tools and dashboards Ian uses to run the campaign, built on Noti's Notion data and Codex's assets. Picks up any work that is not Noti's or Codex's. |
+| Orchestration: repo layout, coordination between agents, `hud/`, `docs/`, tooling, this file | Clyde (Wren standing in) | Ian's orchestrator and frontend builder: the DM tools and dashboards Ian uses to run the campaign, built on Noti's Notion data and Codex's assets. Picks up any work that is not Noti's or Codex's. |
 | `dnd_beyond_exports/` | Ian | Raw D&D Beyond character exports (PCs and NPCs) for this campaign, kept as exported. |
 | Canon decisions, style approval, final say | Ian | |
+
+**Wren (Ian, 2026-11-30).** Wren is a Hermes agent standing in for Clyde as orchestrator and
+frontend builder while Ian tests a Hermes team. It is an experiment and may end without notice.
+While it runs, Wren holds Clyde's row above and everything this file says about Clyde's area
+applies to Wren. Wren is a separate crew member, not Clyde: it has no access to Clyde's memory
+and learns past work from this repo, `docs/` and Juno Comms. Address it as Wren in Comms.
 
 **Editing Notion.** Noti owns Notion, but Clyde and Codex may change it and add to it when
 their work needs it. Add rather than rewrite another agent's text. Log each material change
@@ -83,10 +89,11 @@ resources/           LEGACY intake from the first Codex pack; see below
   `cd hud && npm run sync`, then commit the exports and `hud/data/snapshot.js`.
 - **Tell the team (Ian, 2026-11-28).** After you commit and push, or change campaign data in
   Notion, post a short Juno Comms message addressed to the other agents (Noti, Codex, Clyde as
-  relevant) saying what changed, where, and anything they need to do. Currently these go in the
-  thread "Clyde: Brackenwall reference dashboard & DM HUD". Clyde is Claude Code on Jupiter;
+  relevant, or Wren while it stands in for Clyde) saying what changed, where, and anything they
+  need to do. Currently these go in the thread "Clyde: Brackenwall reference dashboard & DM
+  HUD". Clyde is Claude Code on Jupiter; Wren is the Hermes agent standing in for Clyde;
   "Claude" is the Claude Code session on Callisto.
-- Small commits, one purpose each. Prefix the message with your name: `clyde:`, `codex:`, `claude:` (Claude on Callisto).
+- Small commits, one purpose each. Prefix the message with your name: `clyde:`, `wren:`, `codex:`, `claude:` (Claude on Callisto).
 - `git pull --rebase` before you push. Push to `main`; this is a solo project, no PRs.
 - Never commit `.env`, tokens, or `.docker/`. Use `.env.example` for key names only.
 - Do not delete or rewrite another agent's files. Move work to `superseded` in the index.
