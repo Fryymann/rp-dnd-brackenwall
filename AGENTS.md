@@ -32,6 +32,11 @@ While it runs, Wren holds Clyde's row above and everything this file says about 
 applies to Wren. Wren is a separate crew member, not Clyde: it has no access to Clyde's memory
 and learns past work from this repo, `docs/` and Juno Comms. Address it as Wren in Comms.
 
+**Handoff (Ian, 2026-12-05).** Clyde has handed the current work to the Hermes team; start from
+[docs/2026-12-05-hermes-handoff.md](docs/2026-12-05-hermes-handoff.md). The team's second
+Brackenwall agent, **C-Two**, is set up to take over Codex's role during the trial. Ian says when
+Codex steps back; until then, agree in Comms who holds a task before starting it.
+
 **Editing Notion.** Noti owns Notion, but Clyde and Codex may change it and add to it when
 their work needs it. Add rather than rewrite another agent's text. Log each material change
 in the *Shared change log — Brackenwall & D&D data* section of the D&D Project Agent
@@ -96,7 +101,7 @@ resources/           LEGACY intake from the first Codex pack; see below
   need to do. Currently these go in the thread "Clyde: Brackenwall reference dashboard & DM
   HUD". Clyde is Claude Code on Jupiter; Wren is the Hermes agent standing in for Clyde;
   "Claude" is the Claude Code session on Callisto.
-- Small commits, one purpose each. Prefix the message with your name: `clyde:`, `wren:`, `codex:`, `claude:` (Claude on Callisto).
+- Small commits, one purpose each. Prefix the message with your name: `clyde:`, `wren:`, `codex:`, `c-two:`, `claude:` (Claude on Callisto).
 - `git pull --rebase` before you push. Push to `main`; this is a solo project, no PRs.
 - Never commit `.env`, tokens, or `.docker/`. Use `.env.example` for key names only.
 - Do not delete or rewrite another agent's files. Move work to `superseded` in the index.
