@@ -1,6 +1,9 @@
 # Brackenwall Table: a map-first web app for running the campaign module — design
 
-Status: DRAFT, for Ian's approval after Noti and Codex review. Written by Clyde, 2026-11-29, from
+**SUPERSEDED 2026-12-04** by [the table app design](2026-12-04-table-app-design.md). Never
+approved; kept as history. Do not build from it.
+
+Status when written: DRAFT, for Ian's approval after Noti and Codex review. Written by Clyde, 2026-11-29, from
 the post-session review of the first table session (2026-11-28). Rewritten the same day around
 Ian's decision to build **one map-first web app**.
 
