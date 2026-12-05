@@ -50,3 +50,9 @@ The Notion bestiary has no attacks, only a link to Open5e. This follows each eli
 - `sources.js`: source pages, which heading sections make each panel, known conflicts.
 - `lib/`: shared by Node and the browser. `notion.js` refuses any write except the clock row.
 - `app.js`: the page.
+
+## Build the creature stat blocks
+
+    cd hud && npm run creatures
+
+The Notion bestiary has headline numbers only. This follows each entry's Open5e link and writes `data/creatures.js` (committed): every creature's AC, HP, abilities, traits and actions, for the atlas's encounter-creature panel. It checks CR and type against Notion, writes nothing if anything is off, and takes about a minute. Open5e SRD 5.2 is CC-BY-4.0; the file carries the attribution. Rerun it after rebuilding the rules. The city presets (ruffians and thugs, city watch, and so on) and the wilderness types are in `lib/creatures.js`; the build fails if a preset names a creature the bestiary lacks. Open5e lists no habitat data, so "wilderness" is a set of creature types. Giant Fly has no actions in Open5e's own data.
