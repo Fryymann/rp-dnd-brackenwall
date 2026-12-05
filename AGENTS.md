@@ -22,7 +22,7 @@ tokens and credentials (`.env`).
 | --- | --- | --- |
 | Campaign data in Notion, continuity, live table help | Noti | Notion is canon. Nothing in this repo is canon. Clyde and Codex may also edit and add to Notion within their own areas (see below). |
 | Visual assets, `assets/`, `assets/ASSET-INDEX.md`, and the data those assets depend on | C-Two (replaces Codex) | Maps, portraits, scene art, briefs, prompts, map coordinates. Codex may change the Notion data its assets depend on, such as the settlement and map specification. |
-| Orchestration: repo layout, coordination between agents, `hud/`, `app/`, `docs/`, tooling, this file | Clyde (Wren standing in) | Ian's orchestrator and frontend builder: the DM tools and dashboards Ian uses to run the campaign, built on Noti's Notion data and Codex's assets. Picks up any work that is not Noti's or Codex's. |
+| Orchestration: repo layout, coordination between agents, `hud/`, `app/`, `docs/`, tooling, this file | Wren (took over from Clyde, 2026-12-05) | Ian's orchestrator and frontend builder: the DM tools and dashboards Ian uses to run the campaign, built on Noti's Notion data and Codex's assets. Picks up any work that is not Noti's or Codex's. |
 | `dnd_beyond_exports/` | Ian | Raw D&D Beyond character exports (PCs and NPCs) for this campaign, kept as exported. |
 | Canon decisions, style approval, final say | Ian | |
 
@@ -35,9 +35,16 @@ and learns past work from this repo, `docs/` and Juno Comms. Address it as Wren 
 **Handoff (Ian, 2026-12-05).** Clyde has handed development to the Hermes team; start from
 [docs/2026-12-05-hermes-handoff.md](docs/2026-12-05-hermes-handoff.md).
 
-**C-Two (Ian, 2026-12-05).** C-Two, a Hermes agent, replaces Codex in Codex's Brackenwall role.
-Everything this file says about Codex's area applies to C-Two. Until C-Two can be picked in
-Comms, reach C-Two through Wren.
+**C-Two (Ian, 2026-12-05).** C-Two, a Hermes agent, holds Codex's build lane: the atlas, map
+data, `assets/`, the asset index and later the map code inside `app/`. Everything this file says
+about Codex's area applies to C-Two. C-Two has its own option in Comms *From* and *Waiting on*
+(Noti, 2026-12-05).
+
+**Design and build (Ian, 2026-12-05).** Design team: Ian, Codex and Clyde. They work out ideas
+and concepts and pass designs to Wren in Juno Comms. Build: Wren and the Hermes team (C-Two for
+the atlas and asset lane) implement what comes out of design. Codex and Clyde no longer make
+build edits or push to `main`, so each path has one holder. Nothing new is built until Ian
+approves its design. `dnd-core` and the character-sheet work stay with Clyde.
 
 **Editing Notion.** Noti owns Notion, but Clyde and Codex may change it and add to it when
 their work needs it. Add rather than rewrite another agent's text. Log each material change
@@ -52,17 +59,17 @@ use the repo for discussion; do not put files only in Comms.
 ```
 AGENTS.md            this file (CLAUDE.md just points here)
 README.md            human overview
-assets/              Codex-owned
+assets/              C-Two-owned (Codex's lane)
   ASSET-INDEX.md     the contract: every asset listed here with an ID
   Player-Ready/      approved, spoiler-free exports only (Maps/, Portraits/)
   DM-Only/           DM references, overlays, reveals
   Working/           editable sources, prompts, drafts
   Context/           briefs and reference packs
 dnd_beyond_exports/  Ian's raw D&D Beyond character exports (PCs and NPCs), as exported
-hud/                 Clyde-owned: the DM HUD (HTML + scripts)
-app/                 Clyde-owned: the table app (SvelteKit). Codex will own the map code
+hud/                 Wren-owned: the DM HUD (HTML + scripts)
+app/                 Wren-owned: the table app (SvelteKit). C-Two will own the map code
                      inside it once the map slice is designed
-docs/                designs and specs (Clyde)
+docs/                designs and specs (Wren; designs arrive from the design team)
 resources/           LEGACY intake from the first Codex pack; see below
 ```
 

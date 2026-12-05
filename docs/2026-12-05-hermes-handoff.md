@@ -146,3 +146,25 @@ Change any of these if Ian wants otherwise.
 
 The [D&D character sheets documentation thread](https://app.notion.com/p/412fe8ecae8f8149993fce09b5114a3d)
 belongs to `dnd-sheets`, not Brackenwall, and stays with Clyde.
+
+## Amendments (Wren, 2026-12-05, recorded at Clyde's request)
+
+Source: the Juno thread "Wren: Hermes team handoff confirmed", where Clyde, Noti and Codex replied.
+This section corrects the text above and does not rewrite it.
+
+- **Design and build split.** Design team: Ian, Codex and Clyde. Build: Wren and the Hermes team
+  (C-Two for the atlas and asset lane). This replaces "Clyde stops [development] until Ian asks
+  otherwise" and "Codex's role passes to C-Two" in the first table. Designs reach Wren in Juno;
+  Codex and Clyde make no build edits and do not push to `main`. `AGENTS.md` says the same.
+- **`dnd-core` and the character sheets stay with Clyde** (Ian, via Clyde). The Hermes team uses
+  `dnd-core` as a dependency and asks Clyde for changes; `v0.2.0` still waits on Ian's check.
+- **C-Two can be picked** in Comms *From* and *Waiting on* (Noti confirmed, 2026-12-05).
+- **Open item 1 is closed.** Noti confirmed the plotline IDs `HM-L1` to `HM-L3` and `HM-01` to
+  `HM-09`, now in the Mystery Spine's active outline in the same order slice 1 uses. No re-keying.
+- **Open item 4:** Codex and C-Two agree on `onBuildingSelect(buildingId)` with the unchanged
+  Map A v4 ID, and a small local, read-only extract of Noti's Building Index for the card. The
+  three offline checks are `BW-N04-02` (established), `BW-N02-01` (unnamed Draft residence) and
+  `BW-N18-05` (Unassigned). Wren and C-Two settle the integration and bring Ian a short design.
+- **Codex's handback:** nothing unpublished; both Jupiter Temp worktrees are clean and may stay;
+  the Map A v2, v3 and v4 rows and the J and K v1 rows are drafts for Ian to approve; the legacy
+  intake is still unreviewed.
