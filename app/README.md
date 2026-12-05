@@ -15,7 +15,8 @@ bash app/scripts/install.sh
 ```
 
 That builds the app, starts it as a background service that comes back after a login or a
-crash, and adds **Brackenwall** to the app menu. It is also at <http://127.0.0.1:4850>.
+crash, and adds **Brackenwall** to the app menu. It is also at <http://127.0.0.1:4850>. It ends
+with a check: `Checked: running, … discoveries loaded, saving to …`.
 
 The first time, tick what the party already knows, then press **Done setting up**. Everything
 ticked before that is recorded as "before tracking".
@@ -29,32 +30,17 @@ bash app/scripts/install.sh
 
 ## At the table
 
+- Open it and pick up where you left off. There is nothing to start or end.
+- Only the box ticks a discovery.
 - Ticking and typing save by themselves. The top right says **Saved**; a red **NOT SAVED** bar
   means the app is not answering, and it keeps retrying while the page stays open.
-- There is no Start button. A change made more than 12 hours after the previous one starts a new
-  session, dated that day.
+- Changes are dated so you can see when something was learned. A change more than 12 hours after
+  the previous one counts as a new day of play.
 
-## USB copy
+## Where it is saved
 
-Make a folder called `brackenwall-backup` on a USB stick and leave the stick plugged in. The app
-keeps `tracker.db` there, refreshed after each change and every 30 seconds. The header shows when
-it last copied.
-
-It will not overwrite a copy that holds other data, that is newer than the laptop's, or that it
-cannot read; the header says so instead. That protects the stick on a new or wiped laptop. If you
-really mean to start over, rename or delete `tracker.db` on the stick.
-
-## Restore from the stick
-
-After a new or wiped laptop: install, then restore **before** ticking anything.
-
-```bash
-systemctl --user stop brackenwall
-mkdir -p app/data
-cp "/media/$USER/<stick>/brackenwall-backup/tracker.db" app/data/tracker.db
-rm -f app/data/tracker.db-journal
-systemctl --user start brackenwall
-```
+On the laptop's drive, in `app/data/tracker.db`. It is not in git, and `git pull` leaves it
+alone. There is no second copy yet.
 
 ## Change the outline
 
@@ -81,4 +67,3 @@ npm run dev         # http://127.0.0.1:4850
 | --- | --- |
 | `BW_DATA_DIR` | `data` (never committed) |
 | `BW_OUTLINE` | `outline/active.md` |
-| `BW_BACKUP_ROOTS` | `/media/$USER` and `/run/media/$USER` |

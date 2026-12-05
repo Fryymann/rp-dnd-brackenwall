@@ -69,15 +69,13 @@ test('typing in a page left open overnight keeps only the new words', () => {
   assert.deepEqual(s.snapshot().sessions.filter((x) => x.date).map((x) => x.note), ['burned the office', 'fled']);
 });
 
-test('data survives reopening and copying', () => {
+test('data survives reopening', () => {
   const dir = mkdtempSync(join(tmpdir(), 'bw-'));
   const a = make(join(dir, 'a.db')); a.s.finishSetup(); a.s.setFound('HM-04', true); a.s.setCurrentLayer('HM-L2');
-  a.s.copyTo(join(dir, 'copy.db')); a.s.close();
-  for (const f of ['a.db', 'copy.db']) {
-    const { s } = make(join(dir, f));
-    const snap = s.snapshot();
-    assert.equal(snap.currentLayer, 'HM-L2');
-    assert.equal(snap.marks[0].discoveryId, 'HM-04');
-    s.close();
-  }
+  a.s.close();
+  const { s } = make(join(dir, 'a.db'));
+  const snap = s.snapshot();
+  assert.equal(snap.currentLayer, 'HM-L2');
+  assert.equal(snap.marks[0].discoveryId, 'HM-04');
+  s.close();
 });

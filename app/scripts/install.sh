@@ -51,4 +51,27 @@ Terminal=false
 Categories=Game;
 ENTRY
 
-echo "Brackenwall is running. Open it from the app menu, or at $url"
+# Quick check: the app answers, it read the outline, and its data file is on this drive.
+if ! "$node" -e '
+  const [url, file] = process.argv.slice(1);
+  (async () => {
+    for (let tries = 0; tries < 40; tries++) {
+      try {
+        const state = await (await fetch(url + "/api/state")).json();
+        const found = state.layers.flatMap((layer) => layer.discoveries).length;
+        if (!found || state.problems.length) throw new Error(state.problems.join(" ") || "no discoveries");
+        if (!require("node:fs").existsSync(file)) throw new Error("no data file at " + file);
+        console.log(`Checked: running, ${found} discoveries loaded, saving to ${file}`);
+        return;
+      } catch (error) {
+        if (tries === 39) { console.error("Check failed: " + (error.cause?.code ?? error.message)); process.exit(1); }
+        await new Promise((resolve) => setTimeout(resolve, 250));
+      }
+    }
+  })();
+' "$url" "$app/data/tracker.db"; then
+  echo "See what the app said with: journalctl --user -u brackenwall -n 30" >&2
+  exit 1
+fi
+
+echo "Brackenwall is ready. Open it from the app menu, or at $url"

@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { createServer } from 'node:net';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
@@ -21,7 +21,7 @@ let server = null;
 async function start() {
   server = spawn(process.execPath, ['build/index.js'], {
     cwd: app,
-    env: { ...process.env, HOST: '127.0.0.1', PORT: String(port), ORIGIN: base, BW_DATA_DIR: dir, BW_BACKUP_ROOTS: join(dir, 'media') },
+    env: { ...process.env, HOST: '127.0.0.1', PORT: String(port), ORIGIN: base, BW_DATA_DIR: dir },
     stdio: ['ignore', 'ignore', 'inherit'],
   });
   for (let i = 0; i < 100; i++) {
@@ -44,7 +44,11 @@ try {
   await start();
   const page = await fetch(base);
   assert.equal(page.status, 200);
-  assert.match(await page.text(), /Abduction/);
+  const html = await page.text();
+  assert.match(html, /Abduction/);
+  // Only the box ticks: a click on a label's text would toggle its checkbox.
+  const labels = html.match(/<label[\s\S]*?<\/label>/g) ?? [];
+  assert.ok(!labels.some((l) => l.includes('company workers take Darin Moss')), 'the description must not be part of the tick box');
   assert.equal((await post({ type: 'finishSetup' })).status, 200);
   assert.equal((await post({ type: 'found', id: 'HM-01', found: true })).status, 200);
   assert.equal(await ticked(), true);
@@ -57,12 +61,6 @@ try {
   await kill();
   await start();
   assert.equal(await ticked(), true, 'the tick survived a hard kill');
-  const stick = join(dir, 'media', 'usb', 'brackenwall-backup');
-  mkdirSync(stick, { recursive: true });
-  assert.equal((await post({ type: 'refresh' })).status, 200);
-  for (let i = 0; i < 50 && !existsSync(join(stick, 'tracker.db')); i++) await sleep(100);
-  assert.ok(existsSync(join(stick, 'tracker.db')), 'a plugged-in stick gets a copy after an action');
-  assert.match(await (await fetch(base)).text(), /USB copy/);
   await kill();
   const [, ...command] = JSON.parse(readFileSync(join(app, 'package.json'), 'utf8')).scripts.start.split(' ');
   const env = { ...process.env, PORT: String(port), BW_DATA_DIR: dir };

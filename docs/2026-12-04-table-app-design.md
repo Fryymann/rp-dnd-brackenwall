@@ -1,7 +1,8 @@
 # Brackenwall table app: DM support and discovery tracking — design
 
 Status: **APPROVED by Ian, 2026-12-04**, with his changes to slices 3 to 6 folded in. Written by
-Clyde. Nothing is built. It replaces
+Clyde. **Amended 2026-12-04 after slice 1 was built:** Ian dropped the USB copy for now, and
+does not want to start or end sessions in the app. It replaces
 [the 2026-11-29 table system design](2026-11-29-table-system-design.md). The two formats offered
 to Noti (plotline and session record) are proposals until Noti agrees them.
 
@@ -71,15 +72,16 @@ What Ian wants at the table:
 | B. A Discoveries panel in the current HUD | Quickest to see. The HUD keeps such things in browser storage, with no database or backup copy, and the work would be redone in the app |
 | C. Track on a Notion page | No code. Needs internet at the table and Ian working in Notion, which he ruled out |
 
-**When ticks reach Notion:** after the session, from an **End session** button (Ian's choice).
-Live updates would be nicer, but not enough to pay for the complexity.
+**When ticks reach Notion:** after the session, not live (Ian's choice: live updates would be
+nicer, but not enough to pay for the complexity). There is no End session button; see
+"Sessions".
 
 **Where the session record lives:** see "The session record" below.
 
 ## The tracker
 
 ```
-Discoveries · The Hermit & the Mayor      Dec 5 · 2 changes not sent   [End session]
+Discoveries · The Hermit & the Mayor      Dec 5 · 2 changes not sent
 
 ▸ 1  Garrick is involved in the kidnappings              3/3
 ▾ 2  The kidnappings feed a necromantic ritual           2/3   ● current
@@ -107,11 +109,15 @@ Session note: ______________________________________________
 
 ### Sessions
 
-There is no Start button. A change made more than 12 hours after the previous change starts a new
-session, dated the day of its first change, so a game running past midnight stays one session.
-**End session** sends that session's record; after a later change in the same session it can be
-pressed again and updates the same record. If an older session was never sent, the app says so
-and sends it along with the next one. **(Clyde's call)**
+**Ian does not start or end sessions in the app** (Ian, 2026-12-04). He sits down and picks up
+where things were. The recordings are what mark a session. The app only dates changes, so it can
+show when something was learned: a change made more than 12 hours after the previous change
+counts as a new session, dated the day of its first change, so a game running past midnight stays
+one.
+
+**Sending, slice 2 (Clyde's proposal, for Ian to confirm with that slice):** once nothing has
+changed for an hour and there is internet, the app sends that session's record by itself. A later
+change updates the same record. The header says whether anything is unsent.
 
 ## Plotline format in Notion (proposed to Noti)
 
@@ -191,9 +197,9 @@ or replaced laptop, a refresh rebuilds the tracked state from the records.
 
 - The app's own SQLite database on the laptop is written on every change. It is not committed to
   git.
-- **USB copy:** when a stick holding a folder named `brackenwall-backup` is plugged in, the app
-  keeps a copy of the database there. The header shows the time of the last copy. **(Clyde's call
-  on how the stick is recognised)**
+- **No second copy for now** (Ian, 2026-12-04: saving to the drive is enough). A USB copy was
+  built and then removed; it is in git history at `ecb1db6`. Until slice 2, the laptop's drive
+  holds the only copy.
 - Only the table laptop sends records. A copy of the app running elsewhere can read, and sending
   is switched off unless that machine is set up for it. **(Clyde's call)**
 
@@ -213,7 +219,7 @@ or replaced laptop, a refresh rebuilds the tracked state from the records.
 
 | Who | Does |
 | --- | --- |
-| Ian | Builds discoveries with Noti; ticks, notes and moves the layer marker; presses End session |
+| Ian | Builds discoveries with Noti; ticks, notes and moves the layer marker |
 | Noti | Keeps the outline and its IDs; adds recording findings to the session record |
 | Clyde | The app, tracker, sync, lookup and later player view; `docs/` |
 | Codex | The map inside the app, in its slice; nothing in the first two slices |
@@ -223,8 +229,8 @@ or replaced laptop, a refresh rebuilds the tracked state from the records.
 
 | # | Slice | Done when |
 | --- | --- | --- |
-| 1 | **Tracker on the laptop.** The screen above, sessions, the database, the USB copy, autostart. The outline is loaded from a text file holding the section in the format above, copied from Notion by hand. No Notion reading or writing | Ian can run a session with it, close and reopen it, and see what was learned |
-| 2 | **Notion.** Refresh reads the outline and records; End session writes the record; conflicts | A session's record appears once in Notion, and Noti's correction shows after a refresh |
+| 1 | **Tracker on the laptop.** The screen above, sessions, the database, autostart. The outline is loaded from a text file holding the section in the format above, copied from Notion by hand. No Notion reading or writing | Ian can run a session with it, close and reopen it, and see what was learned |
+| 2 | **Notion.** Refresh reads the outline and records; the app writes each session's record; conflicts | A session's record appears once in Notion, and Noti's correction shows after a refresh |
 | 3 | **Stronger bestiary search and filtering.** Stat-block lookup already exists in the HUD's bestiary, so this improves it and does not rebuild it. Today it searches names and stat lines, not traits or actions, and filters only by type and maximum CR. The work is done as the bestiary moves into the app, so it is done once **(Clyde's call)** | Ian narrows to the stat block he wants in a few clicks |
 | 4 | **City map in the app** (Codex): the existing atlas, which already routes from A to B, joins the app | Ian no longer needs the standalone atlas |
 | 5 | **Encounter suggestions by zone.** The new part is only suggesting random encounters that thematically fit the zones a route passes through: up to three, fitting the place and not the plot, with "no encounter"; a combat one opens the opponents' stat blocks. The atlas data already tags city blocks with a zone, though most read "residential or mixed use" | A trip offers suggestions that suit where it goes |
@@ -238,7 +244,7 @@ agreement to both formats, the IDs added to the Mystery Spine, and the Table Rec
 
 ## Left to the builder
 
-Database layout, how the outline text file is named, the USB copy interval, port, styling,
+Database layout, how the outline text file is named, port, styling,
 TypeScript or JavaScript, and how the app's section is replaced on a Notion page.
 
 ## Verification
@@ -248,7 +254,7 @@ TypeScript or JavaScript, and how the app's section is replaced on a Notion page
   between sessions, table and recording; conflicts; a repeated or interrupted send leaving exactly
   one record and one table section; the write guard refusing everything else.
 - On **Callisto**, run there by Ian or Claude: start at login; kill the app mid-session and lose
-  nothing; no internet at all; the USB copy; End session offline, then online.
+  nothing; no internet at all; a record sent after being offline.
 
 ## Still open
 
