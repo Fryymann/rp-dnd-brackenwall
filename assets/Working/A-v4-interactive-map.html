@@ -197,6 +197,14 @@
     #atlas.placing-party, #atlas.placing-party * { cursor: crosshair; }
     #atlas [data-building].active { fill: #ffc96e; stroke: #6f4a14; stroke-width: 1.45; }
     #atlas [data-building]:hover { fill: #f8d694; stroke: #72531f; }
+    #atlas polygon.encounter-site { fill: #a678d4; stroke: #56307d; stroke-width: 1.4; }
+    #atlas polygon.encounter-site:hover, #atlas polygon.encounter-site.active { fill: #d5b3f4; }
+    #atlas [data-encounter-place] { cursor: pointer; }
+    #atlas [data-encounter-place]:hover circle { fill: #d5b3f4; }
+    .encounter-swatch { width: .8em; height: .8em; background: #a678d4; border: 1px solid #56307d; border-radius: 2px; }
+    #detail-encounters { margin-block: 8px; }
+    #encounter-list { margin-block: 4px; padding-inline-start: 1.2em; }
+    #encounter-list a { color: #56307d; }
     #atlas .street-hit { stroke-width: 6; }
     #atlas .street-hit:hover { stroke: #398e8666; }
     .atlas-address {
@@ -310,6 +318,11 @@
         </div>
         <p class="detail-address" id="detail-address"></p>
         <p id="detail-use"></p>
+        <div id="detail-encounters" hidden>
+          <strong>Possible encounters</strong>
+          <ul id="encounter-list"></ul>
+          <small>Notion snapshot <time id="encounter-snapshot"></time></small>
+        </div>
         <p class="distance" id="detail-distance"></p>
         <p class="travel-rounds" id="detail-rounds" hidden></p>
         <div class="detail-actions">
@@ -1674,6 +1687,7 @@
         <g id="address-labels" pointer-events="none"></g>
         <g id="route-layer" pointer-events="none"></g>
         <g id="service-layer"></g>
+        <g id="encounter-layer"></g>
         <g id="selected-layer" pointer-events="none"></g>
         <g id="favorite-layer"></g>
         <g id="party-layer" pointer-events="none"></g>
@@ -1681,6 +1695,7 @@
       <div class="layer-toggle" aria-label="Map layers">
         <label><input type="checkbox" id="services" checked> Service markers</label>
         <label><input type="checkbox" id="addresses"> Address labels</label>
+        <label><input type="checkbox" id="encounters" checked><span class="encounter-swatch" aria-hidden="true"></span> Possible encounters</label>
       </div>
       <div class="compass" aria-label="North is up">N
         <svg width="16" height="21" viewBox="0 0 16 21" aria-hidden="true"><path d="M8 1 15 20 8 16 1 20Z" fill="#285b5c"/></svg>
@@ -1704,6 +1719,8 @@
 <script type="application/json" id="atlas-data">
 <!-- BEGIN ATLAS DATA -->
 {
+  "encounterSnapshotAt": "2026-12-05T22:23:18.230Z",
+  "encountersByPlace": {"BW-N31-01":[{"name":"A Price on the Board","url":"https://app.notion.com/p/179fe8ecae8f821fa4620142e22668e0"},{"name":"The Misplaced Load","url":"https://app.notion.com/p/82afe8ecae8f8235bbd201ab29121264"}],"BW-N04-02":[{"name":"The Missing Page","url":"https://app.notion.com/p/013fe8ecae8f833dae19818812f6dad0"},{"name":"Reading the Room","url":"https://app.notion.com/p/b8efe8ecae8f8321b1ef811630cdf0a8"}],"BW-N40-02":[{"name":"The Broken Booking","url":"https://app.notion.com/p/1bcfe8ecae8f83b9996201d0f2478641"},{"name":"Who Gets the Wagon?","url":"https://app.notion.com/p/d22fe8ecae8f829886a501ea364c47e1"}],"BW-S39-03":[{"name":"The Injured Messenger","url":"https://app.notion.com/p/cdafe8ecae8f833c870981b7e6c9f14a"},{"name":"The Missing Supply Case","url":"https://app.notion.com/p/623fe8ecae8f83e0882b016a8303e2be"}],"BW-S55-05":[{"name":"The Long Queue","url":"https://app.notion.com/p/a92fe8ecae8f82059e0e81a85460cabf"},{"name":"The Lost Key","url":"https://app.notion.com/p/e64fe8ecae8f835f8f2f01246c9400ef"}],"BW-S32-01":[{"name":"A Place at the Stall","url":"https://app.notion.com/p/f81fe8ecae8f83ed9ad2815e0bf2052d"},{"name":"The Suspicious Parcel","url":"https://app.notion.com/p/980fe8ecae8f8296bbe181c414268597"}],"BW-B02":[{"name":"Festival Rope","url":"https://app.notion.com/p/582fe8ecae8f82c189d081cd38568557","area":"Festival square"},{"name":"The Baker’s Vote","url":"https://app.notion.com/p/071fe8ecae8f83e1b9b681adc975052f","area":"Festival square / market"},{"name":"The Dropped Basket","url":"https://app.notion.com/p/a5ffe8ecae8f828a8a0e813b39844018","area":"Market Bridge BW-B02 / neighborhood"}],"BW-N39-L01":[{"name":"A Quiet Table","url":"https://app.notion.com/p/e94fe8ecae8f82a893938195e5744986","area":"The Bent Nail"},{"name":"The Unclaimed Supper","url":"https://app.notion.com/p/e04fe8ecae8f826ab54c8154613122d5","area":"The Bent Nail"}],"BW-B03":[{"name":"Bridge Bottleneck","url":"https://app.notion.com/p/0f5fe8ecae8f8383b3e6817ad7ab6e78","area":"Freight Bridge BW-B03 / freight street"}],"BW-G01":[{"name":"Camp on the Branch Road","url":"https://app.notion.com/p/96efe8ecae8f8212a43e812a6b41dc74","area":"Outside Eastern Gate"}]},
   "scale": 0.2481072,
   "start": "B02",
   "anchors": [
@@ -3004,13 +3021,34 @@
   const address = building => streets.get(building.street)?.name + " · " + building.id;
   const showAddresses = $("addresses");
   const showServices = $("services");
+  const showEncounters = $("encounters");
+  const encounterTime = $("encounter-snapshot");
+  encounterTime.dateTime = data.encounterSnapshotAt;
+  encounterTime.textContent = new Date(data.encounterSnapshotAt).toLocaleString();
+  const encounterRoofs = [];
 
   const roofs = new Map();
   for (const building of buildings.values()) {
     const polygon = $(building.id);
     polygon.dataset.building = building.id;
     roofs.set(building.id, polygon);
+    if (data.encountersByPlace[building.id]) encounterRoofs.push(polygon);
   }
+  const encounterLayer = $("encounter-layer");
+  for (const { id, name, x, y } of anchors.values()) {
+    if (!data.encountersByPlace[id]) continue;
+    const marker = svgElement("g", { transform: "translate(" + x + " " + y + ")", "data-encounter-place": id });
+    const title = svgElement("title", {});
+    title.textContent = name + " · Possible encounters";
+    marker.append(title, svgElement("circle", { r: 7, fill: "#a678d4", stroke: "#56307d", "stroke-width": 2 }));
+    encounterLayer.append(marker);
+  }
+  function updateEncounterLayer() {
+    for (const roof of encounterRoofs) roof.classList.toggle("encounter-site", showEncounters.checked);
+    encounterLayer.style.display = showEncounters.checked ? "" : "none";
+  }
+  showEncounters.addEventListener("change", updateEncounterLayer);
+  updateEncounterLayer();
   for (const building of buildings.values()) {
     if (!building.marker) continue;
     const [x, y] = building.door;
@@ -3154,12 +3192,14 @@
       return;
     }
     const favorite = tapTarget.closest("[data-favorite-id]");
+    const encounter = tapTarget.closest("[data-encounter-place]");
     const roof = tapTarget.closest("[data-building]");
     const street = tapTarget.closest("[data-street]");
     if (favorite) {
       const item = favoriteItems.get(favorite.dataset.favoriteId);
       if (item) select(item.kind, item.id, false);
-    } else if (roof) select("building", roof.dataset.building, false);
+    } else if (encounter) select("anchor", encounter.dataset.encounterPlace, false);
+    else if (roof) select("building", roof.dataset.building, false);
     else if (street) select("street", street.dataset.street, false);
   }
   atlas.addEventListener("pointerup", event => endPointer(event, false));
@@ -3412,6 +3452,19 @@
     if (!item) return;
     $("detail").hidden = false;
     $("detail-name").textContent = item.name || "Unassigned building";
+    const encounters = data.encountersByPlace[id] ?? [];
+    $("detail-encounters").hidden = !encounters.length;
+    $("encounter-list").replaceChildren(...encounters.map(card => {
+      const entry = document.createElement("li");
+      const link = document.createElement("a");
+      link.href = card.url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = card.name;
+      entry.append(link);
+      if (card.area) entry.append(" · " + card.area);
+      return entry;
+    }));
     const anchor = $("selected-layer");
     let location;
     if (kind === "building") {

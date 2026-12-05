@@ -8,6 +8,7 @@ const directory = __dirname;
 const svgFile = path.join(directory, "A-v4-street-atlas.svg");
 const dataFile = path.join(directory, "..", "DM-Only", "A-v4-street-atlas.coords.json");
 const htmlFile = path.join(directory, "A-v4-interactive-map.html");
+const snapshotFile = path.join(directory, "..", "..", "hud", "data", "snapshot.js");
 
 const source = fs.readFileSync(svgFile, "utf8");
 const city = JSON.parse(fs.readFileSync(dataFile, "utf8"));
@@ -30,8 +31,45 @@ for (const building of city.buildings) {
   assert(segmentIds.has(building.street_segment), "No route segment for " + building.id);
 }
 
-// The DM atlas uses explicit map labels. Keep Notion session notes outside the viewer data.
+const snapshotText = fs.readFileSync(snapshotFile, "utf8").trim();
+const assignment = "window.BW_SNAPSHOT = ";
+assert(snapshotText.startsWith(assignment) && snapshotText.endsWith(";"), "Unexpected HUD snapshot format");
+const snapshot = JSON.parse(snapshotText.slice(assignment.length, -1));
+assert(Array.isArray(snapshot.encounters?.cards), "HUD snapshot is missing Notion encounter cards");
+// Map the named locations in Notion's roaming cards to existing atlas places.
+// The gate is a reference point for an encounter outside the city.
+const roamingPlaces = new Map([
+  ["R1", "BW-B02"],
+  ["R2", "BW-B02"],
+  ["R3", "BW-N39-L01"],
+  ["R4", "BW-N39-L01"],
+  ["R5", "BW-B03"],
+  ["R6", "BW-B02"],
+  ["R10", "BW-G01"]
+]);
+for (const id of roamingPlaces.values()) {
+  assert(roofs.has(id) || city.anchors.some(anchor => anchor.id === id), "Unknown encounter place " + id);
+}
+const encountersByPlace = new Map();
+for (const card of snapshot.encounters.cards) {
+  const ids = new Set(card.buildings.map(building => building.buildingId));
+  for (const id of ids) {
+    if (!roofs.has(id)) {
+      console.warn("Encounter " + card.cardId + " has no mapped roof for " + (id || "its unresolved building relation"));
+      ids.delete(id);
+    }
+  }
+  if (!card.buildings.length && roamingPlaces.has(card.cardId)) ids.add(roamingPlaces.get(card.cardId));
+  for (const id of ids) {
+    if (!encountersByPlace.has(id)) encountersByPlace.set(id, []);
+    encountersByPlace.get(id).push({ name: card.name, url: card.url, area: card.roll ? card.location : undefined });
+  }
+}
+
+// Keep only the encounter titles and links needed by the DM atlas.
 const atlas = {
+  encounterSnapshotAt: snapshot.builtAt,
+  encountersByPlace: Object.fromEntries(encountersByPlace),
   scale: city.scale.px_per_unit,
   start: city.walking_routes.origin,
   anchors: city.anchors.map(({ id, name, x, y, route_node }) => ({ id, name, x, y, node: route_node })),
