@@ -40,10 +40,17 @@ Make a folder called `brackenwall-backup` on a USB stick and leave the stick plu
 keeps `tracker.db` there, refreshed after each change and every 30 seconds. The header shows when
 it last copied.
 
+It will not overwrite a copy that holds other data, that is newer than the laptop's, or that it
+cannot read; the header says so instead. That protects the stick on a new or wiped laptop. If you
+really mean to start over, rename or delete `tracker.db` on the stick.
+
 ## Restore from the stick
+
+After a new or wiped laptop: install, then restore **before** ticking anything.
 
 ```bash
 systemctl --user stop brackenwall
+mkdir -p app/data
 cp "/media/$USER/<stick>/brackenwall-backup/tracker.db" app/data/tracker.db
 rm -f app/data/tracker.db-journal
 systemctl --user start brackenwall
@@ -66,6 +73,7 @@ npm install
 npm test            # unit tests
 npm run build
 npm run smoke       # the built app end to end, on throwaway data
+npm start           # the built app, http://127.0.0.1:4850
 npm run dev         # http://127.0.0.1:4850
 ```
 

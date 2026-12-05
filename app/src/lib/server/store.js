@@ -1,5 +1,6 @@
 // The table app's own data, in SQLite on this machine: play sessions, what was found, notes.
 import { DatabaseSync } from 'node:sqlite';
+import { randomUUID } from 'node:crypto';
 import { mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
 
@@ -22,11 +23,27 @@ const blankToEmpty = (text) => (text.trim() ? text : '');
 // A page left open into a new session still holds the old session's note: keep only what was added.
 const added = (text, old) => (old && text.startsWith(old) ? text.slice(old.length).trimStart() : text);
 
+// Which data a database file holds, and how many changes it has seen. null if it cannot be read.
+export function readIdentity(file) {
+  let db;
+  try {
+    db = new DatabaseSync(file, { readOnly: true });
+    const read = (key) => db.prepare('SELECT value FROM meta WHERE key = ?').get(key)?.value;
+    const id = read('db_id');
+    return id ? { id, revision: Number(read('revision') ?? 0) } : null;
+  } catch {
+    return null;
+  } finally {
+    db?.close();
+  }
+}
+
 export function openStore(file, { now = Date.now } = {}) {
   if (file !== ':memory:') mkdirSync(dirname(file), { recursive: true });
   const db = new DatabaseSync(file);
   db.exec('PRAGMA synchronous = FULL');
   db.exec(SCHEMA);
+  db.prepare("INSERT OR IGNORE INTO meta VALUES ('db_id', ?)").run(randomUUID());
 
   const one = (sql, ...args) => db.prepare(sql).get(...args);
   const all = (sql, ...args) => db.prepare(sql).all(...args);
@@ -34,6 +51,8 @@ export function openStore(file, { now = Date.now } = {}) {
   const getMeta = (key) => one('SELECT value FROM meta WHERE key = ?', key)?.value ?? null;
   const setMeta = (key, value) => run('INSERT INTO meta VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value', key, String(value));
   const isSetupDone = () => getMeta('setup_done') === '1';
+  const revision = () => Number(getMeta('revision') ?? 0);
+  const countChange = () => setMeta('revision', revision() + 1);
 
   function atomically(fn) {
     db.exec('BEGIN IMMEDIATE');
@@ -57,6 +76,7 @@ export function openStore(file, { now = Date.now } = {}) {
     }
     run('INSERT OR IGNORE INTO sessions (id, date, last_change_at) VALUES (?, ?, ?)', id, date, now());
     run('UPDATE sessions SET last_change_at = ?, current_layer = ? WHERE id = ?', now(), getMeta('current_layer'), id);
+    countChange();
     return id;
   }
 
@@ -83,7 +103,14 @@ export function openStore(file, { now = Date.now } = {}) {
 
   return {
     isSetupDone,
-    finishSetup: () => { setMeta('setup_done', '1'); },
+    finishSetup() {
+      atomically(() => {
+        if (isSetupDone()) return;
+        setMeta('setup_done', '1');
+        countChange();
+      });
+    },
+    identity: () => ({ id: getMeta('db_id'), revision: revision() }),
     writableSession,
     getMeta,
     setMeta,
@@ -129,6 +156,7 @@ export function openStore(file, { now = Date.now } = {}) {
         if (getMeta('current_layer') === layerId) return;
         setMeta('current_layer', layerId);
         if (isSetupDone()) claim(writableSession());
+        else countChange();
       });
     },
 

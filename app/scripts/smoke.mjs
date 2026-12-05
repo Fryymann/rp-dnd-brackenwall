@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
-import { existsSync, mkdirSync, mkdtempSync, rmSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { createServer } from 'node:net';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
@@ -63,6 +63,13 @@ try {
   for (let i = 0; i < 50 && !existsSync(join(stick, 'tracker.db')); i++) await sleep(100);
   assert.ok(existsSync(join(stick, 'tracker.db')), 'a plugged-in stick gets a copy after an action');
   assert.match(await (await fetch(base)).text(), /USB copy/);
+  await kill();
+  const [, ...command] = JSON.parse(readFileSync(join(app, 'package.json'), 'utf8')).scripts.start.split(' ');
+  const env = { ...process.env, PORT: String(port), BW_DATA_DIR: dir };
+  delete env.HOST;
+  server = spawn(process.execPath, command, { cwd: app, env, stdio: ['ignore', 'pipe', 'inherit'] });
+  const [said] = await once(server.stdout, 'data');
+  assert.ok(String(said).includes(`127.0.0.1:${port}`), `npm start must listen on this machine only, it said: ${said}`);
   console.log('smoke ok');
 } finally {
   await kill();

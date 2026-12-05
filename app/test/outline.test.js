@@ -41,6 +41,11 @@ test('names each problem', () => {
   assert.match(problems('## Active plot outline\ntext only'), /no layers/i);
 });
 
+test('an indented discovery is reported, not folded into the one above', () => {
+  const indented = GOOD.replace('### Festival finale', '   - [HM-10] **Cart:** Returned.\n### Festival finale');
+  assert.match(problems(indented), /HM-10.*indented/);
+});
+
 test('a layer heading that lost its ID does not silently drop its discoveries', () => {
   const two = GOOD.replace('### Festival finale', '### Second layer\n1. [HM-03] **Cart:** Returned.\n### Festival finale');
   assert.match(problems(two), /HM-03.*not under a layer/);

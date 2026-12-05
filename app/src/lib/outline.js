@@ -32,6 +32,12 @@ export function parseOutline(text) {
       continue;
     }
     if (/^\s/.test(line)) {
+      const nested = DISCOVERY.exec(ITEM.exec(line.trim())?.[1] ?? '');
+      if (nested) {
+        problems.push(`${nested[1]} is indented, so it is not read as a discovery. Move it to the start of its line.`);
+        discovery = null;
+        continue;
+      }
       if (discovery) discovery.detail = `${discovery.detail} ${line.trim().replace(ITEM, '$1')}`.trim();
       continue;
     }
