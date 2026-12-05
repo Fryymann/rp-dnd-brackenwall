@@ -13,3 +13,8 @@ Thumbs.db
 *.swp
 node_modules/
 hud/data/rules.js.tmp
+
+# Table app: the database and build output stay on the machine.
+app/data/
+app/build/
+app/.svelte-kit/

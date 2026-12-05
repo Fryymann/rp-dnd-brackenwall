@@ -1,0 +1,22 @@
+{
+  "name": "brackenwall-app",
+  "private": true,
+  "description": "Brackenwall table app.",
+  "type": "module",
+  "imports": { "#lib/*": "./src/lib/*" },
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "dev": "vite dev --host 127.0.0.1 --port 4850",
+    "build": "vite build",
+    "start": "node build/index.js",
+    "test": "node --test \"test/*.test.js\"",
+    "smoke": "node scripts/smoke.mjs"
+  },
+  "devDependencies": {
+    "@sveltejs/adapter-node": "6.0.6",
+    "@sveltejs/kit": "3.5.0",
+    "@sveltejs/vite-plugin-svelte": "7.3.3",
+    "svelte": "5.60.2",
+    "vite": "8.4.1"
+  }
+}

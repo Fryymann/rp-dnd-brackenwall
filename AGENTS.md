@@ -22,7 +22,7 @@ tokens and credentials (`.env`).
 | --- | --- | --- |
 | Campaign data in Notion, continuity, live table help | Noti | Notion is canon. Nothing in this repo is canon. Clyde and Codex may also edit and add to Notion within their own areas (see below). |
 | Visual assets, `assets/`, `assets/ASSET-INDEX.md`, and the data those assets depend on | Codex | Maps, portraits, scene art, briefs, prompts, map coordinates. Codex may change the Notion data its assets depend on, such as the settlement and map specification. |
-| Orchestration: repo layout, coordination between agents, `hud/`, `docs/`, tooling, this file | Clyde (Wren standing in) | Ian's orchestrator and frontend builder: the DM tools and dashboards Ian uses to run the campaign, built on Noti's Notion data and Codex's assets. Picks up any work that is not Noti's or Codex's. |
+| Orchestration: repo layout, coordination between agents, `hud/`, `app/`, `docs/`, tooling, this file | Clyde (Wren standing in) | Ian's orchestrator and frontend builder: the DM tools and dashboards Ian uses to run the campaign, built on Noti's Notion data and Codex's assets. Picks up any work that is not Noti's or Codex's. |
 | `dnd_beyond_exports/` | Ian | Raw D&D Beyond character exports (PCs and NPCs) for this campaign, kept as exported. |
 | Canon decisions, style approval, final say | Ian | |
 
@@ -53,6 +53,8 @@ assets/              Codex-owned
   Context/           briefs and reference packs
 dnd_beyond_exports/  Ian's raw D&D Beyond character exports (PCs and NPCs), as exported
 hud/                 Clyde-owned: the DM HUD (HTML + scripts)
+app/                 Clyde-owned: the table app (SvelteKit). Codex will own the map code
+                     inside it once the map slice is designed
 docs/                designs and specs (Clyde)
 resources/           LEGACY intake from the first Codex pack; see below
 ```
@@ -71,8 +73,9 @@ resources/           LEGACY intake from the first Codex pack; see below
    hiding a panel with CSS.
 4. **Status** is `draft`, `approved` or `superseded`. Only Ian approves. Proposed map
    geometry and character looks are proposals until Ian approves them.
-5. **Relative paths only.** Everything must open from the folder with no server and no
-   absolute paths, so it moves between machines unchanged.
+5. **Relative paths only.** `hud/` and the atlas must open from the folder with no server
+   and no absolute paths, so they move between machines unchanged. `app/` runs its own local
+   server and uses relative paths too.
 6. **Notion is the source of data.** HUD data files in `hud/data/` are dated, derived
    snapshots with source links. If a snapshot and Notion disagree, Notion wins. Fix the
    gap in Notion if it is in your area, or report it to Noti through Comms; never "fix"
