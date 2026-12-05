@@ -7,6 +7,7 @@
     "snapshot": "node scripts/build-snapshot.js",
     "rules": "node scripts/build-rules.js",
     "sync": "node scripts/sync.js",
-    "wildshape": "node scripts/build-wildshape.js"
+    "wildshape": "node scripts/build-wildshape.js",
+    "creatures": "node scripts/build-creatures.js"
   }
 }
