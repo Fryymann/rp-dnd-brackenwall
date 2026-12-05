@@ -9,6 +9,7 @@ const svgFile = path.join(directory, "A-v4-street-atlas.svg");
 const dataFile = path.join(directory, "..", "DM-Only", "A-v4-street-atlas.coords.json");
 const htmlFile = path.join(directory, "A-v4-interactive-map.html");
 const snapshotFile = path.join(directory, "..", "..", "hud", "data", "snapshot.js");
+const creaturesFile = path.join(directory, "..", "..", "hud", "data", "creatures.js");
 
 const source = fs.readFileSync(svgFile, "utf8");
 const city = JSON.parse(fs.readFileSync(dataFile, "utf8"));
@@ -36,6 +37,13 @@ const assignment = "window.BW_SNAPSHOT = ";
 assert(snapshotText.startsWith(assignment) && snapshotText.endsWith(";"), "Unexpected HUD snapshot format");
 const snapshot = JSON.parse(snapshotText.slice(assignment.length, -1));
 assert(Array.isArray(snapshot.encounters?.cards), "HUD snapshot is missing Notion encounter cards");
+const creaturesText = fs.readFileSync(creaturesFile, "utf8").trim();
+const creaturesAssignment = "window.BW_CREATURES = ";
+assert(creaturesText.startsWith(creaturesAssignment) && creaturesText.endsWith(";"), "Unexpected bestiary snapshot format");
+const bestiary = JSON.parse(creaturesText.slice(creaturesAssignment.length, -1));
+assert(Array.isArray(bestiary.creatures) && bestiary.creatures.length &&
+  Array.isArray(bestiary.presets?.city) && Array.isArray(bestiary.presets?.wild?.types) &&
+  typeof bestiary.attribution === "string", "Incomplete bestiary snapshot");
 // Map the named locations in Notion's roaming cards to existing atlas places.
 // The gate is a reference point for an encounter outside the city.
 const roamingPlaces = new Map([
@@ -101,7 +109,7 @@ function embed(document, label, contents) {
   return document.slice(0, first + start.length) + "\n" + contents.trim() + "\n" + document.slice(last);
 }
 
-const output = embed(embed(html, "ART", art), "DATA", serializeAtlas(atlas));
+const output = embed(embed(embed(html, "ART", art), "DATA", serializeAtlas(atlas)), "BESTIARY", serializeAtlas(bestiary));
 if (output !== html) fs.writeFileSync(htmlFile, output, "utf8");
-console.log("Embedded " + atlas.buildings.length + " addresses and " + atlas.streets.length + " streets.");
+console.log(`Embedded ${atlas.buildings.length} addresses, ${atlas.streets.length} streets, and ${bestiary.creatures.length} creatures.`);
 
