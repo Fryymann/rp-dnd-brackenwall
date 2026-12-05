@@ -99,6 +99,19 @@
     under.querySelector('textarea')?.focus();
   }
 
+  // The server and the browser are the same laptop; a fixed locale keeps their text identical.
+  function clockTime(at) {
+    const when = new Date(at);
+    const time = when.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+    return when.toDateString() === new Date().toDateString() ? time : `${when.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}, ${time}`;
+  }
+  const usb = $derived.by(() => {
+    const { present, at, error } = view.backup;
+    if (error) return `USB copy failed: ${error}`;
+    if (present && at) return `USB copy ${clockTime(at)}`;
+    return at ? `No USB stick (last copy ${clockTime(at)})` : 'No USB stick';
+  });
+
   const anyCurrent = $derived(view.layers.some((l) => l.current));
   const isOpen = (layer, index) => opened[layer.id] ?? (layer.current || (!anyCurrent && index === 0));
   function makeCurrent(id) {
@@ -132,6 +145,7 @@
       <p class="quiet">
         {#if view.sessionLabel}{view.sessionLabel} · {view.changes} {view.changes === 1 ? 'change' : 'changes'}{:else}No changes this session{/if}
       </p>
+      <p class={view.backup.error ? 'usb failed' : 'usb quiet'}>{usb}</p>
     </div>
     <div class="side">
       <span class="quiet" role="status">{status === 'saving' ? 'Saving…' : status === 'saved' ? 'Saved' : ''}</span>
@@ -251,6 +265,8 @@
   section.current { border-color: #6fae7f; }
   .title { flex: 1; display: flex; justify-content: space-between; gap: 1rem; text-align: left; background: none; border: 0; padding: 0.3rem 0; font-weight: 600; }
   .count { color: #a29d92; }
+  .usb { font-size: 0.85rem; }
+  .usb.failed { color: #f0a097; }
   .mark { color: #8fd0a0; white-space: nowrap; }
   .discoveries { list-style: none; padding: 0; margin: 0.25rem 0; }
   .discoveries li { padding: 0.5rem 0; border-top: 1px solid #2c2a32; }

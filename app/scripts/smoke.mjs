@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
-import { mkdtempSync, rmSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, rmSync } from 'node:fs';
 import { createServer } from 'node:net';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
@@ -57,6 +57,12 @@ try {
   await kill();
   await start();
   assert.equal(await ticked(), true, 'the tick survived a hard kill');
+  const stick = join(dir, 'media', 'usb', 'brackenwall-backup');
+  mkdirSync(stick, { recursive: true });
+  assert.equal((await post({ type: 'refresh' })).status, 200);
+  for (let i = 0; i < 50 && !existsSync(join(stick, 'tracker.db')); i++) await sleep(100);
+  assert.ok(existsSync(join(stick, 'tracker.db')), 'a plugged-in stick gets a copy after an action');
+  assert.match(await (await fetch(base)).text(), /USB copy/);
   console.log('smoke ok');
 } finally {
   await kill();
