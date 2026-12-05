@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eastgate Carters’ Hall · Five-floor map</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f0ece1; color: #242923; font: 16px/1.45 system-ui, sans-serif; }
+  main { width: min(1120px, 100%); margin: auto; padding: 24px 18px; }
+  header { margin-block-end: 24px; }
+  h1, h2, p { margin: 0; }
+  h1 { font: 700 clamp(2rem, 5vw, 3.5rem)/1.1 Georgia, serif; }
+  header p { margin-block: 8px; }
+  nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  button { font: inherit; cursor: pointer; }
+  nav button { border: 1px solid #746955; border-radius: 4px; padding: 7px 12px; background: #fffaf0; color: inherit; }
+  nav [aria-pressed="true"] { background: #344839; color: white; }
+  .floor { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 340px); align-items: start; gap: 20px; }
+  .floor[hidden] { display: none; }
+  .drawing { width: 100%; max-width: 440px; }
+  canvas { display: block; width: 100%; height: auto; }
+  .notes { padding: 18px; border: 1px solid #b8ad96; background: #fffaf0; }
+  .notes h2 { font: 700 1.6rem Georgia, serif; }
+  .notes p { margin-top: 10px; }
+  a { color: #305646; }
+  @media (max-width: 620px) { .floor { grid-template-columns: 1fr; } }
+  @media print {
+    @page { margin: 14mm; }
+    body { background: white; }
+    main { width: 100%; padding: 0; }
+    header { display: none; }
+    .floor, .floor[hidden] { display: grid; grid-template-columns: 78mm 1fr; break-inside: avoid; break-after: page; }
+    .floor:last-child { break-after: auto; }
+    .notes { background: white; }
+  }
+</style>
+<main>
+  <header>
+    <h1>Eastgate Carters’ Hall</h1>
+    <p>Chandler Street · BW-N40-02 · DM draft</p>
+    <p>Each square is 5 ft. The plans share a 25 × 60 ft footprint and an aligned rear stair.</p>
+    <nav id="floors" aria-label="Choose a floor"></nav>
+  </header>
+  <div id="plans"></div>
+</main>
+<script>
+"use strict";
+
+const floors = [
+  {
+    name: "Public booking hall",
+    rooms: ["Freight bookings", "Job board & benches", "Shared-ride desk"],
+    furniture: [[0.4, 0.5, 0.55, 2], [4.1, 2.2, 0.5, 2.8], [0.4, 6.1, 0.55, 1.5], [0.4, 8.1, 1.3, 0.55]],
+    notes: "The street doors open onto the booking hall. The three public areas share an open aisle to the rear stair.",
+    encounter: true
+  },
+  {
+    name: "Dispatch & accounts",
+    rooms: ["Dispatch office", "Tally desks", "Accounts"],
+    furniture: [[0.5, 1.7, 1.3, 0.65], [3.1, 4.9, 1.3, 0.65], [0.5, 7.1, 1.3, 0.65]],
+    notes: "Dispatchers track loads and changes here. The three rooms open off the right-hand passage."
+  },
+  {
+    name: "Records & guild business",
+    rooms: ["Meeting room", "Freight archive", "Records desk"],
+    furniture: [[0.8, 1.7, 2, 0.8], [0.45, 4.6, 2.7, 0.45], [0.45, 5.5, 2.7, 0.45], [0.5, 7.1, 1.8, 0.6]],
+    notes: "A meeting table, ledger shelves, and a records desk fill the third floor."
+  },
+  {
+    name: "Crew quarters",
+    rooms: ["Bunkroom", "Common room", "Gear lockers"],
+    furniture: [[0.45, 1.2, 0.65, 1.45], [2.6, 1.2, 0.65, 1.45], [0.6, 4.9, 1.9, 0.7], [0.4, 7.15, 2.5, 0.5]],
+    notes: "Drivers between shifts can rest here. The locker room holds coats and personal gear."
+  },
+  {
+    name: "Loft & lookout",
+    rooms: ["Eastgate lookout", "Harness loft", "Rigging store"],
+    furniture: [[0.55, 1.55, 1.7, 0.55], [0.45, 4.65, 2.8, 0.55], [0.45, 5.55, 2.8, 0.55], [0.5, 7.1, 2.2, 0.65]],
+    notes: "A street-facing window looks toward Eastgate. The top stair landing ends at this floor."
+  }
+];
+
+function draw(canvas, floor, index) {
+  const ctx = canvas.getContext("2d");
+  ctx.translate(30, 95);
+  ctx.scale(66, 66);
+  function line(x, y, endX, endY, width = 0.06, color = "#322d25") {
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+    ctx.lineTo(endX, endY);
+    ctx.lineWidth = width;
+    ctx.strokeStyle = color;
+    ctx.stroke();
+  }
+  function box(x, y, width, height, color) {
+    ctx.fillStyle = color;
+    ctx.fillRect(x, y, width, height);
+  }
+  function label(value, x, y, size = 0.25, color = "#292820") {
+    ctx.font = "600 " + size + "px system-ui";
+    ctx.textAlign = "center";
+    ctx.fillStyle = color;
+    ctx.fillText(value, x, y);
+  }
+  label("Eastgate Carters’ Hall · Floor " + (index + 1), 2.5, -1.05, 0.29);
+  label("Chandler Street frontage", 2.5, -0.38);
+  box(0, 0, 5, 12, "#f9f2e0");
+  box(0, 9, 3.5, 3, "#e3d5b6");
+  for (let x = 1; x < 5; x++) line(x, 0, x, 12, 0.015, "#a89e89");
+  for (let y = 1; y < 12; y++) line(0, y, 5, y, 0.015, "#a89e89");
+  for (const [x,y,w,h] of floor.furniture) box(x, y, w, h, "#b39873");
+  line(0, 0, 0, 12);
+  line(5, 0, 5, 12);
+  line(0, 12, 5, 12);
+  if (index === 0) {
+    line(0, 0, 1.5, 0);
+    line(3.5, 0, 5, 0);
+    label("Street doors", 2.5, 0.47, 0.22);
+  } else {
+    line(0, 0, 5, 0);
+    line(0.7, 0, 2.8, 0, 0.08, "#658882");
+    for (const y of [0, 4, 6.5]) {
+      line(3.5, y, 3.5, y + 0.7);
+      line(3.5, y + 1.7, 3.5, y === 0 ? 4 : y + 2.5);
+    }
+    for (const y of [4, 6.5]) line(0, y, 3.5, y);
+  }
+  line(0, 9, 3.5, 9);
+  line(3.5, 9, 3.5, 10);
+  line(3.5, 11, 3.5, 12);
+  for (let y = 9.35; y < 11.7; y += 0.27) {
+    line(0.35, y, 1.35, y, 0.026);
+    line(1.65, y, 2.65, y, 0.026);
+  }
+  label("Rear stair", 1.55, 11.85, 0.22);
+  label(index === 0 ? "↑ Up" : index === 4 ? "↓ Down" : "↑ Up / ↓ Down", 4.22, 10.55, 0.19);
+  const roomX = index === 0 ? 2.5 : 1.75;
+  const labelY = index === 0 ? [1.35, 4.1, 7.4] : [1, 4.47, 8.35];
+  floor.rooms.forEach((room, i) => label(room, roomX, labelY[i]));
+  line(0, 12.48, 1, 12.48);
+  line(0, 12.38, 0, 12.58);
+  line(1, 12.38, 1, 12.58);
+  label("5 ft", 0.5, 12.83, 0.23);
+  label("Rear", 4.5, 12.63, 0.24);
+}
+
+const buttons = [];
+const panels = [];
+floors.forEach((floor, index) => {
+  const level = index + 1;
+  const panel = document.createElement("section");
+  panel.className = "floor";
+  panel.id = "floor-" + level;
+  panel.hidden = index !== 0;
+  panel.innerHTML = '<div class="drawing"><canvas width="390" height="955" aria-label="Floor ' + level +
+    ' plan showing ' + floor.rooms.join(", ") + ' and the rear stair"></canvas></div>' +
+    '<div class="notes"><h2>' + level + ' · ' + floor.name + '</h2><p>' + floor.notes + '</p>' +
+    (floor.encounter ? '<p>Possible encounters</p><ul><li><a href="https://app.notion.com/p/1bcfe8ecae8f83b9996201d0f2478641">The Broken Booking</a></li>' +
+      '<li><a href="https://app.notion.com/p/d22fe8ecae8f829886a501ea364c47e1">Who Gets the Wagon?</a></li></ul>' : '') +
+    '<p>5 ft per square · DM draft</p></div>';
+  document.querySelector("#plans").append(panel);
+  draw(panel.querySelector("canvas"), floor, index);
+  panels.push(panel);
+  const button = document.createElement("button");
+  button.type = "button";
+  button.textContent = "Floor " + level;
+  button.setAttribute("aria-controls", panel.id);
+  button.setAttribute("aria-pressed", String(index === 0));
+  button.addEventListener("click", () => {
+    panels.forEach((item, i) => { item.hidden = i !== index; });
+    buttons.forEach((item, i) => item.setAttribute("aria-pressed", String(i === index)));
+  });
+  buttons.push(button);
+  document.querySelector("#floors").append(button);
+});
+</script>
+</html>
