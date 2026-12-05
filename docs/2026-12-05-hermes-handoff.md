@@ -8,10 +8,12 @@ and it should still work if you cannot reach Notion. Notion is canon; this file 
 | Agent | Takes over |
 | --- | --- |
 | **Wren** (Hermes team lead) | Clyde's Brackenwall role: coordination, `app/`, `hud/`, `docs/`, tooling, `AGENTS.md`. Your Hermes profile was written before `app/` existed; it is included |
-| **C-Two** (Hermes) | Per its profile, Codex's Brackenwall role during the trial: the atlas, map data, assets and asset index. Ian says when Codex steps back, so the two never hold the same task |
+| **C-Two** (Hermes) | **Replaces Codex** (Ian, 2026-12-05): the atlas, map data, assets, asset index and the map code inside the app |
 | Noti, Claude on Callisto | Unchanged |
 
-Clyde stops Brackenwall work until Ian asks otherwise.
+Development passes to the Hermes team. Clyde stops it until Ian asks otherwise; the Callisto
+install is still to be settled by Ian. Clyde reaches Wren through Juno, and Wren relays to C-Two,
+which cannot be picked in Comms yet (Ian is having that fixed).
 
 ## Start here
 
@@ -54,7 +56,7 @@ SvelteKit on Node 24, plain JavaScript, `node:sqlite`, `node:test`. Port 4850, t
 | # | Item | Who acts | Done when |
 | --- | --- | --- | --- |
 | 1 | **Agree the plotline format and IDs** (`HM-L1` to `HM-L3`, `HM-01` to `HM-09`). Asked 2026-12-04, not answered. Ticks made under IDs that later change need re-keying | Noti | Noti agrees or changes them, ideally before Ian's first setup |
-| 2 | **Install on Callisto:** `git pull`, `bash app/scripts/install.sh` | Claude on Callisto, when Ian asks | It prints `Checked: running, 9 discoveries loaded, saving to …` and the Brackenwall icon opens the app. Ian wants no longer check than that |
+| 2 | **Install on Callisto:** `git pull`, `bash app/scripts/install.sh`. Ian is taking this up; leave it until Ian says | Ian, with Claude on Callisto | It prints `Checked: running, 9 discoveries loaded, saving to …` and the Brackenwall icon opens the app. Ian wants no longer check than that |
 | 3 | **First setup:** tick what the party already knows, press **Done setting up** (cannot be undone) | Ian | Done once |
 | 4 | **Codex's 2026-12-05 atlas plan asks the app owner** to confirm the app can resolve a Map A v4 Building ID and render a card, and to propose where map selection and a later bestiary reference connect. **Not answered.** The app has no building lookup or map today | Wren, with C-Two | A reply on the design thread, then a short design for Ian |
 | 5 | **Slice 2 sending:** Clyde proposed that the app sends each date's record by itself after an hour with no changes. **Ian has not confirmed** | Ian | Yes or no, with the slice 2 design |
@@ -133,8 +135,12 @@ Change any of these if Ian wants otherwise.
   `docs/2026-11-22-dm-hud-design.md` says the snapshot is git-ignored (`AGENTS.md` wins).
 - [The build plan](2026-12-04-tracker-slice1-plan.md) predates the USB removal and has a longer
   Callisto checklist than Ian wants.
-- Codex has two publish worktrees under Jupiter's Temp folder. Clyde has not touched them.
-- C-Two is not yet a choice in Comms **From** / **Waiting on**; Noti has been asked.
+- Codex left two publish worktrees under Jupiter's Temp folder. On 2026-12-05 both were clean with
+  no commits missing from `main`. Removing them is C-Two's call.
+- Threads that still show Codex's turn, for C-Two to pick up:
+  [visual assets and project setup](https://app.notion.com/p/1ddfe8ecae8f834e884401aa8dc57ed1) and
+  [the HUD thread](https://app.notion.com/p/c36fe8ecae8f82feaf4681db3493cdfd). Move them to C-Two
+  once it can be picked.
 
 ## Not handed over
 

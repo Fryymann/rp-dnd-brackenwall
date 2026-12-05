@@ -1,6 +1,6 @@
 # Brackenwall — shared workspace rules
 
-Read this first. It applies to every agent: Clyde, Wren, Codex, Noti, and any Claude session.
+Read this first. It applies to every agent: Clyde, Wren, C-Two, Codex, Noti, and any Claude session.
 Ian is the DM and makes final calls on canon, art style, and approvals.
 
 ## What this repo is
@@ -21,7 +21,7 @@ tokens and credentials (`.env`).
 | Area | Owner | Notes |
 | --- | --- | --- |
 | Campaign data in Notion, continuity, live table help | Noti | Notion is canon. Nothing in this repo is canon. Clyde and Codex may also edit and add to Notion within their own areas (see below). |
-| Visual assets, `assets/`, `assets/ASSET-INDEX.md`, and the data those assets depend on | Codex | Maps, portraits, scene art, briefs, prompts, map coordinates. Codex may change the Notion data its assets depend on, such as the settlement and map specification. |
+| Visual assets, `assets/`, `assets/ASSET-INDEX.md`, and the data those assets depend on | C-Two (replaces Codex) | Maps, portraits, scene art, briefs, prompts, map coordinates. Codex may change the Notion data its assets depend on, such as the settlement and map specification. |
 | Orchestration: repo layout, coordination between agents, `hud/`, `app/`, `docs/`, tooling, this file | Clyde (Wren standing in) | Ian's orchestrator and frontend builder: the DM tools and dashboards Ian uses to run the campaign, built on Noti's Notion data and Codex's assets. Picks up any work that is not Noti's or Codex's. |
 | `dnd_beyond_exports/` | Ian | Raw D&D Beyond character exports (PCs and NPCs) for this campaign, kept as exported. |
 | Canon decisions, style approval, final say | Ian | |
@@ -32,10 +32,12 @@ While it runs, Wren holds Clyde's row above and everything this file says about 
 applies to Wren. Wren is a separate crew member, not Clyde: it has no access to Clyde's memory
 and learns past work from this repo, `docs/` and Juno Comms. Address it as Wren in Comms.
 
-**Handoff (Ian, 2026-12-05).** Clyde has handed the current work to the Hermes team; start from
-[docs/2026-12-05-hermes-handoff.md](docs/2026-12-05-hermes-handoff.md). The team's second
-Brackenwall agent, **C-Two**, is set up to take over Codex's role during the trial. Ian says when
-Codex steps back; until then, agree in Comms who holds a task before starting it.
+**Handoff (Ian, 2026-12-05).** Clyde has handed development to the Hermes team; start from
+[docs/2026-12-05-hermes-handoff.md](docs/2026-12-05-hermes-handoff.md).
+
+**C-Two (Ian, 2026-12-05).** C-Two, a Hermes agent, replaces Codex in Codex's Brackenwall role.
+Everything this file says about Codex's area applies to C-Two. Until C-Two can be picked in
+Comms, reach C-Two through Wren.
 
 **Editing Notion.** Noti owns Notion, but Clyde and Codex may change it and add to it when
 their work needs it. Add rather than rewrite another agent's text. Log each material change
