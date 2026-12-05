@@ -134,6 +134,7 @@
       </p>
     </div>
     <div class="side">
+      <a href="/map">Party map</a>
       <span class="quiet" role="status">{status === 'saving' ? 'Saving…' : status === 'saved' ? 'Saved' : ''}</span>
       <button type="button" onclick={() => saver.now({ type: 'refresh' })}>Refresh</button>
     </div>
@@ -244,6 +245,7 @@
   .quiet, .earlier { color: #a29d92; }
   .earlier { white-space: pre-wrap; }
   button { font: inherit; color: inherit; background: #2a2830; border: 1px solid #45424d; border-radius: 6px; padding: 0.3rem 0.7rem; cursor: pointer; }
+  .side a { font: inherit; color: inherit; background: #2a2830; border: 1px solid #45424d; border-radius: 6px; padding: 0.3rem 0.7rem; text-decoration: none; }
   .banner { border: 1px solid #45424d; border-radius: 6px; padding: 0.6rem 0.8rem; background: #222027; }
   .banner.warn { border-color: #b98a2f; }
   .banner.bad { border-color: #e0655a; background: #4a1f1c; font-weight: 700; }

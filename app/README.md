@@ -37,6 +37,16 @@ bash app/scripts/install.sh
 - Changes are dated so you can see when something was learned. A change more than 12 hours after
   the previous one counts as a new day of play.
 
+## The player map
+
+A second window for the players, with a marker for where the party is.
+
+1. In the app, press **Party map**. Click the map where the party is, or type a place into **Jump to a place** (a jump is close, not exact; click to fix it). A label is optional and is shown to the players.
+2. Press **Open player window**, or open <http://127.0.0.1:4850/player> in a second browser window and drag it to the second monitor. It follows within a couple of seconds, with no need to reload.
+3. **Remove marker** takes the marker off the players' screen.
+
+The player window is sent only the picture and the marker (and its label). It never receives place names or IDs, the outline, or any DM text. The picture is `assets/Working/A-v4-brackenwall-illustrated.png`, set by `BW_PLAYER_MAP`. The marker is kept in `app/data/party-location.json`, so it survives a restart.
+
 ## Where it is saved
 
 On the laptop's drive, in `app/data/tracker.db`. It is not in git, and `git pull` leaves it
@@ -67,3 +77,5 @@ npm run dev         # http://127.0.0.1:4850
 | --- | --- |
 | `BW_DATA_DIR` | `data` (never committed) |
 | `BW_OUTLINE` | `outline/active.md` |
+| `BW_PLAYER_MAP` | `../assets/Working/A-v4-brackenwall-illustrated.png` |
+| `BW_ATLAS_COORDS` | `../assets/DM-Only/A-v4-street-atlas.coords.json` (read only to list places for the jump box) |

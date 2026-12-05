@@ -58,9 +58,33 @@ try {
   assert.equal((await post('{')).status, 400);
   assert.equal((await post({ type: 'nope' })).status, 400);
   assert.equal(await ticked(), true);
+  // The player map: nothing shown until Ian places the party, then only the point and its label.
+  assert.deepEqual(await (await fetch(`${base}/api/player`)).json(), { party: null });
+  const image = await fetch(`${base}/player/map.png`);
+  assert.equal(image.status, 200);
+  assert.equal(image.headers.get('content-type'), 'image/png');
+  assert.ok((await image.arrayBuffer()).byteLength > 100_000, 'the player map picture is served');
+  const place = (body, headers = { 'content-type': 'application/json' }) =>
+    fetch(`${base}/api/party-location`, { method: 'POST', headers, body: typeof body === 'string' ? body : JSON.stringify(body) });
+  assert.equal((await place({ x: 0.5, y: 0.5 }, { 'content-type': 'text/plain', origin: base })).status, 415);
+  assert.ok([403, 415].includes((await place({ x: 0.5, y: 0.5 }, { 'content-type': 'text/plain', origin: 'http://elsewhere.example' })).status));
+  assert.equal((await place({ x: 2, y: 0.5 })).status, 400);
+  assert.equal((await place('{')).status, 400);
+  assert.deepEqual(await (await fetch(`${base}/api/player`)).json(), { party: null });
+  assert.equal((await place({ x: 0.25, y: 0.75, label: 'The quay' })).status, 200);
+  const shown = await (await fetch(`${base}/api/player`)).json();
+  assert.deepEqual(shown, { party: { x: 0.25, y: 0.75, label: 'The quay' } });
+  const dm = await (await fetch(`${base}/api/party-location`)).json();
+  assert.ok(dm.places.length > 800 && dm.places.some((p) => p.id === 'BW-N04-02'), 'the DM page can list places');
+  assert.ok(!JSON.stringify(shown).includes('BW-'), 'the player payload carries no place IDs');
   await kill();
   await start();
   assert.equal(await ticked(), true, 'the tick survived a hard kill');
+  assert.deepEqual((await (await fetch(`${base}/api/player`)).json()).party, { x: 0.25, y: 0.75, label: 'The quay' }, 'the marker survived a hard kill');
+  assert.equal((await place({ clear: true })).status, 200);
+  assert.deepEqual(await (await fetch(`${base}/api/player`)).json(), { party: null });
+  const playerPage = await (await fetch(`${base}/player`)).text();
+  assert.ok(!/BW-|Garrick|HM-0/.test(playerPage), 'the player page holds no DM text');
   await kill();
   const [, ...command] = JSON.parse(readFileSync(join(app, 'package.json'), 'utf8')).scripts.start.split(' ');
   const env = { ...process.env, PORT: String(port), BW_DATA_DIR: dir };
