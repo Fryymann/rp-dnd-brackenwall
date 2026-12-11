@@ -50,12 +50,12 @@
     };
   }
 
-  const ROOM_SIDE = [[3, 3], [4, 4], [5, 4], [6, 3], [7, 2], [8, 1]];
+  const ROOM_SIDE = [[3, 5], [4, 5], [5, 3], [6, 1]];
   function rollRoomSize(rng) {
     for (let i = 0; i < 20; i++) {
-      const big = rng.next() < 0.12;
-      const w = big ? rng.int(7, 10) : rng.weighted(ROOM_SIDE);
-      const h = big ? rng.int(6, 9) : rng.weighted(ROOM_SIDE);
+      const big = rng.next() < 0.05;
+      const w = big ? rng.int(7, 8) : rng.weighted(ROOM_SIDE);
+      const h = big ? rng.int(6, 7) : rng.weighted(ROOM_SIDE);
       if (Math.max(w, h) / Math.min(w, h) <= 3) return { w, h };
     }
     return { w: 5, h: 4 };
@@ -110,16 +110,18 @@
     const s0 = rollRoomSize(rng);
     addRoom(Math.floor((maxW - s0.w) / 2) + rng.int(-4, 4), Math.floor((maxH - s0.h) / 2) + rng.int(-3, 3), s0.w, s0.h);
 
-    // Grow a tree of rooms joined by straight corridors.
-    for (let tries = 0; rooms.length < target && tries < 800; tries++) {
+    // Grow a tree of rooms joined by straight corridors. Each step looks at several possible
+    // placements and keeps the one that spreads the whole lair out the least, so lairs stay compact
+    // (a compact lair needs fewer sheets of the graph mat) while still branching.
+    function propose() {
       const recent = rooms.slice(-3);
       const parent = rng.next() < 0.6 ? rng.pick(recent) : rng.pick(rooms);
-      if (doorsOf(parent) >= 4) continue;
+      if (doorsOf(parent) >= 4) return null;
       const wall = rng.pick(['N', 'E', 'S', 'W']);
       const [dx, dy] = DIRS[wall];
       const k = rng.int(1, wallLen(parent, wall));
       const inside = insideSquare(parent, wall, k);
-      const len = rng.weighted([[1, 1], [2, 3], [3, 4], [4, 4], [5, 3], [6, 2], [7, 1]]);
+      const len = rng.weighted([[1, 4], [2, 4], [3, 2]]);
       const { w, h } = rollRoomSize(rng);
       const e = { x: inside.x + dx * (len + 1), y: inside.y + dy * (len + 1) };   // child's door square
       const along = wallLen({ w, h }, OPP[wall]);
@@ -132,16 +134,34 @@
       const cells = [];
       for (let i = 1; i <= len; i++) cells.push({ x: inside.x + dx * i, y: inside.y + dy * i });
       const roomCells = rectCells(cx, cy, w, h);
-      if (!canPlace(occ, cells.concat(roomCells), [parent.id], maxW, maxH)) continue;
-      const child = addRoom(cx, cy, w, h);
-      claim(occ, cells, 'corridor', `t${corridors.length}`);
-      corridors.push({ a: { room: parent.id, wall, k }, b: { room: child.id, wall: OPP[wall], k: kb }, cells, loop: false });
+      if (!canPlace(occ, cells.concat(roomCells), [parent.id], maxW, maxH)) return null;
+      return { parent, wall, k, kb, cells, cx, cy, w, h };
+    }
+    function spread(c) {                      // how spread out the box around everything gets, with this placement added
+      let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+      for (const r of rooms) { x0 = Math.min(x0, r.x); y0 = Math.min(y0, r.y); x1 = Math.max(x1, r.x + r.w); y1 = Math.max(y1, r.y + r.h); }
+      x0 = Math.min(x0, c.cx); y0 = Math.min(y0, c.cy); x1 = Math.max(x1, c.cx + c.w); y1 = Math.max(y1, c.cy + c.h);
+      return ((x1 - x0) + (y1 - y0)) * 1000 + (x1 - x0) * (y1 - y0);   // short outline first, then small area
+    }
+    for (let tries = 0; rooms.length < target && tries < 900; tries++) {
+      let best = null, found = 0;
+      for (let t = 0; t < 40 && tries < 900; t++, tries++) {
+        const c = propose();
+        if (!c) continue;
+        c.cost = spread(c);
+        if (!best || c.cost < best.cost) best = c;
+        if (++found >= 6) break;
+      }
+      if (!best) continue;
+      const child = addRoom(best.cx, best.cy, best.w, best.h);
+      claim(occ, best.cells, 'corridor', `t${corridors.length}`);
+      corridors.push({ a: { room: best.parent.id, wall: best.wall, k: best.k }, b: { room: child.id, wall: OPP[best.wall], k: best.kb }, cells: best.cells, loop: false });
     }
     if (rooms.length < target) return null;
 
     // Add a few loops: straight corridors between rooms that face each other.
     function loopCandidates() {
-      const linked = new Set(corridors.map((c) => [c.a.room, c.b.room].sort().join('-')));
+      const linked = new Set(corridors.map((c) => [c.a.room, c.b.room].sort((p, q) => p - q).join('-')));
       const out = [];
       for (const A of rooms) for (const B of rooms) {
         if (A.id >= B.id || linked.has(`${A.id}-${B.id}`)) continue;
@@ -227,7 +247,7 @@
     const maxDepth = Math.max(...out.map((r) => r.depth));
     const deepest = out.filter((r) => r.depth === maxDepth).sort((p, q) => q.w * q.h - p.w * p.h || p.n - q.n)[0];
     deepest.deepest = true;
-    if (maxDepth < 4 || out.filter((r) => r.deadEnd).length < 2 || deepest.w * deepest.h < 25) return null;
+    if (maxDepth < 4 || out.filter((r) => r.deadEnd).length < 2 || deepest.w * deepest.h < 20) return null;
 
     // Stairs up: a room square on the edge of room 1 that is not a door square.
     const first = out[0];
@@ -262,5 +282,98 @@
     throw new Error(`could not build a ${target}-room lair for seed "${seed}"`);
   }
 
-  return { generateLayout, SQUARE_FT, DIRS, OPP, insideSquare };
+  // ---- drawing in portions ----------------------------------------------------------------------
+  // Ian draws on a graph mat (25 x 25 squares, 2 squares kept clear all round), and a lair is bigger
+  // than that, so it is cut into sheets. A sheet is a connected group of rooms that fits the usable
+  // part of the mat. A corridor between two rooms on the same sheet is drawn in full. A corridor that
+  // crosses to another sheet is drawn only STUB squares past its door on each side, with a note of
+  // how many squares are left and where it goes, so one big room can never overflow a sheet.
+  // Several packing strategies are tried and the one with the fewest sheets wins; the winner never
+  // has more sheets on a bigger mat, because every smaller usable area is tried too.
+  const STUB = 3;
+
+  function planSheets(lay, opts) {
+    const o = opts || {};
+    const mat = o.matSize === undefined ? 25 : o.matSize;
+    const margin = o.margin === undefined ? 2 : o.margin;
+    const cap = mat - margin * 2;
+    if (!Number.isInteger(mat) || !Number.isInteger(margin) || margin < 0 || cap < 12) {
+      throw new Error('mat must leave at least 12 usable squares after the margin');
+    }
+    const roomOf = new Map(lay.rooms.map((r) => [r.n, r]));
+    const corOf = new Map(lay.rooms.map((r) => [r.n, []]));
+    for (const c of lay.corridors) { corOf.get(c.a.room).push(c); corOf.get(c.b.room).push(c); }
+
+    // The squares of corridor c that are drawn on a sheet holding the rooms in `set`.
+    function drawn(c, set) {
+      const inA = set.includes(c.a.room), inB = set.includes(c.b.room);
+      if (inA && inB) return { cells: c.cells, rest: 0, toRoom: null };
+      const keep = Math.min(c.length, STUB);
+      return inA
+        ? { cells: c.cells.slice(0, keep), rest: c.length - keep, toRoom: c.b.room }
+        : { cells: c.cells.slice(c.length - keep), rest: c.length - keep, toRoom: c.a.room };
+    }
+    function box(set) {
+      let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+      const take = (x, y) => { minX = Math.min(minX, x); minY = Math.min(minY, y); maxX = Math.max(maxX, x); maxY = Math.max(maxY, y); };
+      const seen = new Set();
+      for (const n of set) {
+        const r = roomOf.get(n);
+        take(r.x, r.y); take(r.x + r.w - 1, r.y + r.h - 1);
+        for (const c of corOf.get(n)) if (!seen.has(c.id)) { seen.add(c.id); for (const s of drawn(c, set).cells) take(s.x, s.y); }
+      }
+      return { minX, minY, w: maxX - minX + 1, h: maxY - minY + 1 };
+    }
+
+    function split(limit, strategy) {
+      const fits = (set) => { const b = box(set); return b.w <= limit && b.h <= limit; };
+      const placed = new Set(), groups = [];
+      while (placed.size < lay.rooms.length) {
+        const set = [lay.rooms.find((r) => !placed.has(r.n)).n];
+        for (let grew = true; grew;) {
+          grew = false;
+          const near = new Set();
+          for (const n of set) for (const c of corOf.get(n)) for (const e of [c.a.room, c.b.room]) if (!placed.has(e) && !set.includes(e)) near.add(e);
+          let cands = [...near].sort((p, q) => p - q).map((n) => ({ n, b: box(set.concat(n)) })).filter((c) => c.b.w <= limit && c.b.h <= limit);
+          if (strategy === 'compact') cands.sort((p, q) => p.b.w * p.b.h - q.b.w * q.b.h || p.n - q.n);
+          if (cands.length) { set.push(cands[0].n); grew = true; }
+        }
+        if (!fits(set)) return null;
+        set.sort((p, q) => p - q);
+        set.forEach((n) => placed.add(n));
+        groups.push(set);
+      }
+      return groups;
+    }
+
+    let best = null;
+    for (let limit = cap; limit >= 12; limit--) {
+      for (const strategy of ['lowest', 'compact']) {
+        const g = split(limit, strategy);
+        if (g && (!best || g.length < best.length)) best = g;
+      }
+    }
+    if (!best) throw new Error('could not fit the lair on this mat');
+
+    const sheetOf = {};
+    best.forEach((set, i) => set.forEach((n) => { sheetOf[n] = i + 1; }));
+    return best.map((set, i) => {
+      const b = box(set);
+      const ids = new Set();
+      for (const n of set) for (const c of corOf.get(n)) ids.add(c.id);
+      const corridors = [...ids].sort((p, q) => Number(p.slice(1)) - Number(q.slice(1))).map((id) => {
+        const c = lay.corridors.find((x) => x.id === id);
+        const d = drawn(c, set);
+        return { id, cells: d.cells, rest: d.rest, toRoom: d.toRoom, toSheet: d.toRoom ? sheetOf[d.toRoom] : null };
+      });
+      return {
+        n: i + 1, rooms: set, corridors, box: { x: b.minX, y: b.minY, w: b.w, h: b.h },
+        // Where the sheet's top-left square goes on the mat, counting squares from the west and north edges (1 is the first).
+        col: margin + Math.floor((cap - b.w) / 2) + 1, row: margin + Math.floor((cap - b.h) / 2) + 1,
+        mat, margin,
+      };
+    });
+  }
+
+  return { generateLayout, planSheets, SQUARE_FT, DIRS, OPP, insideSquare };
 });

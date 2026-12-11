@@ -5,21 +5,21 @@
   "roomCount": 13,
   "maxW": 50,
   "maxH": 40,
-  "attempts": 6
+  "attempts": 7
  },
  "gridFt": 5,
- "width": 31,
- "height": 36,
+ "width": 28,
+ "height": 15,
  "rooms": [
   {
    "n": 1,
    "x": 18,
-   "y": 13,
-   "w": 6,
-   "h": 4,
+   "y": 2,
+   "w": 4,
+   "h": 5,
    "ft": {
-    "w": 30,
-    "h": 20
+    "w": 20,
+    "h": 25
    },
    "depth": 0,
    "entrance": true,
@@ -27,68 +27,92 @@
    "deadEnd": false,
    "doors": [
     {
+     "wall": "E",
+     "k": 2,
+     "from": "north",
+     "corridor": "C1"
+    },
+    {
      "wall": "S",
      "k": 2,
      "from": "west",
+     "corridor": "C4"
+    },
+    {
+     "wall": "W",
+     "k": 1,
+     "from": "north",
      "corridor": "C2"
     },
     {
      "wall": "W",
-     "k": 1,
+     "k": 5,
      "from": "north",
-     "corridor": "C1"
+     "corridor": "C3"
     }
    ],
    "stairs": {
-    "x": 22,
-    "y": 16
+    "x": 18,
+    "y": 4
    }
   },
   {
    "n": 2,
-   "x": 9,
-   "y": 9,
-   "w": 5,
-   "h": 5,
+   "x": 23,
+   "y": 3,
+   "w": 4,
+   "h": 3,
    "ft": {
-    "w": 25,
-    "h": 25
+    "w": 20,
+    "h": 15
    },
    "depth": 1,
    "entrance": false,
    "deepest": false,
-   "deadEnd": false,
+   "deadEnd": true,
    "doors": [
     {
-     "wall": "N",
+     "wall": "W",
      "k": 1,
-     "from": "west",
-     "corridor": "C3"
-    },
-    {
-     "wall": "E",
-     "k": 5,
      "from": "north",
      "corridor": "C1"
-    },
-    {
-     "wall": "W",
-     "k": 4,
-     "from": "north",
-     "corridor": "C4"
     }
    ],
    "stairs": null
   },
   {
    "n": 3,
-   "x": 18,
-   "y": 21,
-   "w": 4,
-   "h": 7,
+   "x": 13,
+   "y": 1,
+   "w": 3,
+   "h": 3,
    "ft": {
-    "w": 20,
-    "h": 35
+    "w": 15,
+    "h": 15
+   },
+   "depth": 1,
+   "entrance": false,
+   "deepest": false,
+   "deadEnd": true,
+   "doors": [
+    {
+     "wall": "E",
+     "k": 2,
+     "from": "north",
+     "corridor": "C2"
+    }
+   ],
+   "stairs": null
+  },
+  {
+   "n": 4,
+   "x": 13,
+   "y": 6,
+   "w": 3,
+   "h": 3,
+   "ft": {
+    "w": 15,
+    "h": 15
    },
    "depth": 1,
    "entrance": false,
@@ -96,14 +120,14 @@
    "deadEnd": false,
    "doors": [
     {
-     "wall": "N",
-     "k": 2,
-     "from": "west",
-     "corridor": "C2"
+     "wall": "E",
+     "k": 1,
+     "from": "north",
+     "corridor": "C3"
     },
     {
      "wall": "W",
-     "k": 7,
+     "k": 2,
      "from": "north",
      "corridor": "C5"
     }
@@ -111,14 +135,44 @@
    "stairs": null
   },
   {
-   "n": 4,
-   "x": 2,
-   "y": 0,
-   "w": 10,
-   "h": 6,
+   "n": 5,
+   "x": 18,
+   "y": 8,
+   "w": 4,
+   "h": 4,
    "ft": {
-    "w": 50,
-    "h": 30
+    "w": 20,
+    "h": 20
+   },
+   "depth": 1,
+   "entrance": false,
+   "deepest": false,
+   "deadEnd": false,
+   "doors": [
+    {
+     "wall": "N",
+     "k": 2,
+     "from": "west",
+     "corridor": "C4"
+    },
+    {
+     "wall": "E",
+     "k": 1,
+     "from": "north",
+     "corridor": "C6"
+    }
+   ],
+   "stairs": null
+  },
+  {
+   "n": 6,
+   "x": 9,
+   "y": 4,
+   "w": 3,
+   "h": 4,
+   "ft": {
+    "w": 15,
+    "h": 20
    },
    "depth": 2,
    "entrance": false,
@@ -127,23 +181,29 @@
    "doors": [
     {
      "wall": "E",
-     "k": 5,
+     "k": 4,
      "from": "north",
-     "corridor": "C6"
+     "corridor": "C5"
     },
     {
      "wall": "S",
-     "k": 8,
+     "k": 2,
      "from": "west",
-     "corridor": "C3"
+     "corridor": "C8"
+    },
+    {
+     "wall": "W",
+     "k": 4,
+     "from": "north",
+     "corridor": "C7"
     }
    ],
    "stairs": null
   },
   {
-   "n": 5,
-   "x": 0,
-   "y": 11,
+   "n": 7,
+   "x": 24,
+   "y": 7,
    "w": 4,
    "h": 4,
    "ft": {
@@ -156,54 +216,18 @@
    "deadEnd": true,
    "doors": [
     {
-     "wall": "E",
+     "wall": "W",
      "k": 2,
      "from": "north",
-     "corridor": "C4"
+     "corridor": "C6"
     }
    ],
    "stairs": null
   },
   {
-   "n": 6,
-   "x": 10,
-   "y": 25,
-   "w": 6,
-   "h": 8,
-   "ft": {
-    "w": 30,
-    "h": 40
-   },
-   "depth": 2,
-   "entrance": false,
-   "deepest": false,
-   "deadEnd": false,
-   "doors": [
-    {
-     "wall": "N",
-     "k": 6,
-     "from": "west",
-     "corridor": "C7"
-    },
-    {
-     "wall": "E",
-     "k": 3,
-     "from": "north",
-     "corridor": "C5"
-    },
-    {
-     "wall": "W",
-     "k": 8,
-     "from": "north",
-     "corridor": "C8"
-    }
-   ],
-   "stairs": null
-  },
-  {
-   "n": 7,
-   "x": 19,
-   "y": 3,
+   "n": 8,
+   "x": 5,
+   "y": 4,
    "w": 3,
    "h": 5,
    "ft": {
@@ -216,99 +240,87 @@
    "deadEnd": false,
    "doors": [
     {
-     "wall": "E",
+     "wall": "N",
      "k": 3,
-     "from": "north",
+     "from": "west",
      "corridor": "C9"
     },
     {
-     "wall": "W",
-     "k": 2,
-     "from": "north",
-     "corridor": "C6"
-    }
-   ],
-   "stairs": null
-  },
-  {
-   "n": 8,
-   "x": 12,
-   "y": 15,
-   "w": 4,
-   "h": 7,
-   "ft": {
-    "w": 20,
-    "h": 35
-   },
-   "depth": 3,
-   "entrance": false,
-   "deepest": false,
-   "deadEnd": false,
-   "doors": [
-    {
-     "wall": "S",
+     "wall": "E",
      "k": 4,
-     "from": "west",
+     "from": "north",
      "corridor": "C7"
     },
     {
-     "wall": "W",
-     "k": 4,
-     "from": "north",
+     "wall": "S",
+     "k": 1,
+     "from": "west",
      "corridor": "C10"
+    },
+    {
+     "wall": "W",
+     "k": 1,
+     "from": "north",
+     "corridor": "C11"
     }
    ],
    "stairs": null
   },
   {
    "n": 9,
-   "x": 1,
-   "y": 32,
+   "x": 8,
+   "y": 10,
    "w": 5,
-   "h": 4,
+   "h": 3,
    "ft": {
     "w": 25,
-    "h": 20
+    "h": 15
    },
    "depth": 3,
    "entrance": false,
    "deepest": false,
-   "deadEnd": true,
+   "deadEnd": false,
    "doors": [
     {
-     "wall": "E",
-     "k": 1,
-     "from": "north",
+     "wall": "N",
+     "k": 3,
+     "from": "west",
      "corridor": "C8"
+    },
+    {
+     "wall": "E",
+     "k": 2,
+     "from": "north",
+     "corridor": "C13"
+    },
+    {
+     "wall": "W",
+     "k": 2,
+     "from": "north",
+     "corridor": "C12"
     }
    ],
    "stairs": null
   },
   {
    "n": 10,
-   "x": 26,
-   "y": 4,
+   "x": 7,
+   "y": 0,
    "w": 4,
-   "h": 6,
+   "h": 3,
    "ft": {
     "w": 20,
-    "h": 30
+    "h": 15
    },
    "depth": 4,
    "entrance": false,
    "deepest": false,
-   "deadEnd": false,
+   "deadEnd": true,
    "doors": [
     {
      "wall": "S",
-     "k": 2,
+     "k": 1,
      "from": "west",
-     "corridor": "C11"
-    },
-    {
-     "wall": "W",
-     "k": 2,
-     "from": "north",
      "corridor": "C9"
     }
    ],
@@ -316,12 +328,12 @@
   },
   {
    "n": 11,
-   "x": 4,
-   "y": 18,
-   "w": 5,
+   "x": 3,
+   "y": 10,
+   "w": 3,
    "h": 3,
    "ft": {
-    "w": 25,
+    "w": 15,
     "h": 15
    },
    "depth": 4,
@@ -330,15 +342,15 @@
    "deadEnd": false,
    "doors": [
     {
-     "wall": "E",
-     "k": 1,
-     "from": "north",
+     "wall": "N",
+     "k": 3,
+     "from": "west",
      "corridor": "C10"
     },
     {
-     "wall": "S",
-     "k": 1,
-     "from": "west",
+     "wall": "E",
+     "k": 2,
+     "from": "north",
      "corridor": "C12"
     }
    ],
@@ -346,23 +358,23 @@
   },
   {
    "n": 12,
-   "x": 26,
-   "y": 13,
-   "w": 5,
+   "x": 0,
+   "y": 1,
+   "w": 4,
    "h": 6,
    "ft": {
-    "w": 25,
+    "w": 20,
     "h": 30
    },
-   "depth": 5,
+   "depth": 4,
    "entrance": false,
    "deepest": true,
    "deadEnd": true,
    "doors": [
     {
-     "wall": "N",
-     "k": 2,
-     "from": "west",
+     "wall": "E",
+     "k": 4,
+     "from": "north",
      "corridor": "C11"
     }
    ],
@@ -370,24 +382,24 @@
   },
   {
    "n": 13,
-   "x": 2,
-   "y": 26,
-   "w": 5,
-   "h": 4,
+   "x": 14,
+   "y": 10,
+   "w": 3,
+   "h": 5,
    "ft": {
-    "w": 25,
-    "h": 20
+    "w": 15,
+    "h": 25
    },
-   "depth": 5,
+   "depth": 4,
    "entrance": false,
    "deepest": false,
    "deadEnd": true,
    "doors": [
     {
-     "wall": "N",
-     "k": 3,
-     "from": "west",
-     "corridor": "C12"
+     "wall": "W",
+     "k": 2,
+     "from": "north",
+     "corridor": "C13"
     }
    ],
    "stairs": null
@@ -397,38 +409,82 @@
   {
    "a": {
     "room": 1,
+    "wall": "E",
+    "k": 2,
+    "from": "north"
+   },
+   "b": {
+    "room": 2,
+    "wall": "W",
+    "k": 1,
+    "from": "north"
+   },
+   "cells": [
+    {
+     "x": 22,
+     "y": 3
+    }
+   ],
+   "length": 1,
+   "ft": 5,
+   "loop": false,
+   "id": "C1"
+  },
+  {
+   "a": {
+    "room": 1,
     "wall": "W",
     "k": 1,
     "from": "north"
    },
    "b": {
-    "room": 2,
+    "room": 3,
     "wall": "E",
-    "k": 5,
+    "k": 2,
     "from": "north"
    },
    "cells": [
     {
      "x": 17,
-     "y": 13
+     "y": 2
     },
     {
      "x": 16,
-     "y": 13
-    },
-    {
-     "x": 15,
-     "y": 13
-    },
-    {
-     "x": 14,
-     "y": 13
+     "y": 2
     }
    ],
-   "length": 4,
-   "ft": 20,
+   "length": 2,
+   "ft": 10,
    "loop": false,
-   "id": "C1"
+   "id": "C2"
+  },
+  {
+   "a": {
+    "room": 1,
+    "wall": "W",
+    "k": 5,
+    "from": "north"
+   },
+   "b": {
+    "room": 4,
+    "wall": "E",
+    "k": 1,
+    "from": "north"
+   },
+   "cells": [
+    {
+     "x": 17,
+     "y": 6
+    },
+    {
+     "x": 16,
+     "y": 6
+    }
+   ],
+   "length": 2,
+   "ft": 10,
+   "loop": false,
+   "id": "C3"
   },
   {
    "a": {
@@ -438,259 +494,55 @@
     "from": "west"
    },
    "b": {
-    "room": 3,
-    "wall": "N",
-    "k": 2,
-    "from": "west"
-   },
-   "cells": [
-    {
-     "x": 19,
-     "y": 17
-    },
-    {
-     "x": 19,
-     "y": 18
-    },
-    {
-     "x": 19,
-     "y": 19
-    },
-    {
-     "x": 19,
-     "y": 20
-    }
-   ],
-   "length": 4,
-   "ft": 20,
-   "loop": false,
-   "id": "C2"
-  },
-  {
-   "a": {
-    "room": 2,
-    "wall": "N",
-    "k": 1,
-    "from": "west"
-   },
-   "b": {
-    "room": 4,
-    "wall": "S",
-    "k": 8,
-    "from": "west"
-   },
-   "cells": [
-    {
-     "x": 9,
-     "y": 8
-    },
-    {
-     "x": 9,
-     "y": 7
-    },
-    {
-     "x": 9,
-     "y": 6
-    }
-   ],
-   "length": 3,
-   "ft": 15,
-   "loop": false,
-   "id": "C3"
-  },
-  {
-   "a": {
-    "room": 2,
-    "wall": "W",
-    "k": 4,
-    "from": "north"
-   },
-   "b": {
     "room": 5,
-    "wall": "E",
+    "wall": "N",
     "k": 2,
-    "from": "north"
+    "from": "west"
    },
    "cells": [
     {
-     "x": 8,
-     "y": 12
-    },
-    {
-     "x": 7,
-     "y": 12
-    },
-    {
-     "x": 6,
-     "y": 12
-    },
-    {
-     "x": 5,
-     "y": 12
-    },
-    {
-     "x": 4,
-     "y": 12
+     "x": 19,
+     "y": 7
     }
    ],
-   "length": 5,
-   "ft": 25,
+   "length": 1,
+   "ft": 5,
    "loop": false,
    "id": "C4"
   },
   {
    "a": {
-    "room": 3,
+    "room": 4,
     "wall": "W",
-    "k": 7,
+    "k": 2,
     "from": "north"
    },
    "b": {
     "room": 6,
     "wall": "E",
-    "k": 3,
-    "from": "north"
-   },
-   "cells": [
-    {
-     "x": 17,
-     "y": 27
-    },
-    {
-     "x": 16,
-     "y": 27
-    }
-   ],
-   "length": 2,
-   "ft": 10,
-   "loop": false,
-   "id": "C5"
-  },
-  {
-   "a": {
-    "room": 4,
-    "wall": "E",
-    "k": 5,
-    "from": "north"
-   },
-   "b": {
-    "room": 7,
-    "wall": "W",
-    "k": 2,
+    "k": 4,
     "from": "north"
    },
    "cells": [
     {
      "x": 12,
-     "y": 4
-    },
-    {
-     "x": 13,
-     "y": 4
-    },
-    {
-     "x": 14,
-     "y": 4
-    },
-    {
-     "x": 15,
-     "y": 4
-    },
-    {
-     "x": 16,
-     "y": 4
-    },
-    {
-     "x": 17,
-     "y": 4
-    },
-    {
-     "x": 18,
-     "y": 4
+     "y": 7
     }
    ],
-   "length": 7,
-   "ft": 35,
+   "length": 1,
+   "ft": 5,
    "loop": false,
-   "id": "C6"
+   "id": "C5"
   },
   {
    "a": {
-    "room": 6,
-    "wall": "N",
-    "k": 6,
-    "from": "west"
-   },
-   "b": {
-    "room": 8,
-    "wall": "S",
-    "k": 4,
-    "from": "west"
-   },
-   "cells": [
-    {
-     "x": 15,
-     "y": 24
-    },
-    {
-     "x": 15,
-     "y": 23
-    },
-    {
-     "x": 15,
-     "y": 22
-    }
-   ],
-   "length": 3,
-   "ft": 15,
-   "loop": false,
-   "id": "C7"
-  },
-  {
-   "a": {
-    "room": 6,
-    "wall": "W",
-    "k": 8,
-    "from": "north"
-   },
-   "b": {
-    "room": 9,
+    "room": 5,
     "wall": "E",
     "k": 1,
     "from": "north"
    },
-   "cells": [
-    {
-     "x": 9,
-     "y": 32
-    },
-    {
-     "x": 8,
-     "y": 32
-    },
-    {
-     "x": 7,
-     "y": 32
-    },
-    {
-     "x": 6,
-     "y": 32
-    }
-   ],
-   "length": 4,
-   "ft": 20,
-   "loop": false,
-   "id": "C8"
-  },
-  {
-   "a": {
-    "room": 7,
-    "wall": "E",
-    "k": 3,
-    "from": "north"
-   },
    "b": {
-    "room": 10,
+    "room": 7,
     "wall": "W",
     "k": 2,
     "from": "north"
@@ -698,129 +550,193 @@
    "cells": [
     {
      "x": 22,
-     "y": 5
+     "y": 8
     },
     {
      "x": 23,
-     "y": 5
-    },
-    {
-     "x": 24,
-     "y": 5
-    },
-    {
-     "x": 25,
-     "y": 5
+     "y": 8
     }
    ],
-   "length": 4,
-   "ft": 20,
+   "length": 2,
+   "ft": 10,
    "loop": false,
-   "id": "C9"
+   "id": "C6"
   },
   {
    "a": {
-    "room": 8,
+    "room": 6,
     "wall": "W",
     "k": 4,
     "from": "north"
    },
    "b": {
-    "room": 11,
+    "room": 8,
     "wall": "E",
-    "k": 1,
+    "k": 4,
     "from": "north"
    },
    "cells": [
     {
-     "x": 11,
-     "y": 18
-    },
-    {
-     "x": 10,
-     "y": 18
-    },
-    {
-     "x": 9,
-     "y": 18
+     "x": 8,
+     "y": 7
     }
    ],
-   "length": 3,
-   "ft": 15,
+   "length": 1,
+   "ft": 5,
    "loop": false,
-   "id": "C10"
+   "id": "C7"
   },
   {
    "a": {
-    "room": 10,
+    "room": 6,
     "wall": "S",
     "k": 2,
     "from": "west"
    },
    "b": {
-    "room": 12,
-    "wall": "N",
-    "k": 2,
-    "from": "west"
-   },
-   "cells": [
-    {
-     "x": 27,
-     "y": 10
-    },
-    {
-     "x": 27,
-     "y": 11
-    },
-    {
-     "x": 27,
-     "y": 12
-    }
-   ],
-   "length": 3,
-   "ft": 15,
-   "loop": false,
-   "id": "C11"
-  },
-  {
-   "a": {
-    "room": 11,
-    "wall": "S",
-    "k": 1,
-    "from": "west"
-   },
-   "b": {
-    "room": 13,
+    "room": 9,
     "wall": "N",
     "k": 3,
     "from": "west"
    },
    "cells": [
     {
-     "x": 4,
-     "y": 21
+     "x": 10,
+     "y": 8
     },
     {
-     "x": 4,
-     "y": 22
-    },
-    {
-     "x": 4,
-     "y": 23
-    },
-    {
-     "x": 4,
-     "y": 24
-    },
-    {
-     "x": 4,
-     "y": 25
+     "x": 10,
+     "y": 9
     }
    ],
-   "length": 5,
-   "ft": 25,
+   "length": 2,
+   "ft": 10,
    "loop": false,
+   "id": "C8"
+  },
+  {
+   "a": {
+    "room": 8,
+    "wall": "N",
+    "k": 3,
+    "from": "west"
+   },
+   "b": {
+    "room": 10,
+    "wall": "S",
+    "k": 1,
+    "from": "west"
+   },
+   "cells": [
+    {
+     "x": 7,
+     "y": 3
+    }
+   ],
+   "length": 1,
+   "ft": 5,
+   "loop": false,
+   "id": "C9"
+  },
+  {
+   "a": {
+    "room": 8,
+    "wall": "S",
+    "k": 1,
+    "from": "west"
+   },
+   "b": {
+    "room": 11,
+    "wall": "N",
+    "k": 3,
+    "from": "west"
+   },
+   "cells": [
+    {
+     "x": 5,
+     "y": 9
+    }
+   ],
+   "length": 1,
+   "ft": 5,
+   "loop": false,
+   "id": "C10"
+  },
+  {
+   "a": {
+    "room": 8,
+    "wall": "W",
+    "k": 1,
+    "from": "north"
+   },
+   "b": {
+    "room": 12,
+    "wall": "E",
+    "k": 4,
+    "from": "north"
+   },
+   "cells": [
+    {
+     "x": 4,
+     "y": 4
+    }
+   ],
+   "length": 1,
+   "ft": 5,
+   "loop": false,
+   "id": "C11"
+  },
+  {
+   "a": {
+    "room": 9,
+    "wall": "W",
+    "k": 2,
+    "from": "north"
+   },
+   "b": {
+    "room": 11,
+    "wall": "E",
+    "k": 2,
+    "from": "north"
+   },
+   "cells": [
+    {
+     "x": 7,
+     "y": 11
+    },
+    {
+     "x": 6,
+     "y": 11
+    }
+   ],
+   "length": 2,
+   "ft": 10,
+   "loop": true,
    "id": "C12"
+  },
+  {
+   "a": {
+    "room": 9,
+    "wall": "E",
+    "k": 2,
+    "from": "north"
+   },
+   "b": {
+    "room": 13,
+    "wall": "W",
+    "k": 2,
+    "from": "north"
+   },
+   "cells": [
+    {
+     "x": 13,
+     "y": 11
+    }
+   ],
+   "length": 1,
+   "ft": 5,
+   "loop": false,
+   "id": "C13"
   }
  ]
 }
