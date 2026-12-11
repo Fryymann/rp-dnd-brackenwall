@@ -12,6 +12,24 @@ Ian's answers (2026-12-10):
 4. Time: a simple default, no per-lair tuning. Proposed default, **20 minutes of game time per
    room the party enters** (3 rooms an hour, a 15-room clear is about 5 hours). Ian may change it.
 5. Bestiary: 5e-compatible sources only, for now.
+6. **Mat (Ian, 2026-12-10):** 25 × 25 squares, with a 2-square margin kept clear all round for notes
+   and the compass, so 21 × 21 usable. Ian can draw in portions and may buy a bigger mat.
+
+### What the mat changed (measured, 2026-12-10)
+
+A 12-room lair did not fit 21 × 21 at all (0 of 40 tries), and the first version's lairs averaged
+465 floor squares against 441 squares on the usable mat, before any rock between rooms. So:
+
+- **Sheets.** A lair is cut into sheets, each a connected group of rooms that fits the usable mat.
+  Each sheet page shows the 25 × 25 mat with numbered columns and rows, and says which column and row
+  to start each room on. Mat size and margin are settings: a bigger mat needs fewer sheets.
+- **Crossing corridors.** A corridor that joins two sheets is drawn 3 squares past its door on each
+  side, with a note of how many squares remain and which sheet it reaches.
+- **Tighter lairs.** Corridors are now 1 to 3 squares and rooms are mostly 3 to 6 squares a side
+  (a few 7 or 8), and each growth step keeps the placement that makes the whole lair least spread
+  out, favouring a squarish outline. Result over 150 seeds: average **2.6 sheets** on the 25 × 25
+  mat (was 5.6), about 24 × 23 squares overall (was 44 × 35), room counts unchanged (12 to 18).
+  Cost: lairs are denser, with many 1-square corridors.
 
 ## The problem
 
