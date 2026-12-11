@@ -1,8 +1,10 @@
 // Lair layout generator for the six necromantic lairs. Stage 1: layout only (no monsters, traps or
 // treasure yet). Design: docs/2026-12-10-lair-generator-design.md (approved by Ian 2026-12-10).
 //
-// Everything is on a grid of 5 ft squares, drawn by hand on a graph mat. Rooms are rectangles,
-// corridors are straight and one square wide, and every feature keeps at least one square of rock
+// Everything is on a grid of 5 ft squares, drawn by hand on a graph mat. Rooms are a rectangular box
+// with a floor mask inside it (plain rectangles, L, T, cross, round and clipped-corner rooms; every
+// part at least two squares wide so a mini fits). Doors are counted along the edges of the box and
+// only sit where the room has floor. Corridors are straight and one square wide, and every feature keeps at least one square of rock
 // between it and its neighbours so the drawing never runs together. The same seed always gives
 // the same lair: this file uses its own random generator, never Math.random.
 (function (root, factory) {
@@ -61,6 +63,84 @@
     return { w: 5, h: 4 };
   }
 
+  // ---- room shapes ----------------------------------------------------------------------------------
+  // A mask is h rows of w booleans (true = floor). Every shape touches all four sides of its box and
+  // is at least two squares wide everywhere.
+  const SHAPE_WEIGHTS = [['rect', 40], ['L', 18], ['T', 9], ['cross', 7], ['round', 12], ['clipped', 14]];
+  const grid = (w, h, v) => Array.from({ length: h }, () => Array(w).fill(v));
+  const transpose = (m) => m[0].map((_, x) => m.map((row) => row[x]));
+  const flipV = (m) => m.slice().reverse();
+  const flipH = (m) => m.map((row) => row.slice().reverse());
+
+  function buildMask(kind, w, h, rng) {
+    if (kind === 'rect') return grid(w, h, true);
+    if (kind === 'L') {                       // a rectangle with one corner cut out, arms at least 2 wide
+      const m = grid(w, h, true);
+      const nw = rng.int(2, w - 2), nh = rng.int(2, h - 2);
+      const left = rng.next() < 0.5, top = rng.next() < 0.5;
+      for (let y = 0; y < nh; y++) for (let x = 0; x < nw; x++) m[top ? y : h - 1 - y][left ? x : w - 1 - x] = false;
+      return m;
+    }
+    if (kind === 'T') {                       // a bar along the longer side with a stem
+      if (w < h) return transpose(buildMask('T', h, w, rng));
+      const bt = rng.int(2, Math.min(3, h - 2)), sw = rng.int(2, Math.min(3, w - 2)), so = Math.floor((w - sw) / 2);
+      const m = grid(w, h, false);
+      for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) m[y][x] = y < bt || (x >= so && x < so + sw);
+      return rng.next() < 0.5 ? m : flipV(m);
+    }
+    if (kind === 'cross') {                   // two arms crossing near the middle
+      const at = rng.int(2, Math.min(3, h - 2)), av = rng.int(2, Math.min(3, w - 2));
+      const ay = Math.floor((h - at) / 2), ax = Math.floor((w - av) / 2);
+      const m = grid(w, h, false);
+      for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) m[y][x] = (y >= ay && y < ay + at) || (x >= ax && x < ax + av);
+      return m;
+    }
+    if (kind === 'round') {                   // an ellipse
+      const m = grid(w, h, false);
+      for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+        const u = (x + 0.5 - w / 2) / (w / 2), v = (y + 0.5 - h / 2) / (h / 2);
+        m[y][x] = u * u + v * v <= 1.0001;
+      }
+      return m;
+    }
+    // clipped: a rectangle with its four corners cut off
+    const c = Math.min(w, h) >= 7 ? 2 : 1;
+    const m = grid(w, h, true);
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (Math.min(x, w - 1 - x) + Math.min(y, h - 1 - y) < c) m[y][x] = false;
+    return m;
+  }
+  const SHAPE_SIZE = {          // [min, max] for width and height of the box
+    L: [[4, 6], [4, 6]], T: [[5, 6], [4, 5]], cross: [[5, 6], [5, 6]], round: [[6, 6], [6, 6]], clipped: [[4, 6], [4, 6]],
+  };
+  function rollRoom(rng) {
+    const kind = rng.weighted(SHAPE_WEIGHTS);
+    let w, h;
+    if (kind === 'rect') ({ w, h } = rollRoomSize(rng));
+    else {
+      const [[w0, w1], [h0, h1]] = SHAPE_SIZE[kind];
+      for (let i = 0; i < 20; i++) {
+        w = rng.int(w0, w1); h = rng.int(h0, h1);
+        if (Math.max(w, h) / Math.min(w, h) <= 3) break;
+      }
+    }
+    return { kind, w, h, mask: buildMask(kind, w, h, rng) };
+  }
+  // 1-based squares along a wall of the box where the room has floor on the box edge: where a door may go.
+  function edgeKs(room, wall) {
+    const m = room.mask, out = [];
+    const n = wall === 'N' || wall === 'S' ? room.w : room.h;
+    for (let i = 0; i < n; i++) {
+      const on = wall === 'N' ? m[0][i] : wall === 'S' ? m[room.h - 1][i] : wall === 'W' ? m[i][0] : m[i][room.w - 1];
+      if (on) out.push(i + 1);
+    }
+    return out;
+  }
+  function maskCells(x, y, mask) {
+    const out = [];
+    mask.forEach((row, j) => row.forEach((on, i) => { if (on) out.push({ x: x + i, y: y + j }); }));
+    return out;
+  }
+
   // ---- grid bookkeeping --------------------------------------------------------------------
   const key = (x, y) => `${x},${y}`;
   function rectCells(x, y, w, h) {
@@ -99,16 +179,16 @@
     const rooms = [];      // working rooms: { id, x, y, w, h }
     const corridors = [];  // { a:{room,wall,k}, b:{room,wall,k}, cells, loop }
 
-    function addRoom(x, y, w, h) {
-      const room = { id: rooms.length, x, y, w, h };
+    function addRoom(x, y, w, h, kind, mask) {
+      const room = { id: rooms.length, x, y, w, h, kind, mask };
       rooms.push(room);
-      claim(occ, rectCells(x, y, w, h), 'room', room.id);
+      claim(occ, maskCells(x, y, mask), 'room', room.id);
       return room;
     }
     const doorsOf = (room) => corridors.reduce((n, c) => n + (c.a.room === room.id) + (c.b.room === room.id), 0);
 
-    const s0 = rollRoomSize(rng);
-    addRoom(Math.floor((maxW - s0.w) / 2) + rng.int(-4, 4), Math.floor((maxH - s0.h) / 2) + rng.int(-3, 3), s0.w, s0.h);
+    const s0 = rollRoom(rng);
+    addRoom(Math.floor((maxW - s0.w) / 2) + rng.int(-4, 4), Math.floor((maxH - s0.h) / 2) + rng.int(-3, 3), s0.w, s0.h, s0.kind, s0.mask);
 
     // Grow a tree of rooms joined by straight corridors. Each step looks at several possible
     // placements and keeps the one that spreads the whole lair out the least, so lairs stay compact
@@ -119,13 +199,12 @@
       if (doorsOf(parent) >= 4) return null;
       const wall = rng.pick(['N', 'E', 'S', 'W']);
       const [dx, dy] = DIRS[wall];
-      const k = rng.int(1, wallLen(parent, wall));
+      const k = rng.pick(edgeKs(parent, wall));
       const inside = insideSquare(parent, wall, k);
       const len = rng.weighted([[1, 4], [2, 4], [3, 2]]);
-      const { w, h } = rollRoomSize(rng);
+      const { kind, w, h, mask } = rollRoom(rng);
       const e = { x: inside.x + dx * (len + 1), y: inside.y + dy * (len + 1) };   // child's door square
-      const along = wallLen({ w, h }, OPP[wall]);
-      const kb = rng.int(1, along);
+      const kb = rng.pick(edgeKs({ w, h, mask }, OPP[wall]));
       let cx, cy;
       if (wall === 'N') { cx = e.x - (kb - 1); cy = e.y - (h - 1); }
       else if (wall === 'S') { cx = e.x - (kb - 1); cy = e.y; }
@@ -133,9 +212,9 @@
       else { cx = e.x; cy = e.y - (kb - 1); }
       const cells = [];
       for (let i = 1; i <= len; i++) cells.push({ x: inside.x + dx * i, y: inside.y + dy * i });
-      const roomCells = rectCells(cx, cy, w, h);
+      const roomCells = maskCells(cx, cy, mask);
       if (!canPlace(occ, cells.concat(roomCells), [parent.id], maxW, maxH)) return null;
-      return { parent, wall, k, kb, cells, cx, cy, w, h };
+      return { parent, wall, k, kb, cells, cx, cy, w, h, kind, mask };
     }
     function spread(c) {                      // how spread out the box around everything gets, with this placement added
       let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
@@ -153,7 +232,7 @@
         if (++found >= 6) break;
       }
       if (!best) continue;
-      const child = addRoom(best.cx, best.cy, best.w, best.h);
+      const child = addRoom(best.cx, best.cy, best.w, best.h, best.kind, best.mask);
       claim(occ, best.cells, 'corridor', `t${corridors.length}`);
       corridors.push({ a: { room: best.parent.id, wall: best.wall, k: best.k }, b: { room: child.id, wall: OPP[best.wall], k: best.kb }, cells: best.cells, loop: false });
     }
@@ -179,6 +258,7 @@
           for (let lane = lo; lane < hi; lane++) {
             const k = lane - (horiz ? a.y : a.x) + 1;
             const kb = lane - (horiz ? b.y : b.x) + 1;
+            if (!edgeKs(a, wall).includes(k) || !edgeKs(b, OPP[wall]).includes(kb)) continue;
             const inside = insideSquare(a, wall, k);
             const [dx, dy] = DIRS[wall];
             const cells = [];
@@ -218,8 +298,10 @@
     const minX = Math.min(...rooms.map((r) => r.x)), minY = Math.min(...rooms.map((r) => r.y));
     const out = order.map((id) => {
       const r = rooms[id];
+      const cells = maskCells(r.x - minX, r.y - minY, r.mask);
       return {
         n: num[id], x: r.x - minX, y: r.y - minY, w: r.w, h: r.h, ft: { w: r.w * SQUARE_FT, h: r.h * SQUARE_FT },
+        shape: r.kind, rows: r.mask.map((row) => row.map((on) => (on ? '#' : '.')).join('')), cells, area: cells.length,
         depth: depthOf[id], entrance: id === 0, deepest: false, deadEnd: false, doors: [], stairs: null,
       };
     });
@@ -245,15 +327,16 @@
     }
 
     const maxDepth = Math.max(...out.map((r) => r.depth));
-    const deepest = out.filter((r) => r.depth === maxDepth).sort((p, q) => q.w * q.h - p.w * p.h || p.n - q.n)[0];
+    const deepest = out.filter((r) => r.depth === maxDepth).sort((p, q) => q.area - p.area || p.n - q.n)[0];
     deepest.deepest = true;
-    if (maxDepth < 4 || out.filter((r) => r.deadEnd).length < 2 || deepest.w * deepest.h < 20) return null;
+    if (maxDepth < 4 || out.filter((r) => r.deadEnd).length < 2 || deepest.area < 20) return null;
 
-    // Stairs up: a room square on the edge of room 1 that is not a door square.
+    // Stairs up: a floor square against a wall of room 1 that is not a door square.
     const first = out[0];
     const doorSquares = new Set(first.doors.map((d) => { const s = insideSquare(first, d.wall, d.k); return key(s.x, s.y); }));
-    const edge = rectCells(first.x, first.y, first.w, first.h).filter((c) =>
-      (c.x === first.x || c.y === first.y || c.x === first.x + first.w - 1 || c.y === first.y + first.h - 1) && !doorSquares.has(key(c.x, c.y)));
+    const floor = new Set(first.cells.map((c) => key(c.x, c.y)));
+    const edge = first.cells.filter((c) =>
+      [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => !floor.has(key(c.x + dx, c.y + dy))) && !doorSquares.has(key(c.x, c.y)));
     first.stairs = rng.pick(edge);
 
     return {

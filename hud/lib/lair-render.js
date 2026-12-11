@@ -8,6 +8,7 @@
   'use strict';
 
   const WALL_WORD = { N: 'north', E: 'east', S: 'south', W: 'west' };
+  const SHAPE_WORD = { L: 'L-shaped', T: 'T-shaped', cross: 'cross-shaped', round: 'round', clipped: 'corners cut off' };
   const OPP = { N: 'S', E: 'W', S: 'N', W: 'E' };
   const DIRS = { N: [0, -1], E: [1, 0], S: [0, 1], W: [-1, 0] };
   const cap = (s) => s[0].toUpperCase() + s.slice(1);
@@ -36,13 +37,19 @@
     const loops = lay.corridors.filter((c) => c.loop).length;
     lines.push(`Seed ${lay.seed}: ${lay.rooms.length} rooms, ${lay.corridors.length} corridors (${loops} ${loops === 1 ? 'loop' : 'loops'}). `
       + `The whole lair is ${lay.width} × ${lay.height} squares (${lay.width * lay.gridFt} × ${lay.height * lay.gridFt} ft). One square is ${lay.gridFt} ft.`);
+    lines.push('Odd-shaped rooms come with a picture: # is floor, . is rock. Doors are counted along the edges of the box around the room, and only ever sit where the room has floor.');
     for (const r of lay.rooms) {
       const tags = [];
       if (r.entrance) tags.push('Entrance');
       if (r.deepest) tags.push('Deepest room');
       if (r.deadEnd) tags.push('Dead end');
       lines.push('');
-      lines.push(`Room ${r.n} — ${r.w} × ${r.h} squares (${r.ft.w} × ${r.ft.h} ft)${tags.length ? '. ' + tags.join('. ') : ''}`);
+      const tagText = tags.length ? '. ' + tags.join('. ') : '';
+      if (r.shape === 'rect') lines.push(`Room ${r.n} — ${r.w} × ${r.h} squares (${r.ft.w} × ${r.ft.h} ft)${tagText}`);
+      else {
+        lines.push(`Room ${r.n} — ${SHAPE_WORD[r.shape]}, in a ${r.w} × ${r.h} box (${r.ft.w} × ${r.ft.h} ft), ${r.area} squares of floor${tagText}`);
+        for (const row of r.rows) lines.push(`    ${row}`);
+      }
       if (r.stairs) lines.push(`  Stairs up ${stairsWords(r)}.`);
       for (const d of r.doors) {
         const c = cor.get(d.corridor);
@@ -63,7 +70,7 @@
     const px = (x) => pad + (x + view.dx) * cell, py = (y) => pad + (y + view.dy) * cell;
     const roomAt = new Map(), corAt = new Set();
     const mine = lay.rooms.filter((r) => view.rooms.includes(r.n));
-    for (const r of mine) for (let y = r.y; y < r.y + r.h; y++) for (let x = r.x; x < r.x + r.w; x++) roomAt.set(`${x},${y}`, r.n);
+    for (const r of mine) for (const c of r.cells) roomAt.set(`${c.x},${c.y}`, r.n);
     for (const c of view.corridors) for (const s of c.cells) corAt.add(`${s.x},${s.y}`);
     const occupied = (x, y) => roomAt.has(`${x},${y}`) || corAt.has(`${x},${y}`);
 
@@ -133,8 +140,19 @@
       const cx = px(x) + cell / 2, cy = py(y) + cell / 2;
       const tipx = cx + dx * cell * 0.9, tipy = cy + dy * cell * 0.9;
       out.push(`<polygon points="${tipx},${tipy} ${cx + dx * cell * 0.25 - dy * cell * 0.3},${cy + dy * cell * 0.25 + dx * cell * 0.3} ${cx + dx * cell * 0.25 + dy * cell * 0.3},${cy + dy * cell * 0.25 - dx * cell * 0.3}" fill="#7a1f1f"/>`);
-      const anchor = dx > 0 ? 'start' : dx < 0 ? 'end' : 'middle';
-      out.push(`<text x="${tipx + dx * 4}" y="${tipy + dy * 12 + (dy ? 0 : 3)}" text-anchor="${anchor}" font-size="9" fill="#7a1f1f">${esc(o.text)}</text>`);
+      // The note sits beyond the arrow. If that would run off the drawing, slide it inward and lift it
+      // a line above the arrow so it never covers the corridor.
+      const textW = o.text.length * 4.8;
+      let anchor = dx > 0 ? 'start' : dx < 0 ? 'end' : 'middle';
+      let tx = tipx + dx * 4, ty = tipy + dy * 12 + (dy ? 0 : 3);
+      const left = anchor === 'end' ? tx - textW : anchor === 'middle' ? tx - textW / 2 : tx;
+      const minLeft = pad + 2;                      // keep clear of the row numbers down the left edge
+      if (left < minLeft || left + textW > W - 4) {
+        anchor = 'start';
+        tx = Math.max(minLeft, Math.min(left, W - 4 - textW));
+        ty = cy - cell * 0.75;
+      }
+      out.push(`<text x="${tx}" y="${ty}" text-anchor="${anchor}" font-size="9" fill="#7a1f1f">${esc(o.text)}</text>`);
     }
     // stairs up in room 1
     for (const r of mine) if (r.stairs) {
@@ -144,9 +162,16 @@
     }
     // numbers and sizes
     for (const r of mine) {
-      const cx = px(r.x) + (r.w * cell) / 2, cy = py(r.y) + (r.h * cell) / 2;
+      let cx = px(r.x) + (r.w * cell) / 2, cy = py(r.y) + (r.h * cell) / 2, showSize = true;
+      if (r.shape !== 'rect') {
+        // the floor square nearest the middle of the box; the size line only if there is floor below it
+        const mx = r.x + r.w / 2, my = r.y + r.h / 2;
+        const best = r.cells.slice().sort((p, q) => Math.hypot(p.x + 0.5 - mx, p.y + 0.5 - my) - Math.hypot(q.x + 0.5 - mx, q.y + 0.5 - my))[0];
+        cx = px(best.x) + cell / 2; cy = py(best.y) + cell / 2;
+        showSize = r.cells.some((c) => c.x === best.x && c.y === best.y + 1);
+      }
       out.push(`<text class="room-number" x="${cx}" y="${cy + 3}" text-anchor="middle" font-size="${Math.round(cell * 0.85)}" font-weight="bold" fill="#7a1f1f">${r.n}</text>`);
-      out.push(`<text x="${cx}" y="${cy + 3 + cell * 0.65}" text-anchor="middle" font-size="${Math.round(cell * 0.42)}" fill="#6a6358">${r.w}×${r.h}</text>`);
+      if (showSize) out.push(`<text x="${cx}" y="${cy + 3 + cell * 0.65}" text-anchor="middle" font-size="${Math.round(cell * 0.42)}" fill="#6a6358">${r.w}×${r.h}</text>`);
     }
     if (view.label) out.push(`<text x="${pad + 4}" y="${H - 8}" font-size="11" fill="#6a6358">${esc(view.label)}</text>`);
     out.push('</svg>');
@@ -207,7 +232,7 @@
   h2 { font-size: 1.05rem; margin: 1.4rem 0 .3rem; page-break-before: always; }
   .note { color: #6a6358; font-size: .85rem; margin-bottom: .8rem; }
   svg { max-width: 100%; height: auto; border: 1px solid #c9c2b0; }
-  pre { font-family: Georgia, serif; font-size: .9rem; line-height: 1.35; white-space: pre-wrap; }
+  pre { font-family: Consolas, 'Courier New', monospace; font-size: .85rem; line-height: 1.35; white-space: pre-wrap; }
   @media print { pre { page-break-before: always; } }
 </style></head><body>
 <h1>${title}</h1>
