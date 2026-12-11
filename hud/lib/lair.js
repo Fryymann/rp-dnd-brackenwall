@@ -1,0 +1,266 @@
+// Lair layout generator for the six necromantic lairs. Stage 1: layout only (no monsters, traps or
+// treasure yet). Design: docs/2026-12-10-lair-generator-design.md (approved by Ian 2026-12-10).
+//
+// Everything is on a grid of 5 ft squares, drawn by hand on a graph mat. Rooms are rectangles,
+// corridors are straight and one square wide, and every feature keeps at least one square of rock
+// between it and its neighbours so the drawing never runs together. The same seed always gives
+// the same lair: this file uses its own random generator, never Math.random.
+(function (root, factory) {
+  const isNode = typeof module === 'object' && module.exports;
+  const api = factory();
+  if (isNode) module.exports = api; else root.BW = Object.assign(root.BW || {}, api);
+})(typeof self !== 'undefined' ? self : this, function () {
+  'use strict';
+
+  const SQUARE_FT = 5;
+  const DEFAULTS = { minRooms: 12, maxRooms: 18, maxW: 50, maxH: 40 };
+  const DIRS = { N: [0, -1], E: [1, 0], S: [0, 1], W: [-1, 0] };
+  const OPP = { N: 'S', E: 'W', S: 'N', W: 'E' };
+  const CORRIDOR_MAX = 8;
+
+  // ---- seeded random numbers -------------------------------------------------------------
+  function hashSeed(str) {
+    let h = 1779033703 ^ str.length;
+    for (let i = 0; i < str.length; i++) {
+      h = Math.imul(h ^ str.charCodeAt(i), 3432918353);
+      h = (h << 13) | (h >>> 19);
+    }
+    h = Math.imul(h ^ (h >>> 16), 2246822507);
+    h = Math.imul(h ^ (h >>> 13), 3266489909);
+    return (h ^ (h >>> 16)) >>> 0;
+  }
+  function makeRng(seedStr) {
+    let a = hashSeed(seedStr);
+    const next = () => {
+      a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+    return {
+      next,
+      int: (lo, hi) => lo + Math.floor(next() * (hi - lo + 1)),          // inclusive
+      pick: (arr) => arr[Math.floor(next() * arr.length)],
+      weighted(pairs) {                                                   // [[value, weight], ...]
+        const total = pairs.reduce((s, p) => s + p[1], 0);
+        let r = next() * total;
+        for (const [v, w] of pairs) { r -= w; if (r < 0) return v; }
+        return pairs[pairs.length - 1][0];
+      },
+    };
+  }
+
+  const ROOM_SIDE = [[3, 3], [4, 4], [5, 4], [6, 3], [7, 2], [8, 1]];
+  function rollRoomSize(rng) {
+    for (let i = 0; i < 20; i++) {
+      const big = rng.next() < 0.12;
+      const w = big ? rng.int(7, 10) : rng.weighted(ROOM_SIDE);
+      const h = big ? rng.int(6, 9) : rng.weighted(ROOM_SIDE);
+      if (Math.max(w, h) / Math.min(w, h) <= 3) return { w, h };
+    }
+    return { w: 5, h: 4 };
+  }
+
+  // ---- grid bookkeeping --------------------------------------------------------------------
+  const key = (x, y) => `${x},${y}`;
+  function rectCells(x, y, w, h) {
+    const out = [];
+    for (let j = y; j < y + h; j++) for (let i = x; i < x + w; i++) out.push({ x: i, y: j });
+    return out;
+  }
+  // New squares must be free and must sit one square of rock away from everything else, except
+  // the rooms named in `allowed` (the rooms the new corridor opens into).
+  function canPlace(occ, cells, allowed, maxW, maxH) {
+    for (const c of cells) {
+      if (c.x < 0 || c.y < 0 || c.x >= maxW || c.y >= maxH) return false;
+      if (occ.has(key(c.x, c.y))) return false;
+      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+        if (!dx && !dy) continue;
+        const o = occ.get(key(c.x + dx, c.y + dy));
+        if (o && !(o.kind === 'room' && allowed.includes(o.id))) return false;
+      }
+    }
+    return true;
+  }
+  function claim(occ, cells, kind, id) { for (const c of cells) occ.set(key(c.x, c.y), { kind, id }); }
+
+  // The room square just inside a door, from a wall name and the 1-based square along that wall.
+  function insideSquare(room, wall, k) {
+    if (wall === 'N') return { x: room.x + k - 1, y: room.y };
+    if (wall === 'S') return { x: room.x + k - 1, y: room.y + room.h - 1 };
+    if (wall === 'W') return { x: room.x, y: room.y + k - 1 };
+    return { x: room.x + room.w - 1, y: room.y + k - 1 };
+  }
+  const wallLen = (room, wall) => (wall === 'N' || wall === 'S' ? room.w : room.h);
+
+  // ---- one attempt at a lair -----------------------------------------------------------------
+  function attempt(rng, target, maxW, maxH) {
+    const occ = new Map();
+    const rooms = [];      // working rooms: { id, x, y, w, h }
+    const corridors = [];  // { a:{room,wall,k}, b:{room,wall,k}, cells, loop }
+
+    function addRoom(x, y, w, h) {
+      const room = { id: rooms.length, x, y, w, h };
+      rooms.push(room);
+      claim(occ, rectCells(x, y, w, h), 'room', room.id);
+      return room;
+    }
+    const doorsOf = (room) => corridors.reduce((n, c) => n + (c.a.room === room.id) + (c.b.room === room.id), 0);
+
+    const s0 = rollRoomSize(rng);
+    addRoom(Math.floor((maxW - s0.w) / 2) + rng.int(-4, 4), Math.floor((maxH - s0.h) / 2) + rng.int(-3, 3), s0.w, s0.h);
+
+    // Grow a tree of rooms joined by straight corridors.
+    for (let tries = 0; rooms.length < target && tries < 800; tries++) {
+      const recent = rooms.slice(-3);
+      const parent = rng.next() < 0.6 ? rng.pick(recent) : rng.pick(rooms);
+      if (doorsOf(parent) >= 4) continue;
+      const wall = rng.pick(['N', 'E', 'S', 'W']);
+      const [dx, dy] = DIRS[wall];
+      const k = rng.int(1, wallLen(parent, wall));
+      const inside = insideSquare(parent, wall, k);
+      const len = rng.weighted([[1, 1], [2, 3], [3, 4], [4, 4], [5, 3], [6, 2], [7, 1]]);
+      const { w, h } = rollRoomSize(rng);
+      const e = { x: inside.x + dx * (len + 1), y: inside.y + dy * (len + 1) };   // child's door square
+      const along = wallLen({ w, h }, OPP[wall]);
+      const kb = rng.int(1, along);
+      let cx, cy;
+      if (wall === 'N') { cx = e.x - (kb - 1); cy = e.y - (h - 1); }
+      else if (wall === 'S') { cx = e.x - (kb - 1); cy = e.y; }
+      else if (wall === 'W') { cx = e.x - (w - 1); cy = e.y - (kb - 1); }
+      else { cx = e.x; cy = e.y - (kb - 1); }
+      const cells = [];
+      for (let i = 1; i <= len; i++) cells.push({ x: inside.x + dx * i, y: inside.y + dy * i });
+      const roomCells = rectCells(cx, cy, w, h);
+      if (!canPlace(occ, cells.concat(roomCells), [parent.id], maxW, maxH)) continue;
+      const child = addRoom(cx, cy, w, h);
+      claim(occ, cells, 'corridor', `t${corridors.length}`);
+      corridors.push({ a: { room: parent.id, wall, k }, b: { room: child.id, wall: OPP[wall], k: kb }, cells, loop: false });
+    }
+    if (rooms.length < target) return null;
+
+    // Add a few loops: straight corridors between rooms that face each other.
+    function loopCandidates() {
+      const linked = new Set(corridors.map((c) => [c.a.room, c.b.room].sort().join('-')));
+      const out = [];
+      for (const A of rooms) for (const B of rooms) {
+        if (A.id >= B.id || linked.has(`${A.id}-${B.id}`)) continue;
+        if (doorsOf(A) >= 4 || doorsOf(B) >= 4) continue;
+        const pairs = [];
+        const gapX = B.x - (A.x + A.w), gapX2 = A.x - (B.x + B.w), gapY = B.y - (A.y + A.h), gapY2 = A.y - (B.y + B.h);
+        if (gapX >= 1 && gapX <= CORRIDOR_MAX) pairs.push(['E', A, B, gapX]);
+        if (gapX2 >= 1 && gapX2 <= CORRIDOR_MAX) pairs.push(['W', A, B, gapX2]);
+        if (gapY >= 1 && gapY <= CORRIDOR_MAX) pairs.push(['S', A, B, gapY]);
+        if (gapY2 >= 1 && gapY2 <= CORRIDOR_MAX) pairs.push(['N', A, B, gapY2]);
+        for (const [wall, a, b, len] of pairs) {
+          const horiz = wall === 'E' || wall === 'W';
+          const lo = horiz ? Math.max(a.y, b.y) : Math.max(a.x, b.x);
+          const hi = horiz ? Math.min(a.y + a.h, b.y + b.h) : Math.min(a.x + a.w, b.x + b.w);
+          for (let lane = lo; lane < hi; lane++) {
+            const k = lane - (horiz ? a.y : a.x) + 1;
+            const kb = lane - (horiz ? b.y : b.x) + 1;
+            const inside = insideSquare(a, wall, k);
+            const [dx, dy] = DIRS[wall];
+            const cells = [];
+            for (let i = 1; i <= len; i++) cells.push({ x: inside.x + dx * i, y: inside.y + dy * i });
+            if (canPlace(occ, cells, [a.id, b.id], maxW, maxH)) {
+              out.push({ a: { room: a.id, wall, k }, b: { room: b.id, wall: OPP[wall], k: kb }, cells, loop: true });
+            }
+          }
+        }
+      }
+      return out;
+    }
+    const wanted = rng.weighted([[0, 1], [1, 3], [2, 3], [3, 1]]);
+    for (let n = 0; n < wanted; n++) {
+      const cands = loopCandidates();
+      if (!cands.length) break;
+      const pick = rng.pick(cands);
+      claim(occ, pick.cells, 'corridor', `l${n}`);
+      corridors.push(pick);
+    }
+    return { rooms, corridors };
+  }
+
+  // ---- turn a raw attempt into the finished record -------------------------------------------
+  function finish(raw, rng, seed, params) {
+    const { rooms, corridors } = raw;
+    // Number rooms by breadth-first order from the entrance, so numbers follow how far in they are.
+    const adj = rooms.map(() => []);
+    corridors.forEach((c, i) => { adj[c.a.room].push([c.b.room, i]); adj[c.b.room].push([c.a.room, i]); });
+    const order = [0], depthOf = { 0: 0 };
+    for (let i = 0; i < order.length; i++) {
+      for (const [nb] of adj[order[i]]) if (!(nb in depthOf)) { depthOf[nb] = depthOf[order[i]] + 1; order.push(nb); }
+    }
+    if (order.length !== rooms.length) return null;
+    const num = {}; order.forEach((id, i) => { num[id] = i + 1; });
+
+    const minX = Math.min(...rooms.map((r) => r.x)), minY = Math.min(...rooms.map((r) => r.y));
+    const out = order.map((id) => {
+      const r = rooms[id];
+      return {
+        n: num[id], x: r.x - minX, y: r.y - minY, w: r.w, h: r.h, ft: { w: r.w * SQUARE_FT, h: r.h * SQUARE_FT },
+        depth: depthOf[id], entrance: id === 0, deepest: false, deadEnd: false, doors: [], stairs: null,
+      };
+    });
+    const byN = new Map(out.map((r) => [r.n, r]));
+
+    const cors = corridors.map((c) => {
+      let a = { room: num[c.a.room], wall: c.a.wall, k: c.a.k }, b = { room: num[c.b.room], wall: c.b.wall, k: c.b.k };
+      let cells = c.cells.map((s) => ({ x: s.x - minX, y: s.y - minY }));
+      if (a.room > b.room) { [a, b] = [b, a]; cells = cells.reverse(); }
+      const from = (d) => (d.wall === 'N' || d.wall === 'S' ? 'west' : 'north');
+      a.from = from(a); b.from = from(b);
+      return { a, b, cells, length: cells.length, ft: cells.length * SQUARE_FT, loop: c.loop };
+    }).sort((p, q) => p.a.room - q.a.room || p.b.room - q.b.room);
+    cors.forEach((c, i) => { c.id = `C${i + 1}`; });
+
+    for (const c of cors) for (const end of [c.a, c.b]) {
+      byN.get(end.room).doors.push({ wall: end.wall, k: end.k, from: end.from, corridor: c.id });
+    }
+    const wallOrder = { N: 0, E: 1, S: 2, W: 3 };
+    for (const r of out) {
+      r.doors.sort((p, q) => wallOrder[p.wall] - wallOrder[q.wall] || p.k - q.k);
+      r.deadEnd = r.doors.length === 1 && !r.entrance;
+    }
+
+    const maxDepth = Math.max(...out.map((r) => r.depth));
+    const deepest = out.filter((r) => r.depth === maxDepth).sort((p, q) => q.w * q.h - p.w * p.h || p.n - q.n)[0];
+    deepest.deepest = true;
+    if (maxDepth < 4 || out.filter((r) => r.deadEnd).length < 2 || deepest.w * deepest.h < 25) return null;
+
+    // Stairs up: a room square on the edge of room 1 that is not a door square.
+    const first = out[0];
+    const doorSquares = new Set(first.doors.map((d) => { const s = insideSquare(first, d.wall, d.k); return key(s.x, s.y); }));
+    const edge = rectCells(first.x, first.y, first.w, first.h).filter((c) =>
+      (c.x === first.x || c.y === first.y || c.x === first.x + first.w - 1 || c.y === first.y + first.h - 1) && !doorSquares.has(key(c.x, c.y)));
+    first.stairs = rng.pick(edge);
+
+    return {
+      version: 1, seed, params, gridFt: SQUARE_FT,
+      width: Math.max(...out.map((r) => r.x + r.w)), height: Math.max(...out.map((r) => r.y + r.h)),
+      rooms: out, corridors: cors,
+    };
+  }
+
+  // ---- public ------------------------------------------------------------------------------------
+  function generateLayout(opts) {
+    const o = opts || {};
+    if (o.seed === undefined || o.seed === null || o.seed === '') throw new Error('generateLayout needs a seed');
+    const seed = String(o.seed);
+    const maxW = o.maxW || DEFAULTS.maxW, maxH = o.maxH || DEFAULTS.maxH;
+    if (o.roomCount !== undefined && !(Number.isInteger(o.roomCount) && o.roomCount >= 6 && o.roomCount <= 30)) {
+      throw new Error('roomCount must be a whole number from 6 to 30');
+    }
+    const target = o.roomCount || makeRng(`${seed}#count`).int(DEFAULTS.minRooms, DEFAULTS.maxRooms);
+    for (let n = 0; n < 200; n++) {
+      const rng = makeRng(`${seed}#${n}`);
+      const raw = attempt(rng, target, maxW, maxH);
+      const done = raw && finish(raw, rng, seed, { roomCount: target, maxW, maxH, attempts: n + 1 });
+      if (done) return done;
+    }
+    throw new Error(`could not build a ${target}-room lair for seed "${seed}"`);
+  }
+
+  return { generateLayout, SQUARE_FT, DIRS, OPP, insideSquare };
+});

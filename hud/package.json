@@ -8,6 +8,7 @@
     "rules": "node scripts/build-rules.js",
     "sync": "node scripts/sync.js",
     "wildshape": "node scripts/build-wildshape.js",
-    "creatures": "node scripts/build-creatures.js"
+    "creatures": "node scripts/build-creatures.js",
+    "lair-samples": "node scripts/make-lair-samples.js"
   }
 }
