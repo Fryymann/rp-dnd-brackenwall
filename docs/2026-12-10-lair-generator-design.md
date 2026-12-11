@@ -31,6 +31,18 @@ A 12-room lair did not fit 21 × 21 at all (0 of 40 tries), and the first versio
   mat (was 5.6), about 24 × 23 squares overall (was 44 × 35), room counts unchanged (12 to 18).
   Cost: lairs are denser, with many 1-square corridors.
 
+### Odd-shaped rooms (Ian, 2026-12-10: "they break up the monotony")
+
+Each room is a rectangular **box** with a floor **mask** inside it. Shapes: plain rectangle, L, T,
+cross, round and clipped-corner. Every shape is one piece, touches all four sides of its box and is
+at least two squares wide everywhere, so a mini always fits (all three are tested over 300 seeds).
+Doors are counted along the edges of the box, as before, and only sit where the room has floor.
+The key draws each odd room as a picture (`#` floor, `.` rock). Other features may use a room's
+empty corners, which packs lairs tighter.
+Measured over 200 seeds: about **41% of rooms are odd-shaped** (the weights alone would give 60%;
+the packing step favours plain rectangles, so the weights are set higher than the result). Cost:
+the average lair now needs **3.1 sheets** on the 25 x 25 mat (2.6 before shapes), at most 5.
+
 ## The problem
 
 The city is wide, but the inside of any building is shallow. When the party goes down under one of
