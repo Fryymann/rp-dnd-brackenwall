@@ -1,0 +1,64 @@
+{
+  "$id": "fact.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "text",
+    "kind"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^(HM-[0-9]{2}|LF-[A-Z0-9]+-[0-9]{2})$"
+    },
+    "name": {
+      "$ref": "common.json#/$defs/text"
+    },
+    "status": {
+      "$ref": "common.json#/$defs/status"
+    },
+    "notion": {
+      "$ref": "common.json#/$defs/notion"
+    },
+    "sources": {
+      "$ref": "common.json#/$defs/texts"
+    },
+    "text": {
+      "$ref": "common.json#/$defs/text"
+    },
+    "kind": {
+      "enum": [
+        "plot",
+        "world",
+        "character"
+      ]
+    },
+    "layer": {
+      "type": "string",
+      "pattern": "^HM-L[0-9]+$"
+    },
+    "supports": {
+      "$ref": "common.json#/$defs/refs",
+      "description": "The HM facts this one supports."
+    },
+    "carriers": {
+      "$ref": "common.json#/$defs/refs",
+      "description": "Places, people and items that carry it. Plot facts want three."
+    },
+    "carrierNotes": {
+      "$ref": "common.json#/$defs/texts"
+    },
+    "player": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "The only fields players may ever be sent. Everything else is DM-only.",
+      "properties": {
+        "text": {
+          "$ref": "common.json#/$defs/text"
+        }
+      }
+    }
+  },
+  "title": "Fact: a plot, world or character fact the party can learn"
+}

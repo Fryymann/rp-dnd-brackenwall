@@ -1,0 +1,18 @@
+{
+  "$schema": "../schema/file.json",
+  "meta": {
+    "title": "People who appear in more than one place",
+    "status": "draft",
+    "notion": "https://app.notion.com/p/4adfe8ecae8f83dea8b981bb912bc074",
+    "notes": ["Notion NPC cards stay canon. These records carry only what the tools need and link back by notion."]
+  },
+  "people": [
+    {
+      "id": "P-EDGE", "name": "Edge (Edrin Hale)", "status": "draft",
+      "what": "NPC cleric and the party's optional guide in each crawl, played by Ian.",
+      "guide": true,
+      "notes": "Ian, Dec 19: Edge returns as the optional guide NPC. He points at things worth a look, nudges toward a lead when play stalls and gives reasons to study a room; he is not counted in encounter budgets. How he returns is still open.",
+      "player": { "name": "Edge" }
+    }
+  ]
+}

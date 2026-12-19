@@ -1,0 +1,746 @@
+{
+  "$schema": "../schema/file.json",
+  "meta": {
+    "title": "Homebrew stat-line library",
+    "status": "draft",
+    "notion": "https://app.notion.com/p/b3bfe8ecae8f83e1bbd181af2c962dbb",
+    "party": {
+      "size": 2,
+      "level": 6
+    },
+    "sources": [
+      "Combat Toolkit — Reskin & Run (Notion): chassis, attacks, the one-special-move rule, two-player guardrails",
+      "Carters' Hall lore draft (Dec 19, not adopted): https://claude.ai/artifact/3yvAc3v3YVtLMbnQjJUYU3"
+    ],
+    "notes": [
+      "These are homebrew reskins, not official stat blocks. Each one names its chassis; numbers that differ from the chassis say why in notes.",
+      "The chassis are the Combat Toolkit's five jobs scaled up for two level 6 characters (the Toolkit's own numbers were written for level 3 to 5), plus a solo chassis for site guardians.",
+      "One attack per action and at most one special move, as the Toolkit says. Only the solo chassis attacks twice, and it says so in its action.",
+      "XP is estimated from the numbers (check-content prints it). Lines tied to the Carters' Hall draft stay draft until Ian adopts that lore."
+    ]
+  },
+  "chassis": [
+    {
+      "id": "fodder",
+      "name": "Fodder",
+      "ac": 13,
+      "hp": 16,
+      "toHit": 5,
+      "damageBonus": 3,
+      "dc": 13,
+      "notes": "Goes down in one good hit. Waves, not walls."
+    },
+    {
+      "id": "skirmisher",
+      "name": "Skirmisher / archer",
+      "ac": 14,
+      "hp": 36,
+      "toHit": 6,
+      "damageBonus": 4,
+      "dc": 13,
+      "notes": "Moves, shoots, uses cover."
+    },
+    {
+      "id": "brute",
+      "name": "Brute",
+      "ac": 13,
+      "hp": 68,
+      "toHit": 6,
+      "damageBonus": 4,
+      "dc": 14,
+      "notes": "Big hits, easy to hit."
+    },
+    {
+      "id": "leader",
+      "name": "Armored leader",
+      "ac": 16,
+      "hp": 80,
+      "toHit": 7,
+      "damageBonus": 4,
+      "dc": 14,
+      "notes": "Hard to hit; the group breaks when it falls."
+    },
+    {
+      "id": "caster",
+      "name": "Caster / spitter",
+      "ac": 12,
+      "hp": 40,
+      "toHit": 6,
+      "damageBonus": 4,
+      "dc": 14,
+      "notes": "Bonus applies to weapons only; spell-like actions use their written dice."
+    },
+    {
+      "id": "solo",
+      "name": "Solo guardian",
+      "ac": 16,
+      "hp": 160,
+      "toHit": 7,
+      "damageBonus": 4,
+      "dc": 14,
+      "notes": "One per site. Two attacks per action, lair actions on initiative 20, no legendary resistance."
+    }
+  ],
+  "statlines": [
+    {
+      "id": "SL-HIRED-BLADE",
+      "name": "Hired blade",
+      "status": "draft",
+      "chassis": "fodder",
+      "reskinOf": "Any thug, cutthroat or guard for hire",
+      "size": "Medium",
+      "creatureType": "Humanoid",
+      "look": "Patched coat, cheap sword, keeps glancing at the door.",
+      "ac": 13,
+      "acNote": "leather, Dex +2",
+      "hp": 16,
+      "speed": 30,
+      "initiative": 1,
+      "passive": 11,
+      "saves": {
+        "str": 2
+      },
+      "actions": [
+        {
+          "name": "Shortsword",
+          "kind": "melee",
+          "toHit": 5,
+          "reach": 5,
+          "damage": {
+            "dice": "1d6",
+            "bonus": 3,
+            "type": "piercing"
+          }
+        }
+      ],
+      "tactics": "Pairs up on whoever is closest; never fights alone if a friend is near.",
+      "morale": "Runs when half the group is down or the leader falls."
+    },
+    {
+      "id": "SL-VALE-CREWHAND",
+      "name": "Vale crewhand",
+      "status": "draft",
+      "chassis": "fodder",
+      "reskinOf": "Hired labourer with a cudgel",
+      "size": "Medium",
+      "creatureType": "Humanoid",
+      "look": "Chalk on the sleeves, a hauling strap over one shoulder, a cudgel he holds like a tool.",
+      "ac": 12,
+      "acNote": "no armour, Dex +2",
+      "hp": 16,
+      "speed": 30,
+      "initiative": 1,
+      "passive": 11,
+      "saves": {
+        "str": 2,
+        "con": 2
+      },
+      "actions": [
+        {
+          "name": "Cudgel",
+          "kind": "melee",
+          "toHit": 5,
+          "reach": 5,
+          "damage": {
+            "dice": "1d6",
+            "bonus": 3,
+            "type": "bludgeoning"
+          }
+        }
+      ],
+      "tactics": "Bars doors and shouts for the foreman before fighting.",
+      "morale": "Surrenders or runs the moment the foreman does, or when told the cargo is people and it sinks in.",
+      "notes": "Carters' Hall draft: Vale Logistics crew on floor 1. AC 12 instead of the chassis 13 because they wear no armour (Toolkit rule 4)."
+    },
+    {
+      "id": "SL-DRAIN-RAT",
+      "name": "Drain rat",
+      "status": "draft",
+      "chassis": "fodder",
+      "reskinOf": "Dog-sized sewer rat",
+      "size": "Small",
+      "creatureType": "Beast",
+      "look": "Slick, lime-burned fur in patches, comes out of the water in twos and threes.",
+      "ac": 13,
+      "acNote": "natural, quick",
+      "hp": 16,
+      "speed": 30,
+      "speedNote": "swim 30 ft.",
+      "initiative": 2,
+      "passive": 14,
+      "saves": {
+        "dex": 2
+      },
+      "senses": "Smells blood within 30 ft.",
+      "actions": [
+        {
+          "name": "Bite",
+          "kind": "melee",
+          "toHit": 5,
+          "reach": 5,
+          "damage": {
+            "dice": "1d4",
+            "bonus": 3,
+            "type": "piercing"
+          }
+        }
+      ],
+      "special": [
+        {
+          "name": "Scuttle",
+          "uses": "once per encounter",
+          "text": "After its normal action, moves up to 10 ft. without provoking opportunity attacks. No extra attack."
+        }
+      ],
+      "tactics": "Goes for whoever is in the water or bleeding.",
+      "morale": "The pack scatters when half fall or a light is thrust at them."
+    },
+    {
+      "id": "SL-BONE-HAULER",
+      "name": "Bone hauler",
+      "status": "draft",
+      "chassis": "fodder",
+      "reskinOf": "Simplified skeleton",
+      "size": "Medium",
+      "creatureType": "Undead",
+      "look": "Bare bones in a rotted drover's coat, still carrying a pick or a sack; joints rimed with frost.",
+      "ac": 13,
+      "acNote": "abstract defence (chassis)",
+      "hp": 16,
+      "speed": 30,
+      "initiative": 1,
+      "passive": 11,
+      "actions": [
+        {
+          "name": "Pick",
+          "kind": "melee",
+          "toHit": 5,
+          "reach": 5,
+          "damage": {
+            "dice": "1d6",
+            "bonus": 3,
+            "type": "piercing"
+          }
+        }
+      ],
+      "tactics": "Keeps doing its last order until something gets in the way, then attacks it.",
+      "morale": "Never retreats. Stops when the one who raised it is gone or the working is broken.",
+      "notes": "Undead, so turning and radiant features apply. No darkvision, resistances or immunities (Toolkit rule 6)."
+    },
+    {
+      "id": "SL-CROSSBOW-GUARD",
+      "name": "Crossbow guard",
+      "status": "draft",
+      "chassis": "skirmisher",
+      "reskinOf": "Lookout or watch archer",
+      "size": "Medium",
+      "creatureType": "Humanoid",
+      "look": "Hood up, crossbow resting on a crate, a horn on a cord.",
+      "ac": 14,
+      "acNote": "studded leather, Dex +2",
+      "hp": 36,
+      "speed": 30,
+      "initiative": 2,
+      "passive": 14,
+      "saves": {
+        "dex": 2,
+        "wis": 2
+      },
+      "actions": [
+        {
+          "name": "Light crossbow",
+          "kind": "ranged",
+          "toHit": 6,
+          "range": [
+            80,
+            320
+          ],
+          "damage": {
+            "dice": "1d8",
+            "bonus": 4,
+            "type": "piercing"
+          }
+        },
+        {
+          "name": "Dagger",
+          "kind": "melee",
+          "toHit": 6,
+          "reach": 5,
+          "damage": {
+            "dice": "1d4",
+            "bonus": 4,
+            "type": "piercing"
+          }
+        }
+      ],
+      "tactics": "Shoots from cover, blows the horn on the first turn it is seen.",
+      "morale": "Falls back to the next guard post when bloodied."
+    },
+    {
+      "id": "SL-SCAVENGER",
+      "name": "Scavenger",
+      "status": "draft",
+      "chassis": "skirmisher",
+      "reskinOf": "The Toolkit's ready reskin (goblin-like scavenger), at level 6 numbers",
+      "size": "Small",
+      "creatureType": "Humanoid",
+      "look": "Small, quick, wrapped in sacking; carries a hooked knife and a bag of someone else's things.",
+      "ac": 14,
+      "acNote": "leather, Dex +3",
+      "hp": 36,
+      "speed": 30,
+      "initiative": 3,
+      "passive": 11,
+      "saves": {
+        "dex": 4
+      },
+      "actions": [
+        {
+          "name": "Hooked knife",
+          "kind": "melee",
+          "toHit": 6,
+          "reach": 5,
+          "range": [
+            20,
+            60
+          ],
+          "damage": {
+            "dice": "1d4",
+            "bonus": 4,
+            "type": "slashing"
+          },
+          "rider": "Can be thrown (20/60 ft.)."
+        }
+      ],
+      "special": [
+        {
+          "name": "Scuttle",
+          "uses": "once per encounter",
+          "text": "After its normal action, moves up to 10 ft. without provoking opportunity attacks. No extra attack."
+        }
+      ],
+      "tactics": "Wants food or salvage, uses cover, never stands in the open.",
+      "morale": "Flees when half its group falls."
+    },
+    {
+      "id": "SL-BRUISER",
+      "name": "Bruiser",
+      "status": "draft",
+      "chassis": "brute",
+      "reskinOf": "Hired muscle, ogre-ish thug",
+      "size": "Medium",
+      "creatureType": "Humanoid",
+      "look": "Head and shoulders above everyone, a maul over one shoulder, breathing hard.",
+      "ac": 13,
+      "acNote": "hide, Dex +1",
+      "hp": 68,
+      "speed": 30,
+      "initiative": 0,
+      "passive": 11,
+      "saves": {
+        "str": 4,
+        "con": 2
+      },
+      "actions": [
+        {
+          "name": "Maul",
+          "kind": "melee",
+          "toHit": 6,
+          "reach": 5,
+          "damage": {
+            "dice": "2d6",
+            "bonus": 4,
+            "type": "bludgeoning"
+          }
+        }
+      ],
+      "special": [
+        {
+          "name": "Bowl over",
+          "text": "Makes one Maul attack. On a hit, the target also makes a DC 14 Strength save or falls prone. Standing up costs half its speed."
+        }
+      ],
+      "tactics": "Walks straight at the biggest threat; uses Bowl over on anyone holding a door.",
+      "morale": "Fights to the end if paid, surrenders if the pay is gone."
+    },
+    {
+      "id": "SL-ROAD-DEAD",
+      "name": "Road-dead",
+      "status": "draft",
+      "chassis": "brute",
+      "reskinOf": "Simplified zombie",
+      "size": "Medium",
+      "creatureType": "Undead",
+      "look": "A frost-rimed teamster in a drover's coat, shuffling with a hauling strap still round its wrist.",
+      "ac": 11,
+      "acNote": "no armour, Dex +1",
+      "hp": 68,
+      "speed": 20,
+      "initiative": -1,
+      "passive": 9,
+      "saves": {
+        "str": 2,
+        "con": 4
+      },
+      "actions": [
+        {
+          "name": "Slam",
+          "kind": "melee",
+          "toHit": 6,
+          "reach": 5,
+          "damage": {
+            "dice": "1d10",
+            "bonus": 4,
+            "type": "bludgeoning"
+          }
+        }
+      ],
+      "special": [
+        {
+          "name": "Grab",
+          "text": "Instead of damage, one creature within 5 ft. makes a DC 14 Strength save. On a failure its speed is 0 while held. It can use an action to repeat the save and escape; the hold also ends if the road-dead is incapacitated or they are separated. One held target at a time. No damage from the grab itself."
+        }
+      ],
+      "tactics": "Converges on noise. Grabs the first one in reach so the others can catch up.",
+      "morale": "Never retreats. Stops when the working is broken or the guardian falls still.",
+      "notes": "Carters' Hall draft: raised teamsters on floor 2. AC 11 and speed 20 instead of the chassis because they are unarmoured and slow (Toolkit rule 4: no silently armoured zombies). Undead; no Undead Fortitude."
+    },
+    {
+      "id": "SL-GREY-OOZE",
+      "name": "Lime ooze",
+      "status": "draft",
+      "chassis": "brute",
+      "reskinOf": "Grey ooze, simplified",
+      "size": "Medium",
+      "creatureType": "Ooze",
+      "look": "A grey-white slick on the culvert water that thickens and rises when something warm wades in.",
+      "ac": 9,
+      "acNote": "no armour, slow",
+      "hp": 68,
+      "speed": 10,
+      "speedNote": "climb 10 ft.",
+      "initiative": -2,
+      "passive": 8,
+      "saves": {
+        "con": 4
+      },
+      "senses": "Feels movement in water within 30 ft.; otherwise blind.",
+      "traits": [
+        {
+          "name": "Still as water",
+          "text": "While it does not move, it looks like scum on the water: passive Perception 15 notices it."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Pseudopod",
+          "kind": "melee",
+          "toHit": 6,
+          "reach": 5,
+          "damage": {
+            "dice": "2d6",
+            "bonus": 4,
+            "type": "acid"
+          }
+        }
+      ],
+      "special": [
+        {
+          "name": "Grab",
+          "text": "Instead of damage, one creature within 5 ft. makes a DC 14 Strength save. On a failure its speed is 0 while held. It can use an action to repeat the save and escape; the hold also ends if the ooze is incapacitated or they are separated. One held target at a time. No damage from the grab itself."
+        }
+      ],
+      "tactics": "Waits under the water, grabs whoever wades in last, then dissolves them.",
+      "morale": "Lets go and sinks back when reduced to a quarter of its HP.",
+      "notes": "Carters' Hall draft: the culvert under North Freight Street. AC 9 instead of the chassis 13: it is a slow blob, and the low AC is its weakness. No acid on weapons, no corrosion (Toolkit rule 6)."
+    },
+    {
+      "id": "SL-SERGEANT",
+      "name": "Sergeant",
+      "status": "draft",
+      "chassis": "leader",
+      "reskinOf": "Armoured captain of a small band",
+      "size": "Medium",
+      "creatureType": "Humanoid",
+      "look": "Chain shirt under a good coat, a shield with the paint scraped off, gives orders in a low voice.",
+      "ac": 16,
+      "acNote": "chain shirt, Dex +1, shield",
+      "hp": 80,
+      "speed": 30,
+      "initiative": 1,
+      "passive": 14,
+      "saves": {
+        "str": 2,
+        "con": 2,
+        "wis": 2
+      },
+      "actions": [
+        {
+          "name": "Longsword",
+          "kind": "melee",
+          "toHit": 7,
+          "reach": 5,
+          "damage": {
+            "dice": "1d8",
+            "bonus": 4,
+            "type": "slashing"
+          }
+        }
+      ],
+      "special": [
+        {
+          "name": "Rend",
+          "uses": "once per encounter",
+          "text": "One melee attack at +7; on a hit, 2d6 + 4 slashing. Telegraph it with a windup the turn before. No bleeding, no extra attack.",
+          "damage": {
+            "dice": "2d6",
+            "bonus": 4,
+            "type": "slashing"
+          }
+        }
+      ],
+      "tactics": "Holds the choke point and sends the others round the side.",
+      "morale": "Bargains when bloodied and alone. The group breaks when the sergeant falls."
+    },
+    {
+      "id": "SL-DACE-MURROW",
+      "name": "Dace Murrow, Vale foreman",
+      "status": "draft",
+      "chassis": "leader",
+      "reskinOf": "Foreman with a cargo hook",
+      "size": "Medium",
+      "creatureType": "Humanoid",
+      "look": "Big, tired, chalk on his sleeves; counts everything under his breath.",
+      "ac": 15,
+      "acNote": "studded leather, Dex +1, shield (a crate lid)",
+      "hp": 80,
+      "speed": 30,
+      "initiative": 1,
+      "passive": 14,
+      "saves": {
+        "str": 4,
+        "wis": 2
+      },
+      "actions": [
+        {
+          "name": "Cargo hook",
+          "kind": "melee",
+          "toHit": 7,
+          "reach": 5,
+          "damage": {
+            "dice": "1d8",
+            "bonus": 4,
+            "type": "piercing"
+          }
+        }
+      ],
+      "special": [
+        {
+          "name": "Grab",
+          "text": "Instead of damage, one creature within 5 ft. makes a DC 14 Strength save. On a failure its speed is 0 while held. It can use an action to repeat the save and escape; the hold also ends if Murrow is incapacitated or they are separated. One held target at a time. No damage from the grab itself."
+        }
+      ],
+      "tactics": "Would rather talk. Fights only to cover his crew's retreat, hooking the nearest attacker.",
+      "morale": "Surrenders when bloodied, or as soon as he is offered a way out of town.",
+      "notes": "Carters' Hall draft: a talker first. AC 15 instead of the chassis 16: his armour is studded leather and a crate lid."
+    },
+    {
+      "id": "SL-HEDGE-CASTER",
+      "name": "Hedge caster",
+      "status": "draft",
+      "chassis": "caster",
+      "reskinOf": "Cult adept, apprentice wizard, village witch",
+      "size": "Medium",
+      "creatureType": "Humanoid",
+      "look": "Ink-stained fingers, a satchel of chalk and candle stubs, stands well back.",
+      "ac": 12,
+      "acNote": "no armour, Dex +2",
+      "hp": 40,
+      "speed": 30,
+      "initiative": 1,
+      "passive": 11,
+      "saves": {
+        "int": 4,
+        "wis": 2
+      },
+      "actions": [
+        {
+          "name": "Element bolt (fire)",
+          "kind": "spell",
+          "toHit": 6,
+          "range": [
+            60
+          ],
+          "damage": {
+            "dice": "2d10",
+            "type": "fire"
+          },
+          "uses": "at will"
+        },
+        {
+          "name": "Small burst",
+          "kind": "save",
+          "uses": "once per encounter",
+          "area": "5-ft.-radius sphere at a point within 30 ft.; includes allies",
+          "save": {
+            "ability": "dex",
+            "dc": 14
+          },
+          "damage": {
+            "dice": "4d6",
+            "type": "fire"
+          },
+          "fail": "Full damage.",
+          "success": "Half damage, rounded down.",
+          "rider": "Show a visible warning (a hissing coal, a shout) the turn before."
+        },
+        {
+          "name": "Dagger",
+          "kind": "melee",
+          "toHit": 6,
+          "reach": 5,
+          "damage": {
+            "dice": "1d4",
+            "bonus": 4,
+            "type": "piercing"
+          }
+        }
+      ],
+      "tactics": "Bolts the closest caster or archer; saves the burst for when both characters stand together.",
+      "morale": "Surrenders when cornered and bloodied; lies about everything."
+    },
+    {
+      "id": "SL-ROBED-HANDLER",
+      "name": "Robed handler",
+      "status": "draft",
+      "chassis": "caster",
+      "reskinOf": "Cultist keeper of a ritual site",
+      "size": "Medium",
+      "creatureType": "Humanoid",
+      "look": "Grey robe hemmed with lime dust, a keyring at the belt, breath that smokes in the cold.",
+      "ac": 12,
+      "acNote": "no armour, Dex +2",
+      "hp": 40,
+      "speed": 30,
+      "initiative": 1,
+      "passive": 11,
+      "saves": {
+        "wis": 4,
+        "int": 2
+      },
+      "actions": [
+        {
+          "name": "Chilling spit",
+          "kind": "spell",
+          "toHit": 6,
+          "range": [
+            30
+          ],
+          "damage": {
+            "dice": "2d8",
+            "type": "cold"
+          },
+          "uses": "at will",
+          "rider": "Speed reduced by 10 ft. until the start of the handler's next turn. Repeated hits do not stack."
+        },
+        {
+          "name": "Sickle",
+          "kind": "melee",
+          "toHit": 6,
+          "reach": 5,
+          "damage": {
+            "dice": "1d4",
+            "bonus": 4,
+            "type": "slashing"
+          }
+        }
+      ],
+      "tactics": "Slows whoever runs for the captives or the stone; falls back toward the guardian.",
+      "morale": "Falls back to the Waystone to wake the guardian. One tries the blood circle to send a warning.",
+      "notes": "Carters' Hall draft: two or three of them, floor 2 post and floor 3. No special move: the handlers' trick is waking the guardian."
+    },
+    {
+      "id": "SL-ANSEL-PIKE",
+      "name": "Ansel Pike, the first wagon master",
+      "status": "draft",
+      "chassis": "solo",
+      "reskinOf": "Raised ancestor guardian (a site's champion)",
+      "size": "Medium",
+      "creatureType": "Undead",
+      "look": "A tall frame in a rotted drover's greatcoat, harness brass on his chest, an iron-shod goad in one hand and a length of wagon chain in the other. Moves like a man walking beside oxen; hums the first bars of a song and stops.",
+      "ac": 16,
+      "acNote": "abstract defence (old harness leather and brass)",
+      "hp": 160,
+      "speed": 30,
+      "initiative": 0,
+      "passive": 14,
+      "saves": {
+        "str": 4,
+        "con": 4,
+        "wis": 2
+      },
+      "traits": [
+        {
+          "name": "Bound to the Waystone",
+          "text": "His lair actions come from the three anchor marks on the Waystone. Each mark broken (an action and a DC 14 Arcana, Religion or thieves' tools check, with a chisel, holy water or a radiant spell) removes one lair action. With all three gone he stops and stands still."
+        },
+        {
+          "name": "The road home",
+          "text": "Anyone who sings the Pike driving song at the stone (Performance DC 13, an action) makes him stop for a round and listen: he takes no action on his next turn. A Pike descendant who touches the Waystone and sings the whole song lays him to rest."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Goad and chain",
+          "kind": "melee",
+          "toHit": 7,
+          "reach": 10,
+          "times": 2,
+          "damage": {
+            "dice": "1d10",
+            "bonus": 4,
+            "type": "bludgeoning"
+          },
+          "rider": "If both attacks hit the same creature, it makes a DC 14 Strength save or is pulled 5 ft. toward him."
+        }
+      ],
+      "lair": {
+        "initiative": 20,
+        "text": "One a round, on initiative 20, while at least one anchor mark is unbroken. Each broken mark removes one of them, starting from the top of this list.",
+        "actions": [
+          {
+            "name": "The stone hums",
+            "text": "Each creature within 10 ft. of the Waystone makes a DC 13 Constitution save or takes 2d6 cold damage and has its speed halved until its next turn.",
+            "save": {
+              "ability": "con",
+              "dc": 13
+            },
+            "damage": {
+              "dice": "2d6",
+              "type": "cold"
+            }
+          },
+          {
+            "name": "Wheels in the dark",
+            "text": "A rumble runs along the line; one creature Ansel can see makes a DC 13 Strength save or is knocked prone and pushed 10 ft. toward the stone.",
+            "save": {
+              "ability": "str",
+              "dc": 13
+            }
+          },
+          {
+            "name": "Frost on the road",
+            "text": "A 15-ft. square of floor turns to black ice until initiative 20 next round: difficult terrain; a creature that dashes across it makes a DC 12 Dexterity save or falls prone.",
+            "save": {
+              "ability": "dex",
+              "dc": 12
+            }
+          }
+        ]
+      },
+      "tactics": "Walks to stand between the party and the captives' vault, never hurrying. Pulls whoever goes for the vault back to him.",
+      "morale": "Never retreats. Stops when all three marks are broken or the song is sung by a Pike.",
+      "notes": "Carters' Hall draft guardian: strong, lair actions, no legendary resistance. Lair action numbers are the lore draft's."
+    }
+  ]
+}

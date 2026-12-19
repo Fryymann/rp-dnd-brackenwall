@@ -1,0 +1,160 @@
+{
+  "$id": "file.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "meta"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "status"
+      ],
+      "properties": {
+        "title": {
+          "$ref": "common.json#/$defs/text"
+        },
+        "status": {
+          "$ref": "common.json#/$defs/status"
+        },
+        "notion": {
+          "$ref": "common.json#/$defs/notion"
+        },
+        "sources": {
+          "$ref": "common.json#/$defs/texts"
+        },
+        "notes": {
+          "$ref": "common.json#/$defs/texts"
+        },
+        "party": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "size",
+            "level"
+          ],
+          "properties": {
+            "size": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 8
+            },
+            "level": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 20
+            }
+          },
+          "title": "Party the file is budgeted for"
+        }
+      },
+      "title": "About this file"
+    },
+    "chassis": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "ac",
+          "hp",
+          "toHit",
+          "damageBonus",
+          "dc"
+        ],
+        "properties": {
+          "id": {
+            "enum": [
+              "fodder",
+              "skirmisher",
+              "brute",
+              "leader",
+              "caster",
+              "solo"
+            ]
+          },
+          "name": {
+            "$ref": "common.json#/$defs/text"
+          },
+          "ac": {
+            "type": "integer"
+          },
+          "hp": {
+            "type": "integer"
+          },
+          "toHit": {
+            "type": "integer"
+          },
+          "damageBonus": {
+            "type": "integer"
+          },
+          "dc": {
+            "$ref": "common.json#/$defs/dc"
+          },
+          "notes": {
+            "$ref": "common.json#/$defs/text"
+          }
+        },
+        "title": "Chassis: starting numbers for a job"
+      }
+    },
+    "places": {
+      "type": "array",
+      "items": {
+        "$ref": "place.json"
+      }
+    },
+    "people": {
+      "type": "array",
+      "items": {
+        "$ref": "person.json"
+      }
+    },
+    "statlines": {
+      "type": "array",
+      "items": {
+        "$ref": "statline.json"
+      }
+    },
+    "encounters": {
+      "type": "array",
+      "items": {
+        "$ref": "encounter.json"
+      }
+    },
+    "facts": {
+      "type": "array",
+      "items": {
+        "$ref": "fact.json"
+      }
+    },
+    "quests": {
+      "type": "array",
+      "items": {
+        "$ref": "quest.json"
+      }
+    },
+    "tables": {
+      "type": "array",
+      "items": {
+        "$ref": "table.json"
+      }
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "$ref": "item.json"
+      }
+    }
+  },
+  "description": "Every file under content/ (except schema/) has this shape. Records can be in any file; IDs are unique across all of them.",
+  "title": "A content file"
+}

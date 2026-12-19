@@ -1,0 +1,76 @@
+{
+  "$id": "common.json",
+  "title": "Shared pieces used by every record type",
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[A-Z][A-Z0-9]*(-[A-Z0-9]+)*$", "description": "Stable, never reused. Upper case, digits and dashes." },
+    "ref": { "$ref": "#/$defs/id", "description": "The ID of another record; check-content makes sure it exists." },
+    "refs": { "type": "array", "items": { "$ref": "#/$defs/ref" }, "uniqueItems": true },
+    "text": { "type": "string", "minLength": 1 },
+    "texts": { "type": "array", "items": { "$ref": "#/$defs/text" } },
+    "status": { "enum": ["draft", "approved", "superseded", "sample"], "description": "Only Ian approves. Sample records are examples and never reach the table." },
+    "notion": { "type": "string", "pattern": "^https://(app\\.notion\\.com|www\\.notion\\.so|[a-z0-9-]+\\.notion\\.site)/" },
+    "dice": { "type": "string", "pattern": "^[1-9][0-9]*d(4|6|8|10|12|20|100)([+-][0-9]+)?$", "description": "Like 1d6, 2d8+3 or 3d6." },
+    "ability": { "enum": ["str", "dex", "con", "int", "wis", "cha"] },
+    "skill": {
+      "enum": ["Acrobatics", "Animal Handling", "Arcana", "Athletics", "Deception", "History", "Insight", "Intimidation",
+        "Investigation", "Medicine", "Nature", "Perception", "Performance", "Persuasion", "Religion", "Sleight of Hand",
+        "Stealth", "Survival", "Strength", "Dexterity", "Constitution", "Intelligence", "Wisdom", "Charisma",
+        "Thieves' Tools", "Tinker's Tools", "Mason's Tools", "Carpenter's Tools", "Smith's Tools"]
+    },
+    "dc": { "type": "integer", "minimum": 5, "maximum": 30 },
+    "damageType": {
+      "enum": ["acid", "bludgeoning", "cold", "fire", "force", "lightning", "necrotic", "piercing", "poison", "psychic", "radiant", "slashing", "thunder"]
+    },
+    "damage": {
+      "type": "object", "additionalProperties": false, "required": ["dice", "type"],
+      "properties": {
+        "dice": { "type": "string", "pattern": "^[1-9][0-9]*d(4|6|8|10|12)$" },
+        "bonus": { "type": "integer", "minimum": -5, "maximum": 20 },
+        "type": { "$ref": "#/$defs/damageType" }
+      }
+    },
+    "save": {
+      "type": "object", "additionalProperties": false, "required": ["ability", "dc"],
+      "properties": { "ability": { "$ref": "#/$defs/ability" }, "dc": { "$ref": "#/$defs/dc" } }
+    },
+    "check": {
+      "type": "object", "additionalProperties": false, "required": ["skill", "dc", "success", "fail"],
+      "description": "A check on a card: what it is, how hard, what success gives, and what failing costs.",
+      "properties": {
+        "skill": { "$ref": "#/$defs/skill" },
+        "dc": { "$ref": "#/$defs/dc" },
+        "minutes": { "type": "integer", "minimum": 0 },
+        "success": { "$ref": "#/$defs/text" },
+        "fail": { "$ref": "#/$defs/text", "description": "What failing costs. A fail with no cost should not be a check." }
+      }
+    },
+    "layer": {
+      "type": "object", "additionalProperties": false, "required": ["step", "text"],
+      "description": "One layer of Notice, Study, Find.",
+      "properties": {
+        "step": { "enum": ["notice", "study", "find"] },
+        "passive": { "type": "integer", "minimum": 5, "maximum": 30, "description": "Notice: passive Perception that spots it." },
+        "skill": { "$ref": "#/$defs/skill" },
+        "dc": { "$ref": "#/$defs/dc" },
+        "minutes": { "type": "integer", "minimum": 0, "maximum": 240 },
+        "text": { "$ref": "#/$defs/text" },
+        "carries": { "$ref": "#/$defs/ref", "description": "A fact or item this layer reveals." }
+      }
+    },
+    "card": {
+      "description": "Fields every Place, Person and Encounter card shares. Missing fields are left off the card.",
+      "type": "object",
+      "properties": {
+        "what": { "$ref": "#/$defs/text", "description": "One line: what it is." },
+        "prompts": { "type": "array", "items": { "$ref": "#/$defs/text" }, "maxItems": 5, "description": "3 to 5 hooks, not read-aloud." },
+        "offers": { "$ref": "#/$defs/texts" },
+        "checks": { "type": "array", "items": { "$ref": "#/$defs/check" } },
+        "links": { "$ref": "#/$defs/refs" },
+        "question": { "$ref": "#/$defs/text", "description": "One open question for the table." },
+        "spotlight": { "type": "object", "additionalProperties": { "$ref": "#/$defs/text" }, "description": "Character name to a spotlight line." },
+        "guideLine": { "$ref": "#/$defs/text", "description": "What the guide NPC notices or suggests here; shown only while the guide is with the party." },
+        "notes": { "$ref": "#/$defs/text", "description": "DM notes." }
+      }
+    }
+  }
+}

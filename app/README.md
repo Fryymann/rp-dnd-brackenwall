@@ -79,3 +79,8 @@ npm run dev         # http://127.0.0.1:4850
 | `BW_OUTLINE` | `outline/active.md` |
 | `BW_PLAYER_MAP` | `../assets/Working/A-v4-brackenwall-illustrated.png` |
 | `BW_ATLAS_COORDS` | `../assets/DM-Only/A-v4-street-atlas.coords.json` (read only to list places for the jump box) |
+
+## Prep content
+
+The tools' prep data (crawls, stat lines, tables, facts) lives in [`content/`](../content/README.md)
+as JSON. `npm run check-content` validates it; `npm test` runs that check too.

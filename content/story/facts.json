@@ -1,0 +1,86 @@
+{
+  "$schema": "../schema/file.json",
+  "meta": {
+    "title": "Facts: the plot outline (HM) and world facts (LF)",
+    "status": "approved",
+    "notion": "https://app.notion.com/p/577fe8ecae8f8252bf1601ea94fe2330",
+    "notes": [
+      "HM facts mirror app/outline/active.md (the Active plot outline in Notion); check-content fails if the IDs drift. Edit the wording in Notion and the outline, not only here.",
+      "LF facts that belong to one crawl live in that crawl file."
+    ]
+  },
+  "facts": [
+    {
+      "id": "HM-01",
+      "name": "Abduction",
+      "status": "approved",
+      "kind": "plot",
+      "layer": "HM-L1",
+      "text": "The party saw Garrick’s company workers take Darin Moss."
+    },
+    {
+      "id": "HM-02",
+      "name": "Witness",
+      "status": "approved",
+      "kind": "plot",
+      "layer": "HM-L1",
+      "text": "The warehouse spokesman named Garrick as the one directing the kidnappings."
+    },
+    {
+      "id": "HM-03",
+      "name": "Cart 4",
+      "status": "approved",
+      "kind": "plot",
+      "layer": "HM-L1",
+      "text": "The Carters’ Hall records show Stephen returned it before Vale Logistics rebooked it for pickup night. This separates the two jobs; it doesn’t prove who gave the order."
+    },
+    {
+      "id": "HM-04",
+      "name": "When",
+      "status": "approved",
+      "kind": "plot",
+      "layer": "HM-L2",
+      "text": "Gunther’s note, already found, says to bring people in alive, mentions “three living below” and the old dead separately, and says to hold until the festival bell. The bell is the deadline."
+    },
+    {
+      "id": "HM-05",
+      "name": "Where",
+      "status": "approved",
+      "kind": "plot",
+      "layer": "HM-L2",
+      "text": "A ritual diagram or equivalent evidence connects the six outer holding sites to Festival Square. Keep the six locations available as reference, not a required tour."
+    },
+    {
+      "id": "HM-06",
+      "name": "How to stop a point",
+      "status": "approved",
+      "kind": "plot",
+      "layer": "HM-L2",
+      "text": "At one holding site, the party can learn that the three living captives and a raised ancestor feed the same working. Get all three captives out and that point goes dark. A partial rescue still saves those people."
+    },
+    {
+      "id": "HM-07",
+      "name": "His order",
+      "status": "approved",
+      "kind": "plot",
+      "layer": "HM-L3",
+      "text": "An instruction they can authenticate as Voss’s directs Garrick to supply captives for the festival rite."
+    },
+    {
+      "id": "HM-08",
+      "name": "Garrick’s account",
+      "status": "approved",
+      "kind": "plot",
+      "layer": "HM-L3",
+      "text": "If pressed, Garrick can reveal that Voss brought him in and led him to believe Elira and the children would be safe. He can give the party a detail they can verify."
+    },
+    {
+      "id": "HM-09",
+      "name": "Direct observation",
+      "status": "approved",
+      "kind": "plot",
+      "layer": "HM-L3",
+      "text": "Deliberate investigation can catch Voss preparing the working himself or commanding one of the raised ancestors."
+    }
+  ]
+}

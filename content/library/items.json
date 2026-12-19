@@ -1,0 +1,9 @@
+{
+  "$schema": "../schema/file.json",
+  "meta": {
+    "title": "Items",
+    "status": "draft",
+    "notes": ["Loot and magic items used in more than one place. Items found only in one crawl live in that crawl's file."]
+  },
+  "items": []
+}

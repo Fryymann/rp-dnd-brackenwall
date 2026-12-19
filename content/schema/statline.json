@@ -1,0 +1,352 @@
+{
+  "$id": "statline.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "name",
+    "chassis",
+    "size",
+    "creatureType",
+    "ac",
+    "hp",
+    "actions",
+    "tactics"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^SL-[A-Z0-9-]+$"
+    },
+    "name": {
+      "$ref": "common.json#/$defs/text"
+    },
+    "status": {
+      "$ref": "common.json#/$defs/status"
+    },
+    "notion": {
+      "$ref": "common.json#/$defs/notion"
+    },
+    "sources": {
+      "$ref": "common.json#/$defs/texts"
+    },
+    "chassis": {
+      "enum": [
+        "fodder",
+        "skirmisher",
+        "brute",
+        "leader",
+        "caster",
+        "solo"
+      ]
+    },
+    "reskinOf": {
+      "$ref": "common.json#/$defs/text",
+      "description": "What it is a reskin of, so nobody mistakes it for an official stat block."
+    },
+    "size": {
+      "enum": [
+        "Tiny",
+        "Small",
+        "Medium",
+        "Large",
+        "Huge"
+      ]
+    },
+    "creatureType": {
+      "enum": [
+        "Aberration",
+        "Beast",
+        "Celestial",
+        "Construct",
+        "Dragon",
+        "Elemental",
+        "Fey",
+        "Fiend",
+        "Giant",
+        "Humanoid",
+        "Monstrosity",
+        "Ooze",
+        "Plant",
+        "Undead",
+        "Swarm"
+      ]
+    },
+    "look": {
+      "$ref": "common.json#/$defs/text",
+      "description": "How it looks and moves."
+    },
+    "ac": {
+      "type": "integer",
+      "minimum": 5,
+      "maximum": 25
+    },
+    "acNote": {
+      "$ref": "common.json#/$defs/text"
+    },
+    "hp": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 500
+    },
+    "speed": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 120
+    },
+    "speedNote": {
+      "$ref": "common.json#/$defs/text"
+    },
+    "initiative": {
+      "type": "integer",
+      "minimum": -5,
+      "maximum": 10
+    },
+    "passive": {
+      "type": "integer",
+      "minimum": 5,
+      "maximum": 25
+    },
+    "saves": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Check and save shortcuts; anything not listed is +0.",
+      "properties": {
+        "str": {
+          "type": "integer",
+          "minimum": -5,
+          "maximum": 12
+        },
+        "dex": {
+          "type": "integer",
+          "minimum": -5,
+          "maximum": 12
+        },
+        "con": {
+          "type": "integer",
+          "minimum": -5,
+          "maximum": 12
+        },
+        "int": {
+          "type": "integer",
+          "minimum": -5,
+          "maximum": 12
+        },
+        "wis": {
+          "type": "integer",
+          "minimum": -5,
+          "maximum": 12
+        },
+        "cha": {
+          "type": "integer",
+          "minimum": -5,
+          "maximum": 12
+        }
+      }
+    },
+    "senses": {
+      "$ref": "common.json#/$defs/text"
+    },
+    "traits": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "text"
+        ],
+        "properties": {
+          "name": {
+            "$ref": "common.json#/$defs/text"
+          },
+          "text": {
+            "$ref": "common.json#/$defs/text"
+          }
+        },
+        "title": "Trait"
+      },
+      "description": "Written in full. Nothing unlisted applies."
+    },
+    "actions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "name": {
+            "$ref": "common.json#/$defs/text"
+          },
+          "kind": {
+            "enum": [
+              "melee",
+              "ranged",
+              "spell",
+              "save"
+            ]
+          },
+          "toHit": {
+            "type": "integer",
+            "minimum": -2,
+            "maximum": 20
+          },
+          "reach": {
+            "type": "integer",
+            "minimum": 5,
+            "maximum": 30
+          },
+          "range": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 5,
+              "maximum": 600
+            },
+            "minItems": 1,
+            "maxItems": 2
+          },
+          "damage": {
+            "$ref": "common.json#/$defs/damage"
+          },
+          "save": {
+            "$ref": "common.json#/$defs/save"
+          },
+          "area": {
+            "$ref": "common.json#/$defs/text"
+          },
+          "times": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4,
+            "description": "Attacks per action. Toolkit default is one; more must be written here."
+          },
+          "uses": {
+            "enum": [
+              "at will",
+              "once per encounter",
+              "recharge 5-6",
+              "once per day"
+            ]
+          },
+          "rider": {
+            "$ref": "common.json#/$defs/text",
+            "description": "What happens on a hit besides damage, written in full."
+          },
+          "fail": {
+            "$ref": "common.json#/$defs/text"
+          },
+          "success": {
+            "$ref": "common.json#/$defs/text"
+          }
+        },
+        "title": "Action"
+      },
+      "minItems": 1
+    },
+    "special": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "text"
+        ],
+        "properties": {
+          "name": {
+            "$ref": "common.json#/$defs/text"
+          },
+          "text": {
+            "$ref": "common.json#/$defs/text"
+          },
+          "uses": {
+            "enum": [
+              "at will",
+              "once per encounter",
+              "recharge 5-6",
+              "once per day"
+            ]
+          },
+          "damage": {
+            "$ref": "common.json#/$defs/damage"
+          },
+          "save": {
+            "$ref": "common.json#/$defs/save"
+          },
+          "proposal": {
+            "type": "boolean"
+          }
+        },
+        "title": "Special move"
+      },
+      "maxItems": 1,
+      "description": "At most one memorable move (Combat Toolkit rule)."
+    },
+    "lair": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "actions"
+      ],
+      "properties": {
+        "initiative": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 30
+        },
+        "text": {
+          "$ref": "common.json#/$defs/text"
+        },
+        "actions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "text"
+            ],
+            "properties": {
+              "name": {
+                "$ref": "common.json#/$defs/text"
+              },
+              "text": {
+                "$ref": "common.json#/$defs/text"
+              },
+              "damage": {
+                "$ref": "common.json#/$defs/damage"
+              },
+              "save": {
+                "$ref": "common.json#/$defs/save"
+              }
+            },
+            "title": "Lair action"
+          }
+        }
+      },
+      "title": "Lair actions"
+    },
+    "tactics": {
+      "$ref": "common.json#/$defs/text",
+      "description": "One line on how it fights."
+    },
+    "morale": {
+      "$ref": "common.json#/$defs/text",
+      "description": "When it retreats or stops."
+    },
+    "xp": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 50000,
+      "description": "Leave out to use the estimate from its numbers. Set only with a reason in notes."
+    },
+    "notes": {
+      "$ref": "common.json#/$defs/text"
+    }
+  },
+  "title": "Stat line: a homebrew enemy built from a Combat Toolkit chassis"
+}

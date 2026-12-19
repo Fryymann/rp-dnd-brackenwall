@@ -1,0 +1,198 @@
+{
+  "$id": "table.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "name",
+    "dice",
+    "rows",
+    "suggestOnly"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^T-[A-Z0-9-]+$"
+    },
+    "name": {
+      "$ref": "common.json#/$defs/text"
+    },
+    "status": {
+      "$ref": "common.json#/$defs/status"
+    },
+    "notion": {
+      "$ref": "common.json#/$defs/notion"
+    },
+    "sources": {
+      "$ref": "common.json#/$defs/texts"
+    },
+    "kind": {
+      "enum": [
+        "range",
+        "overloaded"
+      ],
+      "description": "range: plain rows by roll. overloaded: 3d6 where the total picks the row, doubles mean near, triples mean surprise, and the middle die picks the reaction."
+    },
+    "dice": {
+      "$ref": "common.json#/$defs/dice"
+    },
+    "when": {
+      "$ref": "common.json#/$defs/text",
+      "description": "When Ian rolls it."
+    },
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "text"
+        ],
+        "properties": {
+          "range": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            },
+            "minItems": 2,
+            "maxItems": 2,
+            "description": "[low, high] inclusive."
+          },
+          "text": {
+            "$ref": "common.json#/$defs/text"
+          },
+          "reaction": {
+            "$ref": "common.json#/$defs/text"
+          },
+          "distance": {
+            "$ref": "common.json#/$defs/text"
+          },
+          "who": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "statline",
+                "count"
+              ],
+              "properties": {
+                "statline": {
+                  "$ref": "common.json#/$defs/ref"
+                },
+                "count": {
+                  "oneOf": [
+                    {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 20
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^[1-9][0-9]*d[1-9][0-9]*([+-][0-9]+)?$",
+                      "description": "A dice roll for the number, like 1d4+1."
+                    }
+                  ]
+                }
+              },
+              "title": "Group"
+            }
+          },
+          "encounter": {
+            "$ref": "common.json#/$defs/ref"
+          },
+          "item": {
+            "$ref": "common.json#/$defs/ref"
+          },
+          "table": {
+            "$ref": "common.json#/$defs/ref"
+          }
+        },
+        "title": "Row"
+      },
+      "minItems": 1
+    },
+    "middle": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "text"
+        ],
+        "properties": {
+          "range": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            },
+            "minItems": 2,
+            "maxItems": 2,
+            "description": "[low, high] inclusive."
+          },
+          "text": {
+            "$ref": "common.json#/$defs/text"
+          },
+          "reaction": {
+            "$ref": "common.json#/$defs/text"
+          },
+          "distance": {
+            "$ref": "common.json#/$defs/text"
+          },
+          "who": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "statline",
+                "count"
+              ],
+              "properties": {
+                "statline": {
+                  "$ref": "common.json#/$defs/ref"
+                },
+                "count": {
+                  "oneOf": [
+                    {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 20
+                    },
+                    {
+                      "$ref": "common.json#/$defs/dice"
+                    }
+                  ]
+                }
+              },
+              "title": "Group"
+            }
+          },
+          "encounter": {
+            "$ref": "common.json#/$defs/ref"
+          },
+          "item": {
+            "$ref": "common.json#/$defs/ref"
+          },
+          "table": {
+            "$ref": "common.json#/$defs/ref"
+          }
+        },
+        "title": "Row"
+      },
+      "description": "Overloaded tables: reaction by the middle die (1 to 6)."
+    },
+    "suggestOnly": {
+      "const": true,
+      "description": "Every roll is a suggestion; Ian chooses."
+    },
+    "notes": {
+      "$ref": "common.json#/$defs/text"
+    }
+  },
+  "title": "Table: a random table for the roll widget"
+}

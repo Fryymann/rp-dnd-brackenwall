@@ -1,0 +1,111 @@
+{
+  "$id": "person.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "name"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^P-[A-Z0-9-]+$"
+    },
+    "name": {
+      "$ref": "common.json#/$defs/text"
+    },
+    "status": {
+      "$ref": "common.json#/$defs/status"
+    },
+    "notion": {
+      "$ref": "common.json#/$defs/notion"
+    },
+    "sources": {
+      "$ref": "common.json#/$defs/texts"
+    },
+    "what": {
+      "$ref": "common.json#/$defs/card/properties/what"
+    },
+    "prompts": {
+      "$ref": "common.json#/$defs/card/properties/prompts"
+    },
+    "offers": {
+      "$ref": "common.json#/$defs/card/properties/offers"
+    },
+    "checks": {
+      "$ref": "common.json#/$defs/card/properties/checks"
+    },
+    "links": {
+      "$ref": "common.json#/$defs/card/properties/links"
+    },
+    "question": {
+      "$ref": "common.json#/$defs/card/properties/question"
+    },
+    "spotlight": {
+      "$ref": "common.json#/$defs/card/properties/spotlight"
+    },
+    "guideLine": {
+      "$ref": "common.json#/$defs/card/properties/guideLine"
+    },
+    "notes": {
+      "$ref": "common.json#/$defs/card/properties/notes"
+    },
+    "place": {
+      "$ref": "common.json#/$defs/ref"
+    },
+    "look": {
+      "$ref": "common.json#/$defs/text"
+    },
+    "manner": {
+      "$ref": "common.json#/$defs/text"
+    },
+    "want": {
+      "$ref": "common.json#/$defs/text"
+    },
+    "voice": {
+      "$ref": "common.json#/$defs/text",
+      "description": "A voice cue."
+    },
+    "winsOver": {
+      "$ref": "common.json#/$defs/text",
+      "description": "What wins them over."
+    },
+    "knows": {
+      "$ref": "common.json#/$defs/texts"
+    },
+    "step": {
+      "enum": [
+        "stranger",
+        "regular",
+        "friend",
+        "trusted"
+      ],
+      "description": "Starting step on the relationship track."
+    },
+    "personalQuestion": {
+      "$ref": "common.json#/$defs/text"
+    },
+    "statline": {
+      "$ref": "common.json#/$defs/ref",
+      "description": "If they fight."
+    },
+    "guide": {
+      "type": "boolean",
+      "description": "Can join the party as the guide NPC."
+    },
+    "player": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "The only fields players may ever be sent. Everything else is DM-only.",
+      "properties": {
+        "name": {
+          "$ref": "common.json#/$defs/text"
+        },
+        "look": {
+          "$ref": "common.json#/$defs/text"
+        }
+      }
+    }
+  },
+  "title": "Person"
+}

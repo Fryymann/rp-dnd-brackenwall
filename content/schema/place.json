@@ -1,0 +1,367 @@
+{
+  "$id": "place.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "kind",
+    "name"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "common.json#/$defs/id"
+    },
+    "name": {
+      "$ref": "common.json#/$defs/text"
+    },
+    "status": {
+      "$ref": "common.json#/$defs/status"
+    },
+    "notion": {
+      "$ref": "common.json#/$defs/notion"
+    },
+    "sources": {
+      "$ref": "common.json#/$defs/texts"
+    },
+    "kind": {
+      "enum": [
+        "city",
+        "district",
+        "street",
+        "building",
+        "home",
+        "crawl",
+        "floor",
+        "room",
+        "passage"
+      ]
+    },
+    "parent": {
+      "$ref": "common.json#/$defs/ref"
+    },
+    "what": {
+      "$ref": "common.json#/$defs/card/properties/what"
+    },
+    "prompts": {
+      "$ref": "common.json#/$defs/card/properties/prompts"
+    },
+    "offers": {
+      "$ref": "common.json#/$defs/card/properties/offers"
+    },
+    "checks": {
+      "$ref": "common.json#/$defs/card/properties/checks"
+    },
+    "links": {
+      "$ref": "common.json#/$defs/card/properties/links"
+    },
+    "question": {
+      "$ref": "common.json#/$defs/card/properties/question"
+    },
+    "spotlight": {
+      "$ref": "common.json#/$defs/card/properties/spotlight"
+    },
+    "guideLine": {
+      "$ref": "common.json#/$defs/card/properties/guideLine"
+    },
+    "notes": {
+      "$ref": "common.json#/$defs/card/properties/notes"
+    },
+    "shape": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "x",
+            "y",
+            "rows"
+          ],
+          "properties": {
+            "x": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 200
+            },
+            "y": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 200
+            },
+            "rows": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string",
+                "pattern": "^[#.]+$"
+              },
+              "description": "# is floor, . is not part of the room. One character is one 5-ft square."
+            }
+          },
+          "title": "Grid shape"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "atlas"
+          ],
+          "properties": {
+            "atlas": {
+              "type": "string",
+              "pattern": "^BW-[A-Z0-9-]+$",
+              "description": "Building or anchor ID in assets/DM-Only/A-v4-street-atlas.coords.json."
+            }
+          },
+          "title": "Atlas shape"
+        }
+      ]
+    },
+    "level": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9,
+      "description": "Floor number, for kind floor."
+    },
+    "spine": {
+      "type": "boolean",
+      "description": "On the main path from an entrance to the goal."
+    },
+    "entrances": {
+      "$ref": "common.json#/$defs/refs",
+      "description": "Crawl only: the rooms the party can enter by."
+    },
+    "goal": {
+      "$ref": "common.json#/$defs/ref",
+      "description": "Crawl only: the room that holds the captives."
+    },
+    "guide": {
+      "$ref": "common.json#/$defs/ref",
+      "description": "Crawl only: the optional guide NPC (a person) Ian can add to the party."
+    },
+    "draws": {
+      "$ref": "common.json#/$defs/texts",
+      "description": "What draws the eye."
+    },
+    "matters": {
+      "$ref": "common.json#/$defs/text",
+      "description": "Which of the draws matters."
+    },
+    "layers": {
+      "type": "array",
+      "items": {
+        "$ref": "common.json#/$defs/layer"
+      },
+      "maxItems": 3
+    },
+    "exits": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "to"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "common.json#/$defs/id",
+            "description": "Door or passage ID, like CH-F1-D04. Both rooms list the same door."
+          },
+          "to": {
+            "$ref": "common.json#/$defs/ref"
+          },
+          "kind": {
+            "enum": [
+              "door",
+              "opening",
+              "stairs",
+              "passage",
+              "shaft",
+              "secret"
+            ]
+          },
+          "at": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 200
+            },
+            "minItems": 2,
+            "maxItems": 2,
+            "description": "Wall cell [x, y] the door sits in, on the floor grid."
+          },
+          "lock": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "kind"
+            ],
+            "properties": {
+              "kind": {
+                "enum": [
+                  "none",
+                  "locked",
+                  "barred",
+                  "stuck",
+                  "sealed"
+                ]
+              },
+              "dc": {
+                "$ref": "common.json#/$defs/dc"
+              },
+              "key": {
+                "$ref": "common.json#/$defs/ref"
+              },
+              "text": {
+                "$ref": "common.json#/$defs/text"
+              }
+            },
+            "title": "Lock"
+          },
+          "secret": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "dc"
+            ],
+            "properties": {
+              "dc": {
+                "$ref": "common.json#/$defs/dc"
+              },
+              "text": {
+                "$ref": "common.json#/$defs/text"
+              }
+            },
+            "title": "Secret"
+          },
+          "oneWay": {
+            "type": "boolean",
+            "description": "Opens only from this side (a shortcut)."
+          },
+          "scout": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [],
+            "properties": {
+              "listen": {
+                "$ref": "common.json#/$defs/text"
+              },
+              "peek": {
+                "$ref": "common.json#/$defs/text"
+              },
+              "smell": {
+                "$ref": "common.json#/$defs/text"
+              }
+            },
+            "title": "Scout"
+          },
+          "note": {
+            "$ref": "common.json#/$defs/text"
+          }
+        },
+        "title": "Exit"
+      }
+    },
+    "encounter": {
+      "$ref": "common.json#/$defs/ref"
+    },
+    "people": {
+      "$ref": "common.json#/$defs/refs"
+    },
+    "features": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "kind",
+          "name",
+          "text"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "common.json#/$defs/id"
+          },
+          "kind": {
+            "enum": [
+              "trap",
+              "hazard",
+              "secret",
+              "cache",
+              "shortcut",
+              "puzzle",
+              "problem",
+              "rest",
+              "loop",
+              "keepsake"
+            ]
+          },
+          "name": {
+            "$ref": "common.json#/$defs/text"
+          },
+          "text": {
+            "$ref": "common.json#/$defs/text"
+          },
+          "tell": {
+            "$ref": "common.json#/$defs/text",
+            "description": "How a careful player can spot it first."
+          },
+          "dc": {
+            "$ref": "common.json#/$defs/dc"
+          },
+          "save": {
+            "$ref": "common.json#/$defs/save"
+          },
+          "damage": {
+            "$ref": "common.json#/$defs/damage"
+          },
+          "fallback": {
+            "$ref": "common.json#/$defs/text",
+            "description": "For problems and puzzles: the way past at a cost."
+          }
+        },
+        "title": "Feature"
+      }
+    },
+    "loot": {
+      "$ref": "common.json#/$defs/refs",
+      "description": "Items or loot tables found here."
+    },
+    "hours": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "open",
+        "close"
+      ],
+      "properties": {
+        "open": {
+          "type": "string",
+          "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+        },
+        "close": {
+          "type": "string",
+          "pattern": "^([01][0-9]|2[0-4]):[0-5][0-9]$"
+        },
+        "days": {
+          "$ref": "common.json#/$defs/text"
+        }
+      },
+      "title": "Hours"
+    },
+    "player": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "The only fields players may ever be sent. Everything else is DM-only.",
+      "properties": {
+        "name": {
+          "$ref": "common.json#/$defs/text"
+        },
+        "what": {
+          "$ref": "common.json#/$defs/text"
+        }
+      }
+    }
+  },
+  "title": "Place: a city, district, street, building, crawl, floor, room or passage"
+}

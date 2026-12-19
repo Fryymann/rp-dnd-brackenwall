@@ -1,0 +1,10 @@
+{
+  "$schema": "../schema/file.json",
+  "meta": {
+    "title": "Quests",
+    "status": "draft",
+    "notion": "https://app.notion.com/p/b1efe8ecae8f82b3a9ef01ffdbe9c484",
+    "notes": ["Seeded from the Run Sheet when the quest log is built (milestone 8). Empty until then."]
+  },
+  "quests": []
+}
