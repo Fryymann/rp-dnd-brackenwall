@@ -1,6 +1,6 @@
 # Brackenwall tools build spec
 
-Status: **Ian's answers folded in, 2026-12-19 (milestone 0).** No code until the mockups (milestone 2) are approved.
+Status: **approved by Ian, 2026-12-19 (milestone 0).** No code until the mockups (milestone 2) are approved.
 Author: Claude (Brackenwall project). Live copy for comments: <https://claude.ai/artifact/9NHzFp6DAX3hjsRn2uhocD>. If the two differ, the live copy is newer.
 
 ## Summary
