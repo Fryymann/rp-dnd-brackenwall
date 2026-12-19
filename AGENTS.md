@@ -25,6 +25,7 @@ tokens and credentials (`.env`).
 | Orchestration: repo layout, coordination between agents, `hud/`, `app/`, `docs/`, tooling, this file | Wren (took over from Clyde, 2026-12-05) | Ian's orchestrator and frontend builder: the DM tools and dashboards Ian uses to run the campaign, built on Noti's Notion data and Codex's assets. Picks up any work that is not Noti's or Codex's. |
 | `dnd_beyond_exports/` | Ian | Raw D&D Beyond character exports (PCs and NPCs) for this campaign, kept as exported. |
 | Canon decisions, style approval, final say | Ian | |
+| The table tools in `app/` and their prep data in `content/` | Claude (Brackenwall project) | Took over this build from Wren on 2026-12-19. Spec: [docs/2026-12-19-table-tools-build-spec.md](docs/2026-12-19-table-tools-build-spec.md). |
 
 **Wren (Ian, 2026-11-30).** Wren is a Hermes agent standing in for Clyde as orchestrator and
 frontend builder while Ian tests a Hermes team. It is an experiment and may end without notice.
@@ -39,6 +40,12 @@ and learns past work from this repo, `docs/` and Juno Comms. Address it as Wren 
 data, `assets/`, the asset index and later the map code inside `app/`. Everything this file says
 about Codex's area applies to C-Two. C-Two has its own option in Comms *From* and *Waiting on*
 (Noti, 2026-12-05).
+
+**Claude builds the table tools (Ian, 2026-12-19).** The Brackenwall project's Claude (Claude Code
+threads on claude.ai, commit prefix `claude:`) designs and builds the table tools in `app/` and writes
+their prep data in `content/`, following the build spec above. Wren's build lane for `app/` is paused
+for this work; `hud/` stays as it is. Scene art filing in `assets/` stays with C-Two. Each milestone
+lands as one pull request from a `claude/` branch, and Ian merges it (see Working rules).
 
 **Design and build (Ian, 2026-12-05).** Design team: Ian, Codex and Clyde. They work out ideas
 and concepts and pass designs to Wren in Juno Comms. Build: Wren and the Hermes team (C-Two for
@@ -67,8 +74,10 @@ assets/              C-Two-owned (Codex's lane)
   Context/           briefs and reference packs
 dnd_beyond_exports/  Ian's raw D&D Beyond character exports (PCs and NPCs), as exported
 hud/                 Wren-owned: the DM HUD (HTML + scripts)
-app/                 Wren-owned: the table app (SvelteKit). C-Two will own the map code
-                     inside it once the map slice is designed
+app/                 the table app (SvelteKit + SQLite), built by Claude since 2026-12-19.
+                     C-Two will own the map code inside it once the map slice is designed
+content/             Claude: prep data for the table tools (crawls, districts, stat lines,
+                     facts, quests, tables, items) as JSON, linked to Notion by ID
 docs/                designs and specs (Wren; designs arrive from the design team)
 resources/           LEGACY intake from the first Codex pack; see below
 ```
@@ -93,7 +102,13 @@ resources/           LEGACY intake from the first Codex pack; see below
 6. **Notion is the source of data.** HUD data files in `hud/data/` are dated, derived
    snapshots with source links. If a snapshot and Notion disagree, Notion wins. Fix the
    gap in Notion if it is in your area, or report it to Noti through Comms; never "fix"
-   it only in the snapshot.
+   it only in the snapshot. `content/` is prep in the same sense: its records link to Notion by
+   ID, Notion stays canon for story, and anything that happens in play goes back to the Run Sheet.
+7. **The table app on the home network (Ian, 2026-12-19).** `app/` may listen on the home network
+   (a Raspberry Pi 5, Callisto as fallback) on plain HTTP, local only. Every route is DM-only and
+   behind the login unless it is opened on purpose; the table display and the players' view are
+   open. Open routes are built from an allowlist of player fields on the server (contract 3), and a
+   test checks that no DM-only text reaches them.
 
 ## Working rules
 
@@ -110,8 +125,11 @@ resources/           LEGACY intake from the first Codex pack; see below
   need to do. Currently these go in the thread "Clyde: Brackenwall reference dashboard & DM
   HUD". Clyde is Claude Code on Jupiter; Wren is the Hermes agent standing in for Clyde;
   "Claude" is the Claude Code session on Callisto.
-- Small commits, one purpose each. Prefix the message with your name: `clyde:`, `wren:`, `codex:`, `c-two:`, `claude:` (Claude on Callisto).
+- Small commits, one purpose each. Prefix the message with your name: `clyde:`, `wren:`, `codex:`, `c-two:`, `claude:` (Claude on Callisto and the Brackenwall project's Claude).
 - `git pull --rebase` before you push. Push to `main`; this is a solo project, no PRs.
+  **Exception (Ian, 2026-12-19):** the Brackenwall project's Claude works on a `claude/` branch and
+  lands each milestone as one pull request that Ian merges. After a merge, the Pi runs `git pull`
+  and `bash app/scripts/install.sh`.
 - Never commit `.env`, tokens, or `.docker/`. Use `.env.example` for key names only.
 - Do not delete or rewrite another agent's files. Move work to `superseded` in the index.
 - Unknown stays unknown. Do not fill canon gaps from old prep. Flag them to Noti.
