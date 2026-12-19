@@ -36,7 +36,7 @@ Checks/saves: +0 except Str +2 (homebrew shortcut) | Senses: normal vision | Unl
 - **Tactics.** Pairs up on whoever is closest; never fights alone if a friend is near.
 - **Morale.** Runs when half the group is down or the leader falls.
 
-XP 100 (estimated CR 1/2: defence 1/8, offence 1, 6.5 damage a round). Quick: HP 12, 100 XP. Hard: HP 20, AC 14, +6 to hit, 100 XP.
+XP 50 (estimated CR 1/4: defence 0, offence 1, 6.5 damage a round). Quick: HP 12, 50 XP. Hard: HP 20, AC 14, +6 to hit, 90 XP.
 
 ### Vale crewhand `SL-VALE-CREWHAND`
 
@@ -51,7 +51,7 @@ Checks/saves: +0 except Str +2, Con +2 (homebrew shortcut) | Senses: normal visi
 - **Tactics.** Bars doors and shouts for the foreman before fighting.
 - **Morale.** Surrenders or runs the moment the foreman does, or when told the cargo is people and it sinks in.
 
-XP 100 (estimated CR 1/2: defence 1/8, offence 1, 6.5 damage a round). Quick: HP 12, 100 XP. Hard: HP 20, AC 13, +6 to hit, 100 XP.
+XP 40 (estimated CR 1/4: defence 0, offence 1, 6.5 damage a round). Quick: HP 12, 40 XP. Hard: HP 20, AC 13, +6 to hit, 80 XP.
 
 > Carters' Hall draft: Vale Logistics crew on floor 1. AC 12 instead of the chassis 13 because they wear no armour (Toolkit rule 4).
 
@@ -69,7 +69,7 @@ Checks/saves: +0 except Dex +2 (homebrew shortcut) | Senses: Smells blood within
 - **Tactics.** Goes for whoever is in the water or bleeding.
 - **Morale.** The pack scatters when half fall or a light is thrust at them.
 
-XP 100 (estimated CR 1/2: defence 1/8, offence 1, 5.5 damage a round). Quick: HP 12, 100 XP. Hard: HP 20, AC 14, +6 to hit, 100 XP.
+XP 40 (estimated CR 1/4: defence 0, offence 1/2, 5.5 damage a round). Quick: HP 12, 40 XP. Hard: HP 20, AC 14, +6 to hit, 70 XP.
 
 ### Bone hauler `SL-BONE-HAULER`
 
@@ -84,7 +84,7 @@ Checks/saves: +0 (homebrew shortcut) | Senses: normal vision | Unlisted traits a
 - **Tactics.** Keeps doing its last order until something gets in the way, then attacks it.
 - **Morale.** Never retreats. Stops when the one who raised it is gone or the working is broken.
 
-XP 100 (estimated CR 1/2: defence 1/8, offence 1, 6.5 damage a round). Quick: HP 12, 100 XP. Hard: HP 20, AC 14, +6 to hit, 100 XP.
+XP 50 (estimated CR 1/4: defence 0, offence 1, 6.5 damage a round). Quick: HP 12, 50 XP. Hard: HP 20, AC 14, +6 to hit, 90 XP.
 
 > Undead, so turning and radiant features apply. No darkvision, resistances or immunities (Toolkit rule 6).
 
@@ -102,7 +102,7 @@ Checks/saves: +0 except Dex +2, Wis +2 (homebrew shortcut) | Senses: normal visi
 - **Tactics.** Shoots from cover, blows the horn on the first turn it is seen.
 - **Morale.** Falls back to the next guard post when bloodied.
 
-XP 200 (estimated CR 1: defence 1/4, offence 2, 8.5 damage a round). Quick: HP 27, 100 XP. Hard: HP 45, AC 15, +7 to hit, 450 XP.
+XP 110 (estimated CR 1/2: defence 1/4, offence 2, 8.5 damage a round). Quick: HP 27, 100 XP. Hard: HP 45, AC 15, +7 to hit, 220 XP.
 
 ### Scavenger `SL-SCAVENGER`
 
@@ -118,7 +118,7 @@ Checks/saves: +0 except Dex +4 (homebrew shortcut) | Senses: normal vision | Unl
 - **Tactics.** Wants food or salvage, uses cover, never stands in the open.
 - **Morale.** Flees when half its group falls.
 
-XP 100 (estimated CR 1/2: defence 1/4, offence 1, 6.5 damage a round). Quick: HP 27, 100 XP. Hard: HP 45, AC 15, +7 to hit, 450 XP.
+XP 90 (estimated CR 1/2: defence 1/4, offence 1, 6.5 damage a round). Quick: HP 27, 80 XP. Hard: HP 45, AC 15, +7 to hit, 190 XP.
 
 ### Bruiser `SL-BRUISER`
 
@@ -134,7 +134,7 @@ Checks/saves: +0 except Str +4, Con +2 (homebrew shortcut) | Senses: normal visi
 - **Tactics.** Walks straight at the biggest threat; uses Bowl over on anyone holding a door.
 - **Morale.** Fights to the end if paid, surrenders if the pay is gone.
 
-XP 200 (estimated CR 1: defence 1/2, offence 2, 11 damage a round). Quick: HP 51, 200 XP. Hard: HP 85, AC 14, +7 to hit, 450 XP.
+XP 200 (estimated CR 1: defence 1/2, offence 2, 11 damage a round). Quick: HP 51, 150 XP. Hard: HP 85, AC 14, +7 to hit, 510 XP.
 
 ### Road-dead `SL-ROAD-DEAD`
 
@@ -150,7 +150,7 @@ Checks/saves: +0 except Str +2, Con +4 (homebrew shortcut) | Senses: normal visi
 - **Tactics.** Converges on noise. Grabs the first one in reach so the others can catch up.
 - **Morale.** Never retreats. Stops when the working is broken or the guardian falls still.
 
-XP 200 (estimated CR 1: defence 1/4, offence 2, 9.5 damage a round). Quick: HP 51, 200 XP. Hard: HP 85, AC 12, +7 to hit, 450 XP.
+XP 130 (estimated CR 1/2: defence 1/4, offence 2, 9.5 damage a round). Quick: HP 51, 100 XP. Hard: HP 85, AC 12, +7 to hit, 340 XP.
 
 > Carters' Hall draft: raised teamsters on floor 2. AC 11 and speed 20 instead of the chassis because they are unarmoured and slow (Toolkit rule 4: no silently armoured zombies). Undead; no Undead Fortitude.
 
@@ -169,7 +169,7 @@ Checks/saves: +0 except Con +4 (homebrew shortcut) | Senses: Feels movement in w
 - **Tactics.** Waits under the water, grabs whoever wades in last, then dissolves them.
 - **Morale.** Lets go and sinks back when reduced to a quarter of its HP.
 
-XP 100 (estimated CR 1/2: defence 1/8, offence 2, 11 damage a round). Quick: HP 51, 100 XP. Hard: HP 85, AC 10, +7 to hit, 450 XP.
+XP 100 (estimated CR 1/2: defence 1/8, offence 2, 11 damage a round). Quick: HP 51, 80 XP. Hard: HP 85, AC 10, +7 to hit, 260 XP.
 
 > Carters' Hall draft: the culvert under North Freight Street. AC 9 instead of the chassis 13: it is a slow blob, and the low AC is its weakness. No acid on weapons, no corrosion (Toolkit rule 6).
 
@@ -187,7 +187,7 @@ Checks/saves: +0 except Str +2, Con +2, Wis +2 (homebrew shortcut) | Senses: nor
 - **Tactics.** Holds the choke point and sends the others round the side.
 - **Morale.** Bargains when bloodied and alone. The group breaks when the sergeant falls.
 
-XP 700 (estimated CR 3: defence 2, offence 3, 9.3 damage a round). Quick: HP 60, 450 XP. Hard: HP 100, AC 17, +8 to hit, 1100 XP.
+XP 500 (estimated CR 2: defence 2, offence 2, 9.3 damage a round). Quick: HP 60, 360 XP. Hard: HP 100, AC 17, +8 to hit, 920 XP.
 
 ### Dace Murrow, Vale foreman `SL-DACE-MURROW`
 
@@ -203,7 +203,7 @@ Checks/saves: +0 except Str +4, Wis +2 (homebrew shortcut) | Senses: normal visi
 - **Tactics.** Would rather talk. Fights only to cover his crew's retreat, hooking the nearest attacker.
 - **Morale.** Surrenders when bloodied, or as soon as he is offered a way out of town.
 
-XP 700 (estimated CR 3: defence 2, offence 3, 8.5 damage a round). Quick: HP 60, 450 XP. Hard: HP 100, AC 16, +8 to hit, 700 XP.
+XP 420 (estimated CR 2: defence 2, offence 2, 8.5 damage a round). Quick: HP 60, 280 XP. Hard: HP 100, AC 16, +8 to hit, 780 XP.
 
 > Carters' Hall draft: a talker first. AC 15 instead of the chassis 16: his armour is studded leather and a crate lid.
 
@@ -222,7 +222,7 @@ Checks/saves: +0 except Int +4, Wis +2 (homebrew shortcut) | Senses: normal visi
 - **Tactics.** Bolts the closest caster or archer; saves the burst for when both characters stand together.
 - **Morale.** Surrenders when cornered and bloodied; lies about everything.
 
-XP 200 (estimated CR 1: defence 1/4, offence 2, 12 damage a round). Quick: HP 30, 100 XP. Hard: HP 50, AC 13, +7 to hit, 450 XP.
+XP 100 (estimated CR 1/2: defence 1/8, offence 2, 12 damage a round). Quick: HP 30, 90 XP. Hard: HP 50, AC 13, +7 to hit, 230 XP.
 
 ### Robed handler `SL-ROBED-HANDLER`
 
@@ -238,7 +238,7 @@ Checks/saves: +0 except Wis +4, Int +2 (homebrew shortcut) | Senses: normal visi
 - **Tactics.** Slows whoever runs for the captives or the stone; falls back toward the guardian.
 - **Morale.** Falls back to the Waystone to wake the guardian. One tries the blood circle to send a warning.
 
-XP 200 (estimated CR 1: defence 1/4, offence 2, 9 damage a round). Quick: HP 30, 100 XP. Hard: HP 50, AC 13, +7 to hit, 450 XP.
+XP 90 (estimated CR 1/2: defence 1/8, offence 2, 9 damage a round). Quick: HP 30, 70 XP. Hard: HP 50, AC 13, +7 to hit, 180 XP.
 
 > Carters' Hall draft: two or three of them, floor 2 post and floor 3. No special move: the handlers' trick is waking the guardian.
 
@@ -261,6 +261,6 @@ Checks/saves: +0 except Str +4, Con +4, Wis +2 (homebrew shortcut) | Senses: nor
 - **Tactics.** Walks to stand between the party and the captives' vault, never hurrying. Pulls whoever goes for the vault back to him.
 - **Morale.** Never retreats. Stops when all three marks are broken or the song is sung by a Pike.
 
-XP 1800 (estimated CR 5: defence 6, offence 4, 26 damage a round). Quick: HP 120, 1800 XP. Hard: HP 200, AC 17, +8 to hit, 2900 XP.
+XP 2050 (estimated CR 6: defence 7, offence 5, 26 damage a round). Quick: HP 120, 1570 XP. Hard: HP 200, AC 17, +8 to hit, 3230 XP.
 
 > Carters' Hall draft guardian: strong, lair actions, no legendary resistance. Lair action numbers are the lore draft's.

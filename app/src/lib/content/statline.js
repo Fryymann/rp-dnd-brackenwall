@@ -1,7 +1,7 @@
 // Stat-line math: multipliers, an XP estimate from the numbers, and difficulty against the 2024
 // encounter budget. Homebrew stat lines have no official CR, so XP is estimated the classic way:
 // a defensive rating from HP and AC, an offensive rating from damage per round and to-hit (or save
-// DC), averaged. It is a guide for Ian, not a promise of balance.
+// DC), averaged, with XP read between the table's rows. It is a guide for Ian, not a promise of balance.
 
 // [cr, label, expected AC, max HP, expected to-hit, max damage per round, expected save DC, XP]
 const ROWS = [
@@ -114,18 +114,33 @@ export function offense(line) {
   return { dpr: dpr + lair, ...lead };
 }
 
-const rowIndex = (pick) => { const i = ROWS.findIndex(pick); return i < 0 ? ROWS.length - 1 : i; };
-const nudge = (diff) => Math.trunc(diff / 2);
+// Where a value sits in the table, as a continuous index: 3.5 is halfway through row 4's range.
+function position(value, key) {
+  for (let i = 0; i < ROWS.length; i++) {
+    if (value <= ROWS[i][key]) {
+      const low = i === 0 ? 0 : ROWS[i - 1][key];
+      return Math.max(0, i - 1 + (value - low) / (ROWS[i][key] - low));
+    }
+  }
+  return ROWS.length - 1;
+}
+const rowAt = (pos) => ROWS[clamp(Math.round(pos), 0, ROWS.length - 1)];
 
+// Defence from HP (one row per 2 AC off the expected), offence from damage per round (one row per
+// 2 points of to-hit or DC off the expected), averaged. XP is read between rows, so every change to
+// a stat line, multipliers included, moves it a little.
 export function estimate(line) {
-  const d0 = rowIndex((r) => line.hp <= r.hp);
-  const defensive = clamp(d0 + nudge(line.ac - ROWS[d0].ac), 0, ROWS.length - 1);
+  const hp = position(line.hp, 'hp');
+  const defensive = clamp(hp + (line.ac - rowAt(hp).ac) / 2, 0, ROWS.length - 1);
   const o = offense(line);
-  const o0 = rowIndex((r) => o.dpr <= r.dpr);
-  const lead = o.toHit !== undefined ? o.toHit - ROWS[o0].toHit : o.dc !== undefined ? o.dc - ROWS[o0].dc : 0;
-  const offensive = clamp(o0 + nudge(lead), 0, ROWS.length - 1);
-  const row = ROWS[Math.round((defensive + offensive) / 2)];
-  return { cr: row.cr, crLabel: row.label, xp: row.xp, dpr: Math.round(o.dpr * 10) / 10, defensive: ROWS[defensive].label, offensive: ROWS[offensive].label };
+  const dpr = position(o.dpr, 'dpr');
+  const lead = o.toHit !== undefined ? o.toHit - rowAt(dpr).toHit : o.dc !== undefined ? o.dc - rowAt(dpr).dc : 0;
+  const offensive = clamp(dpr + lead / 2, 0, ROWS.length - 1);
+  const at = (defensive + offensive) / 2;
+  const lo = Math.floor(at);
+  const hi = Math.min(lo + 1, ROWS.length - 1);
+  const xp = Math.round((ROWS[lo].xp + (ROWS[hi].xp - ROWS[lo].xp) * (at - lo)) / 10) * 10;
+  return { cr: rowAt(at).cr, crLabel: rowAt(at).label, xp, dpr: Math.round(o.dpr * 10) / 10, defensive: rowAt(defensive).label, offensive: rowAt(offensive).label };
 }
 
 // XP for one creature: the stat line's own xp if Ian set one (Standard only), else the estimate.

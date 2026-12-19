@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { checkContent } from '../src/lib/content/checks.js';
 import { loadContent } from '../src/lib/content/load.js';
+import { xpOf } from '../src/lib/content/statline.js';
 
 const REPO = new URL('../../content/', import.meta.url).pathname;
 const SAMPLE = 'samples/sample-crawl.json';
@@ -34,7 +35,7 @@ test('the committed content passes', () => {
   assert.deepEqual(r.errors, []);
   assert.deepEqual(r.warnings, []);
   assert.ok(r.report.some((l) => /SM: spine from SM-F1-R01 is 8 rooms/.test(l)));
-  assert.ok(r.report.some((l) => /EN-SM-03: .*Standard 1300 \(Low\)/.test(l)));
+  assert.ok(r.report.some((l) => /EN-SM-03: Quick \d+ .*Standard \d+ .*Hard \d+ \(Moderate\)/.test(l)));
 });
 
 test('the app can load content without the samples', () => {
@@ -110,6 +111,13 @@ test('tables must cover every roll exactly once', () => {
   assert.match(withContent((d) => { byId(d, 'T-SM-LOOT').rows[1].range = [3, 5]; }).all, /3 is in both rows\[0\] and rows\[1\]/);
   assert.match(withContent((d) => { byId(d, 'T-SM-WANDER').dice = '2d6'; }).all, /an overloaded table rolls 3d6/);
   assert.match(withContent((d) => { byId(d, 'T-SM-WANDER').middle.pop(); }).all, /middle has no row for 5, 6/);
+});
+
+test('every library stat line costs more on Hard than on Quick', () => {
+  const content = loadContent(REPO);
+  for (const { record } of content.byType.statline) {
+    assert.ok(xpOf(record, 'hard') > xpOf(record, 'quick'), record.id);
+  }
 });
 
 test('stat lines keep to the Toolkit: one attack per action except a solo, at most one special', () => {

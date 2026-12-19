@@ -32,9 +32,9 @@ test('2024 budget for two level 6 characters is 1200 / 2000 / 2800 (Ian, Dec 19)
 test('XP estimate: damage per round counts multiple attacks and the best lair action', () => {
   const e = estimate(boss);
   assert.equal(e.dpr, 2 * 9.5 + 7);
-  assert.equal(e.crLabel, '5');
-  assert.equal(e.xp, 1800);
-  assert.equal(estimate(blade).xp, 100);
+  assert.equal(e.crLabel, '6');
+  assert.equal(e.xp, 2050);
+  assert.equal(estimate(blade).xp, 50);
 });
 
 test('a once-per-encounter move is spread over three rounds', () => {
@@ -65,9 +65,19 @@ test('a set xp is used at Standard only', () => {
 test('encounter XP and difficulty', () => {
   const lines = new Map([[blade.id, blade], [boss.id, boss]]);
   const x = encounterXp({ id: 'EN-1', who: [{ statline: 'SL-A', count: 3 }, { statline: 'SL-B', count: 1 }] }, lines);
-  assert.equal(x.xp, 3 * 100 + 1800);
+  assert.equal(x.xp, 3 * 50 + 2050);
   assert.equal(x.band, 'Moderate');
   const doubled = encounterXp({ id: 'EN-1', who: [{ statline: 'SL-A', count: 3 }] }, lines, { multipliers: { count: 2 } });
   assert.equal(doubled.groups[0].count, 6);
   assert.throws(() => encounterXp({ id: 'EN-2', who: [{ statline: 'SL-Z', count: 1 }] }, lines), /SL-Z not found/);
+});
+
+test('XP is read between rows, so more HP or damage never lowers it', () => {
+  let last = 0;
+  for (const hp of [10, 20, 40, 80, 120, 160, 200]) {
+    const xp = estimate({ ...blade, hp }).xp;
+    assert.ok(xp >= last, `hp ${hp}: ${xp} < ${last}`);
+    last = xp;
+  }
+  assert.ok(xpOf(boss, 'hard') > xpOf(boss) && xpOf(boss) > xpOf(boss, 'quick'));
 });
