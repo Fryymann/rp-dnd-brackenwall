@@ -1,5 +1,6 @@
 import { getMap, placesList } from '#lib/server/map.js';
 import { BadLocation } from '#lib/server/location.js';
+import { getCore } from '#lib/server/core.js';
 
 const refuse = (status, error) => Response.json({ error }, { status });
 
@@ -17,7 +18,9 @@ export async function POST({ request }) {
   }
   try {
     const location = getMap().location;
-    return Response.json({ party: body?.clear === true ? location.clear() : location.set(body) });
+    const party = body?.clear === true ? location.clear() : location.set(body);
+    getCore().changed(); // the table display and phones follow the marker live
+    return Response.json({ party });
   } catch (e) {
     if (e instanceof BadLocation) return refuse(400, e.message);
     throw e;

@@ -12,7 +12,8 @@
     "test": "node scripts/check-content.mjs --quiet && node scripts/statline-cards.mjs --check && node --test \"test/*.test.js\"",
     "check-content": "node scripts/check-content.mjs",
     "cards": "node scripts/statline-cards.mjs",
-    "smoke": "node scripts/smoke.mjs"
+    "smoke": "node scripts/smoke.mjs",
+    "backup": "node scripts/backup.mjs"
   },
   "devDependencies": {
     "@sveltejs/adapter-node": "6.0.6",

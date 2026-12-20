@@ -1,34 +1,20 @@
 <script>
   import { onMount } from 'svelte';
+  import { follow } from '#lib/live.js';
 
-  // The player window: the map and the party marker. Nothing else is ever sent to this page.
+  // The table display: the map and the party marker, pushed live from the player-safe view.
   let party = $state(null);
   let ratio = $state(1.5);
   let lost = $state(false);
 
-  async function poll() {
-    try {
-      const res = await fetch('/api/player', { cache: 'no-store', signal: AbortSignal.timeout(4000) });
-      if (!res.ok) throw new Error('not ok');
-      party = (await res.json()).party;
-      lost = false;
-    } catch {
-      lost = true; // keep showing the last marker; the dot in the corner says the app is not answering
-    }
-  }
-
-  onMount(() => {
-    poll();
-    const timer = setInterval(poll, 1500);
-    return () => clearInterval(timer);
-  });
+  onMount(() => follow('/api/play/stream', (view) => { party = view.party; }, (ok) => (lost = !ok)));
 </script>
 
 <svelte:head><title>Brackenwall</title></svelte:head>
 
 <div class="screen">
   <div class="stage" style="width: min(100vw, calc(100vh * {ratio}))">
-    <img src="/player/map.png" alt="Map of Brackenwall" onload={(e) => (ratio = e.currentTarget.naturalWidth / e.currentTarget.naturalHeight)} />
+    <img src="/display/map.png" alt="Map of Brackenwall" onload={(e) => (ratio = e.currentTarget.naturalWidth / e.currentTarget.naturalHeight)} />
     {#if party}
       <div class="pin" style="left: {party.x * 100}%; top: {party.y * 100}%">
         <span class="ring"></span><span class="dot"></span>

@@ -1,6 +1,4 @@
-// `npm start`: the built app, reachable from this machine only. Left to itself the server
-// would listen on every network the laptop is on.
-process.env.HOST = '127.0.0.1';
-process.env.PORT ||= '4850';
-process.env.ORIGIN ||= `http://127.0.0.1:${process.env.PORT}`;
-await import('../build/index.js');
+// `npm start`: the built app on this machine only, whatever app/.env says. For the home network
+// use the installed service (scripts/install.sh), which runs scripts/serve.mjs with BW_HOST.
+process.env.BW_HOST = '127.0.0.1';
+await import('./serve.mjs');

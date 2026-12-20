@@ -235,24 +235,24 @@
 </main>
 
 <style>
-  :global(body) { margin: 0; background: #17161a; color: #e9e5dc; font: 16px/1.45 system-ui, sans-serif; }
+  :global(body) { margin: 0; background: #14110f; color: #e8dfcf; font: 16px/1.45 Inter, system-ui, sans-serif; }
   main { max-width: 56rem; margin: 0 auto; padding: 1rem; }
   header, .layer, .side { display: flex; align-items: center; gap: 0.75rem; }
   header { justify-content: space-between; }
   h1 { font-size: 1.25rem; margin: 0; }
   h2 { font-size: 1rem; }
   p { margin: 0.25rem 0; }
-  .quiet, .earlier { color: #a29d92; }
+  .quiet, .earlier { color: #a89c88; }
   .earlier { white-space: pre-wrap; }
-  button { font: inherit; color: inherit; background: #2a2830; border: 1px solid #45424d; border-radius: 6px; padding: 0.3rem 0.7rem; cursor: pointer; }
-  .side a { font: inherit; color: inherit; background: #2a2830; border: 1px solid #45424d; border-radius: 6px; padding: 0.3rem 0.7rem; text-decoration: none; }
-  .banner { border: 1px solid #45424d; border-radius: 6px; padding: 0.6rem 0.8rem; background: #222027; }
+  button { font: inherit; color: inherit; background: #2a241d; border: 1px solid #3a3128; border-radius: 6px; padding: 0.3rem 0.7rem; cursor: pointer; }
+  .side a { font: inherit; color: inherit; background: #2a241d; border: 1px solid #3a3128; border-radius: 6px; padding: 0.3rem 0.7rem; text-decoration: none; }
+  .banner { border: 1px solid #3a3128; border-radius: 6px; padding: 0.6rem 0.8rem; background: #1d1915; }
   .banner.warn { border-color: #b98a2f; }
   .banner.bad { border-color: #e0655a; background: #4a1f1c; font-weight: 700; }
   section { border: 1px solid #34313b; border-radius: 8px; margin: 0.75rem 0; padding: 0.5rem 0.75rem; }
   section.current { border-color: #6fae7f; }
   .title { flex: 1; display: flex; justify-content: space-between; gap: 1rem; text-align: left; background: none; border: 0; padding: 0.3rem 0; font-weight: 600; }
-  .count { color: #a29d92; }
+  .count { color: #a89c88; }
   .mark { color: #8fd0a0; white-space: nowrap; }
   .discoveries { list-style: none; padding: 0; margin: 0.25rem 0; }
   .discoveries li { padding: 0.5rem 0; border-top: 1px solid #2c2a32; }
@@ -260,6 +260,6 @@
   .row p { margin: 0; }
   input[type='checkbox'] { width: 1.35rem; height: 1.35rem; flex: none; margin: 0.1rem 0 0; accent-color: #6fae7f; cursor: pointer; }
   .under { margin-left: 2.05rem; }
-  textarea { width: 100%; box-sizing: border-box; font: inherit; color: inherit; background: #222027; border: 1px solid #45424d; border-radius: 6px; padding: 0.4rem 0.5rem; resize: vertical; }
+  textarea { width: 100%; box-sizing: border-box; font: inherit; color: inherit; background: #1d1915; border: 1px solid #3a3128; border-radius: 6px; padding: 0.4rem 0.5rem; resize: vertical; }
   .add { font-size: 0.85rem; padding: 0.1rem 0.5rem; margin-top: 0.25rem; }
 </style>

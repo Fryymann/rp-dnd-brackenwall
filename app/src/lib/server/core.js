@@ -1,0 +1,70 @@
+// The server's shared state: the app database (accounts, sign-ins, events), the content, and the
+// live-update hub. One per running server, configured from the environment:
+//   BW_DATA_DIR     where brackenwall.db lives (default data/)
+//   BW_CONTENT_DIR  the content folder (default ../content)
+//   BW_DM_PASSWORD  the DM login (the DM account is made or updated from it on start)
+//   BW_OPEN_DISPLAY 0 puts the table display behind the DM login (default: open)
+import { DatabaseSync } from 'node:sqlite';
+import { mkdirSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { checkContent } from '../content/checks.js';
+import { loadContent } from '../content/load.js';
+import { openAuth } from './auth.js';
+import { openEvents } from './events.js';
+
+export function createCore({ dataDir, contentDir, dmPassword, openDisplay = true, now = Date.now }) {
+  mkdirSync(dataDir, { recursive: true });
+  const db = new DatabaseSync(resolve(dataDir, 'brackenwall.db'));
+  db.exec('PRAGMA journal_mode = WAL; PRAGMA synchronous = FULL; PRAGMA foreign_keys = ON;');
+  const auth = openAuth(db, { now });
+  const events = openEvents(db, { now });
+  auth.ensureDm(dmPassword);
+
+  // Content: the last copy that passed check-content keeps serving if a later edit breaks it.
+  let content = null;
+  let contentReport = { errors: [], warnings: [], loadedAt: null };
+  function reloadContent() {
+    const loaded = loadContent(contentDir, { samples: false });
+    const checked = loaded.errors.length ? { errors: [], warnings: [] } : checkContent(loaded);
+    const errors = [...loaded.errors, ...checked.errors];
+    if (!errors.length) content = loaded;
+    contentReport = { errors, warnings: checked.warnings, loadedAt: errors.length ? contentReport.loadedAt : now(),
+      files: loaded.files.length, records: loaded.index.size, keptOld: Boolean(errors.length && content) };
+    return contentReport;
+  }
+  try { reloadContent(); } catch (e) { contentReport = { errors: [`Cannot read ${contentDir}: ${e.message}`], warnings: [], loadedAt: null }; }
+
+  const ctx = () => ({
+    known: (id) => !content || content.index.has(id),
+    name: (id) => { const r = content?.index.get(id)?.record; return r?.name ?? r?.title ?? id; },
+  });
+
+  // Live updates: each listener is called with the new sequence number after any change.
+  const listeners = new Set();
+  const changed = () => { const seq = events.seq(); for (const fn of listeners) { try { fn(seq); } catch {} } };
+
+  return {
+    auth, events, openDisplay,
+    content: () => content,
+    contentReport: () => contentReport,
+    reloadContent() { const r = reloadContent(); changed(); return r; },
+    append(type, data, by) { const seq = events.append(type, data, { by, ctx: ctx() }); changed(); return seq; },
+    undo(by) { const e = events.undo({ by }); if (e) changed(); return e; },
+    recent: (n) => events.recent(n, ctx()),
+    nameOf: (id) => ctx().name(id),
+    listen(fn) { listeners.add(fn); return () => listeners.delete(fn); },
+    changed,
+    close: () => db.close(),
+  };
+}
+
+let core = null;
+export function getCore() {
+  core ||= createCore({
+    dataDir: resolve(process.env.BW_DATA_DIR || 'data'),
+    contentDir: resolve(process.env.BW_CONTENT_DIR || '../content'),
+    dmPassword: process.env.BW_DM_PASSWORD || '',
+    openDisplay: process.env.BW_OPEN_DISPLAY !== '0',
+  });
+  return core;
+}

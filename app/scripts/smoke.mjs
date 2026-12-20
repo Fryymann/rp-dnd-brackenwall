@@ -1,13 +1,17 @@
-// Checks the built app end to end with throwaway data: node scripts/smoke.mjs (after a build).
+// Checks the built app end to end with throwaway data: npm run build && npm run smoke
+// It runs scripts/serve.mjs (what the Pi runs), signs in, and checks that DM pages and data stay
+// behind the sign-in while the table display and player view stay open and carry no DM text.
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { mkdtempSync, readdirSync, readFileSync, rmSync, statSync } from 'node:fs';
 import { createServer } from 'node:net';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
+import { loadContent } from '../src/lib/content/load.js';
+import { secretStrings } from '../src/lib/server/projection.js';
 
 const app = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dir = mkdtempSync(join(tmpdir(), 'bw-smoke-'));
@@ -16,16 +20,18 @@ await once(probe, 'listening');
 const { port } = probe.address();
 probe.close();
 const base = `http://127.0.0.1:${port}`;
+const PASSWORD = 'smoke-test-password';
 let server = null;
 
-async function start() {
-  server = spawn(process.execPath, ['build/index.js'], {
+async function start(script = 'scripts/serve.mjs', extra = {}) {
+  server = spawn(process.execPath, [script], {
     cwd: app,
-    env: { ...process.env, HOST: '127.0.0.1', PORT: String(port), ORIGIN: base, BW_DATA_DIR: dir },
-    stdio: ['ignore', 'ignore', 'inherit'],
+    env: { ...process.env, PORT: String(port), BW_HOST: '127.0.0.1', BW_DATA_DIR: dir, BW_DM_PASSWORD: PASSWORD, BW_OPEN_DISPLAY: '1', ...extra },
+    stdio: ['ignore', 'pipe', 'inherit'],
   });
+  const [said] = await once(server.stdout, 'data');
   for (let i = 0; i < 100; i++) {
-    try { await fetch(`${base}/api/state`); return; } catch { await sleep(100); }
+    try { await fetch(`${base}/api/health`); return String(said); } catch { await sleep(100); }
   }
   throw new Error('the server did not start');
 }
@@ -35,63 +41,125 @@ async function kill() {
   server.kill('SIGKILL');
   await gone;
 }
-const post = (body, headers = { 'content-type': 'application/json' }) =>
-  fetch(`${base}/api/action`, { method: 'POST', headers, body: typeof body === 'string' ? body : JSON.stringify(body) });
-const state = async () => (await fetch(`${base}/api/state`)).json();
-const ticked = async () => (await state()).layers[0].discoveries[0].found;
+
+let cookie = '';
+const get = (path, headers = {}) => fetch(base + path, { headers: { cookie, ...headers }, redirect: 'manual' });
+const postJson = (path, body, headers = {}) => fetch(base + path, {
+  method: 'POST', redirect: 'manual', headers: { cookie, 'content-type': 'application/json', ...headers }, body: typeof body === 'string' ? body : JSON.stringify(body),
+});
+async function signIn(name, password, origin = base) {
+  const res = await fetch(`${base}/login`, {
+    method: 'POST', redirect: 'manual',
+    headers: { 'content-type': 'application/x-www-form-urlencoded', origin, accept: 'text/html' },
+    body: new URLSearchParams({ name, password }),
+  });
+  return { res, cookie: (res.headers.get('set-cookie') ?? '').split(';')[0] };
+}
+
+const DM_PATHS = ['/', '/discoveries', '/map', '/api/core', '/api/state', '/api/stream', '/api/party-location'];
+const OPEN_PATHS = ['/play', '/display', '/display/map.png', '/api/play/state', '/api/health', '/login', '/manifest.webmanifest'];
 
 try {
-  await start();
-  const page = await fetch(base);
-  assert.equal(page.status, 200);
-  const html = await page.text();
-  assert.match(html, /Abduction/);
-  // Only the box ticks: a click on a label's text would toggle its checkbox.
-  const labels = html.match(/<label[\s\S]*?<\/label>/g) ?? [];
-  assert.ok(!labels.some((l) => l.includes('company workers take Darin Moss')), 'the description must not be part of the tick box');
-  assert.equal((await post({ type: 'finishSetup' })).status, 200);
-  assert.equal((await post({ type: 'found', id: 'HM-01', found: true })).status, 200);
-  assert.equal(await ticked(), true);
-  const untick = JSON.stringify({ type: 'found', id: 'HM-01', found: false });
-  assert.equal((await post(untick, { 'content-type': 'text/plain', origin: base })).status, 415);
-  assert.ok([403, 415].includes((await post(untick, { 'content-type': 'text/plain', origin: 'http://elsewhere.example' })).status));
-  assert.equal((await post('{')).status, 400);
-  assert.equal((await post({ type: 'nope' })).status, 400);
-  assert.equal(await ticked(), true);
-  // The player map: nothing shown until Ian places the party, then only the point and its label.
-  assert.deepEqual(await (await fetch(`${base}/api/player`)).json(), { party: null });
-  const image = await fetch(`${base}/player/map.png`);
-  assert.equal(image.status, 200);
-  assert.equal(image.headers.get('content-type'), 'image/png');
-  assert.ok((await image.arrayBuffer()).byteLength > 100_000, 'the player map picture is served');
-  const place = (body, headers = { 'content-type': 'application/json' }) =>
-    fetch(`${base}/api/party-location`, { method: 'POST', headers, body: typeof body === 'string' ? body : JSON.stringify(body) });
-  assert.equal((await place({ x: 0.5, y: 0.5 }, { 'content-type': 'text/plain', origin: base })).status, 415);
-  assert.ok([403, 415].includes((await place({ x: 0.5, y: 0.5 }, { 'content-type': 'text/plain', origin: 'http://elsewhere.example' })).status));
-  assert.equal((await place({ x: 2, y: 0.5 })).status, 400);
-  assert.equal((await place('{')).status, 400);
-  assert.deepEqual(await (await fetch(`${base}/api/player`)).json(), { party: null });
-  assert.equal((await place({ x: 0.25, y: 0.75, label: 'The quay' })).status, 200);
-  const shown = await (await fetch(`${base}/api/player`)).json();
-  assert.deepEqual(shown, { party: { x: 0.25, y: 0.75, label: 'The quay' } });
-  const dm = await (await fetch(`${base}/api/party-location`)).json();
-  assert.ok(dm.places.length > 800 && dm.places.some((p) => p.id === 'BW-N04-02'), 'the DM page can list places');
-  assert.ok(!JSON.stringify(shown).includes('BW-'), 'the player payload carries no place IDs');
+  const said = await start();
+  assert.ok(said.includes(`127.0.0.1:${port}`), `serve says where it listens: ${said}`);
+
+  // Signed out: every DM path is refused, pages point to the sign-in.
+  for (const p of DM_PATHS) assert.equal((await get(p)).status, 401, `${p} signed out`);
+  const page = await get('/', { accept: 'text/html' });
+  assert.match(await page.text(), /\/login\?next=%2F/);
+  assert.equal((await postJson('/api/events', { type: 'clock.set', data: { minute: 5 } })).status, 401);
+  assert.equal((await get('/player')).status, 308, 'the old player window moved');
+  assert.equal((await get('/player')).headers.get('location'), '/display');
+
+  // Open paths answer without a sign-in.
+  for (const p of OPEN_PATHS) assert.equal((await get(p)).status, 200, `${p} is open`);
+  const health = await (await get('/api/health')).json();
+  assert.deepEqual([health.ok, health.hasDm, health.contentErrors], [true, true, 0]);
+
+  // Sign-in: wrong password refused, cross-site form refused, right one sets an httpOnly cookie.
+  assert.equal((await signIn('DM', 'nope')).res.status, 400);
+  assert.equal((await signIn('DM', PASSWORD, 'http://elsewhere.example')).res.status, 403);
+  const dm = await signIn('DM', PASSWORD);
+  assert.equal(dm.res.status, 303);
+  assert.match(dm.res.headers.get('set-cookie'), /HttpOnly/i);
+  assert.match(dm.res.headers.get('set-cookie'), /SameSite=Strict/i);
+  cookie = dm.cookie;
+  for (const p of DM_PATHS.filter((x) => x !== '/api/stream')) assert.equal((await get(p)).status, 200, `${p} as the DM`);
+  assert.equal((await get('/')).headers.get('cache-control'), 'no-store');
+
+  // Events: set the clock, refuse junk, refuse a form post, undo the newest only.
+  const set = await postJson('/api/events', { type: 'clock.set', data: { minute: 11 * 1440 + 21 * 60 + 40 } });
+  assert.equal(set.status, 200);
+  assert.equal((await set.json()).state.clock.label, 'Day 12 · 9:40 pm');
+  assert.equal((await postJson('/api/events', { type: 'clock.set', data: { minute: -4 } })).status, 400);
+  assert.equal((await postJson('/api/events', '{')).status, 400);
+  assert.ok([403, 415].includes((await postJson('/api/events', { type: 'clock.advance', data: { minutes: 60 } }, { 'content-type': 'text/plain' })).status), 'a form-style post is refused');
+  const later = await (await postJson('/api/events', { type: 'clock.advance', data: { minutes: 60, why: 'short rest' } })).json();
+  assert.equal(later.state.clock.time, '10:40 pm');
+  assert.equal((await postJson('/api/events/undo', { seq: later.recent[1].seq })).status, 409, 'only the newest can be undone');
+  const undone = await (await postJson('/api/events/undo', { seq: later.recent[0].seq })).json();
+  assert.equal(undone.state.clock.time, '9:40 pm');
+
+  // Live updates: the open player stream sends the clock, then the change.
+  const ctrl = new AbortController();
+  const live = await fetch(`${base}/api/play/stream`, { signal: ctrl.signal });
+  assert.equal(live.headers.get('content-type'), 'text/event-stream');
+  const reader = live.body.getReader();
+  const decoder = new TextDecoder();
+  let text = '';
+  const until = async (re) => { while (!re.test(text)) { const { value, done } = await reader.read(); if (done) break; text += decoder.decode(value); } };
+  await until(/"time":"9:40 pm"/);
+  await postJson('/api/events', { type: 'clock.advance', data: { minutes: 10 } });
+  await until(/"time":"9:50 pm"/);
+  ctrl.abort();
+
+  // The party marker reaches the open view; nothing but the point and label does.
+  assert.equal((await postJson('/api/party-location', { x: 0.25, y: 0.75, label: 'The quay' })).status, 200);
+  const shown = await (await fetch(`${base}/api/play/state`)).json();
+  assert.deepEqual(shown, { party: { x: 0.25, y: 0.75, label: 'The quay' }, clock: { day: 12, time: '9:50 pm' }, places: [], you: null });
+
+  // A player account: signs in, sees their name, still cannot open DM paths.
+  assert.equal((await postJson('/api/accounts', { name: 'Josh', password: 'abcd', character: 'Merriweather' })).status, 200);
+  const dmCookie = cookie;
+  const josh = await signIn('Josh', 'abcd');
+  assert.equal(josh.res.headers.get('location'), '/play');
+  cookie = josh.cookie;
+  for (const p of DM_PATHS) assert.equal((await get(p)).status, 401, `${p} as a player`);
+  assert.deepEqual((await (await get('/api/play/state')).json()).you, { name: 'Josh', character: 'Merriweather' });
+  cookie = dmCookie;
+
+  // Leak scan: no DM-only content text in the open pages, open data, or any built browser file.
+  const content = loadContent(join(app, '..', 'content'), { samples: false });
+  const secrets = secretStrings(content);
+  assert.ok(secrets.length > 20, 'there are DM-only strings to look for');
+  const open = [];
+  for (const p of ['/play', '/display', '/login', '/api/play/state', '/api/health']) open.push(await (await fetch(base + p)).text());
+  const walk = (d) => readdirSync(d).flatMap((f) => (statSync(join(d, f)).isDirectory() ? walk(join(d, f)) : [join(d, f)]));
+  for (const f of walk(join(app, 'build', 'client'))) if (/\.(js|css|html|json)$/.test(f)) open.push(readFileSync(f, 'utf8'));
+  const leaked = secrets.filter((s) => open.some((t) => t.includes(s)));
+  assert.deepEqual(leaked, [], 'DM-only text reached an open page or browser file');
+  assert.ok(!open.some((t) => /Garrick|HM-0\d|BW-N\d/.test(t)), 'no outline or atlas text in open pages');
+
+  // Data survives a hard kill.
   await kill();
   await start();
-  assert.equal(await ticked(), true, 'the tick survived a hard kill');
-  assert.deepEqual((await (await fetch(`${base}/api/player`)).json()).party, { x: 0.25, y: 0.75, label: 'The quay' }, 'the marker survived a hard kill');
-  assert.equal((await place({ clear: true })).status, 200);
-  assert.deepEqual(await (await fetch(`${base}/api/player`)).json(), { party: null });
-  const playerPage = await (await fetch(`${base}/player`)).text();
-  assert.ok(!/BW-|Garrick|HM-0/.test(playerPage), 'the player page holds no DM text');
+  assert.equal((await (await fetch(`${base}/api/play/state`)).json()).clock.time, '9:50 pm', 'the clock survived a hard kill');
+  assert.equal((await get('/')).status, 200, 'the sign-in survived a restart');
+
+  // Sign out everywhere ends every sign-in.
+  assert.equal((await postJson('/api/accounts', { signOutEverywhere: true })).status, 200);
+  assert.equal((await get('/')).status, 401);
   await kill();
-  const [, ...command] = JSON.parse(readFileSync(join(app, 'package.json'), 'utf8')).scripts.start.split(' ');
-  const env = { ...process.env, PORT: String(port), BW_DATA_DIR: dir };
-  delete env.HOST;
-  server = spawn(process.execPath, command, { cwd: app, env, stdio: ['ignore', 'pipe', 'inherit'] });
-  const [said] = await once(server.stdout, 'data');
-  assert.ok(String(said).includes(`127.0.0.1:${port}`), `npm start must listen on this machine only, it said: ${said}`);
+
+  // The display behind the DM sign-in when asked.
+  await start('scripts/serve.mjs', { BW_OPEN_DISPLAY: '0' });
+  assert.equal((await fetch(`${base}/display`)).status, 401);
+  assert.equal((await fetch(`${base}/play`)).status, 200);
+  await kill();
+
+  // npm start listens on this machine only, whatever BW_HOST says.
+  const startSaid = await start('scripts/start.mjs', { BW_HOST: '0.0.0.0' });
+  assert.ok(startSaid.includes(`127.0.0.1:${port}`) && !startSaid.includes('0.0.0.0'), `npm start stays local, it said: ${startSaid}`);
   console.log('smoke ok');
 } finally {
   await kill();
