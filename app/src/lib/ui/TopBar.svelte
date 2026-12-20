@@ -5,6 +5,7 @@
   let { clock = null, online = true } = $props();
   const links = [
     { href: '/', label: 'Home' },
+    { href: '/tracker', label: 'Tracker' },
     { href: '/discoveries', label: 'Discoveries' },
     { href: '/map', label: 'Party map' },
   ];
@@ -37,5 +38,10 @@
   .pill { border: 1px solid #d4a650; color: #d4a650; border-radius: 999px; padding: 0.15rem 0.65rem; font-size: 0.85rem; }
   .pill.urgent { background: #6b2f27; border-color: #e0655a; color: #fde6e1; }
   .off { color: #f4c7bf; font-size: 0.85rem; }
-  @media (max-width: 640px) { nav { order: 3; flex-basis: 100%; } .clock { margin-left: auto; } }
+  @media (max-width: 640px) {
+    .bar { padding: 0.4rem 0.6rem; gap: 0.25rem 0.6rem; }
+    nav { order: 3; flex-basis: 100%; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+    nav a { white-space: nowrap; padding: 0.35rem 0.6rem; }
+    .clock { margin-left: auto; font-size: 0.9rem; }
+  }
 </style>

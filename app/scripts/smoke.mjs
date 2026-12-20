@@ -56,7 +56,7 @@ async function signIn(name, password, origin = base) {
   return { res, cookie: (res.headers.get('set-cookie') ?? '').split(';')[0] };
 }
 
-const DM_PATHS = ['/', '/discoveries', '/map', '/api/core', '/api/state', '/api/stream', '/api/party-location'];
+const DM_PATHS = ['/', '/tracker', '/api/tracker/library', '/discoveries', '/map', '/api/core', '/api/state', '/api/stream', '/api/party-location'];
 const OPEN_PATHS = ['/play', '/display', '/display/map.png', '/api/play/state', '/api/health', '/login', '/manifest.webmanifest'];
 
 try {
@@ -116,7 +116,7 @@ try {
   // The party marker reaches the open view; nothing but the point and label does.
   assert.equal((await postJson('/api/party-location', { x: 0.25, y: 0.75, label: 'The quay' })).status, 200);
   const shown = await (await fetch(`${base}/api/play/state`)).json();
-  assert.deepEqual(shown, { party: { x: 0.25, y: 0.75, label: 'The quay' }, clock: { day: 12, time: '9:50 pm' }, places: [], you: null });
+  assert.deepEqual(shown, { party: { x: 0.25, y: 0.75, label: 'The quay' }, clock: { day: 12, time: '9:50 pm' }, places: [], risk: null, you: null });
 
   // A player account: signs in, sees their name, still cannot open DM paths.
   assert.equal((await postJson('/api/accounts', { name: 'Josh', password: 'abcd', character: 'Merriweather' })).status, 200);
@@ -127,6 +127,36 @@ try {
   for (const p of DM_PATHS) assert.equal((await get(p)).status, 401, `${p} as a player`);
   assert.deepEqual((await (await get('/api/play/state')).json()).you, { name: 'Josh', character: 'Merriweather' });
   cookie = dmCookie;
+
+  // The tracker: a fight from the stat lines, a hit, the next turn, the end; an hour of rounds and a roll.
+  assert.equal((await get('/tracker')).status, 200);
+  const lib = await (await get('/api/tracker/library')).json();
+  assert.ok(lib.statlines.some((l) => l.id === 'SL-VALE-CREWHAND'));
+  let dmNow = await (await postJson('/api/tracker/start', { name: 'Crew', groups: [{ statline: 'SL-VALE-CREWHAND', count: 3 }] })).json();
+  assert.equal(dmNow.state.fight.name, 'Crew');
+  assert.ok(dmNow.members.length >= 2 && dmNow.state.fight.combatants.some((c) => c.key === 'P-MERRIWEATHER'), 'the party is in the fight');
+  assert.equal((await postJson('/api/tracker/start', { name: 'Again', groups: [{ statline: 'SL-VALE-CREWHAND', count: 1 }] })).status, 409);
+  const ev = (type, data) => postJson('/api/events', { type, data });
+  assert.equal((await ev('fight.damage', { key: 'SL-VALE-CREWHAND', member: 2, amount: 7 })).status, 200);
+  assert.equal((await ev('fight.damage', { key: 'SL-NOBODY', amount: 7 })).status, 400);
+  assert.equal((await ev('fight.init', { key: 'P-BARKLAR', init: 17 })).status, 200);
+  dmNow = await (await ev('fight.turn', { key: 'P-BARKLAR', round: 1 })).json();
+  assert.equal(dmNow.state.fight.turn, 'P-BARKLAR');
+  assert.equal(dmNow.state.fight.combatants.find((c) => c.key === 'SL-VALE-CREWHAND').members[2].damage, 7);
+  dmNow = await (await postJson('/api/tracker/end', { loot: true })).json();
+  assert.equal(dmNow.state.fight, null);
+  assert.equal(dmNow.state.lastFight.name, 'Crew');
+  for (let i = 0; i < 6; i++) dmNow = await (await ev('rounds.spend', { action: 'study' })).json();
+  assert.equal(dmNow.state.rounds.prompt.why, 'hour');
+  assert.deepEqual((await (await fetch(`${base}/api/play/state`)).json()).risk, { pool: 6, at: 6 }, 'the players see the risk pool');
+  dmNow = await (await postJson('/api/tracker/wander', {})).json();
+  assert.ok(dmNow.state.rounds.lastRoll.total >= 3 && dmNow.state.rounds.prompt === null);
+  const lastText = dmNow.recent[0].text;
+  dmNow = await (await postJson('/api/events/undo', { seq: dmNow.recent[0].seq })).json();
+  assert.equal(dmNow.state.rounds.prompt.why, 'hour', `undo of "${lastText}" brings the prompt back`);
+  await ev('rounds.dismiss', {});
+  await ev('rounds.reset', {});
+  const playClock = (await (await fetch(`${base}/api/play/state`)).json()).clock.time;
 
   // Leak scan: no DM-only content text in the open pages, open data, or any built browser file.
   const content = loadContent(join(app, '..', 'content'), { samples: false });
@@ -143,7 +173,7 @@ try {
   // Data survives a hard kill.
   await kill();
   await start();
-  assert.equal((await (await fetch(`${base}/api/play/state`)).json()).clock.time, '9:50 pm', 'the clock survived a hard kill');
+  assert.equal((await (await fetch(`${base}/api/play/state`)).json()).clock.time, playClock, 'the clock survived a hard kill');
   assert.equal((await get('/')).status, 200, 'the sign-in survived a restart');
 
   // Sign out everywhere ends every sign-in.
