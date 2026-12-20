@@ -162,7 +162,7 @@
       </section>
 
       <div class="foot">
-        <button disabled title="The prep brief is milestone 6">Brief</button>
+        <a class="button" href="/crawl/{b.crawl.id}/brief">Brief</a>
         <a class="button" href="/crawl/{b.crawl.id}/print" target="_blank" rel="noopener">Print</a>
       </div>
     </aside>

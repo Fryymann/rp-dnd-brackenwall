@@ -260,7 +260,12 @@
           "success": "The gate opens and the water drains in a minute.",
           "fail": "The wheel slips: 1d6 bludgeoning and the water rises another foot."
         }
-      ]
+      ],
+      "spotlight": {
+        "Barklar": "Hold the wheel against the current while the others work the chain.",
+        "Merriweather": "Calm the miller enough to get a straight answer."
+      },
+      "question": "Who chained the sluice, and why leave the miller to drown slowly?"
     },
     {
       "id": "SM-F1-R04",
@@ -684,7 +689,10 @@
       "ways": [
         "Stay out of the loop.",
         "Turn Undead."
-      ]
+      ],
+      "spotlight": {
+        "Barklar": "Block the haulers' loop and take the attack."
+      }
     },
     {
       "id": "EN-SM-03",
