@@ -92,8 +92,18 @@ export const hhmm = (rounds) => {
 // Body loot (from the Hollow Descent tracker): each downed foe can be searched once. A stat line's
 // `loot` gives a chance of coins and a chance for each item; the result is stored on the body.
 const GP = { cp: 0.01, sp: 0.1, gp: 1 };
+// A body with no loot of its own (a stat line written before loot, a fight started on an older
+// build, a hand-made foe) still gets a small roll by what it is. Values stay pocket change.
+const KIN_LOOT = {
+  Humanoid: { coins: { chance: 60, dice: '2d6', unit: 'sp' }, items: [{ chance: 15, text: 'A small personal thing: a charm, a letter, a lucky coin.', gp: 1 }], none: 'Empty pockets.' },
+  Undead: { coins: { chance: 30, dice: '1d6', unit: 'cp' }, items: [{ chance: 10, text: 'A tarnished keepsake from its old life.', gp: 2 }], none: 'Rags and bone.' },
+  Beast: { items: [{ chance: 5, text: 'Something it swallowed, shiny and small.', gp: 2 }], none: 'Nothing a beast carries.' },
+  Ooze: { items: [{ chance: 10, text: 'An undigested buckle or coin.', gp: 2 }], none: 'Whatever it swallowed has dissolved.' },
+};
+const ANY_LOOT = { coins: { chance: 40, dice: '1d6', unit: 'sp' }, items: [], none: 'Nothing worth taking.' };
+export const lootFor = (line) => line?.loot ?? KIN_LOOT[line?.creatureType] ?? ANY_LOOT;
 export function lootRoll(loot, rng = Math.random) {
-  if (!loot) return { coins: null, items: [], none: 'No loot table for this one: improvise.', gp: 0 };
+  loot ??= ANY_LOOT;
   const pct = () => 1 + Math.floor(rng() * 100);
   let coins = null;
   if (loot.coins && pct() <= loot.coins.chance) coins = { n: roll(loot.coins.dice, rng).total, unit: loot.coins.unit };
@@ -119,7 +129,7 @@ export function bodies(view) {
   const list = [];
   for (const r of view?.rows ?? []) {
     if (r.side !== 'npc') continue;
-    r.members.forEach((m, j) => { if (m.hp === 0) list.push({ key: r.key, member: j, name: r.members.length > 1 ? `${r.name} ${m.label}` : r.name, loot: r.line?.loot ?? null, found: fightMember(view, r.key, j)?.loot ?? null }); });
+    r.members.forEach((m, j) => { if (m.hp === 0) list.push({ key: r.key, member: j, name: r.members.length > 1 ? `${r.name} ${m.label}` : r.name, loot: lootFor(r.line), found: fightMember(view, r.key, j)?.loot ?? null }); });
   }
   const searched = list.filter((b) => b.found);
   const coins = { cp: 0, sp: 0, gp: 0 };

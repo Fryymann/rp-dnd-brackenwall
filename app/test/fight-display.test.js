@@ -67,7 +67,7 @@ test('body loot: coins and items by chance, a line for nothing, no table says im
   // 0.3 → 31 (coins yes), dice 0.5,0.5 → 4+4, item 0.1 → 11 (yes)
   assert.deepEqual(lootRoll(loot, seq(0.3, 0.5, 0.5, 0.1)), { coins: { n: 8, unit: 'sp' }, items: ['A jet chip.'], gp: 5.8 });
   assert.deepEqual(lootRoll(loot, seq(0.9)), { coins: null, items: [], gp: 0, none: 'Empty.' });
-  assert.match(lootRoll(null).none, /improvise/);
+  assert.ok(lootRoll(null, seq(0.99)).none, 'no table still rolls the fallback');
   assert.equal(lootValue(loot), 0.5 * 7 * 0.1 + 0.25 * 5);
 });
 
@@ -90,6 +90,20 @@ test('body loot: a downed foe is searched once, the fight keeps a running total,
   e.append('fight.end', {});
   assert.deepEqual(e.state().lastFight.bodies.items, result.items);
   assert.ok(e.state().lastFight.bodies.gp > 50, 'the potion counts');
+});
+
+test('body loot: a fight started before loot existed still rolls by creature type', async () => {
+  const { lootFor } = await import('../src/lib/tracker.js');
+  const e = log();
+  const fight = fightFromEncounter(content, 'EN-CH-02', { party }, seq(0.5));
+  for (const c of fight.combatants) if (c.line) delete c.line.loot; // as stored by an older build
+  e.append('fight.start', { fight });
+  const npc = e.state().fight.combatants.find((c) => c.side === 'npc');
+  e.append('fight.damage', { key: npc.key, amount: 500 });
+  const b = bodies(fightView(e.state().fight)).list[0];
+  assert.deepEqual(b.loot, lootFor({ creatureType: 'Humanoid' }));
+  assert.ok(lootRoll(b.loot, seq(0.01)).coins, 'a humanoid fallback has coins');
+  assert.ok(lootFor({}).coins, 'anything else falls back too');
 });
 
 test('body loot: Carters’ Hall bodies stay a small share of the 300 gp site budget', () => {
