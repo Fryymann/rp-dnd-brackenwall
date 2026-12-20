@@ -1,5 +1,5 @@
 <script>
-  import { getContext, onMount } from 'svelte';
+  import { getContext, onMount, tick } from 'svelte';
   import { createActor } from '#lib/ui/actor.svelte.js';
   import CrawlMap from '#lib/ui/binder/CrawlMap.svelte';
   import RoomCard from '#lib/ui/binder/RoomCard.svelte';
@@ -27,6 +27,20 @@
   let checklistOpen = $state(false);
   let narrow = $state(false);
   let sideOpen = $state(true);
+  // Zoom: the map grows inside a scroll box; the point in the middle stays in the middle.
+  const ZOOMS = [1, 1.5, 2, 3];
+  let zoom = $state(1);
+  let mapBox = $state(null);
+  async function zoomTo(z) {
+    const box = mapBox;
+    const fx = box && box.scrollWidth ? (box.scrollLeft + box.clientWidth / 2) / box.scrollWidth : 0.5;
+    const fy = box && box.scrollHeight ? (box.scrollTop + box.clientHeight / 2) / box.scrollHeight : 0.5;
+    zoom = z;
+    await tick();
+    if (box) { box.scrollLeft = fx * box.scrollWidth - box.clientWidth / 2; box.scrollTop = fy * box.scrollHeight - box.clientHeight / 2; }
+  }
+  const zoomIn = () => zoomTo(ZOOMS[Math.min(ZOOMS.length - 1, ZOOMS.indexOf(zoom) + 1)]);
+  const zoomOut = () => zoomTo(ZOOMS[Math.max(0, ZOOMS.indexOf(zoom) - 1)]);
   onMount(() => {
     try { Object.assign(layers, JSON.parse(localStorage.getItem('bw-layers') ?? '{}')); } catch {}
     const mq = matchMedia('(max-width: 900px)');
@@ -37,6 +51,9 @@
       const n = Number(e.key);
       if (n >= 1 && n <= b.floors.length) { floorId = b.floors[n - 1].id; selected = null; }
       if (e.key === 'Escape') selected = null;
+      if (e.key === '+' || e.key === '=') zoomIn();
+      if (e.key === '-') zoomOut();
+      if (e.key === '0') zoomTo(1);
     };
     addEventListener('keydown', k);
     return () => removeEventListener('keydown', k);
@@ -97,8 +114,13 @@
 
     <div class="stage">
       {#if floor}
-        <div class="mapwrap">
-          <CrawlMap {floor} bundle={b} st={st} {layers} {selected} {mat} minCells={narrow ? { w: 14, h: 12 } : { w: 30, h: 18 }}
+        <div class="zoom" role="group" aria-label="Zoom">
+          <button aria-label="Zoom out" disabled={zoom === ZOOMS[0]} onclick={zoomOut}>−</button>
+          <span aria-live="polite">{Math.round(zoom * 100)}%</span>
+          <button aria-label="Zoom in" disabled={zoom === ZOOMS[ZOOMS.length - 1]} onclick={zoomIn}>+</button>
+        </div>
+        <div class="mapwrap" class:zoomed={zoom > 1} bind:this={mapBox}>
+          <CrawlMap {floor} bundle={b} st={st} {layers} {selected} {mat} {zoom} minCells={narrow ? { w: 14, h: 12 } : { w: 30, h: 18 }}
             onselect={(id) => (selected = selected === id ? null : id)} onparty={partyTo} onmat={(m) => (mat = m)} />
         </div>
       {/if}
@@ -107,7 +129,7 @@
       {/if}
       <div class="legend">
         <span><i class="sw entered"></i>Entered</span><span><i class="sw peeked"></i>Peeked</span><span><i class="sw unseen"></i>Unseen</span>
-        <span class="hint">{fogged}/{floor?.rooms.length ?? 0} seen · tap a room for its card · drag the party into a room · keys 1–{b.floors.length} change floor</span>
+        <span class="hint">{fogged}/{floor?.rooms.length ?? 0} seen · tap a room for its card · drag the party into a room · keys 1–{b.floors.length} change floor · + and − zoom</span>
       </div>
     </div>
   </div>
@@ -188,6 +210,12 @@
   .stage { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; }
   .mapwrap { flex: 1; min-height: 0; padding: 0.5rem; display: flex; flex-direction: column; }
   .mapwrap :global(svg) { flex: 1; min-height: 0; }
+  .mapwrap.zoomed { display: block; overflow: auto; }
+  .mapwrap.zoomed :global(svg) { flex: none; }
+  .zoom { position: absolute; left: 1rem; top: 0.9rem; z-index: 2; display: flex; align-items: center; gap: 0.3rem; background: rgba(20, 17, 15, 0.88); border: 1px solid #3a3128; border-radius: 10px; padding: 0.25rem; }
+  .zoom button { font: inherit; font-size: 1.2rem; color: #e8dfcf; background: #2a241d; border: 1px solid #3a3128; border-radius: 8px; width: 40px; height: 40px; cursor: pointer; }
+  .zoom button:disabled { opacity: 0.4; cursor: default; }
+  .zoom span { min-width: 3.2rem; text-align: center; font-size: 0.85rem; color: #c9bfae; }
   .cardwrap { position: absolute; top: 0.8rem; right: 0.8rem; bottom: 3.6rem; width: min(26rem, calc(100% - 1.6rem)); display: flex; flex-direction: column; justify-content: flex-start; }
   .legend { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; align-items: center; margin: 0 1rem 0.8rem; padding: 0.5rem 0.8rem; border: 1px solid #3a3128; border-radius: 8px; font-size: 0.85rem; color: #c9bfae; width: fit-content; }
   .sw { display: inline-block; width: 14px; height: 14px; border-radius: 3px; vertical-align: -2px; margin-right: 0.35rem; border: 1.5px solid #4a3f33; }

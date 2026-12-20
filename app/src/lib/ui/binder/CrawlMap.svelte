@@ -5,7 +5,7 @@
   import { MAT, matPlacements } from '#lib/binder.js';
   import RoomProps from './RoomProps.svelte';
 
-  let { floor, bundle, st, layers, selected = null, onselect, onparty, mat = null, onmat, minCells = { w: 30, h: 18 } } = $props();
+  let { floor, bundle, st, layers, selected = null, onselect, onparty, mat = null, onmat, minCells = { w: 30, h: 18 }, zoom = 1 } = $props();
   const CELL = 28;
   const PAD = 3;
   // The view: the floor plus a margin, at least 30 × 18 cells so a small floor is not drawn huge,
@@ -129,10 +129,12 @@
   function key(e, id) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onselect?.(id); } }
 </script>
 
-<svg bind:this={svg} viewBox="{view.x} {view.y} {view.w} {view.h}" class="map" role="group" aria-label="Map of {floor.name}"
+<svg bind:this={svg} viewBox="{view.x} {view.y} {view.w} {view.h}" class="map" style={zoom > 1 ? `width: ${zoom * 100}%; height: ${zoom * 100}%` : undefined} role="group" aria-label="Map of {floor.name}"
   onpointermove={move} onpointerup={up} onpointercancel={() => (drag = null)}>
   <defs>
-    <pattern id="grid" width={CELL} height={CELL} patternUnits="userSpaceOnUse"><path d="M{CELL},0V{CELL}H0" fill="none" stroke="#3a3128" stroke-width="0.6" opacity="0.55" /></pattern>
+    <!-- Grid lines: dark rooms get light lines so the squares can still be counted (Ian, Dec 20). -->
+    <pattern id="grid" width={CELL} height={CELL} patternUnits="userSpaceOnUse"><path d="M{CELL},0V{CELL}H0" fill="none" stroke="#6b5b42" stroke-width="0.8" opacity="0.7" /></pattern>
+    <pattern id="gridlit" width={CELL} height={CELL} patternUnits="userSpaceOnUse"><path d="M{CELL},0V{CELL}H0" fill="none" stroke="#e8dfcf" stroke-width="0.8" opacity="0.42" /></pattern>
     <filter id="glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6" /></filter>
   </defs>
 
@@ -145,7 +147,7 @@
         <rect x={m.x0 * CELL} y={m.y0 * CELL} width={(m.x1 - m.x0) * CELL} height={(m.y1 - m.y0) * CELL} class="glow" filter="url(#glow)" />
       {/if}
       {#each m.cells as [x, y] (`${x},${y}`)}<rect x={x * CELL} y={y * CELL} width={CELL} height={CELL} class="cell" />{/each}
-      {#each m.cells as [x, y] (`g${x},${y}`)}<rect x={x * CELL} y={y * CELL} width={CELL} height={CELL} fill="url(#grid)" pointer-events="none" />{/each}
+      {#each m.cells as [x, y] (`g${x},${y}`)}<rect x={x * CELL} y={y * CELL} width={CELL} height={CELL} fill={fog === 'unseen' ? 'url(#grid)' : 'url(#gridlit)'} pointer-events="none" />{/each}
       {#if layers.details !== false && m.r.props?.length}<RoomProps room={m.r} cell={CELL} />{/if}
       <path d={m.path} class="wall" />
       <text x={m.x0 * CELL + 7} y={m.y0 * CELL + 16} class="name">{m.r.name}</text>
