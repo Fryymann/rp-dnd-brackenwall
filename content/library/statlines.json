@@ -6,7 +6,7 @@
     "notion": "https://app.notion.com/p/b3bfe8ecae8f83e1bbd181af2c962dbb",
     "party": {
       "size": 2,
-      "level": 6
+      "level": 7
     },
     "sources": [
       "Combat Toolkit — Reskin & Run (Notion): chassis, attacks, the one-special-move rule, two-player guardrails",
@@ -14,7 +14,7 @@
     ],
     "notes": [
       "These are homebrew reskins, not official stat blocks. Each one names its chassis; numbers that differ from the chassis say why in notes.",
-      "The chassis are the Combat Toolkit's five jobs scaled up for two level 6 characters (the Toolkit's own numbers were written for level 3 to 5), plus a solo chassis for site guardians.",
+      "The chassis are the Combat Toolkit's five jobs scaled up for two level 6 characters (the Toolkit's own numbers were written for level 3 to 5), plus a solo chassis for site guardians. The party reached level 7 on Dec 20: the chassis stay as they are, so ordinary fights read a little lighter, and Ansel was raised to keep his fight Moderate.",
       "One attack per action and at most one special move, as the Toolkit says. Only the solo chassis attacks twice, and it says so in its action.",
       "XP is estimated from the numbers (check-content prints it). Lines tied to the Carters' Hall draft stay draft until Ian adopts that lore."
     ]
@@ -896,7 +896,7 @@
       "look": "A tall frame in a rotted drover's greatcoat, harness brass on his chest, an iron-shod goad in one hand and a length of wagon chain in the other. Moves like a man walking beside oxen; hums the first bars of a song and stops.",
       "ac": 16,
       "acNote": "abstract defence (old harness leather and brass)",
-      "hp": 160,
+      "hp": 180,
       "speed": 30,
       "initiative": 0,
       "passive": 14,
@@ -919,12 +919,12 @@
         {
           "name": "Goad and chain",
           "kind": "melee",
-          "toHit": 7,
+          "toHit": 8,
           "reach": 10,
           "times": 2,
           "damage": {
             "dice": "1d10",
-            "bonus": 4,
+            "bonus": 5,
             "type": "bludgeoning"
           },
           "rider": "If both attacks hit the same creature, it makes a DC 14 Strength save or is pulled 5 ft. toward him."
@@ -966,7 +966,7 @@
       },
       "tactics": "Walks to stand between the party and the captives' vault, never hurrying. Pulls whoever goes for the vault back to him.",
       "morale": "Never retreats. Stops when all three marks are broken or the song is sung by a Pike.",
-      "notes": "Carters' Hall draft guardian: strong, lair actions, no legendary resistance. Lair action numbers are the lore draft's.",
+      "notes": "Carters' Hall draft guardian: strong, lair actions, no legendary resistance. Lair action numbers are the lore draft's. Dec 20, party level 7: HP 160 to 180, goad +7 to +8, damage d10+4 to d10+5, so his fight stays Moderate for two level 7s (was Moderate for two level 6s).",
       "loot": {
         "items": [
           {

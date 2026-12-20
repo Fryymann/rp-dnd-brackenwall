@@ -39,7 +39,7 @@ const BUDGET = [
   [3800, 6100, 9800], [4500, 7200, 11700], [5000, 8700, 14200], [5500, 10700, 17200], [6400, 13200, 22000],
 ];
 
-export const DEFAULT_PARTY = Object.freeze({ size: 2, level: 6 });
+export const DEFAULT_PARTY = Object.freeze({ size: 2, level: 7 });
 
 // hp and damage multiply; toHit and ac add; count multiplies the number in each group.
 export const PRESETS = Object.freeze({

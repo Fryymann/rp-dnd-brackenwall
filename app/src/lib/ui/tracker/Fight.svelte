@@ -92,7 +92,7 @@
   async function saveEdit(m) {
     if (await ev('pc.set', { id: m.id, name: m.name, ac: Number(editAc) || null, maxHp: Number(editHp) || null }, `${m.name} saved.`)) editing = null;
   }
-  const FROM = { estimate: 'estimate', content: 'content', 'set at the table': 'set here', missing: 'missing' };
+  const FROM = { export: 'D&D Beyond', estimate: 'estimate', content: 'content', 'set at the table': 'set here', missing: 'missing' };
   let budgetEdit = $state(false);
   let bSize = $state('');
   let bLevel = $state('');

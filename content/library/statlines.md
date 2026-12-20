@@ -3,11 +3,11 @@
 <!-- Generated from content/library/statlines.json by `npm run cards`. Do not edit by hand. -->
 
 - These are homebrew reskins, not official stat blocks. Each one names its chassis; numbers that differ from the chassis say why in notes.
-- The chassis are the Combat Toolkit's five jobs scaled up for two level 6 characters (the Toolkit's own numbers were written for level 3 to 5), plus a solo chassis for site guardians.
+- The chassis are the Combat Toolkit's five jobs scaled up for two level 6 characters (the Toolkit's own numbers were written for level 3 to 5), plus a solo chassis for site guardians. The party reached level 7 on Dec 20: the chassis stay as they are, so ordinary fights read a little lighter, and Ansel was raised to keep his fight Moderate.
 - One attack per action and at most one special move, as the Toolkit says. Only the solo chassis attacks twice, and it says so in its action.
 - XP is estimated from the numbers (check-content prints it). Lines tied to the Carters' Hall draft stay draft until Ian adopts that lore.
 
-Budget for 2 level 6 characters (2024): Low 1200 XP, Moderate 2000 XP, High 2800 XP.
+Budget for 2 level 7 characters (2024): Low 1500 XP, Moderate 2600 XP, High 3400 XP.
 Presets: Quick HP ×0.75; Standard as written; Hard HP ×1.25, damage ×1.25, +1 to hit and DCs, +1 AC.
 
 ## Chassis
@@ -246,14 +246,14 @@ XP 90 (estimated CR 1/2: defence 1/8, offence 2, 9 damage a round). Quick: HP 30
 
 *Homebrew reskin (Raised ancestor guardian (a site's champion)), solo chassis, draft. Not an official stat block.*
 
-Medium Undead | AC 16 (abstract defence (old harness leather and brass)) | HP 160 | Speed 30 ft. | Initiative +0 | Passive Perception 14
+Medium Undead | AC 16 (abstract defence (old harness leather and brass)) | HP 180 | Speed 30 ft. | Initiative +0 | Passive Perception 14
 Checks/saves: +0 except Str +4, Con +4, Wis +2 (homebrew shortcut) | Senses: normal vision | Unlisted traits absent
 
 *A tall frame in a rotted drover's greatcoat, harness brass on his chest, an iron-shod goad in one hand and a length of wagon chain in the other. Moves like a man walking beside oxen; hums the first bars of a song and stops.*
 
 - **Bound to the Waystone.** His lair actions come from the three anchor marks on the Waystone. Each mark broken (an action and a DC 14 Arcana, Religion or thieves' tools check, with a chisel, holy water or a radiant spell) removes one lair action. With all three gone he stops and stands still.
 - **The road home.** Anyone who sings the Pike driving song at the stone (Performance DC 13, an action) makes him stop for a round and listen: he takes no action on his next turn. A Pike descendant who touches the Waystone and sings the whole song lays him to rest.
-- **Goad and chain.** Melee, +7 to hit, reach 10 ft., one target, 2 attacks per action. Hit: 1d10 + 4 bludgeoning (fixed 9). If both attacks hit the same creature, it makes a DC 14 Strength save or is pulled 5 ft. toward him.
+- **Goad and chain.** Melee, +8 to hit, reach 10 ft., one target, 2 attacks per action. Hit: 1d10 + 5 bludgeoning (fixed 10). If both attacks hit the same creature, it makes a DC 14 Strength save or is pulled 5 ft. toward him.
 - **Lair actions** (initiative 20). One a round, on initiative 20, while at least one anchor mark is unbroken. Each broken mark removes one of them, starting from the top of this list.
   - **The stone hums.** Each creature within 10 ft. of the Waystone makes a DC 13 Constitution save or takes 2d6 cold damage and has its speed halved until its next turn.
   - **Wheels in the dark.** A rumble runs along the line; one creature Ansel can see makes a DC 13 Strength save or is knocked prone and pushed 10 ft. toward the stone.
@@ -261,6 +261,6 @@ Checks/saves: +0 except Str +4, Con +4, Wis +2 (homebrew shortcut) | Senses: nor
 - **Tactics.** Walks to stand between the party and the captives' vault, never hurrying. Pulls whoever goes for the vault back to him.
 - **Morale.** Never retreats. Stops when all three marks are broken or the song is sung by a Pike.
 
-XP 2050 (estimated CR 6: defence 7, offence 5, 26 damage a round). Quick: HP 120, 1570 XP. Hard: HP 200, AC 17, +8 to hit, 3230 XP.
+XP 2650 (estimated CR 7: defence 8, offence 5, 28 damage a round). Quick: HP 135, 1970 XP. Hard: HP 225, AC 17, +9 to hit, 4180 XP.
 
-> Carters' Hall draft guardian: strong, lair actions, no legendary resistance. Lair action numbers are the lore draft's.
+> Carters' Hall draft guardian: strong, lair actions, no legendary resistance. Lair action numbers are the lore draft's. Dec 20, party level 7: HP 160 to 180, goad +7 to +8, damage d10+4 to d10+5, so his fight stays Moderate for two level 7s (was Moderate for two level 6s).

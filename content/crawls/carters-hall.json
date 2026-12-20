@@ -5,14 +5,15 @@
     "status": "draft",
     "party": {
       "size": 2,
-      "level": 6
+      "level": 7
     },
     "sources": [
       "Carters' Hall lore, Claude Doc (approved by Ian, Dec 19): https://claude.ai/artifact/3yvAc3v3YVtLMbnQjJUYU3"
     ],
     "notes": [
       "The pilot crawl (milestone 7). Lore approved; this build of it is draft until Ian reviews the binder and brief.",
-      "Laid out by hand on the 5-ft grid rather than with hud/lib/lair.js: the generator draws corridors, and the binder’s door model wants rooms one wall apart."
+      "Laid out by hand on the 5-ft grid rather than with hud/lib/lair.js: the generator draws corridors, and the binder’s door model wants rooms one wall apart.",
+      "Party level 7 from Dec 20 (new exports). Ansel raised to stay Moderate; the other fights are left under Low on purpose (two PCs, the climax is the captives)."
     ]
   },
   "places": [
