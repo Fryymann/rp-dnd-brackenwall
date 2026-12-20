@@ -157,6 +157,9 @@ Tap a door or a street for its card:
 - **Stop: +10 min** advances the clock for a stop on a walk. The line under the title shows how the
   ward looks with the days left to the bell, and **Ready check and walking the ward** opens the
   prompts for a supply run.
+- **Stat blocks in the tracker**: tapping a foe's row (or its turn coming up) shows its full stat
+  block under the order, with the fight's preset applied: AC, HP, speed, saves, traits, actions
+  with fixed damage, the special move, lair actions, tactics and morale.
 - **During a fight** the table display and phones show the turn order, who is acting, and how hurt
   each foe looks in words (Unhurt, Scratched over 75%, Wounded over 50%, Bloodied over 25%, Near
   death, Down), never numbers. Foes go by their stat line's `player.name`. Only rows with
