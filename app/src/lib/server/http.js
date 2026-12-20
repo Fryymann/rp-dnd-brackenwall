@@ -24,6 +24,15 @@ function wardList(content) {
     .map(({ record: r }) => ({ id: r.id, name: r.name, kind: r.kind, hours: r.hours ?? null, keeper: keeper(r.id), crawl: (r.links ?? []).find((l) => content.index.get(l)?.record.kind === 'crawl') ?? null }));
 }
 
+// Buildings outside any district (The Lantern & Quill by the Freight Bridge), for Home.
+function elsewhereList(content) {
+  const places = content?.byType.place ?? [];
+  const districts = new Set(places.filter((e) => e.record.kind === 'district').map((e) => e.id));
+  const keeper = (id) => (content.byType.person ?? []).find((e) => e.record.place === id)?.record.name ?? null;
+  return places.filter((e) => e.record.kind === 'building' && !districts.has(e.record.parent))
+    .map(({ record: r }) => ({ id: r.id, name: r.name, kind: r.kind, hours: r.hours ?? null, keeper: keeper(r.id) }));
+}
+
 // Everything the DM screens need.
 export function dmState() {
   const core = getCore();
@@ -35,6 +44,7 @@ export function dmState() {
     content: core.contentReport(),
     crawls: (core.content()?.byType.place ?? []).filter((e) => e.record.kind === 'crawl').map((e) => ({ id: e.id, name: e.record.name, status: e.record.status ?? 'draft' })),
     ward: wardList(core.content()),
+    elsewhere: elsewhereList(core.content()),
     districts: districtList(core.content()),
     players: core.auth.players(),
     members: core.party(),

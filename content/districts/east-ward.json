@@ -788,7 +788,68 @@
       "player": {
         "name": "Secondhand Goods Shop",
         "what": "Eastgate Street."
-      }
+      },
+      "shop": {
+        "kind": "fence",
+        "fame": [
+          {
+            "label": "Unknown",
+            "pct": 0
+          },
+          {
+            "label": "Known around the ward",
+            "pct": 25
+          },
+          {
+            "label": "Famous, or working for the mayor",
+            "pct": 50
+          }
+        ],
+        "mood": [
+          {
+            "min": -10,
+            "pct": 25,
+            "text": "Under 10: they rubbed her the wrong way. Price up 25%."
+          },
+          {
+            "min": 10,
+            "pct": 0,
+            "text": "10 to 14: the asking price."
+          },
+          {
+            "min": 15,
+            "pct": -25,
+            "text": "15 to 19: 25% off."
+          },
+          {
+            "min": 20,
+            "pct": -50,
+            "text": "20 or more: half price. She is investing in a good customer (what happened on Dec 19)."
+          }
+        ],
+        "advantage": [
+          "They flash cash.",
+          "They show they will be back for more (repeat business).",
+          "They bring goods for her to fence."
+        ],
+        "stock": {
+          "table": "T-EW-MAGS-STOCK",
+          "count": "1d4+1"
+        },
+        "boats": {
+          "dice": "2d6",
+          "note": "Draft numbers: boats get rarer as winter deepens. Double the days once the river ices or after the festival."
+        },
+        "buys": "Draft: magic and unpapered goods at half book price, no questions asked; better if they are regulars.",
+        "wontBuy": "Anything the watch is already looking for this week.",
+        "restock": "Only when a boat comes in. Between boats, what is sold stays sold."
+      },
+      "sources": [
+        "Shop cards spec, Mags card approved by Ian Dec 20 2026 (project file notes/shop-cards-spec.md)."
+      ],
+      "links": [
+        "BW-S08-01"
+      ]
     },
     {
       "id": "BW-N39-02",
@@ -1357,6 +1418,161 @@
           "text": "A frightened neighbour who saw a cart take someone at night, last week. Wants protection before she says more."
         }
       ]
+    },
+    {
+      "id": "T-EW-MAGS-STOCK",
+      "name": "Old Mags’ back room",
+      "status": "draft",
+      "kind": "range",
+      "dice": "1d20",
+      "suggestOnly": true,
+      "when": "A boat came in: roll once per item that came (2 to 5). Book prices are the 2024 DMG prices by rarity, before her markup and mood. On a 20, a d6 roll of 6 makes it the Ring of Protection instead.",
+      "rows": [
+        {
+          "range": [
+            1,
+            2
+          ],
+          "text": "Potion of Healing",
+          "item": "IT-MAGS-HEAL"
+        },
+        {
+          "range": [
+            3,
+            3
+          ],
+          "text": "Potion of Climbing",
+          "item": "IT-MAGS-CLIMB"
+        },
+        {
+          "range": [
+            4,
+            4
+          ],
+          "text": "Bead of Nourishment",
+          "item": "IT-MAGS-BEAD"
+        },
+        {
+          "range": [
+            5,
+            5
+          ],
+          "text": "Driftglobe",
+          "item": "IT-MAGS-DRIFT"
+        },
+        {
+          "range": [
+            6,
+            7
+          ],
+          "text": "Potion of Greater Healing",
+          "item": "IT-MAGS-GHEAL"
+        },
+        {
+          "range": [
+            8,
+            8
+          ],
+          "text": "Potion of Resistance",
+          "item": "IT-MAGS-RESIST"
+        },
+        {
+          "range": [
+            9,
+            9
+          ],
+          "text": "Oil of Slipperiness",
+          "item": "IT-MAGS-SLIP"
+        },
+        {
+          "range": [
+            10,
+            10
+          ],
+          "text": "Dust of Disappearance",
+          "item": "IT-MAGS-DUST"
+        },
+        {
+          "range": [
+            11,
+            11
+          ],
+          "text": "Keoghtom’s Ointment",
+          "item": "IT-MAGS-OINT"
+        },
+        {
+          "range": [
+            12,
+            12
+          ],
+          "text": "Goggles of Night",
+          "item": "IT-MAGS-GOGGLES"
+        },
+        {
+          "range": [
+            13,
+            13
+          ],
+          "text": "Rope of Climbing",
+          "item": "IT-MAGS-ROPE"
+        },
+        {
+          "range": [
+            14,
+            14
+          ],
+          "text": "Bag of Holding",
+          "item": "IT-MAGS-BAG"
+        },
+        {
+          "range": [
+            15,
+            15
+          ],
+          "text": "Sending Stones",
+          "item": "IT-MAGS-STONES"
+        },
+        {
+          "range": [
+            16,
+            16
+          ],
+          "text": "Weapon, +1",
+          "item": "IT-MAGS-WEAPON"
+        },
+        {
+          "range": [
+            17,
+            17
+          ],
+          "text": "Wand of Magic Missiles",
+          "item": "IT-MAGS-MISSILE"
+        },
+        {
+          "range": [
+            18,
+            18
+          ],
+          "text": "Cloak of Protection",
+          "item": "IT-MAGS-CLOAK"
+        },
+        {
+          "range": [
+            19,
+            19
+          ],
+          "text": "Quaal’s Feather Token",
+          "item": "IT-MAGS-FEATHER"
+        },
+        {
+          "range": [
+            20,
+            20
+          ],
+          "text": "Potion of Superior Healing",
+          "item": "IT-MAGS-SHEAL"
+        }
+      ]
     }
   ],
   "items": [
@@ -1448,6 +1664,291 @@
       "player": {
         "name": "Boots of the Winterlands",
         "does": "Requires attunement. Cold Resistance, protection from extreme cold, and no Difficult Terrain from ice or snow."
+      }
+    },
+    {
+      "id": "IT-MAGS-HEAL",
+      "name": "Potion of Healing",
+      "status": "draft",
+      "kind": "consumable",
+      "value": 50,
+      "rarity": "common",
+      "does": "Drink it to regain 2d4 + 2 Hit Points.",
+      "srd": true,
+      "notes": "Creative use: Pour it into an unconscious captive so they can walk out on their own.",
+      "player": {
+        "name": "Potion of Healing",
+        "does": "Drink it to regain 2d4 + 2 Hit Points."
+      }
+    },
+    {
+      "id": "IT-MAGS-CLIMB",
+      "name": "Potion of Climbing",
+      "status": "draft",
+      "kind": "consumable",
+      "value": 50,
+      "rarity": "common",
+      "does": "For 1 hour you have a Climb Speed equal to your Speed and advantage on checks to climb.",
+      "srd": true,
+      "notes": "Creative use: Up the grain chute or a frozen wall without rope.",
+      "player": {
+        "name": "Potion of Climbing",
+        "does": "For 1 hour you have a Climb Speed equal to your Speed and advantage on checks to climb."
+      }
+    },
+    {
+      "id": "IT-MAGS-BEAD",
+      "name": "Bead of Nourishment",
+      "status": "draft",
+      "kind": "consumable",
+      "value": 50,
+      "rarity": "common",
+      "does": "Chewing it gives a full day of food.",
+      "srd": true,
+      "notes": "Creative use: Counts as rations for one person for a day; nice for a captive on the way out.",
+      "player": {
+        "name": "Bead of Nourishment",
+        "does": "Chewing it gives a full day of food."
+      }
+    },
+    {
+      "id": "IT-MAGS-DRIFT",
+      "name": "Driftglobe",
+      "status": "draft",
+      "kind": "magic",
+      "value": 400,
+      "rarity": "uncommon",
+      "does": "A small glass sphere that sheds light and floats along behind you on command.",
+      "srd": true,
+      "notes": "Creative use: Hands-free light that follows the party down a crawl, so the lamp oil lasts.",
+      "player": {
+        "name": "Driftglobe",
+        "does": "A small glass sphere that sheds light and floats along behind you on command."
+      }
+    },
+    {
+      "id": "IT-MAGS-GHEAL",
+      "name": "Potion of Greater Healing",
+      "status": "draft",
+      "kind": "consumable",
+      "value": 200,
+      "rarity": "uncommon",
+      "does": "Drink it to regain 4d4 + 4 Hit Points.",
+      "srd": true,
+      "notes": "Creative use: The thing they will want before Ansel.",
+      "player": {
+        "name": "Potion of Greater Healing",
+        "does": "Drink it to regain 4d4 + 4 Hit Points."
+      }
+    },
+    {
+      "id": "IT-MAGS-RESIST",
+      "name": "Potion of Resistance",
+      "status": "draft",
+      "kind": "consumable",
+      "value": 200,
+      "rarity": "uncommon",
+      "does": "Resistance to one damage type for 1 hour (roll or pick the type).",
+      "srd": true,
+      "notes": "Creative use: Necrotic sold well on Dec 19; cold is the winter one.",
+      "player": {
+        "name": "Potion of Resistance",
+        "does": "Resistance to one damage type for 1 hour (roll or pick the type)."
+      }
+    },
+    {
+      "id": "IT-MAGS-SLIP",
+      "name": "Oil of Slipperiness",
+      "status": "draft",
+      "kind": "consumable",
+      "value": 200,
+      "rarity": "uncommon",
+      "does": "Smear it on a creature (Freedom of Movement for 8 hours) or pour it out as a Grease spell.",
+      "srd": true,
+      "notes": "Creative use: Out of shackles, or make a stair impossible for the dead to climb.",
+      "player": {
+        "name": "Oil of Slipperiness",
+        "does": "Smear it on a creature (Freedom of Movement for 8 hours) or pour it out as a Grease spell."
+      }
+    },
+    {
+      "id": "IT-MAGS-DUST",
+      "name": "Dust of Disappearance",
+      "status": "draft",
+      "kind": "consumable",
+      "value": 200,
+      "rarity": "uncommon",
+      "does": "Throw it in the air: you and everyone within 10 ft are invisible for 2d4 minutes.",
+      "srd": true,
+      "notes": "Creative use: Walk the captives past a guard post.",
+      "player": {
+        "name": "Dust of Disappearance",
+        "does": "Throw it in the air: you and everyone within 10 ft are invisible for 2d4 minutes."
+      }
+    },
+    {
+      "id": "IT-MAGS-OINT",
+      "name": "Keoghtom’s Ointment",
+      "status": "draft",
+      "kind": "consumable",
+      "value": 200,
+      "rarity": "uncommon",
+      "does": "A jar of 1d4 + 1 doses; each heals 2d8 + 2 and cures poison and disease.",
+      "srd": true,
+      "notes": "Creative use: Patch up Tobin, who cannot walk.",
+      "player": {
+        "name": "Keoghtom’s Ointment",
+        "does": "A jar of 1d4 + 1 doses; each heals 2d8 + 2 and cures poison and disease."
+      }
+    },
+    {
+      "id": "IT-MAGS-GOGGLES",
+      "name": "Goggles of Night",
+      "status": "draft",
+      "kind": "magic",
+      "value": 400,
+      "rarity": "uncommon",
+      "does": "Darkvision out to 60 ft (or +60 ft if you have it).",
+      "srd": true,
+      "notes": "Creative use: No lamp needed: sneak a crawl in the dark.",
+      "player": {
+        "name": "Goggles of Night",
+        "does": "Darkvision out to 60 ft (or +60 ft if you have it)."
+      }
+    },
+    {
+      "id": "IT-MAGS-ROPE",
+      "name": "Rope of Climbing",
+      "status": "draft",
+      "kind": "magic",
+      "value": 400,
+      "rarity": "uncommon",
+      "does": "A 60-ft rope that moves, knots and ties itself on command.",
+      "srd": true,
+      "notes": "Creative use: Ties itself to the top of the chute; also ties up a prisoner.",
+      "player": {
+        "name": "Rope of Climbing",
+        "does": "A 60-ft rope that moves, knots and ties itself on command."
+      }
+    },
+    {
+      "id": "IT-MAGS-BAG",
+      "name": "Bag of Holding",
+      "status": "draft",
+      "kind": "magic",
+      "value": 400,
+      "rarity": "uncommon",
+      "does": "Holds up to 500 lb in a space far bigger than it looks.",
+      "srd": true,
+      "notes": "Creative use: Carry a whole winter kit, or a body, out of a crawl.",
+      "player": {
+        "name": "Bag of Holding",
+        "does": "Holds up to 500 lb in a space far bigger than it looks."
+      }
+    },
+    {
+      "id": "IT-MAGS-STONES",
+      "name": "Sending Stones",
+      "status": "draft",
+      "kind": "magic",
+      "value": 400,
+      "rarity": "uncommon",
+      "does": "A pair: once per day each, the holder can send a short message to the other (Sending).",
+      "srd": true,
+      "notes": "Creative use: Leave one with Nell or the watch: a call for help from a crawl.",
+      "player": {
+        "name": "Sending Stones",
+        "does": "A pair: once per day each, the holder can send a short message to the other (Sending)."
+      }
+    },
+    {
+      "id": "IT-MAGS-WEAPON",
+      "name": "Weapon, +1",
+      "status": "draft",
+      "kind": "magic",
+      "value": 400,
+      "rarity": "uncommon",
+      "does": "+1 to attack and damage rolls (roll or pick the weapon).",
+      "srd": true,
+      "notes": "Creative use: What Merriweather’s moonsickle is: a second one is a gift for Barklar.",
+      "player": {
+        "name": "Weapon, +1",
+        "does": "+1 to attack and damage rolls (roll or pick the weapon)."
+      }
+    },
+    {
+      "id": "IT-MAGS-MISSILE",
+      "name": "Wand of Magic Missiles",
+      "status": "draft",
+      "kind": "magic",
+      "value": 400,
+      "rarity": "uncommon",
+      "does": "7 charges; cast Magic Missile, more darts for more charges.",
+      "srd": true,
+      "notes": "Creative use: Never misses: cut a rope or a sack from across the room.",
+      "player": {
+        "name": "Wand of Magic Missiles",
+        "does": "7 charges; cast Magic Missile, more darts for more charges."
+      }
+    },
+    {
+      "id": "IT-MAGS-CLOAK",
+      "name": "Cloak of Protection",
+      "status": "draft",
+      "kind": "magic",
+      "value": 400,
+      "rarity": "uncommon",
+      "does": "+1 to AC and saving throws while you wear it (attunement).",
+      "srd": true,
+      "notes": "Creative use: Quiet, plain-looking armour for someone who cannot wear any.",
+      "player": {
+        "name": "Cloak of Protection",
+        "does": "+1 to AC and saving throws while you wear it (attunement)."
+      }
+    },
+    {
+      "id": "IT-MAGS-FEATHER",
+      "name": "Quaal’s Feather Token",
+      "status": "draft",
+      "kind": "consumable",
+      "value": 200,
+      "rarity": "uncommon",
+      "does": "One token: an anchor, a bird, a fan, a swan boat, a tree or a whip (roll or pick).",
+      "srd": true,
+      "notes": "Creative use: Oak feather: an instant lookout, or a way onto a roof.",
+      "player": {
+        "name": "Quaal’s Feather Token",
+        "does": "One token: an anchor, a bird, a fan, a swan boat, a tree or a whip (roll or pick)."
+      }
+    },
+    {
+      "id": "IT-MAGS-SHEAL",
+      "name": "Potion of Superior Healing",
+      "status": "draft",
+      "kind": "consumable",
+      "value": 2000,
+      "rarity": "rare",
+      "does": "Drink it to regain 8d4 + 8 Hit Points.",
+      "srd": true,
+      "notes": "Creative use: One back-from-the-brink potion; she wants a lot for it.",
+      "player": {
+        "name": "Potion of Superior Healing",
+        "does": "Drink it to regain 8d4 + 8 Hit Points."
+      }
+    },
+    {
+      "id": "IT-MAGS-RING",
+      "name": "Ring of Protection",
+      "status": "draft",
+      "kind": "magic",
+      "value": 4000,
+      "rarity": "rare",
+      "does": "+1 to AC and saving throws (attunement).",
+      "srd": true,
+      "notes": "Creative use: The rare piece: too dear unless she likes them very much.",
+      "player": {
+        "name": "Ring of Protection",
+        "does": "+1 to AC and saving throws (attunement)."
       }
     }
   ]

@@ -187,6 +187,15 @@
             </li>
           {/each}
         </ul>
+        {#if dm.elsewhere?.length}
+          <h3>Elsewhere in town</h3>
+          <ul class="plain ward">
+            {#each dm.elsewhere as w (w.id)}
+              {@const open = isOpen(w.hours, dm.state.clock?.minute ?? 0)}
+              <li><a href="/place/{w.id}"><b>{w.name}</b></a>{#if w.keeper}{' '}<span class="sub">· {w.keeper}</span>{/if}{#if open !== null}<span class="tag" class:shut={!open}>{open ? 'open' : 'closed'}</span>{/if}</li>
+            {/each}
+          </ul>
+        {/if}
       </section>
     {/if}
 
