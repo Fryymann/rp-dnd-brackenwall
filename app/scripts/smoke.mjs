@@ -116,7 +116,7 @@ try {
   // The party marker reaches the open view; nothing but the point and label does.
   assert.equal((await postJson('/api/party-location', { x: 0.25, y: 0.75, label: 'The quay' })).status, 200);
   const shown = await (await fetch(`${base}/api/play/state`)).json();
-  assert.deepEqual(shown, { party: { x: 0.25, y: 0.75, label: 'The quay' }, clock: { day: 12, time: '9:50 pm' }, places: [], risk: null, you: null, display: 'city', district: null });
+  assert.deepEqual(shown, { party: { x: 0.25, y: 0.75, label: 'The quay' }, clock: { day: 12, time: '9:50 pm' }, places: [], risk: null, you: null, display: 'city', district: null, fight: null });
 
   // A player account: signs in, sees their name, still cannot open DM paths.
   assert.equal((await postJson('/api/accounts', { name: 'Josh', password: 'abcd', character: 'Merriweather' })).status, 200);

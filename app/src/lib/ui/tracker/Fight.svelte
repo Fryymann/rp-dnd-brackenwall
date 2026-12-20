@@ -1,6 +1,7 @@
 <script>
   import { CONDITIONS, fightView, nextTurn } from '#lib/tracker.js';
-  import { PRESETS } from '#lib/content/statline.js';
+  import { PRESETS, applyMultipliers } from '#lib/content/statline.js';
+  import StatBlock from './StatBlock.svelte';
 
   // The Fight tab. `dm` is the live DM state; `act(url, body, done)` posts and reports.
   let { dm, act, busy } = $props();
@@ -12,6 +13,9 @@
   let showConds = $state(false);
   let confirmEnd = $state(false);
   const sel = $derived(view && selected ? view.rows.find((r) => r.key === selected.key) : null);
+  // The stat block shown: the row picked, else the foe whose turn it is.
+  const blockRow = $derived(sel?.side === 'npc' && sel.line ? sel : view?.acting?.side === 'npc' && view.acting.line ? view.acting : null);
+  const block = $derived(blockRow ? applyMultipliers(blockRow.line, view.preset) : null);
   const selMember = $derived(sel ? (sel.members[selected.member ?? 0] ?? sel.members[0]) : null);
 
   $effect(() => { if (!view) { selected = null; confirmEnd = false; } });
@@ -101,6 +105,9 @@
             <button role="radio" aria-checked={view.preset === id} disabled={busy} onclick={() => view.preset !== id && ev('fight.preset', { preset: id })}>{p.label}</button>
           {/each}
         </div>
+        <button type="button" class="show" class:on={view.shown !== false} aria-pressed={view.shown !== false} disabled={busy}
+          title="The turn order and how hurt each foe looks, in words, on the table display and players' phones"
+          onclick={() => ev('fight.show', { on: view.shown === false }, view.shown === false ? 'Players can see the turn order.' : 'Turn order hidden from players.')}>{view.shown !== false ? 'Players see it ✓' : 'Show players'}</button>
         {#if view.readout}<span class="xp">{view.readout.xp} XP · <b>{view.readout.band}</b></span>{/if}
       </div>
     </header>
@@ -145,6 +152,8 @@
         </li>
       {/each}
     </ol>
+
+    {#if block}<div class="block"><StatBlock line={block} preset={view.preset} /></div>{/if}
 
     <section class="panel" aria-label="Change hit points">
       {#if sel}
@@ -297,6 +306,8 @@
   .head { padding: 0.8rem 1rem 0.6rem; display: flex; flex-direction: column; gap: 0.5rem; border-bottom: 1px solid #2a241d; }
   .title { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
   .round { color: #d4a650; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .show { min-height: 38px; font-size: 0.9rem; }
+  .show.on { border-color: #d4a650; color: #d4a650; }
   .presets { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
   .seg { display: flex; border: 1px solid #3a3128; border-radius: 8px; overflow: hidden; }
   .seg button { border: 0; border-radius: 0; background: none; color: #a89c88; min-height: 38px; padding: 0 0.7rem; }
@@ -325,6 +336,7 @@
   .chip.on { border-color: #d4a650; }
   .chip.out { background: #2a1714; color: #f0a89c; text-decoration: line-through; }
 
+  .block { padding: 0.3rem 0.8rem 0.8rem; }
   .panel { position: sticky; bottom: var(--tabs-h, 0px); padding: 0.7rem 0.8rem; border-top: 1px solid #3a3128; background: #181512; display: flex; flex-direction: column; gap: 0.55rem; }
   .panel-head { display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem; color: #c9bfae; }
   .hint { font-size: 0.85rem; color: #a89c88; }

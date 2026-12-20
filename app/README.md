@@ -15,8 +15,8 @@ Build spec: [`docs/2026-12-19-table-tools-build-spec.md`](../docs/2026-12-19-tab
 | `/discoveries` | DM | the discovery tracker |
 | `/map/<district>` | DM | the district map: every door and street, open or shut by the clock; tap for its card, move the party, mark what players have seen, knock on any door, show it on the table display |
 | `/map` | DM | the city picture: put the party marker on it |
-| `/display` | open | the table display: the city picture and marker, or the district map when the DM shows it (`BW_OPEN_DISPLAY=0` puts it behind the DM sign-in) |
-| `/play` | open | the players' phone view: day, time, the district map (walked streets and seen places only), places they have seen |
+| `/display` | open | the table display: the city picture and marker, or the district map when the DM shows it, plus the turn order during a fight (`BW_OPEN_DISPLAY=0` puts it behind the DM sign-in) |
+| `/play` | open | the players' phone view: the turn order during a fight, day, time, the district map (walked streets and seen places only), places they have seen |
 
 Everything is DM only unless [`src/lib/access.js`](src/lib/access.js) lists it as open. Player
 screens are sent only what [`src/lib/server/projection.js`](src/lib/server/projection.js) allows.
@@ -157,6 +157,13 @@ Tap a door or a street for its card:
 - **Stop: +10 min** advances the clock for a stop on a walk. The line under the title shows how the
   ward looks with the days left to the bell, and **Ready check and walking the ward** opens the
   prompts for a supply run.
+- **Stat blocks in the tracker**: tapping a foe's row (or its turn coming up) shows its full stat
+  block under the order, with the fight's preset applied: AC, HP, speed, saves, traits, actions
+  with fixed damage, the special move, lair actions, tactics and morale.
+- **During a fight** the table display and phones show the turn order, who is acting, and how hurt
+  each foe looks in words (Unhurt, Scratched over 75%, Wounded over 50%, Bloodied over 25%, Near
+  death, Down), never numbers. Foes go by their stat line's `player.name`. Only rows with
+  initiative appear. **Players see it ✓** in the tracker header hides or shows it.
 - **Show on table display** switches `/display` from the city picture to the district map. Players'
   phones (`/play`) show the district whenever it is on the display or the party is in it.
 

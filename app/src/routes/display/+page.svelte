@@ -3,17 +3,19 @@
   import { follow } from '#lib/live.js';
   import DistrictMap from '#lib/ui/map/DistrictMap.svelte';
   import MapKey from '#lib/ui/map/MapKey.svelte';
+  import FightOrder from '#lib/ui/fight/FightOrder.svelte';
 
   // The table display: the city picture or a district map, and the party, pushed live from the
   // player-safe view. A district map names only the streets walked and the places seen.
   let party = $state(null);
   let risk = $state(null);
   let district = $state(null);
+  let fight = $state(null);
   let showDistrict = $state(false);
   let ratio = $state(1.5);
   let lost = $state(false);
 
-  onMount(() => follow('/api/play/stream', (view) => { party = view.party; risk = view.risk; district = view.district; showDistrict = view.display === 'district' && !!view.district; }, (ok) => (lost = !ok)));
+  onMount(() => follow('/api/play/stream', (view) => { party = view.party; risk = view.risk; district = view.district; fight = view.fight; showDistrict = view.display === 'district' && !!view.district; }, (ok) => (lost = !ok)));
 </script>
 
 <svelte:head><title>Brackenwall</title></svelte:head>
@@ -37,6 +39,7 @@
     {/if}
   </div>
   {/if}
+  {#if fight}<div class="fightbox"><FightOrder {fight} big /></div>{/if}
   {#if risk}
     <div class="risk" aria-label="Risk: {risk.pool} of {risk.at}">
       {#each Array(risk.at) as _, i (i)}<span class:full={i < risk.pool}></span>{/each}
@@ -57,6 +60,7 @@
   .dot { position: absolute; width: 1.7vmin; height: 1.7vmin; left: -0.85vmin; top: -0.85vmin; border-radius: 50%; background: #ffd34d; border: 0.3vmin solid #7a1f12; box-shadow: 0 0 1.2vmin #000; }
   .ring { position: absolute; width: 5vmin; height: 5vmin; left: -2.5vmin; top: -2.5vmin; border-radius: 50%; border: 0.5vmin solid #ffd34d; box-shadow: 0 0 1.5vmin #000; animation: pulse 1.8s ease-out infinite; }
   .label { position: absolute; top: 3.2vmin; left: 0; transform: translateX(-50%); white-space: nowrap; font: 700 2.6vmin/1.2 system-ui, sans-serif; color: #fff; text-shadow: 0 0 0.6vmin #000, 0 0 0.6vmin #000, 0 0 1.2vmin #000; }
+  .fightbox { position: fixed; right: 1.5vmin; top: 1.5vmin; bottom: 1.5vmin; width: min(40vw, 70vmin); overflow: auto; z-index: 2; }
   .lost { position: fixed; right: 1vmin; bottom: 1vmin; width: 1.2vmin; height: 1.2vmin; border-radius: 50%; background: #7f2a22; opacity: 0.6; }
   .risk { position: fixed; left: 1.5vmin; bottom: 1.5vmin; display: flex; gap: 0.8vmin; padding: 1vmin; background: rgba(20, 17, 15, 0.8); border-radius: 1.2vmin; }
   .risk span { width: 3.2vmin; height: 3.2vmin; border-radius: 0.7vmin; border: 0.3vmin dashed #8a7350; box-sizing: border-box; }
