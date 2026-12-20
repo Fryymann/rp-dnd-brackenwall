@@ -33,6 +33,13 @@
   <div class="body">
     {#if room.what}<p class="what">{room.what}</p>{/if}
     {#if room.prompts?.length}<ul class="prompts">{#each room.prompts as p}<li>{p}</li>{/each}</ul>{/if}
+    {#if room.senses}
+      <dl class="senses">
+        {#each [['light', 'Light'], ['sound', 'Sound'], ['smell', 'Smell'], ['air', 'Air']] as [k, label] (k)}
+          {#if room.senses[k]}<dt>{label}</dt><dd>{room.senses[k]}</dd>{/if}
+        {/each}
+      </dl>
+    {/if}
 
     {#if enc || people.length}
       <section>
@@ -179,4 +186,7 @@
   .fogs button[aria-checked='true'] { background: #3a3024; color: #e8dfcf; font-weight: 600; }
   .ticks { display: flex; flex-wrap: wrap; gap: 0.4rem; }
   .ticks button.on { background: #3a3024; border-color: #d4a650; color: #d4a650; }
+  .senses { display: grid; grid-template-columns: auto 1fr; gap: 0.15rem 0.6rem; margin: 0.5rem 0 0; font-size: 0.9rem; }
+  .senses dt { color: #a89c88; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; padding-top: 0.15rem; }
+  .senses dd { margin: 0; color: #d8cfbf; }
 </style>

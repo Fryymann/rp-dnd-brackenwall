@@ -26,5 +26,5 @@ export function matAround(box, room = null) {
 }
 
 export const LAYERS = Object.freeze([
-  { id: 'traps', label: 'Traps' }, { id: 'secrets', label: 'Secrets' }, { id: 'loot', label: 'Loot' }, { id: 'people', label: 'People' },
+  { id: 'traps', label: 'Traps' }, { id: 'secrets', label: 'Secrets' }, { id: 'loot', label: 'Loot' }, { id: 'people', label: 'People' }, { id: 'details', label: 'Details' },
 ]);

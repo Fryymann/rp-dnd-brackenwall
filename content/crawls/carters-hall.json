@@ -93,6 +93,68 @@
         "fresh lime dust on sixty-year-old flagstones",
         "the hall’s floorboards creaking overhead"
       ],
+      "senses": {
+        "light": "Dark; chinks of lamplight through the floorboards above",
+        "sound": "Boots and voices on the boards overhead",
+        "smell": "Lime dust and old axle grease",
+        "air": "Cool and dry"
+      },
+      "props": [
+        {
+          "kind": "turntable",
+          "at": [
+            1,
+            1
+          ],
+          "w": 4,
+          "h": 4
+        },
+        {
+          "kind": "cart",
+          "at": [
+            2,
+            2
+          ],
+          "w": 2,
+          "label": "laden cart on the turntable"
+        },
+        {
+          "kind": "pillar",
+          "at": [
+            0,
+            1
+          ]
+        },
+        {
+          "kind": "pillar",
+          "at": [
+            5,
+            1
+          ]
+        },
+        {
+          "kind": "pillar",
+          "at": [
+            0,
+            4
+          ]
+        },
+        {
+          "kind": "pillar",
+          "at": [
+            5,
+            4
+          ]
+        },
+        {
+          "kind": "chain",
+          "at": [
+            3,
+            5
+          ],
+          "label": "hoist chain"
+        }
+      ],
       "draws": [
         "turntable",
         "tallies",
@@ -199,6 +261,70 @@
         "crates stencilled for festival eve",
         "a pay ledger open on a barrel"
       ],
+      "senses": {
+        "light": "Two hooded lanterns where the crew work",
+        "sound": "Sacks dropped, chain dragged, someone counting",
+        "smell": "Quicklime that catches the throat",
+        "air": "Dry, dusty, warm from bodies"
+      },
+      "props": [
+        {
+          "kind": "sack",
+          "at": [
+            0,
+            3
+          ],
+          "w": 3,
+          "label": "quicklime sacks"
+        },
+        {
+          "kind": "chain",
+          "at": [
+            5,
+            0
+          ],
+          "label": "new chain"
+        },
+        {
+          "kind": "crate",
+          "at": [
+            7,
+            0
+          ],
+          "w": 3,
+          "label": "festival-eve crates"
+        },
+        {
+          "kind": "crate",
+          "at": [
+            6,
+            3
+          ],
+          "w": 2
+        },
+        {
+          "kind": "barrel",
+          "at": [
+            10,
+            2
+          ],
+          "label": "pay ledger"
+        },
+        {
+          "kind": "pillar",
+          "at": [
+            4,
+            2
+          ]
+        },
+        {
+          "kind": "pillar",
+          "at": [
+            8,
+            2
+          ]
+        }
+      ],
       "layers": [
         {
           "step": "study",
@@ -281,6 +407,40 @@
         "a ring of identical blank keys",
         "a sealed order with the seal cut away",
         "shelves of old tally boards"
+      ],
+      "senses": {
+        "light": "One good lamp on the desk",
+        "sound": "A pen scratching; Murrow muttering sums",
+        "smell": "Lamp oil, ink, old wood",
+        "air": "Close and warm"
+      },
+      "props": [
+        {
+          "kind": "shelf",
+          "at": [
+            3,
+            1
+          ],
+          "h": 3,
+          "label": "tally boards"
+        },
+        {
+          "kind": "table",
+          "at": [
+            1,
+            2
+          ],
+          "w": 2,
+          "label": "desk, the order"
+        },
+        {
+          "kind": "rack",
+          "at": [
+            0,
+            1
+          ],
+          "label": "key tags"
+        }
       ],
       "layers": [
         {
@@ -382,6 +542,31 @@
         "an old guild ledger on a lectern",
         "harness brass hung in rows"
       ],
+      "senses": {
+        "light": "Pitch dark until a lamp comes in",
+        "sound": "Nothing; your own breathing",
+        "smell": "Twenty years of dust and leather",
+        "air": "Still, dry, a faint draught from the shelf door"
+      },
+      "props": [
+        {
+          "kind": "lectern",
+          "at": [
+            1,
+            1
+          ],
+          "label": "guild ledger"
+        },
+        {
+          "kind": "rack",
+          "at": [
+            3,
+            0
+          ],
+          "h": 3,
+          "label": "harness brass"
+        }
+      ],
       "features": [
         {
           "id": "CH-F1-SECRET-ROOM",
@@ -452,6 +637,49 @@
         "a girl hauling buckets with a rag over her mouth",
         "a stair cut new into old stone",
         "a sack hung from a beam over the walkway"
+      ],
+      "senses": {
+        "light": "A lantern on a hook, haloed in white dust",
+        "sound": "Buckets scraping, coughing",
+        "smell": "Lime; eyes water",
+        "air": "Thick with white dust"
+      },
+      "props": [
+        {
+          "kind": "sack",
+          "at": [
+            5,
+            0
+          ],
+          "w": 3,
+          "label": "lime sacks"
+        },
+        {
+          "kind": "bucket",
+          "at": [
+            1,
+            3
+          ],
+          "label": "buckets"
+        },
+        {
+          "kind": "sack",
+          "at": [
+            3,
+            2
+          ],
+          "label": "hung sack (trap)"
+        },
+        {
+          "kind": "stairs",
+          "at": [
+            6,
+            3
+          ],
+          "w": 2,
+          "h": 2,
+          "label": "new stair down"
+        }
       ],
       "features": [
         {
@@ -530,6 +758,39 @@
         "two crossbows on a rack",
         "a whistle on a cord"
       ],
+      "senses": {
+        "light": "Brazier glow, low and red",
+        "sound": "Dice rattling; a whistle on a cord tapping a crate",
+        "smell": "Charcoal smoke and wet wool",
+        "air": "Warm by the fire, cold air rising from the culvert way"
+      },
+      "props": [
+        {
+          "kind": "brazier",
+          "at": [
+            1,
+            2
+          ],
+          "label": "brazier"
+        },
+        {
+          "kind": "table",
+          "at": [
+            3,
+            2
+          ],
+          "label": "crate lid, dice"
+        },
+        {
+          "kind": "rack",
+          "at": [
+            5,
+            1
+          ],
+          "h": 2,
+          "label": "crossbows"
+        }
+      ],
       "player": {
         "name": "Guard post",
         "what": "A guard post with a brazier."
@@ -593,6 +854,38 @@
         "a lime-crusted hopper hanging from the ceiling",
         "a dark chute that drops away",
         "wet footprints coming up from below"
+      ],
+      "senses": {
+        "light": "Dark",
+        "sound": "Water dripping far below; grain chute groans",
+        "smell": "Wet lime and mould",
+        "air": "Damp, cold air pulled up the chute"
+      },
+      "props": [
+        {
+          "kind": "hole",
+          "at": [
+            3,
+            2
+          ],
+          "label": "chute down"
+        },
+        {
+          "kind": "hole",
+          "at": [
+            1,
+            3
+          ],
+          "label": "climb from culvert"
+        },
+        {
+          "kind": "chain",
+          "at": [
+            1,
+            1
+          ],
+          "label": "hopper chain"
+        }
       ],
       "features": [
         {
@@ -677,6 +970,32 @@
         "cart ruts in the silt under the grate",
         "something pale moving in the water further on"
       ],
+      "senses": {
+        "light": "Grey daylight at the grate end, then black",
+        "sound": "Water slapping the walls; cart wheels overhead near the grate",
+        "smell": "Cold silt and lime",
+        "air": "Freezing draught along the whole run"
+      },
+      "props": [
+        {
+          "kind": "water",
+          "at": [
+            0,
+            0
+          ],
+          "w": 15,
+          "h": 2
+        },
+        {
+          "kind": "grate",
+          "at": [
+            14,
+            0
+          ],
+          "h": 2,
+          "label": "street grate"
+        }
+      ],
       "features": [
         {
           "kind": "hazard",
@@ -739,6 +1058,33 @@
         "drag marks in the frost",
         "pried-off plaques heaped in a corner",
         "frost on the stone though the air is still"
+      ],
+      "senses": {
+        "light": "Dark; frost catches any lamp",
+        "sound": "Distant picks from the Bone pit",
+        "smell": "Cold stone and old bone",
+        "air": "Colder than it should be, and still"
+      },
+      "props": [
+        {
+          "kind": "stairs",
+          "at": [
+            4,
+            0
+          ],
+          "w": 2,
+          "h": 2,
+          "label": "stair up"
+        },
+        {
+          "kind": "rubble",
+          "at": [
+            3,
+            4
+          ],
+          "w": 3,
+          "label": "pried-off plaques"
+        }
       ],
       "layers": [
         {
@@ -813,6 +1159,38 @@
         "harness-brass offerings on the ledges",
         "empty niches, drag marks leading down",
         "one driver’s eyes follow you"
+      ],
+      "senses": {
+        "light": "Dark; brass offerings wink back at a lamp",
+        "sound": "Horseshoes ticking against stone when the air moves",
+        "smell": "Dry bone and tallow",
+        "air": "Cold, a slow draught down the hall"
+      },
+      "props": [
+        {
+          "kind": "niches",
+          "at": [
+            5,
+            0
+          ],
+          "w": 9
+        },
+        {
+          "kind": "niches",
+          "at": [
+            0,
+            3
+          ],
+          "w": 14
+        },
+        {
+          "kind": "bones",
+          "at": [
+            9,
+            1
+          ],
+          "label": "empty niche, drag marks"
+        }
       ],
       "draws": [
         "horseshoes",
@@ -927,6 +1305,50 @@
         "the mouth of a chute in the ceiling",
         "a worn man in chains among the haulers?"
       ],
+      "senses": {
+        "light": "Dark; the haulers need none",
+        "sound": "Picks, the scrape of shovels, no voices",
+        "smell": "Turned earth and old death",
+        "air": "Cold, gritty"
+      },
+      "props": [
+        {
+          "kind": "pit",
+          "at": [
+            1,
+            2
+          ],
+          "w": 3,
+          "h": 2,
+          "label": "dig"
+        },
+        {
+          "kind": "rubble",
+          "at": [
+            4,
+            3
+          ],
+          "w": 3,
+          "h": 2,
+          "label": "spoil heap"
+        },
+        {
+          "kind": "hole",
+          "at": [
+            6,
+            0
+          ],
+          "label": "chute mouth"
+        },
+        {
+          "kind": "bones",
+          "at": [
+            0,
+            4
+          ],
+          "label": "bones"
+        }
+      ],
       "question": "If Edge has not come back yet: is that him, hauling in chains?",
       "spotlight": {
         "Barklar": "Frost and earth: shape the spoil heap into cover, or slick the floor under the diggers."
@@ -980,6 +1402,40 @@
         "a schedule nailed up, days crossed off",
         "a feeding rota in a careful hand",
         "the stair down hums faintly"
+      ],
+      "senses": {
+        "light": "A shuttered lantern",
+        "sound": "A low hum coming up the stair",
+        "smell": "Candle smoke and cold iron",
+        "air": "Cold; frost thickest on the stair"
+      },
+      "props": [
+        {
+          "kind": "stairs",
+          "at": [
+            4,
+            2
+          ],
+          "w": 2,
+          "h": 2,
+          "label": "stair to the Waystone"
+        },
+        {
+          "kind": "table",
+          "at": [
+            1,
+            2
+          ],
+          "label": "rota, horn"
+        },
+        {
+          "kind": "carving",
+          "at": [
+            5,
+            0
+          ],
+          "label": "schedule"
+        }
       ],
       "layers": [
         {
@@ -1077,6 +1533,49 @@
         "beeswax stubs, very old",
         "a hand-wide shaft in the floor, breathing cold"
       ],
+      "senses": {
+        "light": "Dark; beeswax stubs will still light",
+        "sound": "Quiet. The picks outside sound far away",
+        "smell": "Old beeswax",
+        "air": "Cold breath from the shaft in the floor"
+      },
+      "props": [
+        {
+          "kind": "altar",
+          "at": [
+            2,
+            1
+          ],
+          "w": 2,
+          "label": "road-stone altar"
+        },
+        {
+          "kind": "carving",
+          "at": [
+            5,
+            1
+          ],
+          "h": 2,
+          "label": "founders’ carving"
+        },
+        {
+          "kind": "hole",
+          "at": [
+            1,
+            4
+          ],
+          "label": "breathing shaft"
+        },
+        {
+          "kind": "table",
+          "at": [
+            2,
+            3
+          ],
+          "w": 2,
+          "label": "beeswax stubs"
+        }
+      ],
       "features": [
         {
           "kind": "rest",
@@ -1162,6 +1661,40 @@
         "a pair of drover’s boots sticking out of the rubble",
         "a stair going up into bricks"
       ],
+      "senses": {
+        "light": "Dark",
+        "sound": "Stone settling",
+        "smell": "Dust and old leather",
+        "air": "Still"
+      },
+      "props": [
+        {
+          "kind": "rubble",
+          "at": [
+            0,
+            1
+          ],
+          "w": 3,
+          "h": 2,
+          "label": "fallen niche stones"
+        },
+        {
+          "kind": "stairs",
+          "at": [
+            3,
+            1
+          ],
+          "label": "bricked stair up"
+        },
+        {
+          "kind": "bones",
+          "at": [
+            3,
+            2
+          ],
+          "label": "boots"
+        }
+      ],
       "features": [
         {
           "kind": "problem",
@@ -1234,6 +1767,51 @@
         "a tall figure in a rotted greatcoat, humming and stopping",
         "a circle of dried blood on the floor",
         "chalk on the stone: “to the bridge, 214°”"
+      ],
+      "senses": {
+        "light": "The marks on the stone glow faintly when a captive moves",
+        "sound": "Humming that starts and stops",
+        "smell": "Cold stone, old blood",
+        "air": "Dry and very cold"
+      },
+      "props": [
+        {
+          "kind": "stone",
+          "at": [
+            4,
+            2
+          ],
+          "w": 2,
+          "h": 2,
+          "label": "the Waystone"
+        },
+        {
+          "kind": "grave",
+          "at": [
+            4,
+            4
+          ],
+          "w": 2,
+          "label": "open grave"
+        },
+        {
+          "kind": "circle",
+          "at": [
+            1,
+            2
+          ],
+          "w": 2,
+          "h": 2,
+          "label": "dried blood circle"
+        },
+        {
+          "kind": "carving",
+          "at": [
+            7,
+            1
+          ],
+          "label": "chalk: to the bridge, 214°"
+        }
       ],
       "draws": [
         "three marks",
@@ -1363,6 +1941,39 @@
         "the bar on the door, with a locksmith’s mark",
         "a hand-wide shaft in the ceiling"
       ],
+      "senses": {
+        "light": "Black",
+        "sound": "Shallow breathing; a chain shifting",
+        "smell": "Unwashed people, damp straw",
+        "air": "Stale and cold"
+      },
+      "props": [
+        {
+          "kind": "shackles",
+          "at": [
+            3,
+            0
+          ],
+          "h": 3,
+          "label": "three captives"
+        },
+        {
+          "kind": "bucket",
+          "at": [
+            1,
+            3
+          ],
+          "label": "water bucket"
+        },
+        {
+          "kind": "hole",
+          "at": [
+            1,
+            1
+          ],
+          "label": "shaft in the ceiling"
+        }
+      ],
       "checks": [
         {
           "skill": "Sleight of Hand",
@@ -1434,6 +2045,23 @@
         "a lamp flame that leans toward the end",
         "the rock face at the end, scored with the same script"
       ],
+      "senses": {
+        "light": "Lamps burn blue and low",
+        "sound": "Your own heartbeat",
+        "smell": "Nothing; the air is wrong",
+        "air": "Bad air past the first 10 ft"
+      },
+      "props": [
+        {
+          "kind": "carving",
+          "at": [
+            0,
+            5
+          ],
+          "w": 2,
+          "label": "rock face, scored script"
+        }
+      ],
       "features": [
         {
           "kind": "hazard",
@@ -1490,6 +2118,47 @@
         "two bedrolls and a brazier",
         "a stone decanter that never runs dry",
         "a half-burned diagram pinned to a bedroll"
+      ],
+      "senses": {
+        "light": "Brazier embers; daylight far up the well",
+        "sound": "Water trickling from the decanter",
+        "smell": "Smoke and sleep",
+        "air": "Warmer here, a draught down the well"
+      },
+      "props": [
+        {
+          "kind": "ladder",
+          "at": [
+            3,
+            0
+          ],
+          "label": "rungs up"
+        },
+        {
+          "kind": "bed",
+          "at": [
+            0,
+            2
+          ],
+          "h": 2,
+          "label": "bedroll"
+        },
+        {
+          "kind": "bed",
+          "at": [
+            1,
+            3
+          ],
+          "label": "bedroll"
+        },
+        {
+          "kind": "brazier",
+          "at": [
+            2,
+            2
+          ],
+          "label": "brazier, decanter"
+        }
       ],
       "features": [
         {
