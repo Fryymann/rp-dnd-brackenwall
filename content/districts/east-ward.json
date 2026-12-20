@@ -1,7 +1,7 @@
 {
   "$schema": "../schema/file.json",
   "meta": {
-    "title": "East Ward (slice for the Carters’ Hall pilot)",
+    "title": "East Ward",
     "status": "draft",
     "sources": [
       "The East Ward plan, Claude Doc: https://claude.ai/artifact/RHjkBZstSVEGXbFBckkhQU",
@@ -10,7 +10,8 @@
     ],
     "notes": [
       "Ian, Dec 19: the tavern is the Bent Nail, the guardhouse is the Central Watch House, and the proposed home addresses are OK. Faces new in the ward plan (Edda Glim, Rusk, Mother Tannet) are proposals.",
-      "Hours follow the ward plan’s proposal by kind of place."
+      "Hours follow the ward plan’s proposal by kind of place.",
+      "Dec 20: the whole ward from the plan: 21 atlas blocks, 10 streets, 22 venues, the knock table and the five-day changes. All draft until Ian adopts them. Faces new in the ward plan are proposals."
     ]
   },
   "places": [
@@ -20,14 +21,78 @@
       "name": "East Ward",
       "status": "draft",
       "what": "The party’s home district: the north-bank blocks between Market Street and the Eastern Gate. The Watch House at the southwest corner, the Bent Nail near the gate, their homes between, so every errand crosses the ward. Anything inside is under five minutes on foot.",
-      "notes": "Working name. Slice for the Carters’ Hall pilot only: the anchors, the hall and the ready-check shops. The rest of the ward plan (streets, knock table, five-day changes) comes with the district map (milestone 8).",
+      "notes": "Working name. 21 atlas blocks from Market Street to the wall, Manor Street (both sides) to Tidewall Lane. If it feels too big at the table, the north side of Manor Street (N16, N17, N19) is the easiest row to hand to North Terrace. About 25 doors are prepared; any other door answers through the knock table (T-EW-KNOCK).",
       "links": [
         "CH"
       ],
       "player": {
         "name": "East Ward",
         "what": "Home: the blocks between Market Street and the Eastern Gate."
-      }
+      },
+      "shape": {
+        "atlasBlocks": [
+          "BW-N16",
+          "BW-N17",
+          "BW-N19",
+          "BW-N26",
+          "BW-N27",
+          "BW-N28",
+          "BW-N29",
+          "BW-N36",
+          "BW-N37",
+          "BW-N38",
+          "BW-N39",
+          "BW-N40",
+          "BW-N47",
+          "BW-N48",
+          "BW-N49",
+          "BW-N50",
+          "BW-N56",
+          "BW-N57",
+          "BW-N58",
+          "BW-N59",
+          "BW-N60"
+        ]
+      },
+      "days": [
+        {
+          "left": 5,
+          "text": "Bunting arrives in crates on Eastgate Street. Families of the missing gather at the Rest House.",
+          "pressure": "Grief made local: names the party can put faces to."
+        },
+        {
+          "left": 4,
+          "text": "Platforms going up on Market Street. The watch doubles patrols on Quay Street.",
+          "pressure": "Pell asks where they have been."
+        },
+        {
+          "left": 3,
+          "text": "First snow. A dusk curfew is posted on every notice board; most doors close an hour early. Prices rise at the Provisioner.",
+          "pressure": "Night walks need a reason or a favor. A regular the party cares about can go missing today."
+        },
+        {
+          "left": 2,
+          "text": "The last caravan south leaves. Out-of-town crowds at the gate; the Bent Nail is full; strangers on every corner.",
+          "pressure": "Harder to spot who is watching them."
+        },
+        {
+          "left": 1,
+          "text": "Lanterns on every house; Darin’s crew works through the night; the drains smell wrong.",
+          "pressure": "The quiet before; the ward expects the party to have answers."
+        },
+        {
+          "left": 0,
+          "text": "The bell.",
+          "pressure": "Whatever they have built here is what they can call on."
+        }
+      ],
+      "prompts": [
+        "Ready check before the hall or the gate: each player reads out Warm, Fed, Watered, Lit and their Supplies count.",
+        "Warm: winter cloak, gloves, boots. Tailor and Cloth Shop, Leatherworker (boots, gloves), Miners’ Supply (furs). Missing in hard cold: DC 10 Con save each hour or 1 Exhaustion. Fed: a few days of trail rations. Old Town Provisioner, East Ward Kitchen (trail packs). A day without food ends with 1 Exhaustion.",
+        "Watered: a full waterskin. North Drawhouse on Terrace Lane, one street north (an abduction site; the queue talks). Waterskins at the Leatherworker. Sewer water: Con save or Poisoned. Lit: a light and spare oil. Street Lantern Store (Darin Moss), Glass and Lamp Shop (Edda Glim).",
+        "Running a walk: players name the route; one sense detail and one thing in motion per new stretch; one open door per walk; a stop is about 10 minutes. A walked street goes fast after.",
+        "Teach it in the world first: the gate guard asks “You dressed for that?”, Rusk won’t sell a lantern without asking about oil, Mara presses bread on them."
+      ]
     },
     {
       "id": "BW-N56-06",
@@ -325,6 +390,512 @@
         "name": "Tailor and Cloth Shop",
         "what": "Chandler Street."
       }
+    },
+    {
+      "id": "EW-ST-MANOR",
+      "kind": "street",
+      "parent": "EW",
+      "name": "Manor Street",
+      "status": "draft",
+      "shape": {
+        "atlasStreet": "NR3"
+      },
+      "what": "Uphill and tidy, clerks walking to the manor. The northern edge.",
+      "prompts": [
+        "Sound or smell: Fresh-swept stone, a bell from the Infirmary.",
+        "Regular: Berrin Kett (existing), red cord on his wrist, sketching boats on his way to work.",
+        "Where the name shows: Brass plaques on the corner posts."
+      ],
+      "player": {
+        "name": "Manor Street"
+      }
+    },
+    {
+      "id": "EW-ST-CHANDLER",
+      "kind": "street",
+      "parent": "EW",
+      "name": "Chandler Street",
+      "status": "draft",
+      "shape": {
+        "atlasStreet": "NR4"
+      },
+      "what": "Small shops, mending and cooking.",
+      "prompts": [
+        "Sound or smell: Lamp oil, a pot mender’s tapping.",
+        "Regular: Hob Varnell, the pot mender, who argues with his own anvil.",
+        "Where the name shows: The name painted on the glass of each corner lamp."
+      ],
+      "player": {
+        "name": "Chandler Street"
+      }
+    },
+    {
+      "id": "EW-ST-EASTGATE",
+      "kind": "street",
+      "parent": "EW",
+      "name": "Eastgate Street",
+      "status": "draft",
+      "shape": {
+        "atlasStreet": "NR5"
+      },
+      "what": "The busy spine: carts from the gate to the square.",
+      "prompts": [
+        "Sound or smell: Horses, hay, meat pies.",
+        "Regular: Pip Brindle (existing), on the Provisioner’s step in his patchwork waistcoat.",
+        "Where the name shows: Carved posts that count the feet to the square."
+      ],
+      "player": {
+        "name": "Eastgate Street"
+      }
+    },
+    {
+      "id": "EW-ST-QUAY",
+      "kind": "street",
+      "parent": "EW",
+      "name": "Quay Street",
+      "status": "draft",
+      "shape": {
+        "atlasStreet": "NR6"
+      },
+      "what": "Watch patrols, gate traffic, quieter homes between.",
+      "prompts": [
+        "Sound or smell: Boots on stone, the Watch House door.",
+        "Regular: Wynn, a watch runner of about twelve, who knows everyone’s business.",
+        "Where the name shows: Notice boards headed with the street name."
+      ],
+      "player": {
+        "name": "Quay Street"
+      }
+    },
+    {
+      "id": "EW-ST-TIDEWALL",
+      "kind": "street",
+      "parent": "EW",
+      "name": "Tidewall Lane",
+      "status": "draft",
+      "shape": {
+        "atlasStreet": "NR7"
+      },
+      "what": "River mist, steps down to the water. The southern edge.",
+      "prompts": [
+        "Sound or smell: Gulls, water against the wall.",
+        "Regular: Old Sefa, who fishes off the steps and remembers every flood.",
+        "Where the name shows: Flood marks chiselled into the wall, each with a year and “Tidewall”."
+      ],
+      "player": {
+        "name": "Tidewall Lane"
+      }
+    },
+    {
+      "id": "EW-ST-MARKET",
+      "kind": "street",
+      "parent": "EW",
+      "name": "Market Street",
+      "status": "draft",
+      "shape": {
+        "atlasStreet": "NC6"
+      },
+      "what": "Overflow from the square; festival setup. The western edge.",
+      "prompts": [
+        "Sound or smell: Hammering, haggling, music practice.",
+        "Regular: A stage carpenter building platforms for the bell.",
+        "Where the name shows: Market banners on each corner."
+      ],
+      "player": {
+        "name": "Market Street"
+      }
+    },
+    {
+      "id": "EW-ST-POTTERS",
+      "kind": "street",
+      "parent": "EW",
+      "name": "Potters’ Lane",
+      "status": "draft",
+      "shape": {
+        "atlasStreet": "NC7"
+      },
+      "what": "Narrow and lived-in, kids underfoot.",
+      "prompts": [
+        "Sound or smell: Clay dust, washing lines.",
+        "Regular: Two siblings who race between the Watch House and the Lantern Store.",
+        "Where the name shows: Glazed name tiles set into the walls."
+      ],
+      "player": {
+        "name": "Potters’ Lane"
+      }
+    },
+    {
+      "id": "EW-ST-STONECUTTERS",
+      "kind": "street",
+      "parent": "EW",
+      "name": "Stonecutters’ Lane",
+      "status": "draft",
+      "shape": {
+        "atlasStreet": "NC8"
+      },
+      "what": "Workshop yards behind the houses.",
+      "prompts": [
+        "Sound or smell: Chisels, grit.",
+        "Regular: An apprentice who carves a new letter style on every corner.",
+        "Where the name shows: Each corner’s name in a different carved hand."
+      ],
+      "player": {
+        "name": "Stonecutters’ Lane"
+      }
+    },
+    {
+      "id": "EW-ST-FREIGHT",
+      "kind": "street",
+      "parent": "EW",
+      "name": "North Freight Street",
+      "status": "draft",
+      "shape": {
+        "atlasStreet": "NC9"
+      },
+      "what": "Heavy carts to Freight Bridge, iron drain grates.",
+      "prompts": [
+        "Sound or smell: Ore dust, axles, the drains breathing cold air.",
+        "Regular: Tamsin Pike (existing), teamster, sleeve rolled up, singing ferry songs.",
+        "Where the name shows: Freight tags nailed to posts."
+      ],
+      "notes": "The drain grates are a deliberate seed for the sewer crawls; the Culvert entrance to Carters’ Hall is under this street.",
+      "player": {
+        "name": "North Freight Street"
+      }
+    },
+    {
+      "id": "EW-ST-GATEHOUSE",
+      "kind": "street",
+      "parent": "EW",
+      "name": "Gatehouse Lane",
+      "status": "draft",
+      "shape": {
+        "atlasStreet": "NC10"
+      },
+      "what": "Along the wall, homes of gate guards.",
+      "prompts": [
+        "Sound or smell: Quiet; stairs up to the wall walk.",
+        "Regular: A retired gate sergeant who sits by the wall stairs.",
+        "Where the name shows: The shift rota chalked on the wall with the lane’s name."
+      ],
+      "player": {
+        "name": "Gatehouse Lane"
+      }
+    },
+    {
+      "id": "BW-N37-02",
+      "kind": "building",
+      "parent": "EW",
+      "name": "Potter’s Shop",
+      "status": "draft",
+      "shape": {
+        "atlas": "BW-N37-02"
+      },
+      "what": "Pots, jars and sealed clay flasks.",
+      "hours": {
+        "open": "08:00",
+        "close": "18:00"
+      },
+      "people": [
+        "P-BRANNOC"
+      ],
+      "offers": [
+        "Sealed clay flasks (oil, holy water).",
+        "Cheap vials."
+      ],
+      "notes": "Hook: kids keep stealing his drying pots; he will pay to catch them.",
+      "player": {
+        "name": "Potter’s Shop",
+        "what": "Chandler Street."
+      }
+    },
+    {
+      "id": "BW-N37-01",
+      "kind": "building",
+      "parent": "EW",
+      "name": "Pot Mender",
+      "status": "draft",
+      "shape": {
+        "atlas": "BW-N37-01"
+      },
+      "what": "Mends gear of any kind; buys scrap.",
+      "hours": {
+        "open": "08:00",
+        "close": "18:00"
+      },
+      "people": [
+        "P-HOB-VARNELL"
+      ],
+      "offers": [
+        "Fixes gear.",
+        "Buys scrap."
+      ],
+      "notes": "Hook: buys scrap from drain workers and knows which grates were opened lately.",
+      "player": {
+        "name": "Pot Mender",
+        "what": "Chandler Street."
+      }
+    },
+    {
+      "id": "BW-N26-07",
+      "kind": "building",
+      "parent": "EW",
+      "name": "North Ward Physic Pantry",
+      "status": "draft",
+      "shape": {
+        "atlas": "BW-N26-07"
+      },
+      "what": "Bandages and remedies, run for the Infirmary.",
+      "hours": {
+        "open": "07:00",
+        "close": "19:00"
+      },
+      "offers": [
+        "Bandages, healer’s kits, antitoxin."
+      ],
+      "notes": "Face: a quiet orderly from the Infirmary. Hook: running short of bandages since the disappearances began. After hours: emergencies only.",
+      "player": {
+        "name": "North Ward Physic Pantry",
+        "what": "Chandler Street."
+      }
+    },
+    {
+      "id": "BW-N38-07",
+      "kind": "building",
+      "parent": "EW",
+      "name": "East Ward Kitchen",
+      "status": "draft",
+      "shape": {
+        "atlas": "BW-N38-07"
+      },
+      "what": "Hot meals late, for the night shift.",
+      "hours": {
+        "open": "06:00",
+        "close": "22:00"
+      },
+      "people": [
+        "P-MA-DUGGAN"
+      ],
+      "offers": [
+        "Hot meals; a good meal before a crawl gives Heroic Inspiration.",
+        "Trail packs (Fed)."
+      ],
+      "notes": "Hook: night-shift regulars talk about lights under the street. After hours: serves night-shift workers at the side door.",
+      "player": {
+        "name": "East Ward Kitchen",
+        "what": "Chandler Street."
+      }
+    },
+    {
+      "id": "BW-N28-08",
+      "kind": "building",
+      "parent": "EW",
+      "name": "East Ward Rest House",
+      "status": "draft",
+      "shape": {
+        "atlas": "BW-N28-08"
+      },
+      "what": "Beds for those with nowhere else.",
+      "hours": {
+        "open": "00:00",
+        "close": "24:00"
+      },
+      "offers": [
+        "Somewhere to stash a rescued person safely."
+      ],
+      "notes": "Face: a tired volunteer. Hook: families of the missing are staying here; Big Joe’s family might be among them.",
+      "player": {
+        "name": "East Ward Rest House",
+        "what": "Chandler Street."
+      }
+    },
+    {
+      "id": "BW-N36-12",
+      "kind": "building",
+      "parent": "EW",
+      "name": "Secondhand Goods Shop",
+      "status": "draft",
+      "shape": {
+        "atlas": "BW-N36-12"
+      },
+      "what": "Odd things from nowhere in particular.",
+      "hours": {
+        "open": "08:00",
+        "close": "18:00"
+      },
+      "people": [
+        "P-OLD-MAGS"
+      ],
+      "offers": [
+        "A different odd item each visit (roll T-CURIO); now and then a real minor magic item."
+      ],
+      "notes": "Hook: rewards coming back. Old Mags never says where things came from.",
+      "player": {
+        "name": "Secondhand Goods Shop",
+        "what": "Eastgate Street."
+      }
+    },
+    {
+      "id": "BW-N39-02",
+      "kind": "building",
+      "parent": "EW",
+      "name": "Wayside Shrine",
+      "status": "draft",
+      "shape": {
+        "atlas": "BW-N39-02"
+      },
+      "what": "A small roadside shrine near the gate.",
+      "hours": {
+        "open": "07:00",
+        "close": "17:00"
+      },
+      "offers": [
+        "Blessings, holy water."
+      ],
+      "notes": "Face: a young acolyte. A possible place for Merriweather’s body (open question). Locked after dusk.",
+      "player": {
+        "name": "Wayside Shrine",
+        "what": "Eastgate Street."
+      }
+    },
+    {
+      "id": "BW-N49-03",
+      "kind": "building",
+      "parent": "EW",
+      "name": "Eastgate Stables",
+      "status": "draft",
+      "shape": {
+        "atlas": "BW-N49-03"
+      },
+      "what": "Horse hire by the gate.",
+      "hours": {
+        "open": "08:00",
+        "close": "18:00"
+      },
+      "offers": [
+        "Horse hire; a fast ride to another site."
+      ],
+      "notes": "Face: a stable hand. Hook: heard carts moving at night with no lanterns.",
+      "player": {
+        "name": "Eastgate Stables",
+        "what": "Eastgate Street."
+      }
+    },
+    {
+      "id": "BW-N49-04",
+      "kind": "building",
+      "parent": "EW",
+      "name": "Eastgate Public Privy",
+      "status": "draft",
+      "shape": {
+        "atlas": "BW-N49-04"
+      },
+      "what": "The ward’s public privy.",
+      "hours": {
+        "open": "00:00",
+        "close": "24:00"
+      },
+      "offers": [
+        "Not much."
+      ],
+      "notes": "Hook: it drains somewhere. A grim back way into the sewers.",
+      "player": {
+        "name": "Eastgate Public Privy",
+        "what": "Eastgate Street."
+      }
+    },
+    {
+      "id": "BW-N59-05",
+      "kind": "building",
+      "parent": "EW",
+      "name": "Eastgate Cart House",
+      "status": "draft",
+      "shape": {
+        "atlas": "BW-N59-05"
+      },
+      "what": "Cart hire and a yard full of numbered carts.",
+      "hours": {
+        "open": "08:00",
+        "close": "18:00"
+      },
+      "offers": [
+        "Cart hire.",
+        "The yard ledger logs which numbered cart went where."
+      ],
+      "notes": "Face: a tally keeper. Hook: the prisoner Gunther loaded people onto “Cart 4”; the ledger might say whose it is (open question: use it as a clue chain?).",
+      "player": {
+        "name": "Eastgate Cart House",
+        "what": "Quay Street."
+      }
+    },
+    {
+      "id": "BW-N50-02",
+      "kind": "building",
+      "parent": "EW",
+      "name": "Eastern Gate Watch",
+      "status": "draft",
+      "shape": {
+        "atlas": "BW-N50-02"
+      },
+      "what": "The gate post on the wall.",
+      "hours": {
+        "open": "00:00",
+        "close": "24:00"
+      },
+      "offers": [
+        "The arrivals log."
+      ],
+      "notes": "Face: a bored gate guard. Hook: who came in through the gate the night of each abduction. After hours: a night desk, not Pell. Teaches the ready check: “You dressed for that?”",
+      "player": {
+        "name": "Eastern Gate Watch",
+        "what": "Quay Street."
+      }
+    },
+    {
+      "id": "BW-N16-08",
+      "kind": "building",
+      "parent": "EW",
+      "name": "Town Infirmary",
+      "status": "draft",
+      "shape": {
+        "atlas": "BW-N16-08"
+      },
+      "what": "The town’s healers.",
+      "hours": {
+        "open": "00:00",
+        "close": "24:00"
+      },
+      "offers": [
+        "Healing for coin."
+      ],
+      "notes": "Face: a brisk healer. Hook: colleagues of Dr. Cox at the Aid House; nervous since the mortuary shaft.",
+      "player": {
+        "name": "Town Infirmary",
+        "what": "Manor Street."
+      }
+    },
+    {
+      "id": "BW-N26-03",
+      "kind": "building",
+      "parent": "EW",
+      "name": "North Reading Room",
+      "status": "draft",
+      "shape": {
+        "atlas": "BW-N26-03"
+      },
+      "what": "Old maps, records and a quiet table.",
+      "hours": {
+        "open": "07:00",
+        "close": "17:00"
+      },
+      "offers": [
+        "Old maps and records, including the old drains."
+      ],
+      "notes": "Face: a reading-room keeper. Hook: an old waterworks plan with streets that do not exist on any current map. Locked after dusk.",
+      "player": {
+        "name": "North Reading Room",
+        "what": "Manor Street."
+      }
     }
   ],
   "people": [
@@ -483,6 +1054,224 @@
       "player": {
         "name": "Pip Brindle"
       }
+    },
+    {
+      "id": "P-BRANNOC",
+      "name": "Brannoc",
+      "status": "draft",
+      "place": "BW-N37-02",
+      "look": "Hands always grey with slip.",
+      "voice": "“Mind the shelf. No, the other shelf.”",
+      "want": "To catch the kids who steal his drying pots.",
+      "offers": [
+        "Sealed flasks at cost, once a Friend."
+      ],
+      "step": "stranger",
+      "player": {
+        "name": "Brannoc"
+      }
+    },
+    {
+      "id": "P-HOB-VARNELL",
+      "name": "Hob Varnell",
+      "status": "draft",
+      "place": "BW-N37-01",
+      "look": "Argues with his own anvil.",
+      "voice": "“Bent? It’s not bent. It’s been taught a lesson.”",
+      "want": "Scrap, and someone to listen.",
+      "offers": [
+        "Which drain grates were opened lately."
+      ],
+      "step": "stranger",
+      "player": {
+        "name": "Hob Varnell"
+      }
+    },
+    {
+      "id": "P-MA-DUGGAN",
+      "name": "Ma Duggan",
+      "status": "draft",
+      "place": "BW-N38-07",
+      "look": "Flour to the elbows; feeds the night shift.",
+      "voice": "“Sit. Eat. Then talk.”",
+      "want": "For her night-shift regulars to come home.",
+      "offers": [
+        "A hot meal before a crawl.",
+        "Hide someone for a night, once a Friend."
+      ],
+      "step": "stranger",
+      "player": {
+        "name": "Ma Duggan"
+      }
+    },
+    {
+      "id": "P-OLD-MAGS",
+      "name": "Old Mags",
+      "status": "draft",
+      "place": "BW-N36-12",
+      "look": "Rings on every finger, none matching.",
+      "voice": "“Where’s it from? From here, now.”",
+      "want": "Never to be asked where things came from.",
+      "offers": [
+        "A curio each visit."
+      ],
+      "step": "stranger",
+      "player": {
+        "name": "Old Mags"
+      }
+    }
+  ],
+  "tables": [
+    {
+      "id": "T-EW-KNOCK",
+      "name": "Who answers the door",
+      "status": "draft",
+      "kind": "range",
+      "dice": "1d20",
+      "suggestOnly": true,
+      "when": "A player knocks on a door with no card. Who answers, what they are doing, one thing they want. A result worth keeping goes on that address.",
+      "rows": [
+        {
+          "range": [
+            1,
+            1
+          ],
+          "text": "Nobody. Shutters closed, a cold hearth; a neighbour leans out: “Gone since the bell rang last.”"
+        },
+        {
+          "range": [
+            2,
+            2
+          ],
+          "text": "A widow mending nets by the window. Wants someone to carry coal up before the snow."
+        },
+        {
+          "range": [
+            3,
+            3
+          ],
+          "text": "Three children and no adult. They want to know if the party has seen their brother (he is at work)."
+        },
+        {
+          "range": [
+            4,
+            4
+          ],
+          "text": "A clerk from the manor, still in his good coat, eating standing up. Wants quiet. Knows who signs the freight permits."
+        },
+        {
+          "range": [
+            5,
+            5
+          ],
+          "text": "A carter’s wife counting coins on the table. Her husband drives for Vale Logistics and is late home."
+        },
+        {
+          "range": [
+            6,
+            6
+          ],
+          "text": "A retired gate guard with a bad knee. Wants news from outside the walls; trades old stories of the north road."
+        },
+        {
+          "range": [
+            7,
+            7
+          ],
+          "text": "A baker’s apprentice asleep on his feet. Bread at dawn if they come back; wants someone to wake him on time."
+        },
+        {
+          "range": [
+            8,
+            8
+          ],
+          "text": "A family packing to leave before the snow. Wants a buyer for a hand cart."
+        },
+        {
+          "range": [
+            9,
+            9
+          ],
+          "text": "A hedge-witch who sells charms from her back door. Wants river sand and one honest compliment."
+        },
+        {
+          "range": [
+            10,
+            10
+          ],
+          "text": "Two lodgers mid-argument. Each wants the party to say the other is wrong."
+        },
+        {
+          "range": [
+            11,
+            11
+          ],
+          "text": "An old man who swears the drains sing at night. Wants someone to listen at his cellar grate."
+        },
+        {
+          "range": [
+            12,
+            12
+          ],
+          "text": "A tailor’s outworker sewing festival bunting by the yard. Wants thread; pays in gossip."
+        },
+        {
+          "range": [
+            13,
+            13
+          ],
+          "text": "A young couple just moved in from the farms. Want to know where to buy winter boots."
+        },
+        {
+          "range": [
+            14,
+            14
+          ],
+          "text": "A watchman off shift, boots off. Wants sleep; tells them what the patrols are told to look for."
+        },
+        {
+          "range": [
+            15,
+            15
+          ],
+          "text": "A locksmith who will not open the door, only talk through it. Wants them gone; knows every cellar lock on the street."
+        },
+        {
+          "range": [
+            16,
+            16
+          ],
+          "text": "A grandmother who mistakes one of them for her grandson. Wants a visit; insists on feeding them."
+        },
+        {
+          "range": [
+            17,
+            17
+          ],
+          "text": "A man scrubbing chalk marks off his door. Wants to know who keeps marking it."
+        },
+        {
+          "range": [
+            18,
+            18
+          ],
+          "text": "A festival musician practising the bell song. Wants an audience; knows the song’s old verse no one sings."
+        },
+        {
+          "range": [
+            19,
+            19
+          ],
+          "text": "Someone the party has met before (Ian’s pick), who lives here. They want the party to keep it quiet."
+        },
+        {
+          "range": [
+            20,
+            20
+          ],
+          "text": "A frightened neighbour who saw a cart take someone at night, last week. Wants protection before she says more."
+        }
+      ]
     }
   ]
 }

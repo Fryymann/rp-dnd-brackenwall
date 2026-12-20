@@ -1,6 +1,7 @@
 <script>
   import { onMount } from 'svelte';
   import { follow } from '#lib/live.js';
+  import DistrictMap from '#lib/ui/map/DistrictMap.svelte';
 
   // The players' phone view: day and time, where the party is, and the places they have seen.
   let { data } = $props();
@@ -31,8 +32,17 @@
 
   <section>
     <h2>Where</h2>
-    <p class="big small">{view.party?.label || (view.party ? 'Marked on the table map' : 'Ask the DM')}</p>
-    <a class="button" href="/display">Open the map</a>
+    {#if view.district}
+      <p class="big small">{view.district.name ?? 'The district'}</p>
+      <div class="ward">
+        <DistrictMap geo={view.district} marks={Object.fromEntries(view.district.marks.map((m) => [m.at, { cls: `${m.fog} ${m.kind}`, label: m.name }]))}
+          streetNames={Object.fromEntries(view.district.streets.filter((s) => s.name).map((s) => [s.id, s.name]))} party={view.district.party} />
+      </div>
+      <p class="hint">Streets get their names once you have walked them.</p>
+    {:else}
+      <p class="big small">{view.party?.label || (view.party ? 'Marked on the table map' : 'Ask the DM')}</p>
+    {/if}
+    <a class="button" href="/display">Open the table map</a>
   </section>
 
   {#if view.places.length}
@@ -72,6 +82,8 @@
   .what { color: #c9bfae; }
   .button, button { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1rem; border-radius: 8px; border: 1px solid #3a3128; background: #2a241d; color: #e8dfcf; text-decoration: none; font: inherit; cursor: pointer; }
   footer { color: #a89c88; font-size: 0.9rem; }
+  .ward { margin: 0 -0.6rem 0.4rem; border-radius: 8px; overflow: hidden; aspect-ratio: 4 / 3; }
+  .hint { color: #a89c88; font-size: 0.85rem; margin-bottom: 0.7rem; }
   footer a { color: #d4a650; }
   form { margin: 0; }
 </style>

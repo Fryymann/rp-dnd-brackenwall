@@ -86,8 +86,10 @@ export function crawlBundle(content, id, party) {
 
 // The rolls the binder offers. Search uses the floor's table (T-<floor>-SEARCH), then the crawl's
 // (T-<crawl>-SEARCH), then the shared curios (T-CURIO). Reaction is T-REACTION.
-export function binderRoll(content, kind, { floor = null, crawl = null } = {}, rng = Math.random) {
-  const ids = kind === 'reaction' ? ['T-REACTION'] : kind === 'search' ? [floor && `T-${floor}-SEARCH`, crawl && `T-${crawl}-SEARCH`, 'T-CURIO'] : [];
+// Knock (who answers a door with no card) uses the district's T-<district>-KNOCK.
+export function binderRoll(content, kind, { floor = null, crawl = null, district = null } = {}, rng = Math.random) {
+  const ids = kind === 'reaction' ? ['T-REACTION'] : kind === 'search' ? [floor && `T-${floor}-SEARCH`, crawl && `T-${crawl}-SEARCH`, 'T-CURIO']
+    : kind === 'knock' ? [district && `T-${district}-KNOCK`] : [];
   const id = ids.filter(Boolean).find((t) => typeOf(content, t) === 'table');
   if (!id) throw Object.assign(new Error(`No table for a ${kind} roll.`), { status: 400 });
   const table = rec(content, id);

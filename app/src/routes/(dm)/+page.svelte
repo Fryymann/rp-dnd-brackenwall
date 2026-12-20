@@ -166,7 +166,7 @@
 
     {#if dm.ward?.length}
       <section class="card" aria-labelledby="h-ward">
-        <h2 id="h-ward">East Ward</h2>
+        <h2 id="h-ward">East Ward <a class="maplink" href="/map/EW">Open the map</a></h2>
         <ul class="plain ward">
           {#each dm.ward as w (w.id)}
             {@const open = isOpen(w.hours, dm.state.clock?.minute ?? 0)}
@@ -259,6 +259,7 @@
   .players li { display: flex; align-items: center; gap: 0.5rem; }
   .tag { font-size: 0.75rem; border: 1px solid #3a3128; border-radius: 999px; padding: 0 0.5rem; color: #a89c88; }
   .tag.shut { color: #c98a7a; border-color: #5a3a30; }
+  .maplink { font: 500 0.85rem Inter, system-ui, sans-serif; color: #d4a650; margin-left: 0.5rem; text-transform: none; letter-spacing: 0; }
   .ward li { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: baseline; padding: 0.2rem 0; }
   .ward a { color: #e8dfcf; display: inline-block; padding: 0.35rem 0; }
   .plain a { color: #d4a650; }

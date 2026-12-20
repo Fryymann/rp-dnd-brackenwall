@@ -1,5 +1,5 @@
 <script>
-  import { onMount } from 'svelte';
+  import { getContext, onMount } from 'svelte';
 
   // Ian's side of the player map: click the picture to put the party there.
   let party = $state(null);
@@ -8,6 +8,8 @@
   let search = $state('');
   let message = $state('');
   let loaded = $state(false);
+  const live = getContext('dm');
+  const districts = $derived(live.dm?.districts ?? []);
 
   async function load() {
     try {
@@ -56,14 +58,15 @@
 
 <main>
   <header>
-    <h1>Party map</h1>
+    <h1>City picture</h1>
     <div class="side">
+      {#each districts as d (d.id)}<a href="/map/{d.id}">{d.name} map</a>{/each}
       <a href="/discoveries">Discoveries</a>
       <a href="/display" target="_blank" rel="noopener">Open player window</a>
     </div>
   </header>
 
-  <p class="quiet">Click the map to put the party there. The player window follows within a couple of seconds.</p>
+  <p class="quiet">The illustrated city the table display shows between districts. Click the map to put the party there; the player window follows within a couple of seconds.</p>
 
   {#if message}<p class="banner" class:bad={message.startsWith('NOT SAVED')} role="status">{message}</p>{/if}
 

@@ -152,9 +152,9 @@ export function trackerTypes({ need, isInt, isId }) {
     },
 
     'roll.made': {
-      check: (d) => { need(['reaction', 'search'].includes(d.result?.kind), 'A roll has a kind.'); need(isInt(d.result.total, 1, 100), 'A roll has a total.'); },
+      check: (d) => { need(['reaction', 'search', 'knock'].includes(d.result?.kind), 'A roll has a kind.'); need(isInt(d.result.total, 1, 100), 'A roll has a total.'); },
       apply: (s, d, e) => { s.rolls = [{ ...d.result, at: e.at, minute: s.minute }, ...s.rolls].slice(0, 5); },
-      describe: (d) => `${d.result.kind === 'reaction' ? 'Reaction' : 'Search'} roll ${d.result.total}: ${d.result.text}`,
+      describe: (d) => `${{ reaction: 'Reaction', search: 'Search', knock: 'Knock' }[d.result.kind]} roll ${d.result.total}: ${d.result.text}`,
     },
     'guide.set': {
       check: (d) => need(typeof d.on === 'boolean', 'on is true or false.'),

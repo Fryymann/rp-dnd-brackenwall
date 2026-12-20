@@ -1,19 +1,30 @@
 <script>
   import { onMount } from 'svelte';
   import { follow } from '#lib/live.js';
+  import DistrictMap from '#lib/ui/map/DistrictMap.svelte';
 
-  // The table display: the map and the party marker, pushed live from the player-safe view.
+  // The table display: the city picture or a district map, and the party, pushed live from the
+  // player-safe view. A district map names only the streets walked and the places seen.
   let party = $state(null);
   let risk = $state(null);
+  let district = $state(null);
+  let showDistrict = $state(false);
   let ratio = $state(1.5);
   let lost = $state(false);
 
-  onMount(() => follow('/api/play/stream', (view) => { party = view.party; risk = view.risk; }, (ok) => (lost = !ok)));
+  onMount(() => follow('/api/play/stream', (view) => { party = view.party; risk = view.risk; district = view.district; showDistrict = view.display === 'district' && !!view.district; }, (ok) => (lost = !ok)));
 </script>
 
 <svelte:head><title>Brackenwall</title></svelte:head>
 
 <div class="screen">
+  {#if showDistrict}
+    <div class="ward">
+      <DistrictMap geo={district} marks={Object.fromEntries(district.marks.map((m) => [m.at, { cls: `${m.fog} ${m.kind}`, label: m.name }]))}
+        streetNames={Object.fromEntries(district.streets.filter((s) => s.name).map((s) => [s.id, s.name]))} party={district.party} big />
+      {#if district.name}<h1 class="wname">{district.name}</h1>{/if}
+    </div>
+  {:else}
   <div class="stage" style="width: min(100vw, calc(100vh * {ratio}))">
     <img src="/display/map.png" alt="Map of Brackenwall" onload={(e) => (ratio = e.currentTarget.naturalWidth / e.currentTarget.naturalHeight)} />
     {#if party}
@@ -23,6 +34,7 @@
       </div>
     {/if}
   </div>
+  {/if}
   {#if risk}
     <div class="risk" aria-label="Risk: {risk.pool} of {risk.at}">
       {#each Array(risk.at) as _, i (i)}<span class:full={i < risk.pool}></span>{/each}
@@ -35,6 +47,8 @@
   :global(body) { margin: 0; background: #000; overflow: hidden; }
   .screen { position: fixed; inset: 0; display: grid; place-items: center; background: #000; }
   .stage { position: relative; }
+  .ward { position: fixed; inset: 0; background: #101418; }
+  .wname { position: fixed; top: 1.5vmin; left: 2vmin; margin: 0; font: 600 4vmin 'Source Serif 4', Georgia, serif; color: #d4a650; text-shadow: 0 0 1vmin #000; }
   img { display: block; width: 100%; height: auto; user-select: none; -webkit-user-drag: none; }
   .pin { position: absolute; width: 0; height: 0; }
   .dot { position: absolute; width: 1.7vmin; height: 1.7vmin; left: -0.85vmin; top: -0.85vmin; border-radius: 50%; background: #ffd34d; border: 0.3vmin solid #7a1f12; box-shadow: 0 0 1.2vmin #000; }

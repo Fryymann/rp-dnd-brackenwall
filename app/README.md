@@ -13,9 +13,10 @@ Build spec: [`docs/2026-12-19-table-tools-build-spec.md`](../docs/2026-12-19-tab
 | `/binder`, `/crawl/<id>` | DM | the crawl map, room cards, rolls, encounters and the level checklist; `/crawl/<id>/print` for paper; `/crawl/<id>/brief` for the one-page prep brief |
 | `/tracker` | DM | Fight, Rounds and Near; three tabs on a phone, three columns on a laptop |
 | `/discoveries` | DM | the discovery tracker |
-| `/map` | DM | put the party marker on the city map |
-| `/display` | open | the table display: the map and the marker (`BW_OPEN_DISPLAY=0` puts it behind the DM sign-in) |
-| `/play` | open | the players' phone view: day, time, where the party is, places they have seen |
+| `/map/<district>` | DM | the district map: every door and street, open or shut by the clock; tap for its card, move the party, mark what players have seen, knock on any door, show it on the table display |
+| `/map` | DM | the city picture: put the party marker on it |
+| `/display` | open | the table display: the city picture and marker, or the district map when the DM shows it (`BW_OPEN_DISPLAY=0` puts it behind the DM sign-in) |
+| `/play` | open | the players' phone view: day, time, the district map (walked streets and seen places only), places they have seen |
 
 Everything is DM only unless [`src/lib/access.js`](src/lib/access.js) lists it as open. Player
 screens are sent only what [`src/lib/server/projection.js`](src/lib/server/projection.js) allows.
@@ -134,11 +135,31 @@ Carters' Hall's encounters are in the list. `BW_SAMPLES=1` adds the sample crawl
 
 ## The East Ward
 
-Home lists the slice of the East Ward the pilot walks through (`content/districts/east-ward.json`):
-the Central Watch House, The Bent Nail, both homes, Carters' Hall and the ready-check shops, each
-marked open or closed by the campaign clock. Tap one for its card (`/place/<atlas id>`): what it is,
-hours, the keeper's look, voice, want and offers, checks, DM notes, and links (Carters' Hall's card
-opens its binder and brief). The district map comes in milestone 8.
+The party's home district, `content/districts/east-ward.json`: 21 atlas blocks from Market Street to
+the wall, Manor Street to Tidewall Lane; ten streets, each with a feel, a sound, a regular and where
+its name shows; the 22 venues of the ward plan with hours and keepers; the two homes; a d20 knock
+table (`T-EW-KNOCK`) for any other door; the five-day changes to the bell; and the ready check
+(Warm, Fed, Watered, Lit). All draft until Ian adopts it.
+
+**The district map** (`/map/EW`, Map in the top bar) draws every footprint and street straight from
+the street atlas (`assets/DM-Only/A-v4-street-atlas.coords.json` and the footprints in
+`assets/Working/A-v4-street-atlas.svg`), so there is no map art to keep in step. Venues are gold
+when open and brown when shut by the campaign clock, homes are teal, Carters' Hall has a red edge.
+Tap a door or a street for its card:
+
+- **Move the party here** puts the party there and marks it entered.
+- **Unseen / Glimpsed / Entered** is what the players have seen. A glimpsed or entered street gets
+  its name on the players' map; a glimpsed or entered building gets its name and a colour.
+- A door with no card offers **Knock (d20)**, logged with the other rolls.
+- **Stop: +10 min** advances the clock for a stop on a walk. The line under the title shows how the
+  ward looks with the days left to the bell, and **Ready check and walking the ward** opens the
+  prompts for a supply run.
+- **Show on table display** switches `/display` from the city picture to the district map. Players'
+  phones (`/play`) show the district whenever it is on the display or the party is in it.
+
+Players get footprints and street lines with no names, no atlas addresses and no DM text: only the
+names of streets they have walked and places they have seen (`projection.js`, covered by the leak
+tests). Building cards are also at `/place/<atlas id>`.
 
 ## Carters' Hall
 

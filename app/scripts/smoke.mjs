@@ -56,7 +56,7 @@ async function signIn(name, password, origin = base) {
   return { res, cookie: (res.headers.get('set-cookie') ?? '').split(';')[0] };
 }
 
-const DM_PATHS = ['/', '/place/BW-N40-02', '/crawl/CH', '/crawl/CH/brief', '/crawl/CH/print', '/tracker', '/api/tracker/library', '/discoveries', '/map', '/api/core', '/api/state', '/api/stream', '/api/party-location'];
+const DM_PATHS = ['/', '/place/BW-N40-02', '/map/EW', '/crawl/CH', '/crawl/CH/brief', '/crawl/CH/print', '/tracker', '/api/tracker/library', '/discoveries', '/map', '/api/core', '/api/state', '/api/stream', '/api/party-location'];
 const OPEN_PATHS = ['/play', '/display', '/display/map.png', '/api/play/state', '/api/health', '/login', '/manifest.webmanifest'];
 
 try {
@@ -116,7 +116,7 @@ try {
   // The party marker reaches the open view; nothing but the point and label does.
   assert.equal((await postJson('/api/party-location', { x: 0.25, y: 0.75, label: 'The quay' })).status, 200);
   const shown = await (await fetch(`${base}/api/play/state`)).json();
-  assert.deepEqual(shown, { party: { x: 0.25, y: 0.75, label: 'The quay' }, clock: { day: 12, time: '9:50 pm' }, places: [], risk: null, you: null });
+  assert.deepEqual(shown, { party: { x: 0.25, y: 0.75, label: 'The quay' }, clock: { day: 12, time: '9:50 pm' }, places: [], risk: null, you: null, display: 'city', district: null });
 
   // A player account: signs in, sees their name, still cannot open DM paths.
   assert.equal((await postJson('/api/accounts', { name: 'Josh', password: 'abcd', character: 'Merriweather' })).status, 200);
@@ -163,6 +163,22 @@ try {
   assert.match(await (await get('/crawl/CH')).text(), /Turntable vault/);
   assert.match(await (await get('/crawl/CH/brief')).text(), /Ansel at the Waystone/);
   assert.match(await (await get('/place/BW-N39-L01')).text(), /Mara Venn/);
+
+  // The district map: the DM page draws the ward; the table display switches to it on the DM's
+  // word; players get footprints and only the names they have earned; a knock is rolled and logged.
+  assert.match(await (await get('/map/EW')).text(), /Show on table display/);
+  assert.equal((await get('/map/NOPE', { accept: 'text/html' })).status, 404);
+  assert.equal((await ev('display.set', { view: 'district', district: 'EW' })).status, 200);
+  await ev('fog.set', { place: 'EW-ST-QUAY', state: 'entered' });
+  await ev('party.move', { scale: 'district', place: 'EW-ST-QUAY' });
+  const ward = await (await fetch(`${base}/api/play/state`)).json();
+  assert.equal(ward.display, 'district');
+  assert.ok(ward.district.buildings.length > 150);
+  assert.deepEqual(ward.district.streets.filter((s) => s.name).map((s) => s.name), ['Quay Street']);
+  assert.ok(ward.district.party && !JSON.stringify(ward).includes('Bent Nail'), 'party shown, unseen places unnamed');
+  dmNow = await (await postJson('/api/binder/roll', { kind: 'knock', district: 'EW' })).json();
+  assert.equal(dmNow.state.rolls[0].table, 'T-EW-KNOCK');
+  await ev('display.set', { view: 'city' });
   assert.equal((await get('/place/NOPE', { accept: 'text/html' })).status, 404);
   assert.equal((await get('/place/CH-F1-R01', { accept: 'text/html' })).status, 404, 'a room is not a building card');
   assert.equal((await get('/crawl/NOPE')).status, 404);
