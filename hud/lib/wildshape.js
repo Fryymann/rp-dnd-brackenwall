@@ -1,5 +1,5 @@
 // Wild Shape: which bestiary entries a druid can turn into, and which (up to six) they know.
-// House rule from Ian (2026-11-28): beasts of CR 1/2 or lower with no flying or swimming speed.
+// House rule from Ian (2026-11-28): beasts of CR 1 or lower with no flying or swimming speed.
 // Climbing and burrowing are allowed. Read-only: nothing here touches Notion.
 (function (root, factory) {
   const isNode = typeof module === 'object' && module.exports;
@@ -8,7 +8,7 @@
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
   const MAX_FORMS = 6;
-  const MAX_CR = 0.5;
+  const MAX_CR = 1;
 
   const stat = (e, label) => { const s = e.stats.find((x) => x[0] === label); return s ? s[1] : ''; };
 

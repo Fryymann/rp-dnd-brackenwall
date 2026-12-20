@@ -8,12 +8,12 @@ const beast = (name, cr, speed, type = 'Beast') => ({ name, facets: { cr, type }
 const entries = [
   beast('Wolf', 0.25, '40 ft.'), beast('Ape', 0.5, '30 ft., Climb 30 ft.'), beast('Badger', 0, '20 ft., Burrow 5 ft.'),
   beast('Bat', 0, '5 ft., Fly 30 ft.'), beast('Crab', 0, '20 ft., Swim 20 ft.'), beast('Giant Eagle', 1, '10 ft., Fly 80 ft.'),
-  beast('Brown Bear', 1, '40 ft., Climb 30 ft.'), beast('Wolf Spirit', 0.25, '40 ft.', 'Fey'), beast('Mystery', null, '30 ft.'),
+  beast('Brown Bear', 1, '40 ft., Climb 30 ft.'), beast('Elk', 2, '50 ft.'), beast('Wolf Spirit', 0.25, '40 ft.', 'Fey'), beast('Mystery', null, '30 ft.'),
   beast('Flier', 0.25, '30 ft., fly 60 ft. (hover)'),
 ];
 
-test('eligible forms are beasts of CR 1/2 or lower with no fly or swim speed', () => {
-  assert.deepEqual(W.eligibleForms(entries).map((e) => e.name), ['Ape', 'Wolf', 'Badger']);
+test('eligible forms are beasts of CR 1 or lower with no fly or swim speed', () => {
+  assert.deepEqual(W.eligibleForms(entries).map((e) => e.name), ['Brown Bear', 'Ape', 'Wolf', 'Badger']);
 });
 
 test('climbing and burrowing speeds do not disqualify a form', () => {
@@ -46,7 +46,7 @@ test('the real bestiary yields only beasts that meet the rule', () => {
   assert.ok(list.length > 20);
   for (const e of list) {
     assert.equal(e.facets.type, 'Beast');
-    assert.ok(e.facets.cr <= 0.5);
+    assert.ok(e.facets.cr <= 1);
     assert.doesNotMatch(W.statOf(e, 'Speed'), /fly|swim/i);
   }
   delete global.window;
@@ -57,7 +57,7 @@ test('an exception is allowed by name, but only if it is a beast', () => {
   const devil = beast('Bearded Devil', 3, '30 ft.', 'Fiend');
   const list = [bear, devil, ...entries];
   assert.equal(W.eligibleForms(list).some((e) => e.name === 'Black Bear'), false);
-  assert.deepEqual(W.eligibleForms(list, ['Black Bear', 'Bearded Devil']).map((e) => e.name), ['Ape', 'Black Bear', 'Wolf', 'Badger']);
+  assert.deepEqual(W.eligibleForms(list, ['Black Bear', 'Bearded Devil']).map((e) => e.name), ['Brown Bear', 'Ape', 'Black Bear', 'Wolf', 'Badger']);
   assert.equal(W.meetsRule(bear), false);
   assert.equal(W.isException(bear, ['Black Bear']), true);
   assert.equal(W.isException(entries[0], ['Wolf']), false, 'a form that already meets the rule is not an exception');

@@ -13,7 +13,7 @@ Build plan: [../docs/2026-11-28-dm-hud-v1-plan.md](../docs/2026-11-28-dm-hud-v1-
   (about 17 s). Rules text is reused for unchanged pages; a changed page loads its text when opened.
   The Party table (D&D Beyond exports) updates with `git pull`. The npm scripts are optional. It needs the token, pasted once with **Token**;
   it is stored in this Chrome's local storage, which all `file://` pages in this Chrome share.
-- **Wild Shape** lists the beasts Barklar can become (CR ½ or lower, no fly or swim speed, plus exceptions listed in `sources.js`: Black Bear) with attacks, traits and the stat block, and holds the six he knows. The six are saved in this Chrome only.
+- **Wild Shape** lists the beasts Barklar can become (CR 1 or lower, no fly or swim speed, plus exceptions listed in `sources.js`: Black Bear) with attacks, traits and the stat block, and holds the six he knows. The six are saved in this Chrome only.
 - **Damage** tracks collateral damage the party causes (Notion database "Collateral Damage"). It adds incidents and changes their Status, with the same changed-in-Notion check and read-back as the clock.
 - **Time → Advance day / Edit** saves the campaign clock to Notion. It checks for changes made
   in Notion first and shows "Saved" only after reading the row back. Besides the Damage panel, it is the HUD's only write.

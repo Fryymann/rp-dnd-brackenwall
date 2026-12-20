@@ -1,4 +1,4 @@
-// Wild Shape panel (key w): Barklar's forms. Shows the beasts he can become (CR 1/2 or lower, no
+// Wild Shape panel (key w): Barklar's forms. Shows the beasts he can become (CR 1 or lower, no
 // fly or swim speed) from the rules data, and the up-to-six he knows, with full stat blocks.
 // The six are kept in this browser only. Writes nothing to Notion.
 (function () {
@@ -46,7 +46,7 @@
       `<h3 class="group-title">Barklar knows ${known.length} of ${BW.WS_MAX_FORMS} forms</h3>` +
       (known.length ? known.map((e) => cardHtml(e, true, false)).join('') : '<p class="why">None chosen yet. Press Learn on a beast below.</p>') +
       (lost.length ? `<p class="why">No longer in the bestiary or no longer eligible: ${lost.map(esc).join(', ')}. <button type="button" data-clean="1">Forget them</button></p>` : '') +
-      `<h3 class="group-title">Beasts he can become — CR ½ or lower, no fly or swim speed, plus exceptions (${eligible.length})</h3>` +
+      `<h3 class="group-title">Beasts he can become — CR 1 or lower, no fly or swim speed, plus exceptions (${eligible.length})</h3>` +
       `<div class="actions"><input id="wild-q" type="search" placeholder="Search forms" value="${esc(st.q)}" autocomplete="off"></div>` +
       `<div id="wild-list">${rest.map((e) => cardHtml(e, false, false)).join('') || '<p class="why">No match.</p>'}</div>` +
       `<p class="why">Climbing and burrowing speeds are allowed. Exceptions to the rule: ${extras().map(esc).join(', ') || 'none'}. The chosen forms are saved in this browser only.</p></div>`;
