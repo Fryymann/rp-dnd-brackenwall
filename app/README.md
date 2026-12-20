@@ -150,6 +150,9 @@ Tap a door or a street for its card:
 - **Move the party here** puts the party there and marks it entered.
 - **Unseen / Glimpsed / Entered** is what the players have seen. A glimpsed or entered street gets
   its name on the players' map; a glimpsed or entered building gets its name and a colour.
+- **Show all names to players** puts every street name and every building with a card (shops, the
+  tavern, the watch, the homes) on the players' map in one tap, colour-coded by type; **Hide all names**
+  takes them off. One undo on Home reverts either.
 - A door with no card offers **Knock (d20)**, logged with the other rolls.
 - **Stop: +10 min** advances the clock for a stop on a walk. The line under the title shows how the
   ward looks with the days left to the bell, and **Ready check and walking the ward** opens the

@@ -50,7 +50,7 @@
   .screen { position: fixed; inset: 0; display: grid; place-items: center; background: #000; }
   .stage { position: relative; }
   .ward { position: fixed; inset: 0; background: #101418; }
-  .wkey { position: fixed; right: 1.5vmin; bottom: 1.5vmin; max-width: 60vw; padding: 1vmin 1.5vmin; background: rgba(20, 17, 15, 0.85); border-radius: 1.2vmin; }
+  .wkey { position: fixed; right: 1.5vmin; top: 1.5vmin; max-width: 34vw; padding: 1vmin 1.5vmin; background: rgba(20, 17, 15, 0.85); border-radius: 1.2vmin; }
   .wname { position: fixed; top: 1.5vmin; left: 2vmin; margin: 0; font: 600 4vmin 'Source Serif 4', Georgia, serif; color: #d4a650; text-shadow: 0 0 1vmin #000; }
   img { display: block; width: 100%; height: auto; user-select: none; -webkit-user-drag: none; }
   .pin { position: absolute; width: 0; height: 0; }
