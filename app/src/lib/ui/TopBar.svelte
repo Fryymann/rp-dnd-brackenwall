@@ -5,15 +5,16 @@
   let { clock = null, online = true } = $props();
   const links = [
     { href: '/', label: 'Home' },
+    { href: '/binder', label: 'Binder' },
     { href: '/tracker', label: 'Tracker' },
     { href: '/discoveries', label: 'Discoveries' },
     { href: '/map', label: 'Party map' },
   ];
-  const here = (href) => (href === '/' ? page.url.pathname === '/' : page.url.pathname.startsWith(href));
+  const here = (href) => (href === '/' ? page.url.pathname === '/' : page.url.pathname.startsWith(href) || (href === '/binder' && page.url.pathname.startsWith('/crawl/')));
   const urgent = $derived(clock?.daysToBell !== null && clock?.daysToBell !== undefined && clock.daysToBell <= 2);
 </script>
 
-<header class="bar">
+<header class="bar topbar">
   <a class="brand" href="/">Brackenwall</a>
   <nav aria-label="DM pages">
     {#each links as l (l.href)}<a href={l.href} aria-current={here(l.href) ? 'page' : undefined}>{l.label}</a>{/each}

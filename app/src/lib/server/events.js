@@ -72,7 +72,7 @@ const blank = () => ({
   minute: 0, bell: null, party: null, fog: {}, ticks: {},
   fight: null, lastFight: null, pcs: {}, budgetParty: null,
   rounds: { round: 0, pool: 0, prompt: null, log: [], lastRoll: null },
-  guide: false, near: [],
+  guide: false, near: [], rolls: [],
 });
 
 export function openEvents(db, { now = Date.now } = {}) {
