@@ -81,6 +81,32 @@
       "kind": "plot",
       "layer": "HM-L3",
       "text": "Deliberate investigation can catch Voss preparing the working himself or commanding one of the raised ancestors."
+    },
+    {
+      "id": "LF-CITY-01",
+      "name": "The last caravan",
+      "status": "approved",
+      "sources": [
+        "Session log, Dec 19 (Notion): https://app.notion.com/p/43cfe8ecae8f80bd9458cf8dcbeb0ab1"
+      ],
+      "kind": "world",
+      "text": "The last land caravan out of Brackenwall leaves the day after the party’s East Ward shopping trip. After it, only boats, and those stop for three months after the next one.",
+      "player": {
+        "text": "The last land caravan leaves tomorrow. After that, only the boats."
+      }
+    },
+    {
+      "id": "LF-CITY-02",
+      "name": "The watch’s raids",
+      "status": "approved",
+      "sources": [
+        "Session log, Dec 19 (Notion): https://app.notion.com/p/43cfe8ecae8f80bd9458cf8dcbeb0ab1"
+      ],
+      "kind": "world",
+      "text": "Sergeant Pell showed the party six circled sites on a city map. The watch is raiding the South Market Shelter and the Well Lane Cistern; the party took Carters’ Hall, undercover. No new leads on Edrin (Edge) or Stephen.",
+      "player": {
+        "text": "The watch is raiding the South Market Shelter and the Well Lane Cistern. You took Carters’ Hall."
+      }
     }
   ]
 }
