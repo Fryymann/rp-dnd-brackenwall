@@ -1,5 +1,5 @@
 <script>
-  import { CONDITIONS, fightView, nextTurn } from '#lib/tracker.js';
+  import { CONDITIONS, fightView, nextTurn, bodies, lootRoll, lootText } from '#lib/tracker.js';
   import { PRESETS, applyMultipliers } from '#lib/content/statline.js';
   import StatBlock from './StatBlock.svelte';
 
@@ -13,6 +13,12 @@
   let showConds = $state(false);
   let confirmEnd = $state(false);
   const sel = $derived(view && selected ? view.rows.find((r) => r.key === selected.key) : null);
+  // Body loot: each downed foe can be searched once; the roll is stored with the fight.
+  const loot = $derived(view ? bodies(view) : null);
+  const search = (b) => ev('fight.search', { key: b.key, member: b.member, name: b.name, result: lootRoll(b.loot) }, `Searched ${b.name}.`);
+  async function searchAll() { for (const b of loot.unsearched) if (!(await search(b))) break; }
+  const coinText = (c) => ['gp', 'sp', 'cp'].filter((u) => c[u]).map((u) => `${c[u]} ${u}`).join(', ');
+  const selBody = $derived(sel && selMember && sel.side === 'npc' && selMember.hp === 0 ? loot?.list.find((b) => b.key === sel.key && b.member === (selected.member ?? 0)) : null);
   // The stat block shown: the row picked, else the foe whose turn it is.
   const blockRow = $derived(sel?.side === 'npc' && sel.line ? sel : view?.acting?.side === 'npc' && view.acting.line ? view.acting : null);
   const block = $derived(blockRow ? applyMultipliers(blockRow.line, view.preset) : null);
@@ -125,6 +131,14 @@
       </div>
     {/if}
 
+    {#if loot?.list.length}
+      <div class="loot" aria-label="Body loot">
+        <p><b>Body loot so far:</b> {coinText(loot.coins) || 'no coins'}{#if loot.items.length}{' '}+ {loot.items.length} item{loot.items.length === 1 ? '' : 's'}{/if}{#if loot.gp}{' '}<span class="dim">(about {Math.round(loot.gp)} gp)</span>{/if}</p>
+        {#if loot.items.length}<ul>{#each loot.items as it, i (i)}<li>{it}</li>{/each}</ul>{/if}
+        {#if loot.unsearched.length}<button class="good" disabled={busy} onclick={searchAll}>Search {loot.unsearched.length === 1 ? 'the body' : `all ${loot.unsearched.length} bodies`}</button>{/if}
+      </div>
+    {/if}
+
     <ol class="rows">
       {#each view.rows as r (r.key)}
         <li class:acting={view.turn === r.key} class:picked={selected?.key === r.key} class:down={r.down && r.side !== 'pc'}>
@@ -161,6 +175,12 @@
           <span>{sel.name}{sel.members.length > 1 ? ` ${selMember.label}` : ''} · HP {selMember.hp} of {sel.maxHp}</span>
           <button class="link" onclick={() => (showConds = !showConds)} aria-expanded={showConds}>Conditions</button>
         </div>
+        {#if selBody}
+          <div class="corpse">
+            {#if selBody.found}<span><b>Body:</b> {lootText(selBody.found)}</span>
+            {:else}<button class="good" disabled={busy} onclick={() => search(selBody)}>Search the body</button>{/if}
+          </div>
+        {/if}
         {#if showConds}
           <div class="conds">
             {#each CONDITIONS as c (c)}
@@ -205,7 +225,7 @@
   <section class="idle" aria-label="Start a fight">
     <h2>Start a fight</h2>
     {#if dm.state.lastFight}
-      <p class="last">Last: <b>{dm.state.lastFight.name}</b>, {dm.state.lastFight.round} round{dm.state.lastFight.round === 1 ? '' : 's'}{#if dm.state.lastFight.loot}{' · loot: '}{dm.state.lastFight.loot.text}{/if}</p>
+      <p class="last">Last: <b>{dm.state.lastFight.name}</b>, {dm.state.lastFight.round} round{dm.state.lastFight.round === 1 ? '' : 's'}{#if dm.state.lastFight.loot}{' · loot: '}{dm.state.lastFight.loot.text}{/if}{#if dm.state.lastFight.bodies}{' · bodies: '}{[coinText(dm.state.lastFight.bodies.coins), ...dm.state.lastFight.bodies.items].filter(Boolean).join(', ') || 'nothing'}{/if}</p>
     {/if}
     {#if libError}<p class="bad">{libError}</p>{/if}
     {#if lib}
@@ -336,6 +356,12 @@
   .chip.on { border-color: #d4a650; }
   .chip.out { background: #2a1714; color: #f0a89c; text-decoration: line-through; }
 
+  .loot { margin: 0.5rem 0.8rem 0; padding: 0.55rem 0.75rem; border: 1px solid #5a4a2a; background: #221d14; border-radius: 10px; font-size: 0.92rem; }
+  .loot p { margin: 0 0 0.35rem; }
+  .loot ul { margin: 0 0 0.45rem; padding-left: 1.1rem; color: #cfc4b0; }
+  .loot .dim { color: #a89c88; }
+  .good { background: #2f4a33; border-color: #4b7a52; color: #e6f2e6; font-weight: 600; }
+  .corpse { font-size: 0.92rem; }
   .block { padding: 0.3rem 0.8rem 0.8rem; }
   .panel { position: sticky; bottom: var(--tabs-h, 0px); padding: 0.7rem 0.8rem; border-top: 1px solid #3a3128; background: #181512; display: flex; flex-direction: column; gap: 0.55rem; }
   .panel-head { display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem; color: #c9bfae; }

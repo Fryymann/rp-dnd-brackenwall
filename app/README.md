@@ -160,6 +160,10 @@ Tap a door or a street for its card:
 - **Stat blocks in the tracker**: tapping a foe's row (or its turn coming up) shows its full stat
   block under the order, with the fight's preset applied: AC, HP, speed, saves, traits, actions
   with fixed damage, the special move, lair actions, tactics and morale.
+- **Body loot** (from the Hollow Descent tracker): a downed foe can be searched once, from its HP
+  panel (**Search the body**) or **Search all N bodies** above the order. A stat line's `loot` gives a
+  chance of coins and a chance per item. The box keeps a running total, and the fight's end records it
+  with the last fight. Keep expected values small: the site treasure budget is about 300 gp.
 - **During a fight** the table display and phones show the turn order, who is acting, and how hurt
   each foe looks in words (Unhurt, Scratched over 75%, Wounded over 50%, Bloodied over 25%, Near
   death, Down), never numbers. Foes go by their stat line's `player.name`. Only rows with

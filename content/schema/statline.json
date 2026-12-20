@@ -357,6 +357,72 @@
           "description": "What players call it on the fight display, before they learn more."
         }
       }
+    },
+    "loot": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "What a body carries, rolled once per body when the party searches it (the tracker's Search body). Keep the expected value small: the site's treasure budget is about 300 gp.",
+      "properties": {
+        "coins": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "chance",
+            "dice",
+            "unit"
+          ],
+          "properties": {
+            "chance": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "description": "Percent chance the body has coins."
+            },
+            "dice": {
+              "$ref": "common.json#/$defs/dice"
+            },
+            "unit": {
+              "enum": [
+                "cp",
+                "sp",
+                "gp"
+              ]
+            }
+          }
+        },
+        "items": {
+          "type": "array",
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "chance",
+              "text"
+            ],
+            "properties": {
+              "chance": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 100
+              },
+              "text": {
+                "$ref": "common.json#/$defs/text"
+              },
+              "gp": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 500,
+                "description": "What it sells for, for the budget sum."
+              }
+            }
+          }
+        },
+        "none": {
+          "$ref": "common.json#/$defs/text",
+          "description": "What to say when the search turns up nothing."
+        }
+      }
     }
   },
   "title": "Stat line: a homebrew enemy built from a Combat Toolkit chassis"

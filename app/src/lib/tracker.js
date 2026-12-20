@@ -1,4 +1,5 @@
 // The tracker's shared rules, used by the server (events) and the phone page alike.
+import { roll, parseDice } from './content/dice.js';
 import { applyMultipliers, band, budget, DEFAULT_PARTY, damageText, xpOf } from './content/statline.js';
 
 export const ROUND_MINUTES = 10;
@@ -87,3 +88,42 @@ export const hhmm = (rounds) => {
   const h = Math.floor(m / 60);
   return h ? `${h} h${m % 60 ? ` ${m % 60} min` : ''}` : `${m} min`;
 };
+
+// Body loot (from the Hollow Descent tracker): each downed foe can be searched once. A stat line's
+// `loot` gives a chance of coins and a chance for each item; the result is stored on the body.
+const GP = { cp: 0.01, sp: 0.1, gp: 1 };
+export function lootRoll(loot, rng = Math.random) {
+  if (!loot) return { coins: null, items: [], none: 'No loot table for this one: improvise.', gp: 0 };
+  const pct = () => 1 + Math.floor(rng() * 100);
+  let coins = null;
+  if (loot.coins && pct() <= loot.coins.chance) coins = { n: roll(loot.coins.dice, rng).total, unit: loot.coins.unit };
+  const found = (loot.items ?? []).filter((it) => pct() <= it.chance);
+  const gp = Math.round(((coins ? coins.n * GP[coins.unit] : 0) + found.reduce((a, it) => a + (it.gp ?? 0), 0)) * 100) / 100;
+  const out = { coins, items: found.map((it) => it.text), gp };
+  if (!coins && !found.length) out.none = loot.none ?? 'Nothing worth taking.';
+  return out;
+}
+export const lootText = (r) => [r.coins ? `${r.coins.n} ${r.coins.unit}` : '', ...r.items].filter(Boolean).join(' · ') || r.none || 'Nothing';
+
+// What a body is worth on average, in gp, for the treasure budget.
+export function lootValue(loot) {
+  if (!loot) return 0;
+  let v = 0;
+  if (loot.coins) { const d = parseDice(loot.coins.dice); v += (loot.coins.chance / 100) * (d.count * (d.sides + 1) / 2 + d.modifier) * GP[loot.coins.unit]; }
+  for (const it of loot.items ?? []) v += (it.chance / 100) * (it.gp ?? 0);
+  return v;
+}
+
+// The bodies in a fight view: each downed foe's member, searched or not, and the running total.
+export function bodies(view) {
+  const list = [];
+  for (const r of view?.rows ?? []) {
+    if (r.side !== 'npc') continue;
+    r.members.forEach((m, j) => { if (m.hp === 0) list.push({ key: r.key, member: j, name: r.members.length > 1 ? `${r.name} ${m.label}` : r.name, loot: r.line?.loot ?? null, found: fightMember(view, r.key, j)?.loot ?? null }); });
+  }
+  const searched = list.filter((b) => b.found);
+  const coins = { cp: 0, sp: 0, gp: 0 };
+  for (const b of searched) if (b.found.coins) coins[b.found.coins.unit] += b.found.coins.n;
+  return { list, unsearched: list.filter((b) => !b.found), coins, items: searched.flatMap((b) => b.found.items), gp: Math.round(searched.reduce((a, b) => a + b.found.gp, 0) * 100) / 100 };
+}
+const fightMember = (view, key, j) => view.combatants?.find((c) => c.key === key)?.members[j];

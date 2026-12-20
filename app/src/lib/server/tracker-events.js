@@ -72,6 +72,25 @@ export function trackerTypes({ need, isInt, isId }) {
       apply: (s, d) => { need(s.fight, 'No fight is running.'); s.fight.preset = d.preset; },
       describe: (d) => `Fight set to ${PRESETS[d.preset].label}`,
     },
+    // A downed foe's body searched: the roll is made on the DM's screen and stored here, once.
+    'fight.search': {
+      check: (d) => {
+        checkFight(d);
+        need(isInt(d.member ?? 0, 0, 19), 'member is a number.');
+        const r = d.result;
+        need(r && Array.isArray(r.items) && r.items.length <= 4 && r.items.every((t) => text(t, 300)), 'result lists what was found.');
+        need(r.coins === null || (isInt(r.coins?.n, 0, 100000) && ['cp', 'sp', 'gp'].includes(r.coins?.unit)), 'coins are a number and cp, sp or gp.');
+        need(typeof r.gp === 'number' && r.gp >= 0 && r.gp <= 100000, 'gp is the value found.');
+        need(r.none === undefined || text(r.none, 300), 'none is a sentence.');
+      },
+      apply: (s, d) => {
+        const m = findC(s, d.key).members[d.member ?? 0];
+        need(m, 'No such member.');
+        need(!m.loot, 'That body has been searched.');
+        m.loot = structuredClone(d.result);
+      },
+      describe: (d) => `Searched ${d.name ?? d.key}: ${[d.result.coins ? `${d.result.coins.n} ${d.result.coins.unit}` : '', ...d.result.items].filter(Boolean).join(', ') || 'nothing'}`,
+    },
     // Whether the table display and phones show the fight (on by default).
     'fight.show': {
       check: (d) => need(typeof d.on === 'boolean', 'on is true or false.'),
@@ -88,7 +107,11 @@ export function trackerTypes({ need, isInt, isId }) {
       check: (d) => { need(d.place === undefined || d.place === null || isId(d.place), 'place is an ID.'); },
       apply: (s, d, e) => {
         need(s.fight, 'No fight is running.');
-        s.lastFight = { name: s.fight.name, encounter: s.fight.encounter ?? null, at: e.at, round: s.fight.round, loot: d.loot ?? null };
+        const found = s.fight.combatants.flatMap((c) => c.members.map((m) => m.loot).filter(Boolean));
+        const coins = { cp: 0, sp: 0, gp: 0 };
+        for (const f of found) if (f.coins) coins[f.coins.unit] += f.coins.n;
+        const bodies = found.length ? { coins, items: found.flatMap((f) => f.items), gp: Math.round(found.reduce((a, f) => a + f.gp, 0) * 100) / 100 } : null;
+        s.lastFight = { name: s.fight.name, encounter: s.fight.encounter ?? null, at: e.at, round: s.fight.round, loot: d.loot ?? null, bodies };
         if (d.place) (s.ticks[d.place] ||= {}).cleared = { at: e.at, minute: s.minute };
         if (s.fight.encounter) (s.ticks[s.fight.encounter] ||= {}).done = { at: e.at, minute: s.minute };
         s.minute += Math.max(1, Math.ceil(s.fight.round / 10)); // a round is 6 seconds; a fight costs at least a minute
