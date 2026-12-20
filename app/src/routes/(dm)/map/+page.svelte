@@ -58,8 +58,8 @@
   <header>
     <h1>Party map</h1>
     <div class="side">
-      <a href="/">Discoveries</a>
-      <a href="/player" target="_blank" rel="noopener">Open player window</a>
+      <a href="/discoveries">Discoveries</a>
+      <a href="/display" target="_blank" rel="noopener">Open player window</a>
     </div>
   </header>
 
@@ -86,26 +86,26 @@
 
   <div class="stage">
     <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions -->
-    <img src="/player/map.png" alt="Map of Brackenwall. Click to place the party." onclick={place} />
+    <img src="/display/map.png" alt="Map of Brackenwall. Click to place the party." onclick={place} />
     {#if party}<span class="pin" style="left: {party.x * 100}%; top: {party.y * 100}%"></span>{/if}
   </div>
 </main>
 
 <style>
-  :global(body) { margin: 0; background: #17161a; color: #e9e5dc; font: 16px/1.45 system-ui, sans-serif; }
+  :global(body) { margin: 0; background: #14110f; color: #e8dfcf; font: 16px/1.45 Inter, system-ui, sans-serif; }
   main { max-width: 72rem; margin: 0 auto; padding: 1rem; }
   header, .side { display: flex; align-items: center; gap: 0.75rem; }
   header { justify-content: space-between; }
   h1 { font-size: 1.25rem; margin: 0; }
   p { margin: 0.4rem 0; }
-  .quiet { color: #a29d92; }
-  a, button { font: inherit; color: inherit; background: #2a2830; border: 1px solid #45424d; border-radius: 6px; padding: 0.3rem 0.7rem; cursor: pointer; text-decoration: none; }
+  .quiet { color: #a89c88; }
+  a, button { font: inherit; color: inherit; background: #2a241d; border: 1px solid #3a3128; border-radius: 6px; padding: 0.3rem 0.7rem; cursor: pointer; text-decoration: none; }
   button:disabled { opacity: 0.45; cursor: default; }
-  .banner { border: 1px solid #45424d; border-radius: 6px; padding: 0.5rem 0.8rem; background: #222027; }
+  .banner { border: 1px solid #3a3128; border-radius: 6px; padding: 0.5rem 0.8rem; background: #1d1915; }
   .banner.bad { border-color: #e0655a; background: #4a1f1c; font-weight: 700; }
   .controls { display: flex; flex-wrap: wrap; align-items: end; gap: 0.75rem; margin: 0.6rem 0; }
-  label { display: flex; flex-direction: column; gap: 0.2rem; font-size: 0.9rem; color: #a29d92; }
-  input { font: inherit; color: #e9e5dc; background: #222027; border: 1px solid #45424d; border-radius: 6px; padding: 0.35rem 0.5rem; min-width: 18rem; }
+  label { display: flex; flex-direction: column; gap: 0.2rem; font-size: 0.9rem; color: #a89c88; }
+  input { font: inherit; color: #e8dfcf; background: #1d1915; border: 1px solid #3a3128; border-radius: 6px; padding: 0.35rem 0.5rem; min-width: 18rem; }
   .stage { position: relative; line-height: 0; }
   img { width: 100%; height: auto; border-radius: 6px; cursor: crosshair; user-select: none; -webkit-user-drag: none; }
   .pin { position: absolute; width: 1.1rem; height: 1.1rem; margin: -0.55rem 0 0 -0.55rem; border-radius: 50%; background: #ffd34d; border: 3px solid #7a1f12; box-shadow: 0 0 6px #000; pointer-events: none; }

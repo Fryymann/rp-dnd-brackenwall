@@ -1,0 +1,53 @@
+// Small helpers shared by the API routes.
+import { getCore } from './core.js';
+import { getMap } from './map.js';
+import { playerView } from './projection.js';
+
+export const refuse = (status, error) => Response.json({ error }, { status, headers: { 'cache-control': 'no-store' } });
+export const json = (body) => Response.json(body, { headers: { 'cache-control': 'no-store' } });
+
+// JSON only, so another website cannot post a form here without a preflight this server never grants.
+export async function readJson(request) {
+  if (!/^application\/json\b/i.test(request.headers.get('content-type') ?? '')) throw Object.assign(new Error('Send JSON.'), { status: 415 });
+  try { return await request.json(); } catch { throw Object.assign(new Error('That is not JSON.'), { status: 400 }); }
+}
+
+// Everything the DM screens need.
+export function dmState() {
+  const core = getCore();
+  const state = core.events.state();
+  return {
+    state,
+    party: state.party && { ...state.party, name: core.nameOf(state.party.place) },
+    recent: core.recent(5),
+    content: core.contentReport(),
+    crawls: (core.content()?.byType.place ?? []).filter((e) => e.record.kind === 'crawl').map((e) => ({ id: e.id, name: e.record.name, status: e.record.status ?? 'draft' })),
+    players: core.auth.players(),
+    marker: getMap().location.get(),
+    openDisplay: core.openDisplay,
+  };
+}
+
+// Everything a player screen may see (see projection.js).
+export const playerState = (account) => playerView({ state: getCore().events.state(), content: getCore().content(), party: getMap().location.get(), account });
+
+// Server-Sent Events: sends `payload()` now and after every change, with a keep-alive comment so
+// phones and proxies do not drop a quiet connection.
+export function stream(payload, signal) {
+  const core = getCore();
+  const encoder = new TextEncoder();
+  let stop = () => {};
+  const body = new ReadableStream({
+    start(controller) {
+      const send = () => { try { controller.enqueue(encoder.encode(`data: ${JSON.stringify(payload())}\n\n`)); } catch { stop(); } };
+      const unlisten = core.listen(send);
+      const ping = setInterval(() => { try { controller.enqueue(encoder.encode(': keep-alive\n\n')); } catch { stop(); } }, 25_000);
+      stop = () => { unlisten(); clearInterval(ping); try { controller.close(); } catch {} };
+      signal?.addEventListener('abort', stop);
+      controller.enqueue(encoder.encode('retry: 2000\n\n'));
+      send();
+    },
+    cancel() { stop(); },
+  });
+  return new Response(body, { headers: { 'content-type': 'text/event-stream', 'cache-control': 'no-store', connection: 'keep-alive', 'x-accel-buffering': 'no' } });
+}
