@@ -733,7 +733,7 @@
       "shape": {
         "atlas": "BW-N36-12"
       },
-      "what": "Odd things from nowhere in particular.",
+      "what": "A secondhand shop that is also the ward’s black-market fence.",
       "hours": {
         "open": "08:00",
         "close": "18:00"
@@ -742,9 +742,10 @@
         "P-OLD-MAGS"
       ],
       "offers": [
+        "Buys and sells magic items for the party, through Old Mags.",
         "A different odd item each visit (roll T-CURIO); now and then a real minor magic item."
       ],
-      "notes": "Hook: rewards coming back. Old Mags never says where things came from.",
+      "notes": "Played: Old Mags fences magic items for the party, and they have a few reputation points with her (Ian, Dec 19). She never says where things came from.",
       "player": {
         "name": "Secondhand Goods Shop",
         "what": "Eastgate Street."
@@ -1129,18 +1130,20 @@
     {
       "id": "P-OLD-MAGS",
       "name": "Old Mags",
-      "status": "draft",
+      "status": "approved",
       "place": "BW-N36-12",
       "look": "Rings on every finger, none matching.",
       "voice": "“Where’s it from? From here, now.”",
-      "want": "Never to be asked where things came from.",
+      "want": "Good pieces and quiet buyers, and never to be asked where things came from.",
       "offers": [
-        "A curio each visit."
+        "Buys and sells magic items for the party (the ward’s black-market fence).",
+        "Now and then a real minor magic item among the junk (roll T-CURIO for the junk)."
       ],
-      "step": "stranger",
+      "step": "regular",
       "player": {
         "name": "Old Mags"
-      }
+      },
+      "notes": "Established in play (Ian, Dec 19): Old Mags is the party’s black-market fence; she buys and sells magic items for them, and they have built up a few reputation points with her."
     }
   ],
   "tables": [
