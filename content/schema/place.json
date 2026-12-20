@@ -45,6 +45,41 @@
     "prompts": {
       "$ref": "common.json#/$defs/card/properties/prompts"
     },
+    "say": {
+      "$ref": "common.json#/$defs/texts",
+      "maxItems": 8,
+      "description": "Say it now: what anyone walking in notices, safe to tell the players at once. Nothing that needs a roll."
+    },
+    "hints": {
+      "type": "array",
+      "maxItems": 6,
+      "description": "Point it out: details that should make the players look closer. Say the detail, never what a check finds.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "text"
+        ],
+        "properties": {
+          "text": {
+            "$ref": "common.json#/$defs/text"
+          },
+          "leads": {
+            "$ref": "common.json#/$defs/text",
+            "description": "What it leads to: the check, the danger or the loot, in a few words."
+          }
+        },
+        "title": "Hint"
+      }
+    },
+    "footing": {
+      "$ref": "common.json#/$defs/text",
+      "description": "How the floor is to move on: clear, rubble, water, a trip line."
+    },
+    "rest": {
+      "$ref": "common.json#/$defs/text",
+      "description": "Can the party rest here, and why or why not."
+    },
     "offers": {
       "$ref": "common.json#/$defs/card/properties/offers"
     },
@@ -292,6 +327,10 @@
           },
           "note": {
             "$ref": "common.json#/$defs/text"
+          },
+          "look": {
+            "$ref": "common.json#/$defs/text",
+            "description": "How this way looks from inside this room (a secret door seen from its hidden side is just a door)."
           }
         },
         "title": "Exit"
@@ -353,6 +392,41 @@
           "fallback": {
             "$ref": "common.json#/$defs/text",
             "description": "For problems and puzzles: the way past at a cost."
+          },
+          "at": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 200
+            },
+            "minItems": 2,
+            "maxItems": 2,
+            "description": "Trap or hazard: its top-left cell [x, y] counted from the room's top-left corner (like props), drawn on the map."
+          },
+          "w": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "description": "Width in cells (default 1)."
+          },
+          "h": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "description": "Height in cells (default 1)."
+          },
+          "where": {
+            "$ref": "common.json#/$defs/text",
+            "description": "Where it is in the room, in words."
+          },
+          "trigger": {
+            "$ref": "common.json#/$defs/text",
+            "description": "What sets it off."
+          },
+          "after": {
+            "$ref": "common.json#/$defs/text",
+            "description": "What happens next (a fight, an alarm, nothing)."
           }
         },
         "title": "Feature"

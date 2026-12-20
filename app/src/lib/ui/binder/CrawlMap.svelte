@@ -2,10 +2,10 @@
   // One floor of a crawl as an SVG on its grid (one cell = 5 ft). Rooms show their fog, the party
   // marker can be dragged into a room, the rooms one step away carry a peek line, and the optional
   // mat window shows where each room goes on the 25 × 25 battle mat.
-  import { MAT, matPlacements } from '#lib/binder.js';
+  import { MAT, matPlacements, isOpenWay } from '#lib/binder.js';
   import RoomProps from './RoomProps.svelte';
 
-  let { floor, bundle, st, layers, selected = null, onselect, onparty, mat = null, onmat, minCells = { w: 30, h: 18 } } = $props();
+  let { floor, bundle, st, layers, selected = null, onselect, onparty, mat = null, onmat, minCells = { w: 30, h: 18 }, zoom = 1, litDoor = null, ondoor = null, ontrap = null, focusTrap = null } = $props();
   const CELL = 28;
   const PAD = 3;
   // The view: the floor plus a margin, at least 30 × 18 cells so a small floor is not drawn huge,
@@ -70,8 +70,17 @@
   const doors = $derived.by(() => {
     const seen = new Map();
     for (const m of rooms) for (const x of m.r.exits ?? []) if (x.at && !seen.has(x.id ?? `${m.r.id}-${x.to}`)) seen.set(x.id ?? `${m.r.id}-${x.to}`, { ...x, from: m.r.id });
-    return [...seen.values()].filter((d) => d.kind !== 'secret' || layers.secrets || st.ticks[d.id]?.found);
+    return [...seen.values()].filter((d) => d.kind !== 'secret' || layers.secrets || st.ticks[d.id]?.found)
+      .map((d) => ({ ...d, key: d.id ?? `${d.from}-${d.to}`, open: isOpenWay(d) }));
   });
+  // Traps and hazards with a cell: a dashed red zone, clickable to find it in the room panel.
+  const traps = $derived(rooms.flatMap((m) => (m.r.features ?? []).map((f, i) => ({ f, i, m }))
+    .filter(({ f }) => f.at && (f.kind === 'trap' || f.kind === 'hazard'))
+    .map(({ f, i, m }) => ({ key: f.id ?? `${m.r.id}-${i}`, room: m.r.id, name: f.name, kind: f.kind,
+      x: (m.r.shape.x + f.at[0]) * CELL, y: (m.r.shape.y + f.at[1]) * CELL, w: (f.w ?? 1) * CELL, h: (f.h ?? 1) * CELL,
+      sprung: Boolean(st.ticks[f.id ?? m.r.id]?.sprung) }))));
+  function doorKey(e, d) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); ondoor?.(d); } }
+  function trapKey(e, t) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); ontrap?.(t); } }
   // Ways off this floor (stairs, shafts, a secret well): a labelled pill in the room saying up or
   // down and to where. Secret ones show with the Secrets layer or once found.
   const levelOf = $derived(Object.fromEntries(bundle.floors.flatMap((f, i) => f.rooms.map((r) => [r.id, f.level ?? i + 1]))));
@@ -129,10 +138,12 @@
   function key(e, id) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onselect?.(id); } }
 </script>
 
-<svg bind:this={svg} viewBox="{view.x} {view.y} {view.w} {view.h}" class="map" role="group" aria-label="Map of {floor.name}"
+<svg bind:this={svg} viewBox="{view.x} {view.y} {view.w} {view.h}" class="map" style={zoom > 1 ? `width: ${zoom * 100}%; height: ${zoom * 100}%` : undefined} role="group" aria-label="Map of {floor.name}"
   onpointermove={move} onpointerup={up} onpointercancel={() => (drag = null)}>
   <defs>
-    <pattern id="grid" width={CELL} height={CELL} patternUnits="userSpaceOnUse"><path d="M{CELL},0V{CELL}H0" fill="none" stroke="#3a3128" stroke-width="0.6" opacity="0.55" /></pattern>
+    <!-- Grid lines: dark rooms get light lines so the squares can still be counted (Ian, Dec 20). -->
+    <pattern id="grid" width={CELL} height={CELL} patternUnits="userSpaceOnUse"><path d="M{CELL},0V{CELL}H0" fill="none" stroke="#6b5b42" stroke-width="0.8" opacity="0.7" /></pattern>
+    <pattern id="gridlit" width={CELL} height={CELL} patternUnits="userSpaceOnUse"><path d="M{CELL},0V{CELL}H0" fill="none" stroke="#e8dfcf" stroke-width="0.8" opacity="0.42" /></pattern>
     <filter id="glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6" /></filter>
   </defs>
 
@@ -145,7 +156,7 @@
         <rect x={m.x0 * CELL} y={m.y0 * CELL} width={(m.x1 - m.x0) * CELL} height={(m.y1 - m.y0) * CELL} class="glow" filter="url(#glow)" />
       {/if}
       {#each m.cells as [x, y] (`${x},${y}`)}<rect x={x * CELL} y={y * CELL} width={CELL} height={CELL} class="cell" />{/each}
-      {#each m.cells as [x, y] (`g${x},${y}`)}<rect x={x * CELL} y={y * CELL} width={CELL} height={CELL} fill="url(#grid)" pointer-events="none" />{/each}
+      {#each m.cells as [x, y] (`g${x},${y}`)}<rect x={x * CELL} y={y * CELL} width={CELL} height={CELL} fill={fog === 'unseen' ? 'url(#grid)' : 'url(#gridlit)'} pointer-events="none" />{/each}
       {#if layers.details !== false && m.r.props?.length}<RoomProps room={m.r} cell={CELL} />{/if}
       <path d={m.path} class="wall" />
       <text x={m.x0 * CELL + 7} y={m.y0 * CELL + 16} class="name">{m.r.name}</text>
@@ -182,11 +193,28 @@
     </g>
   {/each}
 
-  {#each doors as d (d.id ?? d.from + d.to)}
-    <rect x={d.at[0] * CELL + CELL * 0.22} y={d.at[1] * CELL + CELL * 0.22} width={CELL * 0.56} height={CELL * 0.56} rx="3"
-      class="door {d.kind}" class:locked={d.lock && d.lock.kind !== 'none'} pointer-events="none">
-      <title>{d.kind}{d.lock && d.lock.kind !== 'none' ? `, ${d.lock.kind}` : ''}</title>
-    </rect>
+  {#each traps as t (t.key)}
+    <g class="trapzone" class:sprung={t.sprung} class:focused={focusTrap === t.key} role="button" tabindex="0" aria-label="{t.kind === 'trap' ? 'Trap' : 'Hazard'}: {t.name}. Show it in the room panel"
+      onclick={() => ontrap?.(t)} onkeydown={(e) => trapKey(e, t)}>
+      <rect x={t.x + 2} y={t.y + 2} width={t.w - 4} height={t.h - 4} rx="2" />
+      <title>{t.name}</title>
+    </g>
+  {/each}
+
+  {#each doors as d (d.key)}
+    {#if d.open}
+      <!-- An open way with nothing to open or shut: drawn as a gap in the wall, not a door. -->
+      <rect x={d.at[0] * CELL} y={d.at[1] * CELL} width={CELL} height={CELL} class="gap" pointer-events="none"><title>Open passage</title></rect>
+    {:else}
+      <g class="doorhit" class:lit={litDoor === d.key} role="button" tabindex="0"
+        aria-label="{d.kind === 'secret' ? 'Secret door' : d.kind === 'door' ? 'Door' : d.kind}{d.lock && d.lock.kind !== 'none' ? `, ${d.lock.kind}` : ''} between {bundle.names[d.from] ?? d.from} and {bundle.names[d.to] ?? d.to}. Show it in the room panel"
+        onclick={() => ondoor?.(d)} onkeydown={(e) => doorKey(e, d)}>
+        <rect x={d.at[0] * CELL} y={d.at[1] * CELL} width={CELL} height={CELL} class="hit" />
+        <rect x={d.at[0] * CELL + CELL * 0.22} y={d.at[1] * CELL + CELL * 0.22} width={CELL * 0.56} height={CELL * 0.56} rx="3"
+          class="door {d.kind}" class:locked={d.lock && d.lock.kind !== 'none'} />
+        <title>{d.kind}{d.lock && d.lock.kind !== 'none' ? `, ${d.lock.kind}` : ''}: {bundle.names[d.from] ?? d.from} to {bundle.names[d.to] ?? d.to}</title>
+      </g>
+    {/if}
   {/each}
 
   {#if hereOnFloor}
@@ -214,7 +242,9 @@
 <ul class="key" aria-label="Map key">
   <li><i class="k in"></i>Way in from outside</li>
   <li><i class="k way"></i>▲▼ Stairs or shaft to another floor</li>
-  <li><i class="k door"></i>Door or opening</li>
+  <li><i class="k door"></i>Door: click it</li>
+  <li><i class="k gap"></i>Open passage</li>
+  <li><i class="k trap"></i>Trap or hazard: click it</li>
   <li><i class="k locked"></i>Locked or barred</li>
   <li><i class="k secret"></i>Secret (Secrets layer)</li>
   {#if bundle.crawl.goal && bundle.floors.some((f) => f.id === floor.id && f.rooms.some((r) => r.id === bundle.crawl.goal))}<li><i class="k goal"></i>Goal</li>{/if}
@@ -269,7 +299,19 @@
   .k.locked { background: #3a1d19; border: 2px solid #e0655a; }
   .k.secret { background: #2a2218; border: 2px dashed #d4a650; }
   .k.goal { background: #2e1614; border: 2px solid #e0655a; }
+  .k.gap { background: #2c251c; border: 1px solid #4a3f33; }
+  .k.trap { background: rgba(224, 112, 90, 0.12); border: 2px dashed #e0705a; }
   .door { fill: #14110f; stroke: #8a7350; stroke-width: 1.5; }
+  .gap { fill: #2c251c; }
+  .doorhit { cursor: pointer; outline: none; }
+  .doorhit .hit { fill: transparent; }
+  .doorhit:hover .door, .doorhit:focus-visible .door { stroke: #f0c878; stroke-width: 2.5; }
+  .doorhit.lit .door { fill: #ffd27a; stroke: #ffd27a; stroke-width: 3; }
+  .doorhit.lit .hit { fill: rgba(255, 210, 122, 0.25); stroke: #ffd27a; stroke-width: 2; }
+  .trapzone { cursor: pointer; outline: none; }
+  .trapzone rect { fill: rgba(224, 112, 90, 0.12); stroke: #e0705a; stroke-width: 2; stroke-dasharray: 5 3; }
+  .trapzone:hover rect, .trapzone:focus-visible rect, .trapzone.focused rect { fill: rgba(224, 112, 90, 0.35); stroke-width: 3; }
+  .trapzone.sprung rect { fill: none; opacity: 0.45; }
   .door.locked { fill: #3a1d19; stroke: #e0655a; }
   .door.secret { fill: #2a2218; stroke: #d4a650; stroke-dasharray: 2 2; }
   .party .ring { fill: none; stroke: #d4a650; stroke-width: 2; stroke-dasharray: 4 4; }

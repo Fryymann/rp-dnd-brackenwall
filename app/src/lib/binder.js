@@ -28,3 +28,30 @@ export function matAround(box, room = null) {
 export const LAYERS = Object.freeze([
   { id: 'traps', label: 'Traps' }, { id: 'secrets', label: 'Secrets' }, { id: 'loot', label: 'Loot' }, { id: 'people', label: 'People' }, { id: 'details', label: 'Details' },
 ]);
+
+// Checks the room panel can mark as passed, as tick records: <room>-L1.. for Notice / Study / Find
+// layers and <room>-K1.. for other checks. The server knows these IDs too (subIds).
+export const layerId = (room, i) => `${room.id}-L${i + 1}`;
+export const checkId = (room, i) => `${room.id}-K${i + 1}`;
+
+// A room's grid box from its shape: x0, y0 (top-left cell) and w, h in cells.
+export function roomBox(room) {
+  const s = room?.shape;
+  if (!s?.rows) return null;
+  return { x0: s.x, y0: s.y, w: Math.max(...s.rows.map((r) => r.length)), h: s.rows.length };
+}
+
+// Which wall of the room a door cell sits in: north, south, east or west (null if unknown).
+export function wallOf(room, at) {
+  const b = roomBox(room);
+  if (!b || !at) return null;
+  const [x, y] = at;
+  if (y < b.y0) return 'north';
+  if (y >= b.y0 + b.h) return 'south';
+  if (x < b.x0) return 'west';
+  if (x >= b.x0 + b.w) return 'east';
+  return null;
+}
+
+// A door is something to open, find or get past; an open passage with no lock is just a gap.
+export const isOpenWay = (x) => (x.kind === 'opening' || x.kind === 'passage') && (!x.lock || x.lock.kind === 'none');

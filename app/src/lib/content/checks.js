@@ -144,6 +144,18 @@ export function checkContent(content, { party = DEFAULT_PARTY } = {}) {
     });
   }
 
+  // A trap or hazard drawn on the map sits on its room's floor too.
+  for (const e of byType.place) {
+    const r = e.record;
+    (r.features ?? []).forEach((f, i) => {
+      if (!f.at) return;
+      if (!r.shape?.rows) { errors.push(`${where(e)}: features[${i}] has a cell but the room has no grid shape`); return; }
+      for (let dy = 0; dy < (f.h ?? 1); dy++) for (let dx = 0; dx < (f.w ?? 1); dx++) {
+        if (!cellsOf(r).has(`${r.shape.x + f.at[0] + dx},${r.shape.y + f.at[1] + dy}`)) { errors.push(`${where(e)}: features[${i}] (${f.name}) runs off the room's floor at cell ${f.at[0] + dx},${f.at[1] + dy}`); return; }
+      }
+    });
+  }
+
   // Rooms on one floor do not overlap.
   const floors = new Map();
   for (const e of byType.place) if (e.record.kind === 'room' && e.record.shape?.rows) {

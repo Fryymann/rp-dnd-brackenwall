@@ -10,7 +10,7 @@ Build spec: [`docs/2026-12-19-table-tools-build-spec.md`](../docs/2026-12-19-tab
 | --- | --- | --- |
 | `/` Home | DM | clock and bell, party, what just happened (undo), crawls, content status, player sign-ins |
 | `/place/<id>` | DM | a building or home card from the district file |
-| `/binder`, `/crawl/<id>` | DM | the crawl map, room cards, rolls, encounters and the level checklist; `/crawl/<id>/print` for paper; `/crawl/<id>/brief` for the one-page prep brief |
+| `/binder`, `/crawl/<id>` | DM | the crawl map, the room panel, dungeon time, rolls, encounters and the level checklist; `/crawl/<id>/print` for paper; `/crawl/<id>/brief` for the one-page prep brief |
 | `/tracker` | DM | Fight, Rounds and Near; three tabs on a phone, three columns on a laptop |
 | `/discoveries` | DM | the discovery tracker |
 | `/map/<district>` | DM | the district map: every door and street, open or shut by the clock; tap for its card, move the party, mark what players have seen, knock on any door, show it on the table display |
@@ -82,21 +82,35 @@ newest can be undone, and an undo is logged too, so nothing is ever erased.
 
 ## The binder
 
-**Binder** opens the crawl the party is in (or the only one). The map fills the screen. Floors are
-tabs (keys 1, 2, 3), and **Traps**, **Secrets**, **Loot** and **People** are layers you switch on.
+**Binder** opens the crawl the party is in (or the only one), with the party's room open in the
+room panel on the right: the panel never covers the map. Floors are tabs (keys 1, 2, 3), **Traps**,
+**Secrets**, **Loot**, **People** and **Details** are layers you switch on, and the map zooms
+(the − / + buttons, or keys + − 0). Rooms the party has seen draw light grid lines so the squares
+can be counted. Hover any **?** for help.
 
-- **Tap a room** for its card: prompts, who is here, Notice / Study / Find, checks, features,
-  exits with their scouting lines and locks, loot, the guide's line when Edge is with the party,
-  the question and DM notes. Its buttons set the fog (unseen, peeked, entered), **Start encounter**
-  (it opens on the tracker), **Roll** (reaction), **Party here** and **Tick** (cleared, looted,
-  trap sprung, done). Boxes on the card tick facts, secret ways and features as found.
+- **The room panel** (click a room) reads top to bottom as the party walks in: the size to draw,
+  the light, the footing and whether it is safe to rest; green **Say it now** (what anyone walking
+  in notices, plus sound, smell and air); gold **Point it out** (a detail that should make them
+  look closer, and what it leads to); blue **Only on a check** (what they do, the roll and the time,
+  with **Mark passed**, which also ticks what it gives); red **Trap / Hazard** (where, what trips
+  it, the effect, the tell, what comes after, **Mark sprung**); obstacles and secrets; who is here
+  (the fight with **Start this fight**, and each person: how to play them, what they ask, want,
+  will tell and are won over by); **Exits**, written from inside this room; **Loot** with a found
+  box per item; and **Yours alone** (the DM's notes). It also sets the fog and moves the party.
+- **Click a door** on the map to open its room at that exit, lit; click an exit in the panel to
+  light its door on the map. Open passages with nothing to open or shut are drawn as gaps.
+  **Click a red trap square** to jump to the trap in the panel.
+- **Dungeon time** sits under the map: the round, time below, the risk pool and when the next
+  wander roll is due, the +1 round buttons, Loud event, Roll wander and the roll's result. These
+  are the tracker's Rounds, so both agree.
 - **Drag the party marker** into a room to move the party there and mark it entered. Rooms one
   step away show a peek: who is there, what you hear, or the lock.
 - **Mat window** puts a 25 × 25 frame on the floor (the outer 2 squares stay clear, as on the HUD's
   lair sheets). Drag it, and it lists where each room starts: "Grain store: column 12, row 10".
-- **Side:** Wander, Search (the floor's `T-<floor>-SEARCH` table, else the crawl's, else the
-  curios) and Reaction rolls; this floor's encounters with **Send** to the tracker; the level
-  checklist (facts, items, secrets, shortcuts, the keepsake), ticked as found.
+- **Rolls and checklist** (the panel's second tab): Wander, Search (the floor's
+  `T-<floor>-SEARCH` table, else the crawl's, else the curios) and Reaction rolls; this floor's
+  encounters with **Send** to the tracker; the level checklist (facts, items, secrets, shortcuts,
+  the keepsake), ticked as found.
 - **Print** opens each floor whole, the mat sheets that cover it, and every room card, ready for
   paper.
 
@@ -160,6 +174,12 @@ Tap a door or a street for its card:
 - **Room detail**: a crawl room's `props` (furniture, debris, water, holes, stairs; cells inside the
   room) are drawn on the binder map under the **Details** layer, and its `senses` (light, sound,
   smell, air) show on the room card as quick prompts. check-content refuses a prop off the floor.
+- **Room panel fields:** `say` (Say it now), `hints` ({text, leads}: Point it out), `footing` and
+  `rest` on rooms; `action` on a Notice / Study / Find layer (what the players do, shown instead
+  of the step's name); `at` / `w` / `h` (cells from the room's corner, like props), `where`,
+  `trigger` and `after` on a trap or hazard; `look` on an exit (how it looks from this side). A
+  layer is ticked passed as `<room>-L1..`, another check as `<room>-K1..`. check-content refuses a
+  trap cell off the floor.
 - **Stat blocks in the tracker**: tapping a foe's row (or its turn coming up) shows its full stat
   block under the order, with the fight's preset applied: AC, HP, speed, saves, traits, actions
   with fixed damage, the special move, lair actions, tactics and morale.

@@ -93,6 +93,28 @@
         "fresh lime dust on sixty-year-old flagstones",
         "the hall’s floorboards creaking overhead"
       ],
+      "say": [
+        "A round vault with an iron turntable sunk in the floor; a laden cart sits on it.",
+        "Chalk tallies cover every pillar.",
+        "Fresh lime dust lies over the old flagstones.",
+        "Boots and voices on the floorboards overhead; chinks of lamplight come through."
+      ],
+      "hints": [
+        {
+          "text": "The cart is wedged hard: it does not roll when pushed.",
+          "leads": "Leads to: Look at the cart, and the jammed turntable"
+        },
+        {
+          "text": "The chalk tallies look like two different hands.",
+          "leads": "Leads to: Read the tallies"
+        },
+        {
+          "text": "The turntable rim sits a finger’s width proud of the floor.",
+          "leads": "Leads to: Search under the rim"
+        }
+      ],
+      "footing": "Clear around the turntable",
+      "rest": "No: the crew next door and the hall above can hear you",
       "senses": {
         "light": "Dark; chinks of lamplight through the floorboards above",
         "sound": "Boots and voices on the boards overhead",
@@ -165,12 +187,14 @@
         {
           "step": "notice",
           "passive": 12,
+          "action": "Look at the cart",
           "text": "The cart on the turntable is stencilled VALE and wedged with an iron rod, not a wooden chock."
         },
         {
           "step": "study",
           "skill": "Investigation",
           "dc": 13,
+          "action": "Read the tallies",
           "minutes": 10,
           "text": "Tally marks change hand a third of the way up each pillar: guild chalk below, the crew’s counts above. Someone counts cargo in threes."
         },
@@ -178,6 +202,7 @@
           "step": "find",
           "skill": "Perception",
           "dc": 14,
+          "action": "Search under the turntable rim",
           "minutes": 10,
           "text": "A waybill caught under the turntable rim, for “three crates, live, festival eve”.",
           "carries": "IT-CH-WAYBILLS"
@@ -261,6 +286,24 @@
         "crates stencilled for festival eve",
         "a pay ledger open on a barrel"
       ],
+      "say": [
+        "A long barrel vault, sacks of quicklime stacked to the ceiling.",
+        "Coils of new chain and rows of crates.",
+        "Two hooded lanterns where the crew work.",
+        "A pay ledger lies open on a barrel."
+      ],
+      "hints": [
+        {
+          "text": "Every crate carries the same stencilled mark.",
+          "leads": "Leads to: Read the crate stencils (say what the mark says only if they pass)"
+        },
+        {
+          "text": "Quicklime catches the throat: sacks have been opened here today.",
+          "leads": "Leads to: the Lime store next door"
+        }
+      ],
+      "footing": "Clear down the middle; sacks and crates along both walls",
+      "rest": "No: it is on the way to everything",
       "senses": {
         "light": "Two hooded lanterns where the crew work",
         "sound": "Sacks dropped, chain dragged, someone counting",
@@ -330,6 +373,7 @@
           "step": "study",
           "skill": "Investigation",
           "dc": 12,
+          "action": "Read the crate stencils",
           "minutes": 10,
           "text": "The crates are marked for delivery “on festival eve, no later”.",
           "carries": "LF-CH-03"
@@ -365,7 +409,7 @@
           "lock": {
             "kind": "locked",
             "dc": 13,
-            "text": "Murrow keeps the key on his belt."
+            "text": "Dace keeps the key on his belt."
           }
         },
         {
@@ -401,16 +445,38 @@
       "people": [
         "P-CH-MURROW"
       ],
-      "what": "The guild’s counting room. Murrow works the crew’s books here.",
+      "what": "The guild’s counting room. Dace works the crew’s books here.",
       "prompts": [
         "a board of key tags, one hook empty",
         "a ring of identical blank keys",
         "a sealed order with the seal cut away",
         "shelves of old tally boards"
       ],
+      "say": [
+        "A small counting room, close and warm, one good lamp on the desk.",
+        "A board of key tags on the wall, one hook empty.",
+        "Shelves of old tally boards along the east wall.",
+        "A desk with a drawer, and a ring of keys on it."
+      ],
+      "hints": [
+        {
+          "text": "The lamp flame leans toward the tally shelves.",
+          "leads": "Leads to: Notice the shelf (the secret door to the strongroom)"
+        },
+        {
+          "text": "The keys on the ring are all cut alike, and none is worn.",
+          "leads": "Leads to: Compare the blank keys"
+        },
+        {
+          "text": "The desk drawer is shut tight.",
+          "leads": "Leads to: Search the desk"
+        }
+      ],
+      "footing": "Clear",
+      "rest": "No: the foreman’s men come up for the books",
       "senses": {
         "light": "One good lamp on the desk",
-        "sound": "A pen scratching; Murrow muttering sums",
+        "sound": "A pen scratching; Dace muttering sums",
         "smell": "Lamp oil, ink, old wood",
         "air": "Close and warm"
       },
@@ -446,12 +512,14 @@
         {
           "step": "notice",
           "passive": 14,
+          "action": "Notice the shelf",
           "text": "One shelf of tally boards sits a finger’s width out from the wall."
         },
         {
           "step": "study",
           "skill": "Investigation",
           "dc": 13,
+          "action": "Compare the blank keys",
           "minutes": 10,
           "text": "The blank keys are cut from the same pattern as the lower stores key.",
           "carries": "IT-CH-BLANKS"
@@ -460,6 +528,7 @@
           "step": "find",
           "skill": "Investigation",
           "dc": 14,
+          "action": "Search the desk",
           "minutes": 10,
           "text": "In the drawer: the order, its seal cut away, in a good hand: “Hold all cargo until the bell.”",
           "carries": "IT-CH-ORDER"
@@ -474,7 +543,7 @@
         {
           "skill": "Insight",
           "dc": 12,
-          "success": "Murrow is frightened of his own employers, not of you.",
+          "success": "Dace is frightened of his own employers, not of you.",
           "fail": "He reads you as watch and clams up until offered a way out."
         }
       ],
@@ -542,6 +611,24 @@
         "an old guild ledger on a lectern",
         "harness brass hung in rows"
       ],
+      "say": [
+        "Dust lies thick and undisturbed: nobody has been in here for years.",
+        "Rows of old harness brass hang along the east wall.",
+        "A big ledger lies open on a lectern.",
+        "No sound but your own breathing."
+      ],
+      "hints": [
+        {
+          "text": "The ledger is open at its last page, the ink faded brown.",
+          "leads": "Leads to: Read the ledger"
+        },
+        {
+          "text": "The brass is fine work, each piece stamped with the guild’s mark.",
+          "leads": "Leads to: Loot, the harness brass"
+        }
+      ],
+      "footing": "Clear",
+      "rest": "Yes: the cult does not know this room exists (the party rested here Dec 19)",
       "senses": {
         "light": "Pitch dark until a lamp comes in",
         "sound": "Nothing; your own breathing",
@@ -582,6 +669,7 @@
           "step": "study",
           "skill": "History",
           "dc": 12,
+          "action": "Read the ledger",
           "minutes": 10,
           "text": "The ledger’s last entry: “Stores removed to the new granary, by order of the works. Stair closed.” Twenty years ago.",
           "carries": "IT-CH-LEDGER"
@@ -600,6 +688,7 @@
           "id": "CH-F1-D03",
           "to": "CH-F1-R03",
           "kind": "secret",
+          "look": "From in here it is just the back of the tally shelf, swinging on its pin: no roll needed to open it. The party came in this way on Dec 19.",
           "at": [
             21,
             4
@@ -642,6 +731,28 @@
         "a stair cut new into old stone",
         "a sack hung from a beam over the walkway"
       ],
+      "say": [
+        "White dust over everything; your eyes water and your throat burns.",
+        "Sacks of quicklime along the north wall, buckets by the west wall.",
+        "A girl with a rag over her mouth, tied to a post by the buckets.",
+        "In the far corner, a stair cut new into the old stone, going down."
+      ],
+      "hints": [
+        {
+          "text": "A sack hangs from a beam right over the walkway.",
+          "leads": "Leads to: Spot the trip line"
+        },
+        {
+          "text": "A clean line runs through the dust on the floor, where nobody steps.",
+          "leads": "Leads to: Spot the trip line"
+        },
+        {
+          "text": "Cold air rises from the stair.",
+          "leads": "Leads to: Listen down the stair"
+        }
+      ],
+      "footing": "Clear, but for the trip line across the walkway",
+      "rest": "No: the stair below is in use",
       "senses": {
         "light": "A lantern on a hook, haloed in white dust",
         "sound": "Buckets scraping, coughing",
@@ -687,8 +798,18 @@
       ],
       "features": [
         {
+          "id": "CH-F1-TRAP-LIME",
           "kind": "trap",
           "name": "Lime sack tripwire",
+          "at": [
+            3,
+            2
+          ],
+          "w": 2,
+          "h": 2,
+          "where": "The walkway between the north opening and the stair, under the hung sack: the red square on the map. Nell is by the buckets, out of it.",
+          "trigger": "Someone walks the walkway without stepping over the cord. Freeing Nell does not set it off.",
+          "after": "No fight comes with it. The thump and the white cloud may bring the guard who fled: mark a loud event.",
           "text": "A cord at ankle height drops the hung sack: everyone in a 10-ft square makes the save or takes the damage and is blinded until the end of its next turn.",
           "tell": "A clean line through the white dust on the floor, where nobody steps.",
           "save": {
@@ -736,6 +857,22 @@
             "smell": "cold, and old bones"
           }
         }
+      ],
+      "layers": [
+        {
+          "step": "notice",
+          "passive": 13,
+          "action": "Spot the trip line",
+          "text": "A cord at ankle height across the walkway, tied off to the hung sack. Step over it and nothing happens."
+        },
+        {
+          "step": "study",
+          "skill": "Perception",
+          "dc": 12,
+          "minutes": 1,
+          "action": "Listen down the stair",
+          "text": "Dragging, then scraping, far below: something hauling loads in the dark (the bone haulers in the Bone pit)."
+        }
       ]
     },
     {
@@ -762,6 +899,19 @@
         "two crossbows on a rack",
         "a whistle on a cord"
       ],
+      "say": [
+        "A brazier glowing low and red; a crate lid with dice on it.",
+        "Two crossbows on a rack.",
+        "Cold air rising from the way down to the culvert."
+      ],
+      "hints": [
+        {
+          "text": "A whistle on a cord taps against a crate.",
+          "leads": "Leads to: the guards’ alarm (they blow it if a fight goes badly)"
+        }
+      ],
+      "footing": "Clear",
+      "rest": "No: guards change here",
       "senses": {
         "light": "Brazier glow, low and red",
         "sound": "Dice rattling; a whistle on a cord tapping a crate",
@@ -859,6 +1009,20 @@
         "a dark chute that drops away",
         "wet footprints coming up from below"
       ],
+      "say": [
+        "The bottom of an old grain chute: a lime-crusted hopper hangs from the ceiling.",
+        "A dark chute drops away in the floor.",
+        "Wet footprints coming up from below.",
+        "Water drips far below; cold, damp air is pulled up the chute."
+      ],
+      "hints": [
+        {
+          "text": "A lime-crusted chain is looped to a hook by the door.",
+          "leads": "Leads to: the Lime hopper (the party can drop it on guards)"
+        }
+      ],
+      "footing": "Wet and slick around the chute",
+      "rest": "No: the guard post is through the door",
       "senses": {
         "light": "Dark",
         "sound": "Water dripping far below; grain chute groans",
@@ -900,8 +1064,18 @@
           "fallback": "Scramble up anyway: a fall on a failure (1d6 bludgeoning) and the guards hear (roll Who heard that?)."
         },
         {
+          "id": "CH-F1-TRAP-HOPPER",
           "kind": "trap",
           "name": "Lime hopper",
+          "at": [
+            1,
+            0
+          ],
+          "w": 2,
+          "h": 2,
+          "where": "Under the hopper, just inside the door from the Guard post: the red square on the map.",
+          "trigger": "Someone pulls the chain by the door: a guard, or the party on purpose.",
+          "after": "No fight comes with it, but it is loud: mark a loud event.",
           "text": "The hopper above the door can be dumped by its chain: the 10-ft square below makes the save or takes the damage and is blinded until the end of its next turn. Usable against enemies: drop it on the guards when they come through.",
           "tell": "A lime-crusted chain looped to a hook by the door.",
           "save": {
@@ -974,6 +1148,24 @@
         "cart ruts in the silt under the grate",
         "something pale moving in the water further on"
       ],
+      "say": [
+        "Knee-deep black water, freezing.",
+        "A lime-white crust along the waterline.",
+        "Grey daylight at the grate end, then black.",
+        "Cart wheels rumble overhead near the grate."
+      ],
+      "hints": [
+        {
+          "text": "Cart ruts in the silt under the grate.",
+          "leads": "Leads to: Read the ruts"
+        },
+        {
+          "text": "Something pale moves in the water further on.",
+          "leads": "Leads to: the lime ooze (a wanderer)"
+        }
+      ],
+      "footing": "Knee-deep water the whole way: gear gets soaked",
+      "rest": "No: freezing water",
       "senses": {
         "light": "Grey daylight at the grate end, then black",
         "sound": "Water slapping the walls; cart wheels overhead near the grate",
@@ -1013,6 +1205,7 @@
           "step": "study",
           "skill": "Survival",
           "dc": 13,
+          "action": "Read the ruts",
           "minutes": 10,
           "text": "The ruts under the grate are iron tyres with a nick in the left wheel: Cart 4.",
           "carries": "LF-CH-04"
@@ -1063,6 +1256,24 @@
         "pried-off plaques heaped in a corner",
         "frost on the stone though the air is still"
       ],
+      "say": [
+        "The foot of the stair: drag marks in the frost lead every way.",
+        "Pried-off plaques heaped in a corner.",
+        "Frost on the stone, though the air is still.",
+        "Distant picks from somewhere ahead."
+      ],
+      "hints": [
+        {
+          "text": "Some of the drag marks are narrower than any crate.",
+          "leads": "Leads to: Look at the drag marks"
+        },
+        {
+          "text": "Each plaque in the heap carries a name.",
+          "leads": "Leads to: Hesketh’s plaque (Hall of Niches)"
+        }
+      ],
+      "footing": "Clear",
+      "rest": "No: haulers pass through",
       "senses": {
         "light": "Dark; frost catches any lamp",
         "sound": "Distant picks from the Bone pit",
@@ -1094,6 +1305,7 @@
         {
           "step": "notice",
           "passive": 13,
+          "action": "Look at the drag marks",
           "text": "Three sets of drag marks lead toward the barred door: heels, not crates."
         }
       ],
@@ -1164,6 +1376,28 @@
         "empty niches, drag marks leading down",
         "one driver’s eyes follow you"
       ],
+      "say": [
+        "A long hall of wall niches, each with a plaque and an iron horseshoe.",
+        "Harness brass offerings wink on the ledges.",
+        "Some niches are empty, their plaques pried off.",
+        "Horseshoes tick against the stone when the air moves."
+      ],
+      "hints": [
+        {
+          "text": "The horseshoes hang at odd angles, all leaning the same way.",
+          "leads": "Leads to: the horseshoe alarm"
+        },
+        {
+          "text": "One driver’s eyes follow you.",
+          "leads": "Leads to: Hesketh (who’s here)"
+        },
+        {
+          "text": "The names on the plaques sound familiar.",
+          "leads": "Leads to: Compare the plaques"
+        }
+      ],
+      "footing": "Clear, but for the thread along the hall",
+      "rest": "No: the alarm and the handlers",
       "senses": {
         "light": "Dark; brass offerings wink back at a lamp",
         "sound": "Horseshoes ticking against stone when the air moves",
@@ -1204,8 +1438,18 @@
       "matters": "eyes",
       "features": [
         {
+          "id": "CH-F2-TRAP-HORSESHOE",
           "kind": "trap",
           "name": "Horseshoe alarm",
+          "at": [
+            2,
+            1
+          ],
+          "w": 10,
+          "h": 2,
+          "where": "Black thread strung between the horseshoes along the middle of the hall: the red band on the map.",
+          "trigger": "Anyone walking the hall without ducking or cutting the thread.",
+          "after": "The Handlers’ post is alerted and the next wander roll comes now: mark a loud event.",
           "text": "Black thread strung between the horseshoes along the hall. Brush it and they ring down the row: the Handlers’ post is alerted and the next wander roll comes now.",
           "tell": "The horseshoes hang at odd angles, all leaning the same way.",
           "save": {
@@ -1225,6 +1469,7 @@
           "step": "study",
           "skill": "Religion",
           "dc": 12,
+          "action": "Compare the plaques",
           "minutes": 10,
           "text": "The plaques match the Wayside Shrine’s wall of names on Eastgate Street, name for name: the shrine is a copy.",
           "carries": "LF-CH-07"
@@ -1309,6 +1554,19 @@
         "the mouth of a chute in the ceiling",
         "a worn man in chains among the haulers?"
       ],
+      "say": [
+        "Raised drivers in drovers’ coats, digging in silence.",
+        "A mound of spoil and broken niche stone.",
+        "The mouth of a chute in the ceiling."
+      ],
+      "hints": [
+        {
+          "text": "One of the haulers moves differently from the others.",
+          "leads": "Leads to: Edge, if he is not back yet"
+        }
+      ],
+      "footing": "Loose spoil and open digging",
+      "rest": "No",
       "senses": {
         "light": "Dark; the haulers need none",
         "sound": "Picks, the scrape of shovels, no voices",
@@ -1407,6 +1665,23 @@
         "a feeding rota in a careful hand",
         "the stair down hums faintly"
       ],
+      "say": [
+        "A shuttered lantern and a horn on a nail.",
+        "A schedule nailed up, days crossed off.",
+        "The stair down hums faintly; frost is thickest there."
+      ],
+      "hints": [
+        {
+          "text": "Frost on the third step down grows in odd shapes.",
+          "leads": "Leads to: the frost glyph"
+        },
+        {
+          "text": "A page of careful handwriting beside the horn.",
+          "leads": "Leads to: Read the rota"
+        }
+      ],
+      "footing": "Clear; ice on the stair",
+      "rest": "No: the handlers’ post",
       "senses": {
         "light": "A shuttered lantern",
         "sound": "A low hum coming up the stair",
@@ -1445,6 +1720,7 @@
         {
           "step": "notice",
           "passive": 12,
+          "action": "Read the schedule",
           "text": "The schedule counts down to the festival bell; every day before it is crossed off.",
           "carries": "LF-CH-03"
         },
@@ -1452,6 +1728,7 @@
           "step": "study",
           "skill": "Investigation",
           "dc": 12,
+          "action": "Read the rota",
           "minutes": 10,
           "text": "The rota: “Three. Alive. Water twice a day.”",
           "carries": "IT-CH-ROTA"
@@ -1459,8 +1736,17 @@
       ],
       "features": [
         {
+          "id": "CH-F2-TRAP-GLYPH",
           "kind": "trap",
           "name": "Frost glyph",
+          "at": [
+            4,
+            3
+          ],
+          "w": 2,
+          "h": 1,
+          "where": "The third step down the stair to the Waystone: the red line on the map.",
+          "trigger": "Stepping on the third step without reading and spoiling the glyph first.",
           "text": "Netherese-style letters cut into the third step down. Step on it and everyone on the stair makes the save or takes the damage. Arcana DC 15 reads and spoils it.",
           "tell": "Frost on the third step grows in the shape of letters.",
           "save": {
@@ -1537,6 +1823,23 @@
         "beeswax stubs, very old",
         "a hand-wide shaft in the floor, breathing cold"
       ],
+      "say": [
+        "A little chapel: an altar of road stone with an inscription.",
+        "A carving of a caravan and a standing stone.",
+        "Very old beeswax stubs.",
+        "A hand-wide shaft in the floor breathes cold air."
+      ],
+      "hints": [
+        {
+          "text": "In the carving a tall man leads the caravan, something hanging from his harness.",
+          "leads": "Leads to: Look at the carving"
+        },
+        {
+          "text": "The altar sits a little off its old footprint in the dust.",
+          "leads": "Leads to: Search behind the altar"
+        }
+      ],
+      "footing": "Clear",
       "senses": {
         "light": "Dark; beeswax stubs will still light",
         "sound": "Quiet. The picks outside sound far away",
@@ -1591,6 +1894,7 @@
         {
           "step": "notice",
           "passive": 13,
+          "action": "Look at the carving",
           "text": "The carving shows the first caravan stopping at a standing stone, a tall man at its head with a bell on his harness.",
           "carries": "LF-CH-08"
         },
@@ -1598,6 +1902,7 @@
           "step": "study",
           "skill": "Religion",
           "dc": 12,
+          "action": "Read the inscription",
           "minutes": 10,
           "text": "The inscription: “They came home under the wheels.” Brackenwall buried its road-dead here.",
           "carries": "LF-CH-07"
@@ -1606,6 +1911,7 @@
           "step": "find",
           "skill": "Perception",
           "dc": 16,
+          "action": "Search behind the altar",
           "minutes": 10,
           "text": "Behind the altar a slab lifts out: a dry well shaft down to the Waystone."
         }
@@ -1665,6 +1971,19 @@
         "a pair of drover’s boots sticking out of the rubble",
         "a stair going up into bricks"
       ],
+      "say": [
+        "Niche stones fallen across the way.",
+        "A pair of drover’s boots sticking out of the rubble.",
+        "A stair going up into bricks."
+      ],
+      "hints": [
+        {
+          "text": "Fresh air comes from above the rubble.",
+          "leads": "Leads to: the old guild stair (a shortcut up)"
+        }
+      ],
+      "footing": "A slope of fallen stone",
+      "rest": "No: the stones shift",
       "senses": {
         "light": "Dark",
         "sound": "Stone settling",
@@ -1772,6 +2091,28 @@
         "a circle of dried blood on the floor",
         "chalk on the stone: “to the bridge, 214°”"
       ],
+      "say": [
+        "A dry cave around a standing stone older than the town.",
+        "An open grave at its foot.",
+        "A tall figure in a rotted greatcoat, humming and stopping.",
+        "A circle of dried blood on the floor."
+      ],
+      "hints": [
+        {
+          "text": "Three marks cut into the stone glow faintly now and then.",
+          "leads": "Leads to: the three anchor marks"
+        },
+        {
+          "text": "Chalk writing on the stone.",
+          "leads": "Leads to: Read the chalk"
+        },
+        {
+          "text": "A marker at the head of the grave.",
+          "leads": "Leads to: Read the grave marker"
+        }
+      ],
+      "footing": "Clear",
+      "rest": "No",
       "senses": {
         "light": "The marks on the stone glow faintly when a captive moves",
         "sound": "Humming that starts and stops",
@@ -1848,6 +2189,7 @@
         {
           "step": "notice",
           "passive": 12,
+          "action": "Read the chalk",
           "text": "A surveyor’s chalk bearing on the stone: “to the bridge, 214°”, toward Festival Square.",
           "carries": "LF-CH-02"
         },
@@ -1855,6 +2197,7 @@
           "step": "study",
           "skill": "History",
           "dc": 13,
+          "action": "Read the grave marker",
           "minutes": 10,
           "text": "The grave marker: “Ansel Pike, who led us here and bade us stop.”",
           "carries": "LF-CH-08"
@@ -1945,6 +2288,20 @@
         "the bar on the door, with a locksmith’s mark",
         "a hand-wide shaft in the ceiling"
       ],
+      "say": [
+        "Black dark. Three people shackled to the wall, blindfolded.",
+        "A water bucket, nearly dry.",
+        "Shallow breathing; a chain shifting.",
+        "A hand-wide shaft in the ceiling."
+      ],
+      "hints": [
+        {
+          "text": "The bar on the door carries a maker’s mark.",
+          "leads": "Leads to: Look at the bar"
+        }
+      ],
+      "footing": "Damp straw",
+      "rest": "No: Ansel is next door",
       "senses": {
         "light": "Black",
         "sound": "Shallow breathing; a chain shifting",
@@ -1991,6 +2348,7 @@
         {
           "step": "notice",
           "passive": 11,
+          "action": "Look at the bar",
           "text": "The bar carries a locksmith’s mark, the same as the cult’s key blanks.",
           "carries": "LF-CH-06"
         }
@@ -2049,6 +2407,19 @@
         "a lamp flame that leans toward the end",
         "the rock face at the end, scored with the same script"
       ],
+      "say": [
+        "A straight tunnel to nowhere.",
+        "Lamps burn blue and low here.",
+        "At the end, a rock face scored with the same script as the stone."
+      ],
+      "hints": [
+        {
+          "text": "A lamp flame leans toward the dead end.",
+          "leads": "Leads to: bad air, and Follow the line"
+        }
+      ],
+      "footing": "Clear; bad air past the first 10 ft",
+      "rest": "No: bad air",
       "senses": {
         "light": "Lamps burn blue and low",
         "sound": "Your own heartbeat",
@@ -2079,6 +2450,7 @@
           "step": "study",
           "skill": "Arcana",
           "dc": 13,
+          "action": "Follow the line",
           "minutes": 10,
           "text": "The tunnel runs exactly along the bearing chalked on the stone: the line goes on through the rock to the square.",
           "carries": "LF-CH-02"
@@ -2123,6 +2495,20 @@
         "a stone decanter that never runs dry",
         "a half-burned diagram pinned to a bedroll"
       ],
+      "say": [
+        "The bottom of an old dry well; iron rungs go up into the dark.",
+        "Two bedrolls and a brazier of embers.",
+        "A stone decanter, water trickling from it.",
+        "A half-burned paper pinned to a bedroll."
+      ],
+      "hints": [
+        {
+          "text": "One stone by the brazier has no frost on it.",
+          "leads": "Leads to: the handlers’ purse"
+        }
+      ],
+      "footing": "Clear",
+      "rest": "Warmer, but the handlers sleep here in shifts",
       "senses": {
         "light": "Brazier embers; daylight far up the well",
         "sound": "Water trickling from the decanter",
@@ -2177,6 +2563,7 @@
         {
           "step": "notice",
           "passive": 13,
+          "action": "Look at the burned paper",
           "text": "A half-burned diagram: a ring of points around a square with a bridge.",
           "carries": "IT-CH-DIAGRAM"
         }
@@ -2251,18 +2638,20 @@
       "name": "Nell Coaker",
       "status": "approved",
       "place": "CH-F1-R05",
-      "look": "A stable hand, thin, a rag tied over her mouth against the lime.",
-      "manner": "Quick and watchful; answers a question with a question.",
-      "voice": "Whispers, eyes on the stair.",
-      "want": "Her brother Pim out first.",
+      "look": "A stable hand, thin, lime-white to the elbows, a rag tied over her mouth against the dust. Rope burns on her wrists.",
+      "manner": "Quick and watchful; answers a question with a question. Trusts nobody in a Vale coat.",
+      "voice": "Whispers, eyes always on the stair. Says “our Pim”.",
+      "want": "Pim out first. She took the stable job with Vale to stay near him, asked one question too many, and was tied up here to haul lime.",
       "offers": [
         "Where the captives are held: the vault beside the stone, two floors down.",
         "How the handlers feed them: water twice a day, through the blood circle."
       ],
       "knows": [
-        "There are three of them, kept alive on purpose."
+        "There are three of them, kept alive on purpose.",
+        "The foreman, Micah, carries a ring of keys and counts them twice a day.",
+        "The handlers come up the stair for lime at the change of watch, and they never speak."
       ],
-      "winsOver": "A promise she believes.",
+      "winsOver": "A promise she believes: say Pim’s name and mean it.",
       "step": "stranger",
       "personalQuestion": "Have you seen Pim? Is he still breathing?",
       "player": {
@@ -2272,7 +2661,10 @@
       "sources": [
         "Session log, Dec 19 (Notion): https://app.notion.com/p/43cfe8ecae8f80bd9458cf8dcbeb0ab1"
       ],
-      "notes": "Played Dec 19: found bound in the Lime store, freed, told the party Pim and the others are held near the Waystone two floors down and that the walking dead are below, then sent to the watch."
+      "notes": "Played Dec 19: found bound in the Lime store, freed, told the party Pim and the others are held near the Waystone two floors down and that the walking dead are below, then sent to the watch. Dec 20: look, manner, voice, want, knows and winsOver filled out for the room panel (draft wording until Ian OKs it).",
+      "links": [
+        "P-CH-PIM"
+      ]
     },
     {
       "id": "P-CH-HESKETH",
@@ -2384,15 +2776,15 @@
         }
       ],
       "doing": "Loading quicklime onto a cart and grumbling about being done by the bell.",
-      "reaction": "Bar the doors and shout for Murrow, then argue about running; the bruisers fight, the crewhands break when one falls.",
+      "reaction": "Bar the doors and shout for the foreman, then argue about running; the bruisers fight, the crewhands break when one falls.",
       "preset": "standard",
       "loot": [
         "T-CH-LOOT"
       ],
       "ways": [
         "Show them proof that the cargo is people: half of them walk.",
-        "Talk to Murrow first; he calls them off for a way out.",
-        "Wait out the shift change (Murrow knows when)."
+        "Talk to Dace first; he calls them off for a way out.",
+        "Wait out the shift change (Dace knows when)."
       ],
       "sources": [
         "Session log, Dec 19 (Notion): https://app.notion.com/p/43cfe8ecae8f80bd9458cf8dcbeb0ab1"
@@ -2898,7 +3290,7 @@
             18,
             18
           ],
-          "text": "Dace Murrow himself, looking for a way out."
+          "text": "Dace himself, looking for a way out."
         }
       ],
       "middle": [
