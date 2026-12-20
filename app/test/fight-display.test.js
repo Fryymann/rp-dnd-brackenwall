@@ -58,3 +58,48 @@ test('fight display: the Carters’ Hall guardian goes out by its player name, n
   const leaks = secretStrings(content).filter((s) => json.includes(s));
   assert.deepEqual(leaks, []);
 });
+
+// Body loot, borrowed from the Hollow Descent tracker.
+import { lootRoll, lootValue, bodies, fightView } from '../src/lib/tracker.js';
+
+test('body loot: coins and items by chance, a line for nothing, no table says improvise', () => {
+  const loot = { coins: { chance: 50, dice: '2d6', unit: 'sp' }, items: [{ chance: 25, text: 'A jet chip.', gp: 5 }], none: 'Empty.' };
+  // 0.3 → 31 (coins yes), dice 0.5,0.5 → 4+4, item 0.1 → 11 (yes)
+  assert.deepEqual(lootRoll(loot, seq(0.3, 0.5, 0.5, 0.1)), { coins: { n: 8, unit: 'sp' }, items: ['A jet chip.'], gp: 5.8 });
+  assert.deepEqual(lootRoll(loot, seq(0.9)), { coins: null, items: [], gp: 0, none: 'Empty.' });
+  assert.match(lootRoll(null).none, /improvise/);
+  assert.equal(lootValue(loot), 0.5 * 7 * 0.1 + 0.25 * 5);
+});
+
+test('body loot: a downed foe is searched once, the fight keeps a running total, the end records it', () => {
+  const e = log();
+  e.append('fight.start', { fight: fightFromEncounter(content, 'EN-CH-02', { party }, seq(0.5)) });
+  const sgt = e.state().fight.combatants.find((c) => c.line?.id === 'SL-SERGEANT');
+  assert.equal(bodies(fightView(e.state().fight)).list.length, 0, 'no bodies yet');
+  e.append('fight.damage', { key: sgt.key, amount: 500 });
+  let b = bodies(fightView(e.state().fight));
+  assert.equal(b.unsearched.length, 1);
+  const result = lootRoll(sgt.line.loot, seq(0.01));
+  assert.ok(result.coins && result.items.length === 2, 'low rolls find everything');
+  e.append('fight.search', { key: sgt.key, member: 0, result });
+  assert.throws(() => e.append('fight.search', { key: sgt.key, member: 0, result }), /searched/);
+  b = bodies(fightView(e.state().fight));
+  assert.equal(b.unsearched.length, 0);
+  assert.equal(b.coins.sp, result.coins.n);
+  assert.equal(b.items.length, 2);
+  e.append('fight.end', {});
+  assert.deepEqual(e.state().lastFight.bodies.items, result.items);
+  assert.ok(e.state().lastFight.bodies.gp > 50, 'the potion counts');
+});
+
+test('body loot: Carters’ Hall bodies stay a small share of the 300 gp site budget', () => {
+  let total = 0;
+  for (const { record: enc } of [...content.index.values()].filter((x) => x.type === 'encounter' && x.record.id.startsWith('EN-CH-'))) {
+    for (const w of enc.who) {
+      const line = content.index.get(w.statline).record;
+      const count = typeof w.count === 'number' ? w.count : 2;
+      total += lootValue(line.loot) * count;
+    }
+  }
+  assert.ok(total > 5 && total < 40, `expected body loot about 5–40 gp across the site, got ${total.toFixed(1)}`);
+});

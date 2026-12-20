@@ -117,7 +117,22 @@
         }
       ],
       "tactics": "Pairs up on whoever is closest; never fights alone if a friend is near.",
-      "morale": "Runs when half the group is down or the leader falls."
+      "morale": "Runs when half the group is down or the leader falls.",
+      "loot": {
+        "coins": {
+          "chance": 60,
+          "dice": "2d6",
+          "unit": "sp"
+        },
+        "items": [
+          {
+            "chance": 20,
+            "text": "A whetstone and a pair of loaded dice.",
+            "gp": 1
+          }
+        ],
+        "none": "Empty pockets; he was paid in promises."
+      }
     },
     {
       "id": "SL-VALE-CREWHAND",
@@ -156,7 +171,21 @@
       ],
       "tactics": "Bars doors and shouts for the foreman before fighting.",
       "morale": "Surrenders or runs the moment the foreman does, or when told the cargo is people and it sinks in.",
-      "notes": "Carters' Hall draft: Vale Logistics crew on floor 1. AC 12 instead of the chassis 13 because they wear no armour (Toolkit rule 4)."
+      "notes": "Carters' Hall draft: Vale Logistics crew on floor 1. AC 12 instead of the chassis 13 because they wear no armour (Toolkit rule 4).",
+      "loot": {
+        "coins": {
+          "chance": 70,
+          "dice": "1d6",
+          "unit": "sp"
+        },
+        "items": [
+          {
+            "chance": 30,
+            "text": "A Vale Logistics pay chit, stamped for this week's work."
+          }
+        ],
+        "none": "Chalk dust and a hauling strap."
+      }
     },
     {
       "id": "SL-DRAIN-RAT",
@@ -202,7 +231,17 @@
         }
       ],
       "tactics": "Goes for whoever is in the water or bleeding.",
-      "morale": "The pack scatters when half fall or a light is thrust at them."
+      "morale": "The pack scatters when half fall or a light is thrust at them.",
+      "loot": {
+        "items": [
+          {
+            "chance": 5,
+            "text": "A swallowed silver ring, found the unpleasant way.",
+            "gp": 5
+          }
+        ],
+        "none": "Wet fur and lime burns."
+      }
     },
     {
       "id": "SL-BONE-HAULER",
@@ -237,7 +276,22 @@
       ],
       "tactics": "Keeps doing its last order until something gets in the way, then attacks it.",
       "morale": "Never retreats. Stops when the one who raised it is gone or the working is broken.",
-      "notes": "Undead, so turning and radiant features apply. No darkvision, resistances or immunities (Toolkit rule 6)."
+      "notes": "Undead, so turning and radiant features apply. No darkvision, resistances or immunities (Toolkit rule 6).",
+      "loot": {
+        "coins": {
+          "chance": 30,
+          "dice": "1d6",
+          "unit": "cp"
+        },
+        "items": [
+          {
+            "chance": 15,
+            "text": "An old guild harness brass.",
+            "gp": 2
+          }
+        ],
+        "none": "A rotted drover's coat and a pick."
+      }
     },
     {
       "id": "SL-CROSSBOW-GUARD",
@@ -289,7 +343,21 @@
         }
       ],
       "tactics": "Shoots from cover, blows the horn on the first turn it is seen.",
-      "morale": "Falls back to the next guard post when bloodied."
+      "morale": "Falls back to the next guard post when bloodied.",
+      "loot": {
+        "coins": {
+          "chance": 60,
+          "dice": "1d6",
+          "unit": "sp"
+        },
+        "items": [
+          {
+            "chance": 40,
+            "text": "2d6 crossbow bolts and a horn on a cord."
+          }
+        ],
+        "none": "A crossbow, and nothing else worth taking."
+      }
     },
     {
       "id": "SL-SCAVENGER",
@@ -338,7 +406,22 @@
         }
       ],
       "tactics": "Wants food or salvage, uses cover, never stands in the open.",
-      "morale": "Flees when half its group falls."
+      "morale": "Flees when half its group falls.",
+      "loot": {
+        "coins": {
+          "chance": 50,
+          "dice": "2d6",
+          "unit": "cp"
+        },
+        "items": [
+          {
+            "chance": 30,
+            "text": "Something shiny they picked up down here: roll on Curios.",
+            "gp": 2
+          }
+        ],
+        "none": "Sacking, string and a hooked knife."
+      }
     },
     {
       "id": "SL-BRUISER",
@@ -382,7 +465,22 @@
         }
       ],
       "tactics": "Walks straight at the biggest threat; uses Bowl over on anyone holding a door.",
-      "morale": "Fights to the end if paid, surrenders if the pay is gone."
+      "morale": "Fights to the end if paid, surrenders if the pay is gone.",
+      "loot": {
+        "coins": {
+          "chance": 60,
+          "dice": "1d4",
+          "unit": "gp"
+        },
+        "items": [
+          {
+            "chance": 20,
+            "text": "A flask of good brandy, half full.",
+            "gp": 1
+          }
+        ],
+        "none": "Just the maul, too heavy to carry far."
+      }
     },
     {
       "id": "SL-ROAD-DEAD",
@@ -427,7 +525,21 @@
       ],
       "tactics": "Converges on noise. Grabs the first one in reach so the others can catch up.",
       "morale": "Never retreats. Stops when the working is broken or the guardian falls still.",
-      "notes": "Carters' Hall draft: raised teamsters on floor 2. AC 11 and speed 20 instead of the chassis because they are unarmoured and slow (Toolkit rule 4: no silently armoured zombies). Undead; no Undead Fortitude."
+      "notes": "Carters' Hall draft: raised teamsters on floor 2. AC 11 and speed 20 instead of the chassis because they are unarmoured and slow (Toolkit rule 4: no silently armoured zombies). Undead; no Undead Fortitude.",
+      "loot": {
+        "coins": {
+          "chance": 25,
+          "dice": "1d6",
+          "unit": "cp"
+        },
+        "items": [
+          {
+            "chance": 15,
+            "text": "A frozen ration tin, still good: one day of food."
+          }
+        ],
+        "none": "Frost and an empty coat."
+      }
     },
     {
       "id": "SL-GREY-OOZE",
@@ -479,7 +591,17 @@
       ],
       "tactics": "Waits under the water, grabs whoever wades in last, then dissolves them.",
       "morale": "Lets go and sinks back when reduced to a quarter of its HP.",
-      "notes": "Carters' Hall draft: the culvert under North Freight Street. AC 9 instead of the chassis 13: it is a slow blob, and the low AC is its weakness. No acid on weapons, no corrosion (Toolkit rule 6)."
+      "notes": "Carters' Hall draft: the culvert under North Freight Street. AC 9 instead of the chassis 13: it is a slow blob, and the low AC is its weakness. No acid on weapons, no corrosion (Toolkit rule 6).",
+      "loot": {
+        "items": [
+          {
+            "chance": 10,
+            "text": "An undigested silver belt buckle.",
+            "gp": 3
+          }
+        ],
+        "none": "Whatever it ate is gone."
+      }
     },
     {
       "id": "SL-SERGEANT",
@@ -530,7 +652,26 @@
         }
       ],
       "tactics": "Holds the choke point and sends the others round the side.",
-      "morale": "Bargains when bloodied and alone. The group breaks when the sergeant falls."
+      "morale": "Bargains when bloodied and alone. The group breaks when the sergeant falls.",
+      "loot": {
+        "coins": {
+          "chance": 100,
+          "dice": "2d6",
+          "unit": "sp"
+        },
+        "items": [
+          {
+            "chance": 25,
+            "text": "A potion of healing in a padded case.",
+            "gp": 50
+          },
+          {
+            "chance": 50,
+            "text": "The guard post's duty list, names and shifts."
+          }
+        ],
+        "none": "A good coat with the insignia cut off."
+      }
     },
     {
       "id": "SL-DACE-MURROW",
@@ -575,7 +716,21 @@
       ],
       "tactics": "Would rather talk. Fights only to cover his crew's retreat, hooking the nearest attacker.",
       "morale": "Surrenders when bloodied, or as soon as he is offered a way out of town.",
-      "notes": "Carters' Hall draft: a talker first. AC 15 instead of the chassis 16: his armour is studded leather and a crate lid."
+      "notes": "Carters' Hall draft: a talker first. AC 15 instead of the chassis 16: his armour is studded leather and a crate lid.",
+      "loot": {
+        "coins": {
+          "chance": 100,
+          "dice": "1d6",
+          "unit": "gp"
+        },
+        "items": [
+          {
+            "chance": 100,
+            "text": "Murrow's tally book: every crate through the hall, and who signed for it."
+          }
+        ],
+        "none": "Chalk, a cargo hook and nothing else."
+      }
     },
     {
       "id": "SL-HEDGE-CASTER",
@@ -643,7 +798,21 @@
         }
       ],
       "tactics": "Bolts the closest caster or archer; saves the burst for when both characters stand together.",
-      "morale": "Surrenders when cornered and bloodied; lies about everything."
+      "morale": "Surrenders when cornered and bloodied; lies about everything.",
+      "loot": {
+        "coins": {
+          "chance": 50,
+          "dice": "1d6",
+          "unit": "sp"
+        },
+        "items": [
+          {
+            "chance": 30,
+            "text": "Chalk, candle stubs and a scrap of ring diagram."
+          }
+        ],
+        "none": "Ink on the fingers, nothing in the satchel."
+      }
     },
     {
       "id": "SL-ROBED-HANDLER",
@@ -696,7 +865,22 @@
       ],
       "tactics": "Slows whoever runs for the captives or the stone; falls back toward the guardian.",
       "morale": "Falls back to the Waystone to wake the guardian. One tries the blood circle to send a warning.",
-      "notes": "Carters' Hall draft: two or three of them, floor 2 post and floor 3. No special move: the handlers' trick is waking the guardian."
+      "notes": "Carters' Hall draft: two or three of them, floor 2 post and floor 3. No special move: the handlers' trick is waking the guardian.",
+      "loot": {
+        "coins": {
+          "chance": 40,
+          "dice": "1d4",
+          "unit": "sp"
+        },
+        "items": [
+          {
+            "chance": 25,
+            "text": "A chip of jet on a cord.",
+            "gp": 5
+          }
+        ],
+        "none": "A grey robe and a keyring with no keys left on it."
+      }
     },
     {
       "id": "SL-ANSEL-PIKE",
@@ -782,7 +966,17 @@
       },
       "tactics": "Walks to stand between the party and the captives' vault, never hurrying. Pulls whoever goes for the vault back to him.",
       "morale": "Never retreats. Stops when all three marks are broken or the song is sung by a Pike.",
-      "notes": "Carters' Hall draft guardian: strong, lair actions, no legendary resistance. Lair action numbers are the lore draft's."
+      "notes": "Carters' Hall draft guardian: strong, lair actions, no legendary resistance. Lair action numbers are the lore draft's.",
+      "loot": {
+        "items": [
+          {
+            "chance": 100,
+            "text": "Guild harness brasses from his chest and the iron-shod goad.",
+            "gp": 5
+          }
+        ],
+        "none": "Bones, brass and the goad. The bell stays with the stone."
+      }
     }
   ]
 }
