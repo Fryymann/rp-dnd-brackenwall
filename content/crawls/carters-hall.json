@@ -171,7 +171,8 @@
             "listen": "dice on a crate lid"
           }
         }
-      ]
+      ],
+      "wayIn": "from the hall’s rear stair (lower stores key)"
     },
     {
       "id": "CH-F1-R02",
@@ -712,7 +713,8 @@
           ],
           "note": "Up the old grain chute: a 15-ft slick climb (problem card)."
         }
-      ]
+      ],
+      "wayIn": "from the North Freight Street grate"
     },
     {
       "id": "CH-F2-R09",
