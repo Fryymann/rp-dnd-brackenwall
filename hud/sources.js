@@ -39,11 +39,10 @@
     panels: {
       resume: [
         { group: 'Where play stopped', slices: [
-          { page: 'runSheet', heading: 'What happened' },
-          { page: 'runSheet', heading: 'Resume checklist' },
+          { page: 'runSheet', heading: 'CURRENT PICKUP' },
         ] },
       ],
-      time: { page: 'runSheet', heading: 'CURRENT PLAYED STATE' },
+      time: { page: 'runSheet', heading: 'CURRENT PICKUP' },
       party: [
         { group: 'From Notion', slices: [
           { page: 'campaign', heading: 'Overview' },
