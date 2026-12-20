@@ -9,6 +9,7 @@ Build spec: [`docs/2026-12-19-table-tools-build-spec.md`](../docs/2026-12-19-tab
 | Page | Who | What |
 | --- | --- | --- |
 | `/` Home | DM | clock and bell, party, what just happened (undo), crawls, content status, player sign-ins |
+| `/place/<id>` | DM | a building or home card from the district file |
 | `/binder`, `/crawl/<id>` | DM | the crawl map, room cards, rolls, encounters and the level checklist; `/crawl/<id>/print` for paper; `/crawl/<id>/brief` for the one-page prep brief |
 | `/tracker` | DM | Fight, Rounds and Near; three tabs on a phone, three columns on a laptop |
 | `/discoveries` | DM | the discovery tracker |
@@ -130,6 +131,14 @@ laptop shows the same fight within a second, and **Just happened** on Home can u
   left in rooms already entered, and the guide switch (Edge).
 
 Carters' Hall's encounters are in the list. `BW_SAMPLES=1` adds the sample crawl's too.
+
+## The East Ward
+
+Home lists the slice of the East Ward the pilot walks through (`content/districts/east-ward.json`):
+the Central Watch House, The Bent Nail, both homes, Carters' Hall and the ready-check shops, each
+marked open or closed by the campaign clock. Tap one for its card (`/place/<atlas id>`): what it is,
+hours, the keeper's look, voice, want and offers, checks, DM notes, and links (Carters' Hall's card
+opens its binder and brief). The district map comes in milestone 8.
 
 ## Carters' Hall
 
