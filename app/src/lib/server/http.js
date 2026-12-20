@@ -14,6 +14,15 @@ export async function readJson(request) {
   try { return await request.json(); } catch { throw Object.assign(new Error('That is not JSON.'), { status: 400 }); }
 }
 
+// The district's buildings and homes, for Home: name, kind, hours and who keeps the place.
+function wardList(content) {
+  const places = content?.byType.place ?? [];
+  const districts = new Set(places.filter((e) => e.record.kind === 'district').map((e) => e.id));
+  const keeper = (id) => (content.byType.person ?? []).find((e) => e.record.place === id)?.record.name ?? null;
+  return places.filter((e) => districts.has(e.record.parent) && ['building', 'home'].includes(e.record.kind))
+    .map(({ record: r }) => ({ id: r.id, name: r.name, kind: r.kind, hours: r.hours ?? null, keeper: keeper(r.id), crawl: (r.links ?? []).find((l) => content.index.get(l)?.record.kind === 'crawl') ?? null }));
+}
+
 // Everything the DM screens need.
 export function dmState() {
   const core = getCore();
@@ -24,6 +33,7 @@ export function dmState() {
     recent: core.recent(5),
     content: core.contentReport(),
     crawls: (core.content()?.byType.place ?? []).filter((e) => e.record.kind === 'crawl').map((e) => ({ id: e.id, name: e.record.name, status: e.record.status ?? 'draft' })),
+    ward: wardList(core.content()),
     players: core.auth.players(),
     members: core.party(),
     budgetParty: budgetParty(state, core.party()),

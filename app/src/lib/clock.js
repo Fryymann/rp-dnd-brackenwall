@@ -30,3 +30,22 @@ export function minuteOf(day, time) {
   if (half === 'am' && h === 12) h = 0;
   return (d - 1) * MINUTES_A_DAY + h * 60 + min;
 }
+
+// Is a place with { open: "08:00", close: "18:00" } open at this minute of the campaign clock?
+// "00:00" to "24:00" is always open; a close before the open runs past midnight.
+export function isOpen(hours, minute) {
+  if (!hours) return null;
+  const at = (s) => { const [h, m] = s.split(':').map(Number); return h * 60 + m; };
+  const now = ((Math.floor(minute) % MINUTES_A_DAY) + MINUTES_A_DAY) % MINUTES_A_DAY;
+  const o = at(hours.open), c = at(hours.close);
+  if (o === c || (o === 0 && c === MINUTES_A_DAY)) return true;
+  return o < c ? now >= o && now < c : now >= o || now < c;
+}
+
+// "08:00" -> "8 am", "18:30" -> "6:30 pm", "24:00" -> "midnight".
+export function hourLabel(s) {
+  const [h, m] = s.split(':').map(Number);
+  if (h === 24 || (h === 0 && m === 0)) return 'midnight';
+  return `${h % 12 === 0 ? 12 : h % 12}${m ? `:${String(m).padStart(2, '0')}` : ''} ${h < 12 ? 'am' : 'pm'}`;
+}
+export const hoursLabel = (hours) => !hours ? '' : (hours.open === '00:00' && hours.close === '24:00') ? 'always open' : `${hourLabel(hours.open)} to ${hourLabel(hours.close)}`;

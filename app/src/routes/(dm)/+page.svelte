@@ -1,6 +1,6 @@
 <script>
   import { getContext } from 'svelte';
-  import { clockOf, minuteOf } from '#lib/clock.js';
+  import { clockOf, minuteOf, isOpen } from '#lib/clock.js';
   import { send } from '#lib/live.js';
 
   // Home: the clock, where the party is, what just happened (with undo), the crawls, and the
@@ -164,6 +164,21 @@
       {/if}
     </section>
 
+    {#if dm.ward?.length}
+      <section class="card" aria-labelledby="h-ward">
+        <h2 id="h-ward">East Ward</h2>
+        <ul class="plain ward">
+          {#each dm.ward as w (w.id)}
+            {@const open = isOpen(w.hours, dm.state.clock?.minute ?? 0)}
+            <li>
+              <a href="/place/{w.id}"><b>{w.name}</b></a>{#if w.keeper}{' '}<span class="sub">· {w.keeper}</span>{/if}
+              {#if w.kind === 'home'}<span class="tag">home</span>{:else if open !== null}<span class="tag" class:shut={!open}>{open ? 'open' : 'closed'}</span>{/if}
+            </li>
+          {/each}
+        </ul>
+      </section>
+    {/if}
+
     <section class="card" aria-labelledby="h-crawls">
       <h2 id="h-crawls">Crawls</h2>
       {#if dm.crawls.length}
@@ -243,6 +258,11 @@
   .plain { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.35rem; }
   .players li { display: flex; align-items: center; gap: 0.5rem; }
   .tag { font-size: 0.75rem; border: 1px solid #3a3128; border-radius: 999px; padding: 0 0.5rem; color: #a89c88; }
+  .tag.shut { color: #c98a7a; border-color: #5a3a30; }
+  .ward li { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: baseline; padding: 0.2rem 0; }
+  .ward a { color: #e8dfcf; display: inline-block; padding: 0.35rem 0; }
+  .plain a { color: #d4a650; }
+  .ward a { color: #e8dfcf; }
   .warn { color: #f1dcb0; }
   .warn-inline { color: #f1dcb0; font-size: 0.9rem; }
   .errors { margin: 0; padding-left: 1.1rem; color: #f4c7bf; font-size: 0.85rem; overflow-wrap: anywhere; }

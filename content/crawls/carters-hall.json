@@ -1880,7 +1880,8 @@
       "carriers": [
         "IT-CH-WAYBILLS",
         "P-CH-MURROW",
-        "CH-F1-R08"
+        "CH-F1-R08",
+        "P-MOTHER-TANNET"
       ],
       "player": {
         "text": "Vale Logistics carts carried the captives."
@@ -1948,10 +1949,8 @@
       "text": "Ansel Pike led the founding caravan and chose the Waystone as the place to stop.",
       "carriers": [
         "CH-F3-R15",
-        "CH-F2-R13"
-      ],
-      "carrierNotes": [
-        "Also carried by the Pike driving song, which Tamsin Pike sings on North Freight Street (ward slice)."
+        "CH-F2-R13",
+        "P-TAMSIN-PIKE"
       ],
       "player": {
         "text": "The first wagon master chose where the town would stand."
@@ -1965,10 +1964,8 @@
       "text": "Twenty years ago, the stairs down were bricked over when the yard was roofed.",
       "carriers": [
         "CH-F1-R01",
-        "IT-CH-LEDGER"
-      ],
-      "carrierNotes": [
-        "A quiet hint at Voss. Also carried by Tamsin Pike, whose family drove for the guild then (ward slice)."
+        "IT-CH-LEDGER",
+        "P-TAMSIN-PIKE"
       ],
       "player": {
         "text": "The cellars were closed up twenty years ago, when the yard was roofed."

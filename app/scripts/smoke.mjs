@@ -56,7 +56,7 @@ async function signIn(name, password, origin = base) {
   return { res, cookie: (res.headers.get('set-cookie') ?? '').split(';')[0] };
 }
 
-const DM_PATHS = ['/', '/crawl/CH', '/crawl/CH/brief', '/crawl/CH/print', '/tracker', '/api/tracker/library', '/discoveries', '/map', '/api/core', '/api/state', '/api/stream', '/api/party-location'];
+const DM_PATHS = ['/', '/place/BW-N40-02', '/crawl/CH', '/crawl/CH/brief', '/crawl/CH/print', '/tracker', '/api/tracker/library', '/discoveries', '/map', '/api/core', '/api/state', '/api/stream', '/api/party-location'];
 const OPEN_PATHS = ['/play', '/display', '/display/map.png', '/api/play/state', '/api/health', '/login', '/manifest.webmanifest'];
 
 try {
@@ -162,6 +162,9 @@ try {
   assert.ok([302, 303, 307].includes(toCrawl.status) && toCrawl.headers.get('location') === '/crawl/CH', `binder opens the only crawl (${toCrawl.status})`);
   assert.match(await (await get('/crawl/CH')).text(), /Turntable vault/);
   assert.match(await (await get('/crawl/CH/brief')).text(), /Ansel at the Waystone/);
+  assert.match(await (await get('/place/BW-N39-L01')).text(), /Mara Venn/);
+  assert.equal((await get('/place/NOPE', { accept: 'text/html' })).status, 404);
+  assert.equal((await get('/place/CH-F1-R01', { accept: 'text/html' })).status, 404, 'a room is not a building card');
   assert.equal((await get('/crawl/NOPE')).status, 404);
   assert.equal((await get('/crawl/NOPE', { accept: 'text/html' })).status, 404);
   assert.equal((await get('/crawl/NOPE/brief', { accept: 'text/html' })).status, 404);

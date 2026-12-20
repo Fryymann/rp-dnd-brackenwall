@@ -1,0 +1,488 @@
+{
+  "$schema": "../schema/file.json",
+  "meta": {
+    "title": "East Ward (slice for the Carters’ Hall pilot)",
+    "status": "draft",
+    "sources": [
+      "The East Ward plan, Claude Doc: https://claude.ai/artifact/RHjkBZstSVEGXbFBckkhQU",
+      "NPC cards (Notion): https://app.notion.com/p/4adfe8ecae8f83dea8b981bb912bc074",
+      "Map A v4 street atlas: assets/DM-Only/A-v4-street-atlas.coords.json"
+    ],
+    "notes": [
+      "Ian, Dec 19: the tavern is the Bent Nail, the guardhouse is the Central Watch House, and the proposed home addresses are OK. Faces new in the ward plan (Edda Glim, Rusk, Mother Tannet) are proposals.",
+      "Hours follow the ward plan’s proposal by kind of place."
+    ]
+  },
+  "places": [
+    {
+      "id": "EW",
+      "kind": "district",
+      "name": "East Ward",
+      "status": "draft",
+      "what": "The party’s home district: the north-bank blocks between Market Street and the Eastern Gate. The Watch House at the southwest corner, the Bent Nail near the gate, their homes between, so every errand crosses the ward. Anything inside is under five minutes on foot.",
+      "notes": "Working name. Slice for the Carters’ Hall pilot only: the anchors, the hall and the ready-check shops. The rest of the ward plan (streets, knock table, five-day changes) comes with the district map (milestone 8).",
+      "links": [
+        "CH"
+      ],
+      "player": {
+        "name": "East Ward",
+        "what": "Home: the blocks between Market Street and the Eastern Gate."
+      }
+    },
+    {
+      "id": "BW-N56-06",
+      "kind": "building",
+      "parent": "EW",
+      "name": "Central Watch House",
+      "status": "draft",
+      "shape": {
+        "atlas": "BW-N56-06"
+      },
+      "what": "The guardhouse: watch desk, patrol dispatch and holding rooms. Sergeant Pell’s desk.",
+      "hours": {
+        "open": "00:00",
+        "close": "24:00"
+      },
+      "people": [
+        "P-PELL"
+      ],
+      "prompts": [
+        "a missing-persons board, more names every day",
+        "boots on stone, the door never still",
+        "Wynn the watch runner, who knows everyone’s business"
+      ],
+      "offers": [
+        "The missing-persons board and small bounties.",
+        "A guard escort, if asked.",
+        "A night desk sergeant after hours (not Pell)."
+      ],
+      "notes": "Ian, Dec 19: this is the guardhouse from play. Pell’s patience wears thinner each day the party keeps him out of the loop.",
+      "player": {
+        "name": "Central Watch House",
+        "what": "Quay Street, at Potters’ Lane."
+      }
+    },
+    {
+      "id": "BW-N39-L01",
+      "kind": "building",
+      "parent": "EW",
+      "name": "The Bent Nail",
+      "status": "draft",
+      "shape": {
+        "atlas": "BW-N39-L01"
+      },
+      "what": "The ward’s inn and public room, near the Eastern Gate. Rooms, food, and the ward’s news.",
+      "hours": {
+        "open": "00:00",
+        "close": "24:00"
+      },
+      "people": [
+        "P-MARA-VENN"
+      ],
+      "prompts": [
+        "a pot boy missing from behind the bar",
+        "carters drinking free on festival night",
+        "the Wayside Shrine’s wall of names next door"
+      ],
+      "offers": [
+        "Rooms and food.",
+        "The ward’s news: who hasn’t come in for their usual drink."
+      ],
+      "notes": "Ian, Dec 19: this is the tavern from play. Mara asks the party whether they have seen Wil Venn (a Carters’ Hall captive).",
+      "player": {
+        "name": "The Bent Nail",
+        "what": "Eastgate Street, beside the Wayside Shrine."
+      }
+    },
+    {
+      "id": "BW-N57-11",
+      "kind": "home",
+      "parent": "EW",
+      "name": "Merriweather’s home",
+      "status": "draft",
+      "shape": {
+        "atlas": "BW-N57-11"
+      },
+      "what": "A quiet riverside house with steps down to the water, close to the Watch House.",
+      "notes": "Address proposed in the East Ward plan; Ian OK’d the proposed addresses (Dec 19). At the next session ask Ryan: one thing at home he loves, one thing broken, one neighbor he knows by name. Neighbors kept the hearth lit while Merriweather was away.",
+      "player": {
+        "name": "Merriweather’s home",
+        "what": "A riverside house on Tidewall Lane."
+      }
+    },
+    {
+      "id": "BW-N27-10",
+      "kind": "home",
+      "parent": "EW",
+      "name": "Barklar’s home",
+      "status": "draft",
+      "shape": {
+        "atlas": "BW-N27-10"
+      },
+      "what": "A shop-and-home house with a planted back yard. The walk to the inn passes Glass and Lamp, the Pot Mender, the Kitchen and Carters’ Hall.",
+      "notes": "Address proposed in the East Ward plan; Ian OK’d it (Dec 19). At the next session ask Josh: one thing at home he loves, one thing broken, one neighbor he knows by name.",
+      "player": {
+        "name": "Barklar’s home",
+        "what": "A house with a planted yard on Chandler Street."
+      }
+    },
+    {
+      "id": "BW-N40-02",
+      "kind": "building",
+      "parent": "EW",
+      "name": "Eastgate Carters’ Hall",
+      "status": "draft",
+      "shape": {
+        "atlas": "BW-N40-02"
+      },
+      "what": "Covered meeting place for freight bookings, job notices and shared rides. One of the six circled sites: the crawl is under it.",
+      "hours": {
+        "open": "06:00",
+        "close": "20:00"
+      },
+      "people": [
+        "P-TAMSIN-PIKE"
+      ],
+      "links": [
+        "CH"
+      ],
+      "prompts": [
+        "the board counting down to the last caravan south",
+        "carters and miners gathering each morning",
+        "a harness rack at the rear stair, plaster behind it a newer colour",
+        "iron grates on North Freight Street breathing cold air"
+      ],
+      "offers": [
+        "The freight board and shared rides.",
+        "A passenger seat on a cart."
+      ],
+      "checks": [
+        {
+          "skill": "Perception",
+          "dc": 14,
+          "success": "The plaster behind the harness rack at the rear stair is newer, and a draught moves the hanging straps.",
+          "fail": "Just an old cart barn."
+        }
+      ],
+      "notes": "Locked at night; a watchman sleeps upstairs. Murrow’s crew are booked on the last caravan south.",
+      "player": {
+        "name": "Eastgate Carters’ Hall",
+        "what": "Chandler Street, off North Freight Street."
+      }
+    },
+    {
+      "id": "BW-N37-08",
+      "kind": "building",
+      "parent": "EW",
+      "name": "Street Lantern Store",
+      "status": "draft",
+      "shape": {
+        "atlas": "BW-N37-08"
+      },
+      "what": "Oil, wicks, and the lamplighters’ contract counter. 200 ft from the Watch House.",
+      "hours": {
+        "open": "08:00",
+        "close": "18:00"
+      },
+      "people": [
+        "P-DARIN-MOSS"
+      ],
+      "offers": [
+        "Lamp oil by the flask (Lit).",
+        "The lamplighters’ route book of every street at dusk."
+      ],
+      "notes": "Lamplighters see every street at dusk and notice what changed. Darin owes the party.",
+      "player": {
+        "name": "Street Lantern Store",
+        "what": "Eastgate Street."
+      }
+    },
+    {
+      "id": "BW-N37-06",
+      "kind": "building",
+      "parent": "EW",
+      "name": "Glass and Lamp Shop",
+      "status": "draft",
+      "shape": {
+        "atlas": "BW-N37-06"
+      },
+      "what": "Lamp glass, window repairs and spare fittings.",
+      "hours": {
+        "open": "08:00",
+        "close": "18:00"
+      },
+      "people": [
+        "P-EDDA-GLIM"
+      ],
+      "offers": [
+        "Hooded and bullseye lanterns (Lit).",
+        "Coloured glass for signals."
+      ],
+      "player": {
+        "name": "Glass and Lamp Shop",
+        "what": "Chandler Street."
+      }
+    },
+    {
+      "id": "BW-N50-01",
+      "kind": "building",
+      "parent": "EW",
+      "name": "Miners’ Supply Shop",
+      "status": "draft",
+      "shape": {
+        "atlas": "BW-N50-01"
+      },
+      "what": "Lamps, boots and tools for inland crews.",
+      "hours": {
+        "open": "08:00",
+        "close": "18:00"
+      },
+      "people": [
+        "P-RUSK"
+      ],
+      "offers": [
+        "Rope, pitons, crowbars, chalk, climbing kit.",
+        "A canary in a cage for bad air.",
+        "Snowshoes, furs and ice cleats (Warm)."
+      ],
+      "player": {
+        "name": "Miners’ Supply Shop",
+        "what": "Quay Street."
+      }
+    },
+    {
+      "id": "BW-N38-12",
+      "kind": "building",
+      "parent": "EW",
+      "name": "Leatherworker",
+      "status": "draft",
+      "shape": {
+        "atlas": "BW-N38-12"
+      },
+      "what": "Boot and harness repairs.",
+      "hours": {
+        "open": "08:00",
+        "close": "18:00"
+      },
+      "people": [
+        "P-MOTHER-TANNET"
+      ],
+      "offers": [
+        "Waders and oiled boots for the drains.",
+        "Boots and gloves (Warm); waterskins (Watered).",
+        "Armour straps repaired overnight."
+      ],
+      "player": {
+        "name": "Leatherworker",
+        "what": "Eastgate Street."
+      }
+    },
+    {
+      "id": "BW-N36-10",
+      "kind": "building",
+      "parent": "EW",
+      "name": "Old Town Provisioner",
+      "status": "draft",
+      "shape": {
+        "atlas": "BW-N36-10"
+      },
+      "what": "Groceries, flour and dried goods.",
+      "hours": {
+        "open": "06:00",
+        "close": "22:00"
+      },
+      "people": [
+        "P-PIP-BRINDLE"
+      ],
+      "offers": [
+        "Trail rations (Fed) and candles.",
+        "Local gossip."
+      ],
+      "player": {
+        "name": "Old Town Provisioner",
+        "what": "Eastgate Street."
+      }
+    },
+    {
+      "id": "BW-N36-01",
+      "kind": "building",
+      "parent": "EW",
+      "name": "Tailor and Cloth Shop",
+      "status": "draft",
+      "shape": {
+        "atlas": "BW-N36-01"
+      },
+      "what": "Clothing repairs and cloth sold by the length.",
+      "hours": {
+        "open": "08:00",
+        "close": "18:00"
+      },
+      "offers": [
+        "Winter cloaks, gloves and fur-lined bedding (Warm)."
+      ],
+      "notes": "No keeper named yet.",
+      "player": {
+        "name": "Tailor and Cloth Shop",
+        "what": "Chandler Street."
+      }
+    }
+  ],
+  "people": [
+    {
+      "id": "P-PELL",
+      "name": "Sergeant Oren Pell",
+      "status": "draft",
+      "notion": "https://app.notion.com/p/4adfe8ecae8f83dea8b981bb912bc074",
+      "place": "BW-N56-06",
+      "look": "Practical, tired, willing to hear people out.",
+      "manner": "Short, concrete questions. He wants something he can act on.",
+      "voice": "“Give me something I can act on, and I will.”",
+      "want": "To keep residents safe; he cannot arrest someone on rumor.",
+      "offers": [
+        "Road directions and civic delivery routes.",
+        "A lantern or rope loan.",
+        "Who uses municipal stores."
+      ],
+      "winsOver": "Credible evidence.",
+      "step": "regular",
+      "notes": "Not part of the conspiracy. Passive Perception 14.",
+      "player": {
+        "name": "Sergeant Pell"
+      }
+    },
+    {
+      "id": "P-MARA-VENN",
+      "name": "Mara Venn",
+      "status": "draft",
+      "notion": "https://app.notion.com/p/4adfe8ecae8f83dea8b981bb912bc074",
+      "place": "BW-N39-L01",
+      "look": "Busy hands, dry humour.",
+      "manner": "Feeds people before asking questions.",
+      "voice": "“Sit down. You can be heroic after breakfast.”",
+      "want": "Her cousin Jory back alive, and now her nephew Wil, who hasn’t come in.",
+      "offers": [
+        "Who hasn’t come in for their usual drink.",
+        "Ordinary supplies; a parcel of bread pressed on them before a trip."
+      ],
+      "step": "friend",
+      "personalQuestion": "Have you seen Wil? He hasn’t come in.",
+      "player": {
+        "name": "Mara Venn"
+      }
+    },
+    {
+      "id": "P-TAMSIN-PIKE",
+      "name": "Tamsin Pike",
+      "status": "draft",
+      "place": "BW-N40-02",
+      "look": "Teamster, sleeve rolled up.",
+      "manner": "Sings while she works, ferry songs and older ones.",
+      "voice": "Hums the Pike driving song between sentences.",
+      "want": "A load on the last caravan south, and her family’s name remembered.",
+      "offers": [
+        "A cart ride anywhere, no questions (as a favor).",
+        "The Pike driving song, if asked; she learned it from her grandmother.",
+        "Her family drove for the guild when the hall’s cellars were closed."
+      ],
+      "knows": [
+        "The song is older than the town."
+      ],
+      "winsOver": "Asking about her family’s drivers by name.",
+      "step": "stranger",
+      "notes": "Ansel Pike’s great-great-granddaughter (Carters’ Hall lore). Touching the Waystone and singing the whole song lays him to rest.",
+      "player": {
+        "name": "Tamsin Pike"
+      }
+    },
+    {
+      "id": "P-DARIN-MOSS",
+      "name": "Darin Moss",
+      "status": "draft",
+      "place": "BW-N37-08",
+      "look": "A lamplighter with soot on his cuffs.",
+      "manner": "Grateful and a little jumpy since his abduction.",
+      "voice": "Names streets by their lamps.",
+      "want": "To pay back the party who rescued him.",
+      "offers": [
+        "What changed on any street at dusk.",
+        "His crew can watch a grate (as a favor)."
+      ],
+      "step": "friend",
+      "notes": "The lamplighter the party rescued (played).",
+      "player": {
+        "name": "Darin Moss"
+      }
+    },
+    {
+      "id": "P-EDDA-GLIM",
+      "name": "Edda Glim",
+      "status": "draft",
+      "place": "BW-N37-06",
+      "look": "Squints at everything through a loupe on a chain.",
+      "voice": "“Hold it to the light. No, the real light.”",
+      "want": "Someone to fetch sand from the river steps before the freeze.",
+      "offers": [
+        "A lantern on credit, once a Regular.",
+        "A buyer paid for a run of hooded lanterns in odd old coins."
+      ],
+      "step": "stranger",
+      "player": {
+        "name": "Edda Glim"
+      }
+    },
+    {
+      "id": "P-RUSK",
+      "name": "Rusk",
+      "status": "draft",
+      "place": "BW-N50-01",
+      "look": "One-eyed ex-miner.",
+      "manner": "Won’t sell a lantern without asking about oil.",
+      "voice": "Gruff; measures everything in shifts.",
+      "want": "News of the north mines.",
+      "offers": [
+        "Trades gear for news.",
+        "A canary for bad air."
+      ],
+      "step": "stranger",
+      "player": {
+        "name": "Rusk"
+      }
+    },
+    {
+      "id": "P-MOTHER-TANNET",
+      "name": "Mother Tannet",
+      "status": "draft",
+      "place": "BW-N38-12",
+      "look": "Sizes you up by your shoes.",
+      "voice": "Talks to the boots, not the customer.",
+      "want": "Her bill paid on time.",
+      "offers": [
+        "Waders for the drains.",
+        "A Vale foreman bought waders in bulk last month and paid in advance."
+      ],
+      "step": "stranger",
+      "player": {
+        "name": "Mother Tannet"
+      }
+    },
+    {
+      "id": "P-PIP-BRINDLE",
+      "name": "Pip Brindle",
+      "status": "draft",
+      "notion": "https://app.notion.com/p/4adfe8ecae8f83dea8b981bb912bc074",
+      "place": "BW-N36-10",
+      "look": "Patchwork waistcoat, on the shop step.",
+      "manner": "Cheerful haggler; remembers what everyone bought.",
+      "voice": "“For you? A fair price. Don’t look so surprised.”",
+      "want": "Safe roads and intact stock.",
+      "offers": [
+        "Rope, lanterns, sacks, rations.",
+        "He bets on everything, including whether the festival goes ahead."
+      ],
+      "step": "regular",
+      "player": {
+        "name": "Pip Brindle"
+      }
+    }
+  ]
+}
