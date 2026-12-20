@@ -1,0 +1,61 @@
+{
+  "$schema": "../schema/file.json",
+  "meta": {
+    "title": "Shared random tables",
+    "status": "draft",
+    "notes": [
+      "Tables every crawl and district can use. Each crawl adds its own wander, search-loot and encounter-loot tables in its own file.",
+      "Every roll is a suggestion: the app says what came up and Ian chooses."
+    ]
+  },
+  "tables": [
+    {
+      "id": "T-REACTION", "name": "Reaction", "status": "draft", "kind": "range", "dice": "2d6", "suggestOnly": true,
+      "when": "The party meets someone whose mood is not already set. Add +2 for a gift, a shared enemy or a good word from a friend; -2 for drawn weapons or a trespass.",
+      "rows": [
+        { "range": [2, 2], "text": "Hostile: attacks, raises the alarm or flees to fetch help.", "reaction": "hostile" },
+        { "range": [3, 5], "text": "Unfriendly: threatens, demands they leave; attacks if pushed.", "reaction": "unfriendly" },
+        { "range": [6, 8], "text": "Uncertain: wary, keeps distance, waits to see what they do. Talk can still swing it.", "reaction": "uncertain" },
+        { "range": [9, 11], "text": "Indifferent: will talk or trade, wants something for anything worth having.", "reaction": "indifferent" },
+        { "range": [12, 12], "text": "Friendly: helpful, offers news, a warning or a small favour.", "reaction": "friendly" }
+      ]
+    },
+    {
+      "id": "T-KNOCK", "name": "Who heard that?", "status": "draft", "kind": "range", "dice": "1d6", "suggestOnly": true,
+      "when": "After a loud event: a door forced, a fight, a shout, something heavy falling. One roll, not one per creature.",
+      "rows": [
+        { "range": [1, 2], "text": "Nobody. The noise dies in the stone." },
+        { "range": [3, 3], "text": "The nearest group stops what it is doing and listens. Next loud event, it comes.", "distance": "nearest room" },
+        { "range": [4, 4], "text": "One of the nearest group comes to look, alone, in 1d4 rounds.", "distance": "nearest room" },
+        { "range": [5, 5], "text": "The nearest group comes, ready, in 1d4 rounds. Doors on the way are now open.", "distance": "nearest room" },
+        { "range": [6, 6], "text": "The alarm goes up: guards move to their posts, doors are barred, and the next wander roll is made at once.", "distance": "whole floor" }
+      ]
+    },
+    {
+      "id": "T-CURIO", "name": "Curios", "status": "draft", "kind": "range", "dice": "1d20", "suggestOnly": true,
+      "when": "A room needs one more thing to notice, or someone searches somewhere unplanned. Worth nothing unless noted; good for a question.",
+      "rows": [
+        { "range": [1, 1], "text": "A horseshoe nailed up points-down, the luck let out on purpose." },
+        { "range": [2, 2], "text": "A tally stick notched to forty-one, then snapped." },
+        { "range": [3, 3], "text": "A letter sealed with candle wax, addressed to someone in the Southridge, never sent." },
+        { "range": [4, 4], "text": "A child's carved ox, one horn chewed by a dog." },
+        { "range": [5, 5], "text": "A caravan route chalked on the wall, with three camps crossed out." },
+        { "range": [6, 6], "text": "A dried juniper sprig tucked in a boot: winter travellers carry one against frostbite." },
+        { "range": [7, 7], "text": "A clay pipe, still faintly warm." },
+        { "range": [8, 8], "text": "A cracked lantern lens, green glass, from a signal lamp." },
+        { "range": [9, 9], "text": "Two dice, one loaded. Whoever owned them won a lot, once." },
+        { "range": [10, 10], "text": "A bone needle and a spool of waxed sinew, for mending harness." },
+        { "range": [11, 11], "text": "A wooden token stamped with a ward watch sign, worth one free drink at the right tavern." },
+        { "range": [12, 12], "text": "A list of names, three crossed out, the rest underlined." },
+        { "range": [13, 13], "text": "A tin of boot grease that smells of pine." },
+        { "range": [14, 14], "text": "A copper coin cut in half; someone else has the other half." },
+        { "range": [15, 15], "text": "A frost-split prayer bead from the Wayside Shrine." },
+        { "range": [16, 16], "text": "A knotted cord the length of a wagon bed, for measuring loads." },
+        { "range": [17, 17], "text": "A mitten with a coin sewn into the thumb (1 sp)." },
+        { "range": [18, 18], "text": "A shard of slate with a half-finished map scratched on it." },
+        { "range": [19, 19], "text": "A whistle carved from a sheep bone; it calls dogs from a long way off." },
+        { "range": [20, 20], "text": "A small silver charm of a wheel (5 gp), hung on a nail as if left for someone." }
+      ]
+    }
+  ]
+}

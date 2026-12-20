@@ -1,0 +1,901 @@
+{
+  "$schema": "../schema/file.json",
+  "meta": {
+    "title": "Sample crawl: The Old Mill Cellar",
+    "status": "sample",
+    "party": {
+      "size": 2,
+      "level": 6
+    },
+    "notes": [
+      "An example that uses every part of the format, so check-content has a crawl to check before Carters’ Hall is written. Not canon; the app never loads samples/."
+    ]
+  },
+  "places": [
+    {
+      "id": "SM",
+      "kind": "crawl",
+      "name": "The Old Mill Cellar (sample)",
+      "status": "sample",
+      "what": "A made-up two-floor crawl that shows every field the format has. Not canon; never loaded at the table.",
+      "entrances": [
+        "SM-F1-R01",
+        "SM-F1-R04"
+      ],
+      "goal": "SM-F2-R09",
+      "guide": "P-EDGE"
+    },
+    {
+      "id": "SM-F1",
+      "kind": "floor",
+      "parent": "SM",
+      "name": "Mill floor",
+      "level": 1,
+      "status": "sample"
+    },
+    {
+      "id": "SM-F2",
+      "kind": "floor",
+      "parent": "SM",
+      "name": "Under-cellar",
+      "level": 2,
+      "status": "sample"
+    },
+    {
+      "id": "SM-F1-R01",
+      "kind": "room",
+      "parent": "SM-F1",
+      "name": "Mill floor",
+      "status": "sample",
+      "shape": {
+        "x": 0,
+        "y": 0,
+        "rows": [
+          "####",
+          "####",
+          "####"
+        ]
+      },
+      "spine": true,
+      "what": "The ground floor of a burned mill, open to the sky.",
+      "prompts": [
+        "charred millstone split in two",
+        "fresh boot prints in the ash",
+        "a draught from under the floorboards"
+      ],
+      "draws": [
+        "millstone",
+        "prints",
+        "draught"
+      ],
+      "matters": "draught",
+      "layers": [
+        {
+          "step": "notice",
+          "passive": 13,
+          "text": "The ash by the south wall is swept in an arc, as if a trapdoor opened there."
+        },
+        {
+          "step": "study",
+          "skill": "Investigation",
+          "dc": 14,
+          "minutes": 10,
+          "text": "A plank swings up on a hidden hinge: the way down into the millrace."
+        }
+      ],
+      "exits": [
+        {
+          "id": "SM-F1-D01",
+          "to": "SM-F1-R02",
+          "kind": "door",
+          "at": [
+            4,
+            1
+          ],
+          "scout": {
+            "listen": "two voices arguing about pay",
+            "peek": "lamplight under the door"
+          }
+        },
+        {
+          "id": "SM-F1-D05",
+          "to": "SM-F1-R04",
+          "kind": "secret",
+          "at": [
+            1,
+            3
+          ],
+          "secret": {
+            "dc": 14,
+            "text": "A plank on a hinge."
+          }
+        }
+      ],
+      "guideLine": "Edge kneels by the swept ash: “Somebody wanted this patch tidy.”",
+      "player": {
+        "name": "Burned mill",
+        "what": "The open, burned ground floor."
+      }
+    },
+    {
+      "id": "SM-F1-R02",
+      "kind": "room",
+      "parent": "SM-F1",
+      "name": "Grain store",
+      "status": "sample",
+      "shape": {
+        "x": 5,
+        "y": 0,
+        "rows": [
+          "####",
+          "####",
+          "####"
+        ]
+      },
+      "spine": true,
+      "encounter": "EN-SM-01",
+      "prompts": [
+        "sacks of quicklime, not grain",
+        "a pay chest under a tarp",
+        "a card game left mid-hand"
+      ],
+      "exits": [
+        {
+          "id": "SM-F1-D01",
+          "to": "SM-F1-R01",
+          "kind": "door",
+          "at": [
+            4,
+            1
+          ]
+        },
+        {
+          "id": "SM-F1-D02",
+          "to": "SM-F1-R03",
+          "kind": "door",
+          "at": [
+            6,
+            3
+          ],
+          "lock": {
+            "kind": "locked",
+            "dc": 13,
+            "key": "IT-SM-KEY"
+          }
+        }
+      ],
+      "features": [
+        {
+          "kind": "cache",
+          "name": "Pay chest",
+          "text": "Under the tarp: the crew’s pay.",
+          "dc": 12,
+          "tell": "The tarp is the only clean thing in the room."
+        }
+      ],
+      "loot": [
+        "IT-SM-PAY"
+      ]
+    },
+    {
+      "id": "SM-F1-R03",
+      "kind": "room",
+      "parent": "SM-F1",
+      "name": "Sluice room",
+      "status": "sample",
+      "shape": {
+        "x": 5,
+        "y": 4,
+        "rows": [
+          "####",
+          "####",
+          "####"
+        ]
+      },
+      "spine": true,
+      "people": [
+        "P-SM-MILLER"
+      ],
+      "prompts": [
+        "the sluice gate groans",
+        "water ankle-deep and rising",
+        "an old man tied to the wheel"
+      ],
+      "exits": [
+        {
+          "id": "SM-F1-D02",
+          "to": "SM-F1-R02",
+          "kind": "door",
+          "at": [
+            6,
+            3
+          ],
+          "lock": {
+            "kind": "locked",
+            "dc": 13,
+            "key": "IT-SM-KEY"
+          }
+        },
+        {
+          "id": "SM-F1-D03",
+          "to": "SM-F1-R04",
+          "kind": "door",
+          "at": [
+            4,
+            5
+          ]
+        },
+        {
+          "id": "SM-F1-D04",
+          "to": "SM-F1-R05",
+          "kind": "door",
+          "at": [
+            9,
+            5
+          ],
+          "scout": {
+            "smell": "wet stone and tallow"
+          }
+        }
+      ],
+      "features": [
+        {
+          "kind": "hazard",
+          "name": "Rising water",
+          "text": "Each 10-minute round the gate stays shut, the water rises a foot. At three feet the room is difficult terrain.",
+          "tell": "A tide line of fresh silt on the walls."
+        },
+        {
+          "kind": "problem",
+          "name": "The jammed sluice",
+          "text": "Goal: open the gate to drain the room. Obstacle: the wheel is chained. Tools nearby: a crowbar, the millstone counterweight.",
+          "dc": 14,
+          "fallback": "Smash the chain (loud: roll Who heard that?)."
+        }
+      ],
+      "checks": [
+        {
+          "skill": "Athletics",
+          "dc": 14,
+          "success": "The gate opens and the water drains in a minute.",
+          "fail": "The wheel slips: 1d6 bludgeoning and the water rises another foot."
+        }
+      ]
+    },
+    {
+      "id": "SM-F1-R04",
+      "kind": "room",
+      "parent": "SM-F1",
+      "name": "Millrace tunnel",
+      "status": "sample",
+      "shape": {
+        "x": 0,
+        "y": 4,
+        "rows": [
+          "####",
+          "####",
+          "####"
+        ]
+      },
+      "spine": true,
+      "prompts": [
+        "knee-deep black water",
+        "a grate bent outward",
+        "rat droppings on every ledge"
+      ],
+      "exits": [
+        {
+          "id": "SM-F1-D03",
+          "to": "SM-F1-R03",
+          "kind": "door",
+          "at": [
+            4,
+            5
+          ]
+        },
+        {
+          "id": "SM-F1-D05",
+          "to": "SM-F1-R01",
+          "kind": "secret",
+          "at": [
+            1,
+            3
+          ],
+          "secret": {
+            "dc": 14
+          }
+        }
+      ],
+      "features": [
+        {
+          "kind": "trap",
+          "name": "Snare wire",
+          "text": "A wire across the race at shin height rings a bell in the grain store.",
+          "tell": "A glint just above the waterline.",
+          "save": {
+            "ability": "dex",
+            "dc": 13
+          }
+        }
+      ]
+    },
+    {
+      "id": "SM-F1-R05",
+      "kind": "room",
+      "parent": "SM-F1",
+      "name": "Stair landing",
+      "status": "sample",
+      "shape": {
+        "x": 10,
+        "y": 4,
+        "rows": [
+          "###",
+          "###",
+          "###"
+        ]
+      },
+      "spine": true,
+      "exits": [
+        {
+          "id": "SM-F1-D04",
+          "to": "SM-F1-R03",
+          "kind": "door",
+          "at": [
+            9,
+            5
+          ]
+        },
+        {
+          "id": "SM-S01",
+          "to": "SM-F2-R06",
+          "kind": "stairs",
+          "scout": {
+            "listen": "dripping"
+          }
+        }
+      ]
+    },
+    {
+      "id": "SM-F2-R06",
+      "kind": "room",
+      "parent": "SM-F2",
+      "name": "Wet cellar",
+      "status": "sample",
+      "shape": {
+        "x": 10,
+        "y": 4,
+        "rows": [
+          "###",
+          "###",
+          "###"
+        ]
+      },
+      "spine": true,
+      "exits": [
+        {
+          "id": "SM-S01",
+          "to": "SM-F1-R05",
+          "kind": "stairs"
+        },
+        {
+          "id": "SM-F2-D06",
+          "to": "SM-F2-R07",
+          "kind": "door",
+          "at": [
+            9,
+            5
+          ]
+        },
+        {
+          "id": "SM-C01",
+          "to": "SM-F1-R02",
+          "kind": "shaft",
+          "oneWay": true,
+          "note": "Up only by rope."
+        }
+      ]
+    },
+    {
+      "id": "SM-F2-R07",
+      "kind": "room",
+      "parent": "SM-F2",
+      "name": "Tally vault",
+      "status": "sample",
+      "shape": {
+        "x": 5,
+        "y": 4,
+        "rows": [
+          "####",
+          "####",
+          "####"
+        ]
+      },
+      "spine": true,
+      "encounter": "EN-SM-02",
+      "prompts": [
+        "chalk tallies to the ceiling",
+        "a cold draught from a floor grate",
+        "a lamp still warm"
+      ],
+      "draws": [
+        "tallies",
+        "grate",
+        "lamp"
+      ],
+      "matters": "grate",
+      "layers": [
+        {
+          "step": "notice",
+          "passive": 13,
+          "text": "The draught moves the chalk dust."
+        },
+        {
+          "step": "study",
+          "skill": "Investigation",
+          "dc": 14,
+          "minutes": 10,
+          "text": "The grate lifts."
+        },
+        {
+          "step": "find",
+          "minutes": 10,
+          "text": "A handler’s duty roster: three alive, water twice a day.",
+          "carries": "LF-SM-01"
+        }
+      ],
+      "exits": [
+        {
+          "id": "SM-F2-D06",
+          "to": "SM-F2-R06",
+          "kind": "door",
+          "at": [
+            9,
+            5
+          ]
+        },
+        {
+          "id": "SM-F2-D07",
+          "to": "SM-F2-R08",
+          "kind": "door",
+          "at": [
+            6,
+            3
+          ]
+        }
+      ],
+      "features": [
+        {
+          "kind": "trap",
+          "name": "Lime pit",
+          "text": "A false floor over a pit of quicklime.",
+          "tell": "Fresh lime dust on old boards.",
+          "save": {
+            "ability": "dex",
+            "dc": 14
+          },
+          "damage": {
+            "dice": "2d6",
+            "type": "acid"
+          }
+        }
+      ]
+    },
+    {
+      "id": "SM-F2-R08",
+      "kind": "room",
+      "parent": "SM-F2",
+      "name": "Miller’s shrine",
+      "status": "sample",
+      "shape": {
+        "x": 5,
+        "y": 0,
+        "rows": [
+          "####",
+          "####",
+          "####"
+        ]
+      },
+      "spine": true,
+      "exits": [
+        {
+          "id": "SM-F2-D07",
+          "to": "SM-F2-R07",
+          "kind": "door",
+          "at": [
+            6,
+            3
+          ]
+        },
+        {
+          "id": "SM-F2-D08",
+          "to": "SM-F2-R09",
+          "kind": "door",
+          "at": [
+            4,
+            1
+          ],
+          "lock": {
+            "kind": "barred",
+            "text": "Barred from this side."
+          }
+        },
+        {
+          "id": "SM-F2-D09",
+          "to": "SM-F2-R10",
+          "kind": "door",
+          "at": [
+            9,
+            1
+          ]
+        }
+      ],
+      "features": [
+        {
+          "kind": "puzzle",
+          "name": "Three candles",
+          "text": "Three candle stubs; lighting them in the order of the tally marks lifts the bar.",
+          "fallback": "Force the bar: Strength DC 16, loud."
+        }
+      ]
+    },
+    {
+      "id": "SM-F2-R09",
+      "kind": "room",
+      "parent": "SM-F2",
+      "name": "Holding cell",
+      "status": "sample",
+      "shape": {
+        "x": 0,
+        "y": 0,
+        "rows": [
+          "####",
+          "####",
+          "####"
+        ]
+      },
+      "spine": true,
+      "encounter": "EN-SM-03",
+      "prompts": [
+        "three people shackled to a ring",
+        "a circle cut into the floor",
+        "a guard asleep on a stool"
+      ],
+      "exits": [
+        {
+          "id": "SM-F2-D08",
+          "to": "SM-F2-R08",
+          "kind": "door",
+          "at": [
+            4,
+            1
+          ],
+          "lock": {
+            "kind": "barred"
+          }
+        }
+      ],
+      "features": [
+        {
+          "kind": "keepsake",
+          "name": "Miller’s bell",
+          "text": "The token for this sample crawl."
+        }
+      ]
+    },
+    {
+      "id": "SM-F2-R10",
+      "kind": "room",
+      "parent": "SM-F2",
+      "name": "Dry nook",
+      "status": "sample",
+      "shape": {
+        "x": 10,
+        "y": 0,
+        "rows": [
+          "###",
+          "###",
+          "###"
+        ]
+      },
+      "exits": [
+        {
+          "id": "SM-F2-D09",
+          "to": "SM-F2-R08",
+          "kind": "door",
+          "at": [
+            9,
+            1
+          ]
+        }
+      ],
+      "features": [
+        {
+          "kind": "rest",
+          "name": "Dry nook",
+          "text": "Out of the water and behind a door that bars from inside: a safe short rest."
+        }
+      ]
+    }
+  ],
+  "people": [
+    {
+      "id": "P-SM-MILLER",
+      "name": "Old Ash the miller",
+      "status": "sample",
+      "place": "SM-F1-R03",
+      "look": "Soaked to the waist, tied to the sluice wheel.",
+      "manner": "Talks fast when scared, slow when he is lying.",
+      "want": "To be untied before the water rises.",
+      "voice": "Counts the water in inches.",
+      "offers": [
+        "The guards change at moonrise.",
+        "There is a shaft up from the wet cellar to the grain store."
+      ],
+      "winsOver": "Being untied first, before questions.",
+      "step": "stranger",
+      "personalQuestion": "Did you see my dog up there?",
+      "statline": "SL-HIRED-BLADE",
+      "player": {
+        "name": "An old miller"
+      }
+    }
+  ],
+  "encounters": [
+    {
+      "id": "EN-SM-01",
+      "name": "Card game",
+      "status": "sample",
+      "place": "SM-F1-R02",
+      "who": [
+        {
+          "statline": "SL-HIRED-BLADE",
+          "count": 3
+        }
+      ],
+      "doing": "Playing cards and arguing about pay.",
+      "reaction": "Shout for the others, then fight; one runs for the stairs.",
+      "preset": "standard",
+      "loot": [
+        "T-SM-LOOT"
+      ],
+      "ways": [
+        "Bribe them with their own pay chest.",
+        "Sneak past while they argue."
+      ]
+    },
+    {
+      "id": "EN-SM-02",
+      "name": "Haulers at work",
+      "status": "sample",
+      "place": "SM-F2-R07",
+      "who": [
+        {
+          "statline": "SL-BONE-HAULER",
+          "count": 3
+        },
+        {
+          "statline": "SL-ROAD-DEAD",
+          "count": 1
+        }
+      ],
+      "doing": "Carrying sacks of lime in a slow loop.",
+      "reaction": "Keep hauling until someone blocks the loop, then attack that someone.",
+      "preset": "standard",
+      "ways": [
+        "Stay out of the loop.",
+        "Turn Undead."
+      ]
+    },
+    {
+      "id": "EN-SM-03",
+      "name": "Cell guard",
+      "status": "sample",
+      "place": "SM-F2-R09",
+      "who": [
+        {
+          "statline": "SL-SERGEANT",
+          "count": 1
+        },
+        {
+          "statline": "SL-BRUISER",
+          "count": 2
+        },
+        {
+          "statline": "SL-HEDGE-CASTER",
+          "count": 1
+        }
+      ],
+      "doing": "Two asleep, one dicing, one reading by a candle.",
+      "reaction": "The reader wakes the sleepers and holds the door.",
+      "preset": "standard",
+      "ways": [
+        "Bluff them as relief guards."
+      ]
+    },
+    {
+      "id": "EN-SM-W1",
+      "name": "Rat pack",
+      "status": "sample",
+      "random": true,
+      "who": [
+        {
+          "statline": "SL-DRAIN-RAT",
+          "count": 4
+        }
+      ],
+      "doing": "Hunting along the water line.",
+      "reaction": "Swarm the last in line."
+    }
+  ],
+  "facts": [
+    {
+      "id": "LF-SM-01",
+      "name": "Three alive",
+      "status": "sample",
+      "kind": "plot",
+      "text": "The captives are kept alive on purpose: three, water twice a day.",
+      "supports": [
+        "HM-06"
+      ],
+      "carriers": [
+        "SM-F2-R07",
+        "P-SM-MILLER",
+        "IT-SM-KEY"
+      ],
+      "player": {
+        "text": "Someone wants the captives kept alive."
+      }
+    }
+  ],
+  "tables": [
+    {
+      "id": "T-SM-WANDER",
+      "name": "Wander (sample)",
+      "status": "sample",
+      "kind": "overloaded",
+      "dice": "3d6",
+      "suggestOnly": true,
+      "when": "Every 6 dungeon rounds and after a loud event.",
+      "rows": [
+        {
+          "range": [
+            3,
+            5
+          ],
+          "text": "Nothing but the mill settling."
+        },
+        {
+          "range": [
+            6,
+            8
+          ],
+          "text": "Rats on the water line.",
+          "encounter": "EN-SM-W1"
+        },
+        {
+          "range": [
+            9,
+            12
+          ],
+          "text": "A hired blade on an errand.",
+          "who": [
+            {
+              "statline": "SL-HIRED-BLADE",
+              "count": "1d2"
+            }
+          ]
+        },
+        {
+          "range": [
+            13,
+            15
+          ],
+          "text": "Two bone haulers with a sack.",
+          "who": [
+            {
+              "statline": "SL-BONE-HAULER",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "range": [
+            16,
+            18
+          ],
+          "text": "The sergeant doing rounds.",
+          "who": [
+            {
+              "statline": "SL-SERGEANT",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "middle": [
+        {
+          "range": [
+            1,
+            2
+          ],
+          "text": "Hostile"
+        },
+        {
+          "range": [
+            3,
+            4
+          ],
+          "text": "Wary"
+        },
+        {
+          "range": [
+            5,
+            6
+          ],
+          "text": "Curious"
+        }
+      ]
+    },
+    {
+      "id": "T-SM-LOOT",
+      "name": "Encounter loot (sample)",
+      "status": "sample",
+      "kind": "range",
+      "dice": "1d6",
+      "suggestOnly": true,
+      "rows": [
+        {
+          "range": [
+            1,
+            3
+          ],
+          "text": "3d6 sp in a purse."
+        },
+        {
+          "range": [
+            4,
+            5
+          ],
+          "text": "A curio.",
+          "table": "T-CURIO"
+        },
+        {
+          "range": [
+            6,
+            6
+          ],
+          "text": "The cell key.",
+          "item": "IT-SM-KEY"
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "IT-SM-KEY",
+      "name": "Iron key on a tag",
+      "status": "sample",
+      "kind": "clue",
+      "value": 0,
+      "does": "Opens the grain store door; cut from the same blank as the cell locks.",
+      "found": [
+        "SM-F1-R02"
+      ],
+      "player": {
+        "name": "Iron key",
+        "does": "Opens a door somewhere in the mill."
+      }
+    },
+    {
+      "id": "IT-SM-PAY",
+      "name": "Crew pay chest",
+      "status": "sample",
+      "kind": "coin",
+      "value": 40,
+      "does": "40 gp in mixed silver.",
+      "found": [
+        "SM-F1-R02"
+      ]
+    }
+  ]
+}

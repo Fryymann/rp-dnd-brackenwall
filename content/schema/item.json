@@ -1,0 +1,81 @@
+{
+  "$id": "item.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "name",
+    "kind"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^IT-[A-Z0-9-]+$"
+    },
+    "name": {
+      "$ref": "common.json#/$defs/text"
+    },
+    "status": {
+      "$ref": "common.json#/$defs/status"
+    },
+    "notion": {
+      "$ref": "common.json#/$defs/notion"
+    },
+    "sources": {
+      "$ref": "common.json#/$defs/texts"
+    },
+    "kind": {
+      "enum": [
+        "coin",
+        "gem",
+        "art",
+        "gear",
+        "consumable",
+        "magic",
+        "keepsake",
+        "clue"
+      ]
+    },
+    "value": {
+      "type": "number",
+      "minimum": 0,
+      "description": "In gp."
+    },
+    "rarity": {
+      "enum": [
+        "common",
+        "uncommon",
+        "rare",
+        "very rare",
+        "legendary"
+      ]
+    },
+    "does": {
+      "$ref": "common.json#/$defs/text"
+    },
+    "srd": {
+      "type": "boolean",
+      "description": "An SRD 5.2 item used as written."
+    },
+    "found": {
+      "$ref": "common.json#/$defs/refs"
+    },
+    "notes": {
+      "$ref": "common.json#/$defs/text"
+    },
+    "player": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "The only fields players may ever be sent. Everything else is DM-only.",
+      "properties": {
+        "name": {
+          "$ref": "common.json#/$defs/text"
+        },
+        "does": {
+          "$ref": "common.json#/$defs/text"
+        }
+      }
+    }
+  },
+  "title": "Item: loot or a magic item"
+}

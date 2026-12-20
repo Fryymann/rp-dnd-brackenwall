@@ -1,0 +1,103 @@
+{
+  "$id": "quest.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "title",
+    "goal"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^Q-[A-Z0-9-]+$"
+    },
+    "title": {
+      "$ref": "common.json#/$defs/text"
+    },
+    "status": {
+      "$ref": "common.json#/$defs/status"
+    },
+    "notion": {
+      "$ref": "common.json#/$defs/notion"
+    },
+    "sources": {
+      "$ref": "common.json#/$defs/texts"
+    },
+    "goal": {
+      "$ref": "common.json#/$defs/text"
+    },
+    "steps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "text"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "common.json#/$defs/id"
+          },
+          "text": {
+            "$ref": "common.json#/$defs/text"
+          }
+        },
+        "title": "Step"
+      }
+    },
+    "pins": {
+      "$ref": "common.json#/$defs/refs"
+    },
+    "giver": {
+      "$ref": "common.json#/$defs/ref"
+    },
+    "clock": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "text"
+      ],
+      "properties": {
+        "text": {
+          "$ref": "common.json#/$defs/text"
+        },
+        "dueDay": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "title": "Clock"
+    },
+    "facts": {
+      "$ref": "common.json#/$defs/refs"
+    },
+    "notes": {
+      "$ref": "common.json#/$defs/text"
+    },
+    "player": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "The only fields players may ever be sent. Everything else is DM-only.",
+      "properties": {
+        "title": {
+          "$ref": "common.json#/$defs/text"
+        },
+        "goal": {
+          "$ref": "common.json#/$defs/text"
+        },
+        "steps": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "common.json#/$defs/text"
+          }
+        },
+        "pins": {
+          "$ref": "common.json#/$defs/refs"
+        }
+      }
+    }
+  },
+  "title": "Quest"
+}

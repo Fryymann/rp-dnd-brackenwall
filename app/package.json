@@ -9,7 +9,9 @@
     "dev": "vite dev --host 127.0.0.1 --port 4850",
     "build": "vite build",
     "start": "node scripts/start.mjs",
-    "test": "node --test \"test/*.test.js\"",
+    "test": "node scripts/check-content.mjs --quiet && node scripts/statline-cards.mjs --check && node --test \"test/*.test.js\"",
+    "check-content": "node scripts/check-content.mjs",
+    "cards": "node scripts/statline-cards.mjs",
     "smoke": "node scripts/smoke.mjs"
   },
   "devDependencies": {

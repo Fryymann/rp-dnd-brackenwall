@@ -1,0 +1,126 @@
+{
+  "$id": "encounter.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "name",
+    "who"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^EN-[A-Z0-9-]+$"
+    },
+    "name": {
+      "$ref": "common.json#/$defs/text"
+    },
+    "status": {
+      "$ref": "common.json#/$defs/status"
+    },
+    "notion": {
+      "$ref": "common.json#/$defs/notion"
+    },
+    "sources": {
+      "$ref": "common.json#/$defs/texts"
+    },
+    "what": {
+      "$ref": "common.json#/$defs/card/properties/what"
+    },
+    "prompts": {
+      "$ref": "common.json#/$defs/card/properties/prompts"
+    },
+    "offers": {
+      "$ref": "common.json#/$defs/card/properties/offers"
+    },
+    "checks": {
+      "$ref": "common.json#/$defs/card/properties/checks"
+    },
+    "links": {
+      "$ref": "common.json#/$defs/card/properties/links"
+    },
+    "question": {
+      "$ref": "common.json#/$defs/card/properties/question"
+    },
+    "spotlight": {
+      "$ref": "common.json#/$defs/card/properties/spotlight"
+    },
+    "guideLine": {
+      "$ref": "common.json#/$defs/card/properties/guideLine"
+    },
+    "notes": {
+      "$ref": "common.json#/$defs/card/properties/notes"
+    },
+    "place": {
+      "$ref": "common.json#/$defs/ref"
+    },
+    "who": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "statline",
+          "count"
+        ],
+        "properties": {
+          "statline": {
+            "$ref": "common.json#/$defs/ref"
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          },
+          "note": {
+            "$ref": "common.json#/$defs/text"
+          }
+        },
+        "title": "Group"
+      }
+    },
+    "doing": {
+      "$ref": "common.json#/$defs/text",
+      "description": "What they are doing when the party arrives."
+    },
+    "reaction": {
+      "$ref": "common.json#/$defs/text",
+      "description": "How they react, before the reaction roll."
+    },
+    "preset": {
+      "enum": [
+        "quick",
+        "standard",
+        "hard"
+      ]
+    },
+    "ownInitiative": {
+      "type": "boolean",
+      "description": "Each group rolls its own initiative instead of one shared roll."
+    },
+    "loot": {
+      "$ref": "common.json#/$defs/refs",
+      "description": "One loot roll or item list for the whole encounter."
+    },
+    "ways": {
+      "$ref": "common.json#/$defs/texts",
+      "description": "Ways through besides fighting."
+    },
+    "random": {
+      "type": "boolean",
+      "description": "A wandering result, not counted as a planned fight."
+    },
+    "player": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "The only fields players may ever be sent. Everything else is DM-only.",
+      "properties": {
+        "name": {
+          "$ref": "common.json#/$defs/text"
+        }
+      }
+    }
+  },
+  "title": "Encounter: a planned group at a place"
+}
