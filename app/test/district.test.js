@@ -79,7 +79,7 @@ test('walking a street writes its name; seeing a door names it; the party shows 
   assert.deepEqual(named, ['Eastgate Street']);
   assert.equal(view.district.marks.length, 1);
   const nail = geo.buildings.findIndex((b) => b.id === 'BW-N39-L01');
-  assert.deepEqual({ ...view.district.marks[0], what: undefined }, { at: `b${nail}`, fog: 'peeked', kind: 'building', name: 'The Bent Nail', what: undefined });
+  assert.deepEqual({ ...view.district.marks[0], what: undefined }, { at: `b${nail}`, fog: 'peeked', kind: 'building', use: 'food', name: 'The Bent Nail', what: undefined });
   assert.ok(!/BW-N\d/.test(JSON.stringify(view)), 'no atlas addresses reach players');
   const label = geo.streets.find((s) => s.id === 'NR5').label;
   assert.deepEqual(view.district.party, { x: label.x, y: label.y });
@@ -115,4 +115,30 @@ test('knock: who answers a door with no card', () => {
   assert.throws(() => binderRoll(content, 'knock', {}), /No table/);
   const t = content.index.get('T-EW-KNOCK').record;
   assert.equal(t.rows.length, 20);
+});
+
+test('every building has a type for the map colours; homes are homes on the players\u2019 map', () => {
+  const uses = new Set(['shop', 'food', 'watch', 'healing', 'faith', 'travel', 'other']);
+  for (const p of recs.places.filter((x) => x.kind === 'building')) assert.ok(uses.has(p.use), `${p.name} has a use`);
+  const fog = Object.fromEntries(recs.places.map((p) => [p.id, 'peeked']));
+  const view = playerView({ state: { fog, clock: clockOf(0), display: { view: 'district', district: 'EW' } }, content, account: PLAYER, districtMap });
+  assert.equal(view.district.marks.length, recs.places.length, 'every building can be shown');
+  assert.equal(view.district.marks.filter((m) => m.use === 'home').length, 2);
+  assert.equal(view.district.marks.find((m) => m.name === 'Central Watch House').use, 'watch');
+});
+
+test('show or hide every building in one event, and one undo puts it back', () => {
+  const events = openEvents(new DatabaseSync(':memory:'));
+  const ctx = { known: (id) => content.index.has(id), name: (id) => id };
+  const ids = recs.places.map((p) => p.id);
+  events.append('fog.set', { place: 'BW-N39-L01', state: 'entered' }, { ctx });
+  events.append('fog.bulk', { places: ids.filter((id) => id !== 'BW-N39-L01'), state: 'peeked' }, { ctx });
+  assert.equal(Object.keys(events.state().fog).length, ids.length);
+  assert.equal(events.state().fog['BW-N39-L01'], 'entered', 'what they have been inside stays entered');
+  events.append('fog.bulk', { places: ids, state: 'unseen' }, { ctx });
+  assert.deepEqual(events.state().fog, {});
+  events.undo();
+  assert.equal(Object.keys(events.state().fog).length, ids.length);
+  assert.throws(() => events.append('fog.bulk', { places: ['NOPE'], state: 'peeked' }, { ctx }), /Unknown place/);
+  assert.throws(() => events.append('fog.bulk', { places: [], state: 'peeked' }, { ctx }), /places is a list/);
 });

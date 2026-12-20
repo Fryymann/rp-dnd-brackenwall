@@ -107,20 +107,26 @@
   .hit:hover line { stroke: rgba(232, 223, 207, 0.12); }
   .bldg { fill: #2e2820; stroke: #14110f; stroke-width: 0.5; }
   .bldg[role='button'] { cursor: pointer; outline: none; }
-  .bldg[role='button']:hover { fill: #4a3f33; }
-  .bldg.open { fill: #d4a650; }
-  .bldg.shut { fill: #6b5a3d; }
-  .bldg.home { fill: #7fb3a5; }
+  .bldg[role='button']:hover { filter: brightness(1.4); }
+  .bldg.use-shop { fill: #d4a650; }
+  .bldg.use-food { fill: #e0874a; }
+  .bldg.use-watch { fill: #6f9fd8; }
+  .bldg.use-healing { fill: #e07a8a; }
+  .bldg.use-faith { fill: #b394e0; }
+  .bldg.use-travel { fill: #b98a5a; }
+  .bldg.use-other { fill: #a8a290; }
+  .bldg.use-home { fill: #7fb3a5; }
+  .bldg.shut { fill-opacity: 0.4; }
+  .bldg.peeked { fill-opacity: 0.6; }
   .bldg.crawl { stroke: #e0655a; stroke-width: 1.6; }
-  .bldg.peeked { fill: #8a7350; }
-  .bldg.entered { fill: #d4a650; }
-  .bldg.entered.home, .bldg.peeked.home { fill: #7fb3a5; }
+  .bldg.known { stroke: #f4efe4; stroke-width: 0.9; }
+  .bldg.known.crawl { stroke: #e0655a; stroke-width: 1.6; }
   .bldg.sel, .bldg:focus-visible { stroke: #fff; stroke-width: 1.4; }
   text { pointer-events: none; paint-order: stroke; stroke: #14110f; stroke-linejoin: round; }
   .sname { font: italic 600 6.2px 'Source Serif 4', Georgia, serif; fill: #e8dfcf; stroke-width: 1.8px; letter-spacing: 0.2px; }
   .bname { font: 600 4.6px Inter, system-ui, sans-serif; fill: #f3e7c8; stroke-width: 1.5px; }
   .bname.shut { fill: #b9a888; }
-  .bname.home { fill: #bfe0d7; }
+  .bname.use-home { fill: #bfe0d7; }
   .big .sname { font-size: 7.4px; }
   .big .bname { font-size: 5.8px; }
   .party .ring { fill: none; stroke: #ffd34d; stroke-width: 1.6; animation: pulse 1.8s ease-out infinite; transform-box: fill-box; transform-origin: center; }

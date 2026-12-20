@@ -2,6 +2,8 @@
   import { getContext } from 'svelte';
   import { isOpen, hoursLabel } from '#lib/clock.js';
   import DistrictMap from '#lib/ui/map/DistrictMap.svelte';
+  import MapKey from '#lib/ui/map/MapKey.svelte';
+  import { useOf } from '#lib/map-key.js';
 
   // The district map for the DM: every door and street, open or shut by the clock. Tap one for its
   // card; put the party there, mark what the players have seen, roll who answers an unprepared door,
@@ -22,7 +24,8 @@
   const marks = $derived.by(() => {
     const out = {};
     for (const [id, p] of byAtlas) {
-      const cls = [p.kind === 'home' ? 'home' : p.hours && !isOpen(p.hours, minute) ? 'shut' : 'open', crawlOf(p) ? 'crawl' : ''].join(' ');
+      const use = p.kind === 'home' ? 'home' : p.use ?? 'other';
+      const cls = [`use-${use}`, p.hours && !isOpen(p.hours, minute) ? 'shut' : '', crawlOf(p) ? 'crawl' : '', st?.fog?.[p.id] ? 'known' : ''].join(' ');
       out[id] = { cls, label: labels ? p.name : '' };
     }
     return out;
@@ -72,6 +75,16 @@
   const toggleShown = () => act([ev('display.set', shown ? { view: 'city' } : { view: 'district', district: data.district.id })], shown ? 'The table display shows the city picture.' : 'The table display shows this map.');
   const knock = () => act([['/api/binder/roll', { kind: 'knock', district: data.district.id }]]);
   const stop = () => act([ev('clock.advance', { minutes: 10, why: `A stop in ${data.district.name}` })], '10 minutes passed.');
+  const buildingIds = $derived(data.places.map((p) => p.id));
+  const shownCount = $derived(buildingIds.filter((id) => st?.fog?.[id]).length);
+  const showAll = () => {
+    const ids = buildingIds.filter((id) => !st?.fog?.[id]);
+    if (ids.length) act([ev('fog.bulk', { places: ids, state: 'peeked' })], `${ids.length} buildings shown to the players (glimpsed). Undo on Home puts them back.`);
+  };
+  const hideAll = () => {
+    const ids = buildingIds.filter((id) => st?.fog?.[id]);
+    if (ids.length) act([ev('fog.bulk', { places: ids, state: 'unseen' })], `${ids.length} buildings hidden from the players. Undo on Home brings them back.`);
+  };
   const choose = (kind, id) => { sel = sel?.kind === kind && sel.id === id ? null : { kind, id }; message = ''; };
 </script>
 
@@ -87,14 +100,17 @@
     </nav>
     <span class="grow"></span>
     <label class="check"><input type="checkbox" bind:checked={labels} /> Names</label>
+    <button type="button" onclick={showAll} disabled={busy || shownCount === buildingIds.length} title="Every building with a card appears on the players' map with its name and colour">Show all buildings to players</button>
+    <button type="button" onclick={hideAll} disabled={busy || !shownCount}>Hide all</button>
     <button type="button" onclick={stop} disabled={busy}>Stop: +10 min</button>
     <button type="button" class:on={shown} onclick={toggleShown} disabled={busy} aria-pressed={shown}>{shown ? 'On the table display ✓' : 'Show on table display'}</button>
   </div>
   <div class="status">
     {#if partyName}<span>Party: <b>{partyName}</b></span>{:else}<span class="dim">Party not placed in the ward. Tap a door or a street to move them.</span>{/if}
     {#if today}<span class="today"><b>{today.left === 0 ? 'Bell day' : `${today.left} days left`}:</b> {today.text}{#if today.pressure}{' '}<i>{today.pressure}</i>{/if}</span>{/if}
-    <span class="key"><i class="k open"></i>open <i class="k shut"></i>shut <i class="k home"></i>home <i class="k crawl"></i>ritual site</span>
+    <span class="dim">Players can see {shownCount} of {buildingIds.length} buildings.</span>
   </div>
+  <div class="mkey"><MapKey extra={[{ cls: 'shut', label: 'shut now (faded)' }, { cls: 'known', label: 'players can see it' }, { cls: 'crawl', label: 'ritual site' }]} /></div>
   {#if data.district.prompts?.length}
     <details class="tips">
       <summary>Ready check and walking the ward</summary>
@@ -116,7 +132,7 @@
         {#if record}
           <h2>{record.name}</h2>
           <p class="meta">
-            <span class="tag">{record.kind}</span>
+            <span class="tag">{record.kind === 'building' ? useOf(record.use).label : record.kind}</span>
             {#if record.hours}{' '}<span class="tag" class:shut={!open}>{open ? 'Open now' : 'Closed now'}</span> <span class="dim">{hoursLabel(record.hours)}</span>{/if}
             {#if record.status !== 'approved'}{' '}<span class="tag draft">{record.status ?? 'draft'}</span>{/if}
           </p>
@@ -176,9 +192,7 @@
   .status { display: flex; flex-wrap: wrap; gap: 0.3rem 1.2rem; padding: 0 1rem 0.4rem; font-size: 0.9rem; color: #c9bfae; }
   .today { color: #e8dfcf; }
   .today i { color: #a89c88; }
-  .key { display: inline-flex; align-items: center; gap: 0.35rem; color: #a89c88; }
-  .k { display: inline-block; width: 0.8rem; height: 0.8rem; border-radius: 2px; margin-left: 0.4rem; }
-  .k.open { background: #d4a650; } .k.shut { background: #6b5a3d; } .k.home { background: #7fb3a5; } .k.crawl { border: 2px solid #e0655a; box-sizing: border-box; }
+  .mkey { padding: 0 1rem 0.4rem; }
   .tips { margin: 0 1rem 0.4rem; font-size: 0.9rem; color: #c9bfae; }
   .tips summary { cursor: pointer; color: #d4a650; }
   .tips ul { margin: 0.3rem 0 0.2rem; padding-left: 1.2rem; max-width: 70rem; }

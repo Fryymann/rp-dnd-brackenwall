@@ -50,6 +50,17 @@ const TYPES = {
     apply: (s, d) => { if (d.state === 'unseen') delete s.fog[d.place]; else s.fog[d.place] = d.state; },
     describe: (d, ctx) => `${ctx.name(d.place)}: ${d.state}`,
   },
+  // Many places at once (show every building in a district to the players, or hide them again):
+  // one event, so one undo puts them all back.
+  'fog.bulk': {
+    check: (d, ctx) => {
+      need(Array.isArray(d.places) && d.places.length >= 1 && d.places.length <= 500, 'places is a list of 1 to 500 IDs.');
+      for (const id of d.places) need(isId(id) && ctx.known(id), `Unknown place: ${id}`);
+      need(FOG.includes(d.state), `fog is ${FOG.join(', ')}.`);
+    },
+    apply: (s, d) => { for (const id of d.places) { if (d.state === 'unseen') delete s.fog[id]; else s.fog[id] = d.state; } },
+    describe: (d) => `${d.places.length} place${d.places.length === 1 ? '' : 's'}: ${d.state}`,
+  },
   'tick.set': {
     check: (d, ctx) => {
       need(isId(d.record) && ctx.known(d.record), `Unknown record: ${d.record}`);

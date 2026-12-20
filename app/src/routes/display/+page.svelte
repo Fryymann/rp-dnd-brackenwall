@@ -2,6 +2,7 @@
   import { onMount } from 'svelte';
   import { follow } from '#lib/live.js';
   import DistrictMap from '#lib/ui/map/DistrictMap.svelte';
+  import MapKey from '#lib/ui/map/MapKey.svelte';
 
   // The table display: the city picture or a district map, and the party, pushed live from the
   // player-safe view. A district map names only the streets walked and the places seen.
@@ -20,9 +21,10 @@
 <div class="screen">
   {#if showDistrict}
     <div class="ward">
-      <DistrictMap geo={district} marks={Object.fromEntries(district.marks.map((m) => [m.at, { cls: `${m.fog} ${m.kind}`, label: m.name }]))}
+      <DistrictMap geo={district} marks={Object.fromEntries(district.marks.map((m) => [m.at, { cls: `${m.fog} use-${m.use}`, label: m.name }]))}
         streetNames={Object.fromEntries(district.streets.filter((s) => s.name).map((s) => [s.id, s.name]))} party={district.party} big />
       {#if district.name}<h1 class="wname">{district.name}</h1>{/if}
+      {#if district.marks.length}<div class="wkey"><MapKey uses={[...new Set(district.marks.map((m) => m.use))]} big /></div>{/if}
     </div>
   {:else}
   <div class="stage" style="width: min(100vw, calc(100vh * {ratio}))">
@@ -48,6 +50,7 @@
   .screen { position: fixed; inset: 0; display: grid; place-items: center; background: #000; }
   .stage { position: relative; }
   .ward { position: fixed; inset: 0; background: #101418; }
+  .wkey { position: fixed; right: 1.5vmin; bottom: 1.5vmin; max-width: 60vw; padding: 1vmin 1.5vmin; background: rgba(20, 17, 15, 0.85); border-radius: 1.2vmin; }
   .wname { position: fixed; top: 1.5vmin; left: 2vmin; margin: 0; font: 600 4vmin 'Source Serif 4', Georgia, serif; color: #d4a650; text-shadow: 0 0 1vmin #000; }
   img { display: block; width: 100%; height: auto; user-select: none; -webkit-user-drag: none; }
   .pin { position: absolute; width: 0; height: 0; }
