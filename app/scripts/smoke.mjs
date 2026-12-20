@@ -56,7 +56,7 @@ async function signIn(name, password, origin = base) {
   return { res, cookie: (res.headers.get('set-cookie') ?? '').split(';')[0] };
 }
 
-const DM_PATHS = ['/', '/tracker', '/api/tracker/library', '/discoveries', '/map', '/api/core', '/api/state', '/api/stream', '/api/party-location'];
+const DM_PATHS = ['/', '/binder', '/tracker', '/api/tracker/library', '/discoveries', '/map', '/api/core', '/api/state', '/api/stream', '/api/party-location'];
 const OPEN_PATHS = ['/play', '/display', '/display/map.png', '/api/play/state', '/api/health', '/login', '/manifest.webmanifest'];
 
 try {
@@ -156,6 +156,13 @@ try {
   assert.equal(dmNow.state.rounds.prompt.why, 'hour', `undo of "${lastText}" brings the prompt back`);
   await ev('rounds.dismiss', {});
   await ev('rounds.reset', {});
+  // The binder: no crawls without samples, so a list; an unknown crawl is a 404; rolls are logged.
+  assert.match(await (await get('/binder')).text(), /No crawls in content/);
+  assert.equal((await get('/crawl/NOPE')).status, 404);
+  assert.equal((await get('/crawl/NOPE', { accept: 'text/html' })).status, 404);
+  dmNow = await (await postJson('/api/binder/roll', { kind: 'reaction' })).json();
+  assert.equal(dmNow.state.rolls[0].table, 'T-REACTION');
+  assert.equal((await postJson('/api/binder/roll', { kind: 'nope' })).status, 400);
   const playClock = (await (await fetch(`${base}/api/play/state`)).json()).clock.time;
 
   // Leak scan: no DM-only content text in the open pages, open data, or any built browser file.

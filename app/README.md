@@ -9,6 +9,7 @@ Build spec: [`docs/2026-12-19-table-tools-build-spec.md`](../docs/2026-12-19-tab
 | Page | Who | What |
 | --- | --- | --- |
 | `/` Home | DM | clock and bell, party, what just happened (undo), crawls, content status, player sign-ins |
+| `/binder`, `/crawl/<id>` | DM | the crawl map, room cards, rolls, encounters and the level checklist; `/crawl/<id>/print` for paper |
 | `/tracker` | DM | Fight, Rounds and Near; three tabs on a phone, three columns on a laptop |
 | `/discoveries` | DM | the discovery tracker |
 | `/map` | DM | put the party marker on the city map |
@@ -76,6 +77,26 @@ Home shows the campaign day and time and the days left to the bell. **+10 min**,
 **+8 hours** move it on; **Set the clock…** and **Set the bell…** set them. Every change is an
 entry in an append-only log (`app/data/brackenwall.db`), listed under **Just happened**: the
 newest can be undone, and an undo is logged too, so nothing is ever erased.
+
+## The binder
+
+**Binder** opens the crawl the party is in (or the only one). The map fills the screen. Floors are
+tabs (keys 1, 2, 3), and **Traps**, **Secrets**, **Loot** and **People** are layers you switch on.
+
+- **Tap a room** for its card: prompts, who is here, Notice / Study / Find, checks, features,
+  exits with their scouting lines and locks, loot, the guide's line when Edge is with the party,
+  the question and DM notes. Its buttons set the fog (unseen, peeked, entered), **Start encounter**
+  (it opens on the tracker), **Roll** (reaction), **Party here** and **Tick** (cleared, looted,
+  trap sprung, done). Boxes on the card tick facts, secret ways and features as found.
+- **Drag the party marker** into a room to move the party there and mark it entered. Rooms one
+  step away show a peek: who is there, what you hear, or the lock.
+- **Mat window** puts a 25 × 25 frame on the floor (the outer 2 squares stay clear, as on the HUD's
+  lair sheets). Drag it, and it lists where each room starts: "Grain store: column 12, row 10".
+- **Side:** Wander, Search (the floor's `T-<floor>-SEARCH` table, else the crawl's, else the
+  curios) and Reaction rolls; this floor's encounters with **Send** to the tracker; the level
+  checklist (facts, items, secrets, shortcuts, the keepsake), ticked as found.
+- **Print** opens each floor whole, the mat sheets that cover it, and every room card, ready for
+  paper.
 
 ## The tracker
 

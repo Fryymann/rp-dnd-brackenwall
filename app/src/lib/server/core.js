@@ -14,6 +14,7 @@ import { loadContent } from '../content/load.js';
 import { openAuth } from './auth.js';
 import { openEvents } from './events.js';
 import { partyFrom, readExports } from './party.js';
+import { subIds } from './binder.js';
 
 export function createCore({ dataDir, contentDir, exportsDir = null, dmPassword, openDisplay = true, samples = false, now = Date.now }) {
   mkdirSync(dataDir, { recursive: true });
@@ -25,12 +26,13 @@ export function createCore({ dataDir, contentDir, exportsDir = null, dmPassword,
 
   // Content: the last copy that passed check-content keeps serving if a later edit breaks it.
   let content = null;
+  let subs = new Map();
   let contentReport = { errors: [], warnings: [], loadedAt: null };
   function reloadContent() {
     const loaded = loadContent(contentDir, { samples });
     const checked = loaded.errors.length ? { errors: [], warnings: [] } : checkContent(loaded);
     const errors = [...loaded.errors, ...checked.errors];
-    if (!errors.length) content = loaded;
+    if (!errors.length) { content = loaded; subs = subIds(loaded); }
     contentReport = { errors, warnings: checked.warnings, loadedAt: errors.length ? contentReport.loadedAt : now(),
       files: loaded.files.length, records: loaded.index.size, keptOld: Boolean(errors.length && content) };
     return contentReport;
@@ -43,8 +45,8 @@ export function createCore({ dataDir, contentDir, exportsDir = null, dmPassword,
   try { reloadContent(); } catch (e) { contentReport = { errors: [`Cannot read ${contentDir}: ${e.message}`], warnings: [], loadedAt: null }; }
 
   const ctx = () => ({
-    known: (id) => !content || content.index.has(id),
-    name: (id) => { const r = content?.index.get(id)?.record; return r?.name ?? r?.title ?? id; },
+    known: (id) => !content || content.index.has(id) || subs.has(id),
+    name: (id) => { const r = content?.index.get(id)?.record; return r?.name ?? r?.title ?? subs.get(id) ?? id; },
   });
 
   // Live updates: each listener is called with the new sequence number after any change.
