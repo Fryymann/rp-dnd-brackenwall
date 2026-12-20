@@ -257,7 +257,7 @@ export function checkContent(content, { party = DEFAULT_PARTY } = {}) {
   return { errors, warnings, report };
 }
 
-function shortestPath(start, goal, next) {
+export function shortestPath(start, goal, next) {
   const prev = new Map([[start, null]]);
   const queue = [start];
   while (queue.length) {

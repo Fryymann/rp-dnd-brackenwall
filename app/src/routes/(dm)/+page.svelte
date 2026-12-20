@@ -167,7 +167,7 @@
     <section class="card" aria-labelledby="h-crawls">
       <h2 id="h-crawls">Crawls</h2>
       {#if dm.crawls.length}
-        <ul class="plain">{#each dm.crawls as c (c.id)}<li><b>{c.name}</b> <span class="tag">{c.status}</span></li>{/each}</ul>
+        <ul class="plain">{#each dm.crawls as c (c.id)}<li><b>{c.name}</b> <span class="tag">{c.status}</span> <a href="/crawl/{c.id}">Binder</a> · <a href="/crawl/{c.id}/brief">Brief</a></li>{/each}</ul>
       {:else}
         <p class="sub">No crawls in content/ yet. Carters' Hall is written in milestone 7.</p>
       {/if}

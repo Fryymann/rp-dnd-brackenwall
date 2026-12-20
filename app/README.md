@@ -9,7 +9,7 @@ Build spec: [`docs/2026-12-19-table-tools-build-spec.md`](../docs/2026-12-19-tab
 | Page | Who | What |
 | --- | --- | --- |
 | `/` Home | DM | clock and bell, party, what just happened (undo), crawls, content status, player sign-ins |
-| `/binder`, `/crawl/<id>` | DM | the crawl map, room cards, rolls, encounters and the level checklist; `/crawl/<id>/print` for paper |
+| `/binder`, `/crawl/<id>` | DM | the crawl map, room cards, rolls, encounters and the level checklist; `/crawl/<id>/print` for paper; `/crawl/<id>/brief` for the one-page prep brief |
 | `/tracker` | DM | Fight, Rounds and Near; three tabs on a phone, three columns on a laptop |
 | `/discoveries` | DM | the discovery tracker |
 | `/map` | DM | put the party marker on the city map |
@@ -97,6 +97,17 @@ tabs (keys 1, 2, 3), and **Traps**, **Secrets**, **Loot** and **People** are lay
   checklist (facts, items, secrets, shortcuts, the keepsake), ticked as found.
 - **Print** opens each floor whole, the mat sheets that cover it, and every room card, ready for
   paper.
+
+## The prep brief
+
+**Brief** (on the binder, and beside each crawl on Home) is one printable letter page made from the
+crawl's records each time it opens, so nothing on it is written twice by hand: the situation (the
+crawl's first three sentences), every floor small with the spine numbered from the first entrance
+(E entrance, R rest, ★ climax), who is here with XP for the party, the climax and its other ways,
+what can be learned (with the outline beats each fact supports), prizes, danger (traps, hazards,
+the wander table, locked doors), spotlights per character, and lines for when play stalls. A crawl
+that is not approved prints with a red "draft lore" mark. Edit the JSON, press **Reload content**
+on Home, and the brief follows.
 
 ## The tracker
 

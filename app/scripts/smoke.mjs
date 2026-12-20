@@ -160,6 +160,7 @@ try {
   assert.match(await (await get('/binder')).text(), /No crawls in content/);
   assert.equal((await get('/crawl/NOPE')).status, 404);
   assert.equal((await get('/crawl/NOPE', { accept: 'text/html' })).status, 404);
+  assert.equal((await get('/crawl/NOPE/brief', { accept: 'text/html' })).status, 404);
   dmNow = await (await postJson('/api/binder/roll', { kind: 'reaction' })).json();
   assert.equal(dmNow.state.rolls[0].table, 'T-REACTION');
   assert.equal((await postJson('/api/binder/roll', { kind: 'nope' })).status, 400);
