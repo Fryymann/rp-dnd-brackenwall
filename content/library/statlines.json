@@ -674,8 +674,8 @@
       }
     },
     {
-      "id": "SL-DACE-MURROW",
-      "name": "Dace Murrow, Vale foreman",
+      "id": "SL-MICAH-HUFFLEPUFF",
+      "name": "Micah Hufflepuff, Vale foreman",
       "player": {
         "name": "Big foreman"
       },
@@ -684,7 +684,7 @@
       "reskinOf": "Foreman with a cargo hook",
       "size": "Medium",
       "creatureType": "Humanoid",
-      "look": "Big, tired, chalk on his sleeves; counts everything under his breath.",
+      "look": "Human, mid-40s, a brawler’s hands and a ring of keys he keeps counting.",
       "ac": 15,
       "acNote": "studded leather, Dex +1, shield (a crate lid)",
       "hp": 80,
@@ -726,7 +726,7 @@
         "items": [
           {
             "chance": 100,
-            "text": "Murrow's tally book: every crate through the hall, and who signed for it."
+            "text": "The foreman’s own ring of keys."
           }
         ],
         "none": "Chalk, a cargo hook and nothing else."

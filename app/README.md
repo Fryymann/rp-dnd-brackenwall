@@ -157,6 +157,9 @@ Tap a door or a street for its card:
 - **Stop: +10 min** advances the clock for a stop on a walk. The line under the title shows how the
   ward looks with the days left to the bell, and **Ready check and walking the ward** opens the
   prompts for a supply run.
+- **Room detail**: a crawl room's `props` (furniture, debris, water, holes, stairs; cells inside the
+  room) are drawn on the binder map under the **Details** layer, and its `senses` (light, sound,
+  smell, air) show on the room card as quick prompts. check-content refuses a prop off the floor.
 - **Stat blocks in the tracker**: tapping a foe's row (or its turn coming up) shows its full stat
   block under the order, with the fight's preset applied: AC, HP, speed, saves, traits, actions
   with fixed damage, the special move, lair actions, tactics and morale.

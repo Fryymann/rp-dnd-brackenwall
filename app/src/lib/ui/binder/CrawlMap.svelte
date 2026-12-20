@@ -3,6 +3,7 @@
   // marker can be dragged into a room, the rooms one step away carry a peek line, and the optional
   // mat window shows where each room goes on the 25 × 25 battle mat.
   import { MAT, matPlacements } from '#lib/binder.js';
+  import RoomProps from './RoomProps.svelte';
 
   let { floor, bundle, st, layers, selected = null, onselect, onparty, mat = null, onmat, minCells = { w: 30, h: 18 } } = $props();
   const CELL = 28;
@@ -145,6 +146,7 @@
       {/if}
       {#each m.cells as [x, y] (`${x},${y}`)}<rect x={x * CELL} y={y * CELL} width={CELL} height={CELL} class="cell" />{/each}
       {#each m.cells as [x, y] (`g${x},${y}`)}<rect x={x * CELL} y={y * CELL} width={CELL} height={CELL} fill="url(#grid)" pointer-events="none" />{/each}
+      {#if layers.details !== false && m.r.props?.length}<RoomProps room={m.r} cell={CELL} />{/if}
       <path d={m.path} class="wall" />
       <text x={m.x0 * CELL + 7} y={m.y0 * CELL + 16} class="name">{m.r.name}</text>
       {#if isEntrance(m.r) || isGoal(m.r)}

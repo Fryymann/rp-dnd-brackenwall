@@ -189,14 +189,14 @@ Checks/saves: +0 except Str +2, Con +2, Wis +2 (homebrew shortcut) | Senses: nor
 
 XP 500 (estimated CR 2: defence 2, offence 2, 9.3 damage a round). Quick: HP 60, 360 XP. Hard: HP 100, AC 17, +8 to hit, 920 XP.
 
-### Dace Murrow, Vale foreman `SL-DACE-MURROW`
+### Micah Hufflepuff, Vale foreman `SL-MICAH-HUFFLEPUFF`
 
 *Homebrew reskin (Foreman with a cargo hook), leader chassis, draft. Not an official stat block.*
 
 Medium Humanoid | AC 15 (studded leather, Dex +1, shield (a crate lid)) | HP 80 | Speed 30 ft. | Initiative +1 | Passive Perception 14
 Checks/saves: +0 except Str +4, Wis +2 (homebrew shortcut) | Senses: normal vision | Unlisted traits absent
 
-*Big, tired, chalk on his sleeves; counts everything under his breath.*
+*Human, mid-40s, a brawler’s hands and a ring of keys he keeps counting.*
 
 - **Cargo hook.** Melee, +7 to hit, reach 5 ft., one target. Hit: 1d8 + 4 piercing (fixed 8).
 - SPECIAL: **Grab.** Instead of damage, one creature within 5 ft. makes a DC 14 Strength save. On a failure its speed is 0 while held. It can use an action to repeat the save and escape; the hold also ends if Murrow is incapacitated or they are separated. One held target at a time. No damage from the grab itself.

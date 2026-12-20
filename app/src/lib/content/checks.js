@@ -131,6 +131,19 @@ export function checkContent(content, { party = DEFAULT_PARTY } = {}) {
     }
   }
 
+  // Props sit on the room's floor: every cell they cover is a floor cell of that room.
+  for (const e of byType.place) {
+    const r = e.record;
+    if (!r.props?.length) continue;
+    if (!r.shape?.rows) { errors.push(`${where(e)}: props need a grid shape`); continue; }
+    r.props.forEach((p, i) => {
+      for (let dy = 0; dy < (p.h ?? 1); dy++) for (let dx = 0; dx < (p.w ?? 1); dx++) {
+        const key = `${r.shape.x + p.at[0] + dx},${r.shape.y + p.at[1] + dy}`;
+        if (!cellsOf(r).has(key)) { errors.push(`${where(e)}: props[${i}] (${p.kind}) runs off the room's floor at cell ${p.at[0] + dx},${p.at[1] + dy}`); return; }
+      }
+    });
+  }
+
   // Rooms on one floor do not overlap.
   const floors = new Map();
   for (const e of byType.place) if (e.record.kind === 'room' && e.record.shape?.rows) {

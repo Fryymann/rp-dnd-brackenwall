@@ -93,6 +93,68 @@
         "fresh lime dust on sixty-year-old flagstones",
         "the hall’s floorboards creaking overhead"
       ],
+      "senses": {
+        "light": "Dark; chinks of lamplight through the floorboards above",
+        "sound": "Boots and voices on the boards overhead",
+        "smell": "Lime dust and old axle grease",
+        "air": "Cool and dry"
+      },
+      "props": [
+        {
+          "kind": "turntable",
+          "at": [
+            1,
+            1
+          ],
+          "w": 4,
+          "h": 4
+        },
+        {
+          "kind": "cart",
+          "at": [
+            2,
+            2
+          ],
+          "w": 2,
+          "label": "laden cart on the turntable"
+        },
+        {
+          "kind": "pillar",
+          "at": [
+            0,
+            1
+          ]
+        },
+        {
+          "kind": "pillar",
+          "at": [
+            5,
+            1
+          ]
+        },
+        {
+          "kind": "pillar",
+          "at": [
+            0,
+            4
+          ]
+        },
+        {
+          "kind": "pillar",
+          "at": [
+            5,
+            4
+          ]
+        },
+        {
+          "kind": "chain",
+          "at": [
+            3,
+            5
+          ],
+          "label": "hoist chain"
+        }
+      ],
       "draws": [
         "turntable",
         "tallies",
@@ -199,6 +261,70 @@
         "crates stencilled for festival eve",
         "a pay ledger open on a barrel"
       ],
+      "senses": {
+        "light": "Two hooded lanterns where the crew work",
+        "sound": "Sacks dropped, chain dragged, someone counting",
+        "smell": "Quicklime that catches the throat",
+        "air": "Dry, dusty, warm from bodies"
+      },
+      "props": [
+        {
+          "kind": "sack",
+          "at": [
+            0,
+            3
+          ],
+          "w": 3,
+          "label": "quicklime sacks"
+        },
+        {
+          "kind": "chain",
+          "at": [
+            5,
+            0
+          ],
+          "label": "new chain"
+        },
+        {
+          "kind": "crate",
+          "at": [
+            7,
+            0
+          ],
+          "w": 3,
+          "label": "festival-eve crates"
+        },
+        {
+          "kind": "crate",
+          "at": [
+            6,
+            3
+          ],
+          "w": 2
+        },
+        {
+          "kind": "barrel",
+          "at": [
+            10,
+            2
+          ],
+          "label": "pay ledger"
+        },
+        {
+          "kind": "pillar",
+          "at": [
+            4,
+            2
+          ]
+        },
+        {
+          "kind": "pillar",
+          "at": [
+            8,
+            2
+          ]
+        }
+      ],
       "layers": [
         {
           "step": "study",
@@ -281,6 +407,40 @@
         "a ring of identical blank keys",
         "a sealed order with the seal cut away",
         "shelves of old tally boards"
+      ],
+      "senses": {
+        "light": "One good lamp on the desk",
+        "sound": "A pen scratching; Murrow muttering sums",
+        "smell": "Lamp oil, ink, old wood",
+        "air": "Close and warm"
+      },
+      "props": [
+        {
+          "kind": "shelf",
+          "at": [
+            3,
+            1
+          ],
+          "h": 3,
+          "label": "tally boards"
+        },
+        {
+          "kind": "table",
+          "at": [
+            1,
+            2
+          ],
+          "w": 2,
+          "label": "desk, the order"
+        },
+        {
+          "kind": "rack",
+          "at": [
+            0,
+            1
+          ],
+          "label": "key tags"
+        }
       ],
       "layers": [
         {
@@ -366,7 +526,7 @@
       "kind": "room",
       "parent": "CH-F1",
       "name": "Guild strongroom",
-      "status": "draft",
+      "status": "approved",
       "shape": {
         "x": 20,
         "y": 5,
@@ -381,6 +541,31 @@
         "dust undisturbed for twenty years",
         "an old guild ledger on a lectern",
         "harness brass hung in rows"
+      ],
+      "senses": {
+        "light": "Pitch dark until a lamp comes in",
+        "sound": "Nothing; your own breathing",
+        "smell": "Twenty years of dust and leather",
+        "air": "Still, dry, a faint draught from the shelf door"
+      },
+      "props": [
+        {
+          "kind": "lectern",
+          "at": [
+            1,
+            1
+          ],
+          "label": "guild ledger"
+        },
+        {
+          "kind": "rack",
+          "at": [
+            3,
+            0
+          ],
+          "h": 3,
+          "label": "harness brass"
+        }
       ],
       "features": [
         {
@@ -423,7 +608,11 @@
             "dc": 15
           }
         }
-      ]
+      ],
+      "sources": [
+        "Session log, Dec 19 (Notion): https://app.notion.com/p/43cfe8ecae8f80bd9458cf8dcbeb0ab1"
+      ],
+      "notes": "Played Dec 19: found behind the swinging shelf; the party marked it as a safe place to rest."
     },
     {
       "id": "CH-F1-R05",
@@ -452,6 +641,49 @@
         "a girl hauling buckets with a rag over her mouth",
         "a stair cut new into old stone",
         "a sack hung from a beam over the walkway"
+      ],
+      "senses": {
+        "light": "A lantern on a hook, haloed in white dust",
+        "sound": "Buckets scraping, coughing",
+        "smell": "Lime; eyes water",
+        "air": "Thick with white dust"
+      },
+      "props": [
+        {
+          "kind": "sack",
+          "at": [
+            5,
+            0
+          ],
+          "w": 3,
+          "label": "lime sacks"
+        },
+        {
+          "kind": "bucket",
+          "at": [
+            1,
+            3
+          ],
+          "label": "buckets"
+        },
+        {
+          "kind": "sack",
+          "at": [
+            3,
+            2
+          ],
+          "label": "hung sack (trap)"
+        },
+        {
+          "kind": "stairs",
+          "at": [
+            6,
+            3
+          ],
+          "w": 2,
+          "h": 2,
+          "label": "new stair down"
+        }
       ],
       "features": [
         {
@@ -530,6 +762,39 @@
         "two crossbows on a rack",
         "a whistle on a cord"
       ],
+      "senses": {
+        "light": "Brazier glow, low and red",
+        "sound": "Dice rattling; a whistle on a cord tapping a crate",
+        "smell": "Charcoal smoke and wet wool",
+        "air": "Warm by the fire, cold air rising from the culvert way"
+      },
+      "props": [
+        {
+          "kind": "brazier",
+          "at": [
+            1,
+            2
+          ],
+          "label": "brazier"
+        },
+        {
+          "kind": "table",
+          "at": [
+            3,
+            2
+          ],
+          "label": "crate lid, dice"
+        },
+        {
+          "kind": "rack",
+          "at": [
+            5,
+            1
+          ],
+          "h": 2,
+          "label": "crossbows"
+        }
+      ],
       "player": {
         "name": "Guard post",
         "what": "A guard post with a brazier."
@@ -593,6 +858,38 @@
         "a lime-crusted hopper hanging from the ceiling",
         "a dark chute that drops away",
         "wet footprints coming up from below"
+      ],
+      "senses": {
+        "light": "Dark",
+        "sound": "Water dripping far below; grain chute groans",
+        "smell": "Wet lime and mould",
+        "air": "Damp, cold air pulled up the chute"
+      },
+      "props": [
+        {
+          "kind": "hole",
+          "at": [
+            3,
+            2
+          ],
+          "label": "chute down"
+        },
+        {
+          "kind": "hole",
+          "at": [
+            1,
+            3
+          ],
+          "label": "climb from culvert"
+        },
+        {
+          "kind": "chain",
+          "at": [
+            1,
+            1
+          ],
+          "label": "hopper chain"
+        }
       ],
       "features": [
         {
@@ -677,6 +974,32 @@
         "cart ruts in the silt under the grate",
         "something pale moving in the water further on"
       ],
+      "senses": {
+        "light": "Grey daylight at the grate end, then black",
+        "sound": "Water slapping the walls; cart wheels overhead near the grate",
+        "smell": "Cold silt and lime",
+        "air": "Freezing draught along the whole run"
+      },
+      "props": [
+        {
+          "kind": "water",
+          "at": [
+            0,
+            0
+          ],
+          "w": 15,
+          "h": 2
+        },
+        {
+          "kind": "grate",
+          "at": [
+            14,
+            0
+          ],
+          "h": 2,
+          "label": "street grate"
+        }
+      ],
       "features": [
         {
           "kind": "hazard",
@@ -739,6 +1062,33 @@
         "drag marks in the frost",
         "pried-off plaques heaped in a corner",
         "frost on the stone though the air is still"
+      ],
+      "senses": {
+        "light": "Dark; frost catches any lamp",
+        "sound": "Distant picks from the Bone pit",
+        "smell": "Cold stone and old bone",
+        "air": "Colder than it should be, and still"
+      },
+      "props": [
+        {
+          "kind": "stairs",
+          "at": [
+            4,
+            0
+          ],
+          "w": 2,
+          "h": 2,
+          "label": "stair up"
+        },
+        {
+          "kind": "rubble",
+          "at": [
+            3,
+            4
+          ],
+          "w": 3,
+          "label": "pried-off plaques"
+        }
       ],
       "layers": [
         {
@@ -813,6 +1163,38 @@
         "harness-brass offerings on the ledges",
         "empty niches, drag marks leading down",
         "one driver’s eyes follow you"
+      ],
+      "senses": {
+        "light": "Dark; brass offerings wink back at a lamp",
+        "sound": "Horseshoes ticking against stone when the air moves",
+        "smell": "Dry bone and tallow",
+        "air": "Cold, a slow draught down the hall"
+      },
+      "props": [
+        {
+          "kind": "niches",
+          "at": [
+            5,
+            0
+          ],
+          "w": 9
+        },
+        {
+          "kind": "niches",
+          "at": [
+            0,
+            3
+          ],
+          "w": 14
+        },
+        {
+          "kind": "bones",
+          "at": [
+            9,
+            1
+          ],
+          "label": "empty niche, drag marks"
+        }
       ],
       "draws": [
         "horseshoes",
@@ -927,6 +1309,50 @@
         "the mouth of a chute in the ceiling",
         "a worn man in chains among the haulers?"
       ],
+      "senses": {
+        "light": "Dark; the haulers need none",
+        "sound": "Picks, the scrape of shovels, no voices",
+        "smell": "Turned earth and old death",
+        "air": "Cold, gritty"
+      },
+      "props": [
+        {
+          "kind": "pit",
+          "at": [
+            1,
+            2
+          ],
+          "w": 3,
+          "h": 2,
+          "label": "dig"
+        },
+        {
+          "kind": "rubble",
+          "at": [
+            4,
+            3
+          ],
+          "w": 3,
+          "h": 2,
+          "label": "spoil heap"
+        },
+        {
+          "kind": "hole",
+          "at": [
+            6,
+            0
+          ],
+          "label": "chute mouth"
+        },
+        {
+          "kind": "bones",
+          "at": [
+            0,
+            4
+          ],
+          "label": "bones"
+        }
+      ],
       "question": "If Edge has not come back yet: is that him, hauling in chains?",
       "spotlight": {
         "Barklar": "Frost and earth: shape the spoil heap into cover, or slick the floor under the diggers."
@@ -980,6 +1406,40 @@
         "a schedule nailed up, days crossed off",
         "a feeding rota in a careful hand",
         "the stair down hums faintly"
+      ],
+      "senses": {
+        "light": "A shuttered lantern",
+        "sound": "A low hum coming up the stair",
+        "smell": "Candle smoke and cold iron",
+        "air": "Cold; frost thickest on the stair"
+      },
+      "props": [
+        {
+          "kind": "stairs",
+          "at": [
+            4,
+            2
+          ],
+          "w": 2,
+          "h": 2,
+          "label": "stair to the Waystone"
+        },
+        {
+          "kind": "table",
+          "at": [
+            1,
+            2
+          ],
+          "label": "rota, horn"
+        },
+        {
+          "kind": "carving",
+          "at": [
+            5,
+            0
+          ],
+          "label": "schedule"
+        }
       ],
       "layers": [
         {
@@ -1077,6 +1537,49 @@
         "beeswax stubs, very old",
         "a hand-wide shaft in the floor, breathing cold"
       ],
+      "senses": {
+        "light": "Dark; beeswax stubs will still light",
+        "sound": "Quiet. The picks outside sound far away",
+        "smell": "Old beeswax",
+        "air": "Cold breath from the shaft in the floor"
+      },
+      "props": [
+        {
+          "kind": "altar",
+          "at": [
+            2,
+            1
+          ],
+          "w": 2,
+          "label": "road-stone altar"
+        },
+        {
+          "kind": "carving",
+          "at": [
+            5,
+            1
+          ],
+          "h": 2,
+          "label": "founders’ carving"
+        },
+        {
+          "kind": "hole",
+          "at": [
+            1,
+            4
+          ],
+          "label": "breathing shaft"
+        },
+        {
+          "kind": "table",
+          "at": [
+            2,
+            3
+          ],
+          "w": 2,
+          "label": "beeswax stubs"
+        }
+      ],
       "features": [
         {
           "kind": "rest",
@@ -1162,6 +1665,40 @@
         "a pair of drover’s boots sticking out of the rubble",
         "a stair going up into bricks"
       ],
+      "senses": {
+        "light": "Dark",
+        "sound": "Stone settling",
+        "smell": "Dust and old leather",
+        "air": "Still"
+      },
+      "props": [
+        {
+          "kind": "rubble",
+          "at": [
+            0,
+            1
+          ],
+          "w": 3,
+          "h": 2,
+          "label": "fallen niche stones"
+        },
+        {
+          "kind": "stairs",
+          "at": [
+            3,
+            1
+          ],
+          "label": "bricked stair up"
+        },
+        {
+          "kind": "bones",
+          "at": [
+            3,
+            2
+          ],
+          "label": "boots"
+        }
+      ],
       "features": [
         {
           "kind": "problem",
@@ -1234,6 +1771,51 @@
         "a tall figure in a rotted greatcoat, humming and stopping",
         "a circle of dried blood on the floor",
         "chalk on the stone: “to the bridge, 214°”"
+      ],
+      "senses": {
+        "light": "The marks on the stone glow faintly when a captive moves",
+        "sound": "Humming that starts and stops",
+        "smell": "Cold stone, old blood",
+        "air": "Dry and very cold"
+      },
+      "props": [
+        {
+          "kind": "stone",
+          "at": [
+            4,
+            2
+          ],
+          "w": 2,
+          "h": 2,
+          "label": "the Waystone"
+        },
+        {
+          "kind": "grave",
+          "at": [
+            4,
+            4
+          ],
+          "w": 2,
+          "label": "open grave"
+        },
+        {
+          "kind": "circle",
+          "at": [
+            1,
+            2
+          ],
+          "w": 2,
+          "h": 2,
+          "label": "dried blood circle"
+        },
+        {
+          "kind": "carving",
+          "at": [
+            7,
+            1
+          ],
+          "label": "chalk: to the bridge, 214°"
+        }
       ],
       "draws": [
         "three marks",
@@ -1363,6 +1945,39 @@
         "the bar on the door, with a locksmith’s mark",
         "a hand-wide shaft in the ceiling"
       ],
+      "senses": {
+        "light": "Black",
+        "sound": "Shallow breathing; a chain shifting",
+        "smell": "Unwashed people, damp straw",
+        "air": "Stale and cold"
+      },
+      "props": [
+        {
+          "kind": "shackles",
+          "at": [
+            3,
+            0
+          ],
+          "h": 3,
+          "label": "three captives"
+        },
+        {
+          "kind": "bucket",
+          "at": [
+            1,
+            3
+          ],
+          "label": "water bucket"
+        },
+        {
+          "kind": "hole",
+          "at": [
+            1,
+            1
+          ],
+          "label": "shaft in the ceiling"
+        }
+      ],
       "checks": [
         {
           "skill": "Sleight of Hand",
@@ -1434,6 +2049,23 @@
         "a lamp flame that leans toward the end",
         "the rock face at the end, scored with the same script"
       ],
+      "senses": {
+        "light": "Lamps burn blue and low",
+        "sound": "Your own heartbeat",
+        "smell": "Nothing; the air is wrong",
+        "air": "Bad air past the first 10 ft"
+      },
+      "props": [
+        {
+          "kind": "carving",
+          "at": [
+            0,
+            5
+          ],
+          "w": 2,
+          "label": "rock face, scored script"
+        }
+      ],
       "features": [
         {
           "kind": "hazard",
@@ -1491,6 +2123,47 @@
         "a stone decanter that never runs dry",
         "a half-burned diagram pinned to a bedroll"
       ],
+      "senses": {
+        "light": "Brazier embers; daylight far up the well",
+        "sound": "Water trickling from the decanter",
+        "smell": "Smoke and sleep",
+        "air": "Warmer here, a draught down the well"
+      },
+      "props": [
+        {
+          "kind": "ladder",
+          "at": [
+            3,
+            0
+          ],
+          "label": "rungs up"
+        },
+        {
+          "kind": "bed",
+          "at": [
+            0,
+            2
+          ],
+          "h": 2,
+          "label": "bedroll"
+        },
+        {
+          "kind": "bed",
+          "at": [
+            1,
+            3
+          ],
+          "label": "bedroll"
+        },
+        {
+          "kind": "brazier",
+          "at": [
+            2,
+            2
+          ],
+          "label": "brazier, decanter"
+        }
+      ],
       "features": [
         {
           "kind": "cache",
@@ -1542,14 +2215,13 @@
   "people": [
     {
       "id": "P-CH-MURROW",
-      "name": "Dace Murrow",
-      "status": "draft",
+      "name": "Dace Moreau",
+      "status": "approved",
       "place": "CH-F1-R03",
-      "statline": "SL-DACE-MURROW",
-      "look": "Big, tired, chalk on his sleeves.",
-      "manner": "Blunt; would rather talk than fight.",
+      "look": "Tired, ink on his fingers, a pen behind his ear.",
+      "manner": "Cooperative; tells you what he knows to stay alive.",
       "voice": "Counts everything under his breath.",
-      "want": "To get out alive and paid, on the last caravan south.",
+      "want": "To get out alive.",
       "offers": [
         "The crew’s shift times.",
         "The patrol route on floor 2.",
@@ -1557,21 +2229,27 @@
         "The crew are booked to be “done by the bell”."
       ],
       "knows": [
-        "Vale moved the cargo through the hall’s own bookings.",
-        "Garrick takes orders from someone above him."
+        "He counted the shipments; the big “handle with care” crates were “breathing cargo” and went down through the Lime store.",
+        "His pay came down from Garrick Vale (he cannot prove it).",
+        "The foreman is Micah Hufflepuff.",
+        "The guards below are Vale’s own men, not the watch."
       ],
       "winsOver": "A way out of town, or proof that “cargo” means people.",
       "step": "stranger",
       "personalQuestion": "“You lot from the ward? Then you’ve had a free drink on carters’ night. That was us.”",
       "player": {
-        "name": "The foreman",
-        "look": "A big, tired man with chalk on his sleeves."
-      }
+        "name": "Dace Moreau",
+        "look": "The tally clerk."
+      },
+      "sources": [
+        "Session log, Dec 19 (Notion): https://app.notion.com/p/43cfe8ecae8f80bd9458cf8dcbeb0ab1"
+      ],
+      "notes": "Played Dec 19: the party found him in the Tally office; he cooperated, then was tied up near the stairs to hand to the watch. Was drafted as the foreman “Dace Murrow”; at the table he is the tally clerk and the foreman is Micah Hufflepuff."
     },
     {
       "id": "P-CH-NELL",
       "name": "Nell Coaker",
-      "status": "draft",
+      "status": "approved",
       "place": "CH-F1-R05",
       "look": "A stable hand, thin, a rag tied over her mouth against the lime.",
       "manner": "Quick and watchful; answers a question with a question.",
@@ -1590,7 +2268,11 @@
       "player": {
         "name": "A girl hauling lime",
         "look": "A thin stable hand with a rag over her mouth."
-      }
+      },
+      "sources": [
+        "Session log, Dec 19 (Notion): https://app.notion.com/p/43cfe8ecae8f80bd9458cf8dcbeb0ab1"
+      ],
+      "notes": "Played Dec 19: found bound in the Lime store, freed, told the party Pim and the others are held near the Waystone two floors down and that the walking dead are below, then sent to the watch."
     },
     {
       "id": "P-CH-HESKETH",
@@ -1624,7 +2306,7 @@
       "status": "draft",
       "look": "Stable hand at the hall, about 17.",
       "want": "To see his sister Nell.",
-      "notes": "Captive. His sister Nell hauls for the crew on floor 1.",
+      "notes": "Captive. His sister Nell was freed from the Lime store and sent to the watch (Dec 19).",
       "player": {
         "name": "A young stable hand"
       }
@@ -1650,13 +2332,45 @@
       "player": {
         "name": "A pot boy"
       }
+    },
+    {
+      "id": "P-CH-MICAH",
+      "name": "Micah Hufflepuff",
+      "status": "approved",
+      "sources": [
+        "Session log, Dec 19 (Notion): https://app.notion.com/p/43cfe8ecae8f80bd9458cf8dcbeb0ab1"
+      ],
+      "statline": "SL-MICAH-HUFFLEPUFF",
+      "look": "Human, mid-40s, a known brawler; years in Vale’s warehouses.",
+      "manner": "Not a nice man.",
+      "knows": [
+        "The ring of keys: he goes downstairs and counts them every visit."
+      ],
+      "notes": "Vale’s foreman, named by Dace Moreau (Dec 19). Not met yet; where he is now is open.",
+      "player": {
+        "name": "The foreman"
+      }
+    },
+    {
+      "id": "P-CH-BERTRAM",
+      "name": "Bertram",
+      "status": "approved",
+      "sources": [
+        "Session log, Dec 19 (Notion): https://app.notion.com/p/43cfe8ecae8f80bd9458cf8dcbeb0ab1"
+      ],
+      "look": "A tough senior guard of Vale’s; laughs at everything.",
+      "manner": "Will not talk, whatever is done to him.",
+      "notes": "Played Dec 19: captured at the guard post, refused to cooperate, tied up and left for the watch.",
+      "player": {
+        "name": "Bertram"
+      }
     }
   ],
   "encounters": [
     {
       "id": "EN-CH-01",
       "name": "Crew at the Long vault",
-      "status": "draft",
+      "status": "approved",
       "place": "CH-F1-R02",
       "who": [
         {
@@ -1679,12 +2393,16 @@
         "Show them proof that the cargo is people: half of them walk.",
         "Talk to Murrow first; he calls them off for a way out.",
         "Wait out the shift change (Murrow knows when)."
-      ]
+      ],
+      "sources": [
+        "Session log, Dec 19 (Notion): https://app.notion.com/p/43cfe8ecae8f80bd9458cf8dcbeb0ab1"
+      ],
+      "notes": "Played Dec 19: the party let the crew go and gave them gold for passage on the last land caravan."
     },
     {
       "id": "EN-CH-02",
       "name": "Guard post",
-      "status": "draft",
+      "status": "approved",
       "place": "CH-F1-R06",
       "who": [
         {
@@ -1705,7 +2423,11 @@
       "ways": [
         "Drop the lime hopper on them as they come through the chute door.",
         "Come up the chute quietly and catch them facing the wrong way."
-      ]
+      ],
+      "sources": [
+        "Session log, Dec 19 (Notion): https://app.notion.com/p/43cfe8ecae8f80bd9458cf8dcbeb0ab1"
+      ],
+      "notes": "Played Dec 19: the sergeant surrendered, gave little, and was killed; Bertram was captured; one guard fled below and has likely warned the floors beneath."
     },
     {
       "id": "EN-CH-03",
@@ -1818,7 +2540,7 @@
     {
       "id": "LF-CH-01",
       "name": "Three alive at the Waystone",
-      "status": "draft",
+      "status": "approved",
       "kind": "plot",
       "text": "Three living captives and the raised wagon master feed one working at the Waystone.",
       "supports": [
@@ -1831,7 +2553,10 @@
       ],
       "player": {
         "text": "Three people are being kept alive under the hall for a reason."
-      }
+      },
+      "sources": [
+        "Session log, Dec 19 (Notion): https://app.notion.com/p/43cfe8ecae8f80bd9458cf8dcbeb0ab1"
+      ]
     },
     {
       "id": "LF-CH-02",
@@ -1854,7 +2579,7 @@
     {
       "id": "LF-CH-03",
       "name": "Held until the bell",
-      "status": "draft",
+      "status": "approved",
       "kind": "plot",
       "text": "Everything is held until the festival bell.",
       "supports": [
@@ -1867,12 +2592,15 @@
       ],
       "player": {
         "text": "Whatever this is, it happens at the festival bell."
-      }
+      },
+      "sources": [
+        "Session log, Dec 19 (Notion): https://app.notion.com/p/43cfe8ecae8f80bd9458cf8dcbeb0ab1"
+      ]
     },
     {
       "id": "LF-CH-04",
       "name": "Vale moved them",
-      "status": "draft",
+      "status": "approved",
       "kind": "plot",
       "text": "Vale Logistics moved the captives, through the hall’s own bookings.",
       "supports": [
@@ -1887,7 +2615,10 @@
       ],
       "player": {
         "text": "Vale Logistics carts carried the captives."
-      }
+      },
+      "sources": [
+        "Session log, Dec 19 (Notion): https://app.notion.com/p/43cfe8ecae8f80bd9458cf8dcbeb0ab1"
+      ]
     },
     {
       "id": "LF-CH-05",
@@ -1913,7 +2644,7 @@
     {
       "id": "LF-CH-06",
       "name": "One master pattern",
-      "status": "draft",
+      "status": "approved",
       "kind": "plot",
       "text": "The cult’s keys are cut from one master pattern used at every site.",
       "supports": [
@@ -1926,7 +2657,10 @@
       ],
       "player": {
         "text": "The same locksmith cut keys for the Aid House and the hall."
-      }
+      },
+      "sources": [
+        "Session log, Dec 19 (Notion): https://app.notion.com/p/43cfe8ecae8f80bd9458cf8dcbeb0ab1"
+      ]
     },
     {
       "id": "LF-CH-07",
@@ -2004,7 +2738,7 @@
     {
       "id": "Q-CH-PIM",
       "title": "Pim first",
-      "status": "draft",
+      "status": "approved",
       "goal": "Get Nell Coaker’s brother Pim out of the vault.",
       "giver": "P-CH-NELL",
       "pins": [
@@ -2020,10 +2754,59 @@
           "text": "Bring Pim up to Nell."
         }
       ],
-      "notes": "Reward: Nell shows the crew’s blind spot at the guard post and keeps the crew from barring the doors behind the party.",
+      "notes": "Nell asked for this before she left for the watch (Dec 19). Reward: Nell shows the crew’s blind spot at the guard post and keeps the crew from barring the doors behind the party.",
       "player": {
         "title": "Nell’s brother",
         "goal": "Bring Nell’s brother out alive."
+      },
+      "sources": [
+        "Session log, Dec 19 (Notion): https://app.notion.com/p/43cfe8ecae8f80bd9458cf8dcbeb0ab1"
+      ]
+    },
+    {
+      "id": "Q-CH-FOREMAN",
+      "title": "Find the foreman",
+      "status": "approved",
+      "sources": [
+        "Session log, Dec 19 (Notion): https://app.notion.com/p/43cfe8ecae8f80bd9458cf8dcbeb0ab1"
+      ],
+      "goal": "Find Micah Hufflepuff, Vale’s foreman, and his ring of keys.",
+      "giver": "P-CH-MURROW",
+      "steps": [
+        {
+          "id": "FIND",
+          "text": "Find out where Micah is."
+        },
+        {
+          "id": "FACE",
+          "text": "Confront him."
+        }
+      ],
+      "player": {
+        "title": "The foreman",
+        "goal": "Find Vale’s foreman, Micah Hufflepuff."
+      }
+    },
+    {
+      "id": "Q-CH-RUNNER",
+      "title": "The guard who ran",
+      "status": "approved",
+      "sources": [
+        "Session log, Dec 19 (Notion): https://app.notion.com/p/43cfe8ecae8f80bd9458cf8dcbeb0ab1"
+      ],
+      "goal": "One guard fled below from the guard post. Deal with him before the alarm spreads.",
+      "pins": [
+        "CH-F2-R09"
+      ],
+      "steps": [
+        {
+          "id": "FIND",
+          "text": "Find the guard who ran."
+        }
+      ],
+      "player": {
+        "title": "The guard who ran",
+        "goal": "A guard got away below. He may have warned them."
       }
     }
   ],
@@ -2360,7 +3143,7 @@
     {
       "id": "IT-CH-ROD",
       "name": "Immovable Rod",
-      "status": "draft",
+      "status": "approved",
       "kind": "magic",
       "rarity": "uncommon",
       "srd": true,
@@ -2372,12 +3155,16 @@
       "player": {
         "name": "Iron rod with a button",
         "does": "An iron rod that holds fast where it is put."
-      }
+      },
+      "sources": [
+        "Session log, Dec 19 (Notion): https://app.notion.com/p/43cfe8ecae8f80bd9458cf8dcbeb0ab1"
+      ],
+      "notes": "Found Dec 19 in Cart 4 (the Vale cart); Barklar found the button."
     },
     {
       "id": "IT-CH-OIL",
       "name": "Crate of good lamp oil",
-      "status": "draft",
+      "status": "approved",
       "kind": "gear",
       "value": 10,
       "does": "Keeps the whole party Lit for a week.",
@@ -2387,12 +3174,16 @@
       "player": {
         "name": "Crate of lamp oil",
         "does": "Enough good oil for a week of lamps."
-      }
+      },
+      "sources": [
+        "Session log, Dec 19 (Notion): https://app.notion.com/p/43cfe8ecae8f80bd9458cf8dcbeb0ab1"
+      ],
+      "notes": "Taken Dec 19."
     },
     {
       "id": "IT-CH-WAYBILLS",
       "name": "Vale waybills",
-      "status": "draft",
+      "status": "approved",
       "kind": "clue",
       "value": 0,
       "does": "Vale Logistics waybills booked through the hall: “three crates, live, festival eve”, signed for Cart 4.",
@@ -2403,7 +3194,11 @@
       "player": {
         "name": "Waybills",
         "does": "Vale Logistics waybills for “three crates, live”."
-      }
+      },
+      "sources": [
+        "Session log, Dec 19 (Notion): https://app.notion.com/p/43cfe8ecae8f80bd9458cf8dcbeb0ab1"
+      ],
+      "notes": "Found Dec 19: Cart 4 is the cart that held the rod."
     },
     {
       "id": "IT-CH-PAY",
@@ -2418,8 +3213,8 @@
     },
     {
       "id": "IT-CH-BLANKS",
-      "name": "Ring of key blanks",
-      "status": "draft",
+      "name": "Ring of six keys",
+      "status": "approved",
       "kind": "clue",
       "value": 0,
       "does": "Identical blanks from one master pattern, the same as the lower stores key and the Aid House locks.",
@@ -2427,14 +3222,18 @@
         "CH-F1-R03"
       ],
       "player": {
-        "name": "Ring of key blanks",
-        "does": "A ring of uncut keys, all alike."
-      }
+        "name": "Ring of six keys",
+        "does": "Six keys on a ring, cut alike, matching the West Quay key."
+      },
+      "sources": [
+        "Session log, Dec 19 (Notion): https://app.notion.com/p/43cfe8ecae8f80bd9458cf8dcbeb0ab1"
+      ],
+      "notes": "Found Dec 19: a ring of 6 keys matching the West Quay Exchange key."
     },
     {
       "id": "IT-CH-ORDER",
       "name": "Sealed order",
-      "status": "draft",
+      "status": "approved",
       "kind": "clue",
       "value": 0,
       "does": "“Hold all cargo until the bell.” Good paper, a good hand, the seal cut away.",
@@ -2444,7 +3243,11 @@
       "player": {
         "name": "An order with its seal cut off",
         "does": "“Hold all cargo until the bell.”"
-      }
+      },
+      "sources": [
+        "Session log, Dec 19 (Notion): https://app.notion.com/p/43cfe8ecae8f80bd9458cf8dcbeb0ab1"
+      ],
+      "notes": "Found Dec 19 in the desk drawer."
     },
     {
       "id": "IT-CH-LEDGER",

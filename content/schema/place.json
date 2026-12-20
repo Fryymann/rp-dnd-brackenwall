@@ -437,6 +437,98 @@
     "wayIn": {
       "$ref": "common.json#/$defs/text",
       "description": "A crawl entrance room only: where the way in comes from, in a few words (shown on the map)."
+    },
+    "props": {
+      "type": "array",
+      "maxItems": 16,
+      "description": "What is in a crawl room, drawn on the binder map: furniture, debris, water, holes. Positions are cells inside the room (0,0 is the shape's top-left).",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "kind",
+          "at"
+        ],
+        "properties": {
+          "kind": {
+            "enum": [
+              "pillar",
+              "crate",
+              "sack",
+              "barrel",
+              "table",
+              "shelf",
+              "rack",
+              "bed",
+              "brazier",
+              "altar",
+              "stone",
+              "grave",
+              "circle",
+              "rubble",
+              "water",
+              "pit",
+              "hole",
+              "cart",
+              "turntable",
+              "niches",
+              "stairs",
+              "ladder",
+              "grate",
+              "shackles",
+              "bucket",
+              "lectern",
+              "carving",
+              "chain",
+              "bones"
+            ]
+          },
+          "at": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 60
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "w": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 30
+          },
+          "h": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 30
+          },
+          "label": {
+            "$ref": "common.json#/$defs/text",
+            "description": "A few words, shown on the map."
+          }
+        }
+      }
+    },
+    "senses": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Quick prompts for describing the room, not read-aloud text.",
+      "properties": {
+        "light": {
+          "$ref": "common.json#/$defs/text"
+        },
+        "sound": {
+          "$ref": "common.json#/$defs/text"
+        },
+        "smell": {
+          "$ref": "common.json#/$defs/text"
+        },
+        "air": {
+          "$ref": "common.json#/$defs/text",
+          "description": "Temperature, draught, damp."
+        }
+      }
     }
   },
   "title": "Place: a city, district, street, building, crawl, floor, room or passage"

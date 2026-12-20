@@ -1182,7 +1182,7 @@
       "player": {
         "name": "Old Mags"
       },
-      "notes": "Established in play (Ian, Dec 19): Old Mags is the party’s black-market fence; she buys and sells magic items for them, and they have built up a few reputation points with her."
+      "notes": "Established in play (Ian, Dec 19): Old Mags is the party’s black-market fence; she buys and sells magic items for them, and they have built up a few reputation points with her. Dec 19: sold the party a +1 moonsickle (350 gp, trade-ins taken), 2 potions of necrotic resistance and 4 antitoxins."
     },
     {
       "id": "P-JEREMY-PLINVIN",
@@ -1426,7 +1426,7 @@
       "found": [
         "BW-N37-09"
       ],
-      "notes": "Jeremy pins a bright ribbon to it because he’s lost it twice. Kept behind the counter.",
+      "notes": "Jeremy pins a bright ribbon to it because he’s lost it twice. Kept behind the counter. Sold to Merriweather for 175 gp (Dec 19).",
       "player": {
         "name": "Cloak of Elvenkind",
         "does": "Requires attunement. Advantage on Dexterity (Stealth) checks; creatures have Disadvantage on Wisdom (Perception) checks to perceive you."
@@ -1444,7 +1444,7 @@
       "found": [
         "BW-N37-09"
       ],
-      "notes": "The splurge if winter is going to matter beyond this shopping trip.",
+      "notes": "The splurge if winter is going to matter beyond this shopping trip. Sold to Barklar for 251 gp at the table (Dec 19; listed at 190).",
       "player": {
         "name": "Boots of the Winterlands",
         "does": "Requires attunement. Cold Resistance, protection from extreme cold, and no Difficult Terrain from ice or snow."

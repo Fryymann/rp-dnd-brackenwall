@@ -22,7 +22,7 @@
   let selected = $state(null);
   const room = $derived(selected ? floor?.rooms.find((r) => r.id === selected) ?? b.floors.flatMap((f) => f.rooms).find((r) => r.id === selected) : null);
 
-  let layers = $state({ traps: false, secrets: false, loot: false, people: true });
+  let layers = $state({ traps: false, secrets: false, loot: false, people: true, details: true });
   let mat = $state(null);
   let checklistOpen = $state(false);
   let narrow = $state(false);
