@@ -132,11 +132,22 @@
       {/if}
       {#if dm.marker}
         <p class="big small">{dm.marker.label || 'Marked on the city map'}</p>
-        <p class="sub">On the table display now.</p>
+        <p class="sub">{dm.state.display?.view === 'district' ? 'On the city picture (the table display shows a district map now).' : 'On the table display now.'}</p>
       {:else if !dm.party}
         <p class="sub">No marker on the table display.</p>
       {/if}
       <div class="row"><a class="button" href="/map">Move the party…</a></div>
+      <h3>Table display shows</h3>
+      <div class="row show" role="group" aria-label="What the table display shows">
+        <button type="button" class:on={dm.state.display?.view !== 'district'} aria-pressed={dm.state.display?.view !== 'district'} disabled={busy}
+          onclick={() => act('/api/events', { type: 'display.set', data: { view: 'city' } }, 'The table display shows the city picture.')}>City picture</button>
+        {#each dm.districts ?? [] as d (d.id)}
+          {@const on = dm.state.display?.view === 'district' && dm.state.display.district === d.id}
+          <button type="button" class:on aria-pressed={on} disabled={busy}
+            onclick={() => act('/api/events', { type: 'display.set', data: { view: 'district', district: d.id } }, `The table display shows the ${d.name} map.`)}>{d.name} map</button>
+        {/each}
+        <a class="button" href="/display" target="_blank" rel="noopener">Open the display ↗</a>
+      </div>
       <h3>Fight</h3>
       {#if dm.state.fight}
         <p><b>{dm.state.fight.name}</b>, round {dm.state.fight.round}</p>
@@ -259,6 +270,7 @@
   .players li { display: flex; align-items: center; gap: 0.5rem; }
   .tag { font-size: 0.75rem; border: 1px solid #3a3128; border-radius: 999px; padding: 0 0.5rem; color: #a89c88; }
   .tag.shut { color: #c98a7a; border-color: #5a3a30; }
+  .show button.on { background: #d4a650; color: #14110f; border-color: #d4a650; font-weight: 600; }
   .maplink { font: 500 0.85rem Inter, system-ui, sans-serif; color: #d4a650; margin-left: 0.5rem; text-transform: none; letter-spacing: 0; }
   .ward li { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: baseline; padding: 0.2rem 0; }
   .ward a { color: #e8dfcf; display: inline-block; padding: 0.35rem 0; }

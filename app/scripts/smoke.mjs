@@ -167,6 +167,7 @@ try {
   // The district map: the DM page draws the ward; the table display switches to it on the DM's
   // word; players get footprints and only the names they have earned; a knock is rolled and logged.
   assert.match(await (await get('/map/EW')).text(), /Show on table display/);
+  assert.match(await (await get('/')).text(), /Table display shows/, 'Home has the display switch');
   assert.equal((await get('/map/NOPE', { accept: 'text/html' })).status, 404);
   assert.equal((await ev('display.set', { view: 'district', district: 'EW' })).status, 200);
   await ev('fog.set', { place: 'EW-ST-QUAY', state: 'entered' });
