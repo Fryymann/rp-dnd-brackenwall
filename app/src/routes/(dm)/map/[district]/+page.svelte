@@ -75,15 +75,21 @@
   const toggleShown = () => act([ev('display.set', shown ? { view: 'city' } : { view: 'district', district: data.district.id })], shown ? 'The table display shows the city picture.' : 'The table display shows this map.');
   const knock = () => act([['/api/binder/roll', { kind: 'knock', district: data.district.id }]]);
   const stop = () => act([ev('clock.advance', { minutes: 10, why: `A stop in ${data.district.name}` })], '10 minutes passed.');
+  // Names on the players' map: every street and every public building (and the party's homes) at
+  // once, as glimpsed; what they have been inside stays entered. One event each way, so one undo.
   const buildingIds = $derived(data.places.map((p) => p.id));
+  const streetIds = $derived(data.streets.map((s) => s.id));
+  const nameIds = $derived([...streetIds, ...buildingIds]);
   const shownCount = $derived(buildingIds.filter((id) => st?.fog?.[id]).length);
+  const streetCount = $derived(streetIds.filter((id) => st?.fog?.[id]).length);
+  const allShown = $derived(nameIds.every((id) => st?.fog?.[id]));
   const showAll = () => {
-    const ids = buildingIds.filter((id) => !st?.fog?.[id]);
-    if (ids.length) act([ev('fog.bulk', { places: ids, state: 'peeked' })], `${ids.length} buildings shown to the players (glimpsed). Undo on Home puts them back.`);
+    const ids = nameIds.filter((id) => !st?.fog?.[id]);
+    if (ids.length) act([ev('fog.bulk', { places: ids, state: 'peeked' })], 'Every street name and building name is on the players’ map. Undo on Home takes them off.');
   };
   const hideAll = () => {
-    const ids = buildingIds.filter((id) => st?.fog?.[id]);
-    if (ids.length) act([ev('fog.bulk', { places: ids, state: 'unseen' })], `${ids.length} buildings hidden from the players. Undo on Home brings them back.`);
+    const ids = nameIds.filter((id) => st?.fog?.[id]);
+    if (ids.length) act([ev('fog.bulk', { places: ids, state: 'unseen' })], 'All names taken off the players’ map. Undo on Home puts them back.');
   };
   const choose = (kind, id) => { sel = sel?.kind === kind && sel.id === id ? null : { kind, id }; message = ''; };
 </script>
@@ -100,15 +106,15 @@
     </nav>
     <span class="grow"></span>
     <label class="check"><input type="checkbox" bind:checked={labels} /> Names</label>
-    <button type="button" onclick={showAll} disabled={busy || shownCount === buildingIds.length} title="Every building with a card appears on the players' map with its name and colour">Show all buildings to players</button>
-    <button type="button" onclick={hideAll} disabled={busy || !shownCount}>Hide all</button>
+    <button type="button" onclick={showAll} disabled={busy || allShown} title="Every street name, and every building with a card, appears on the players' map with its colour">Show all names to players</button>
+    <button type="button" onclick={hideAll} disabled={busy || !(shownCount + streetCount)}>Hide all names</button>
     <button type="button" onclick={stop} disabled={busy}>Stop: +10 min</button>
     <button type="button" class:on={shown} onclick={toggleShown} disabled={busy} aria-pressed={shown}>{shown ? 'On the table display ✓' : 'Show on table display'}</button>
   </div>
   <div class="status">
     {#if partyName}<span>Party: <b>{partyName}</b></span>{:else}<span class="dim">Party not placed in the ward. Tap a door or a street to move them.</span>{/if}
     {#if today}<span class="today"><b>{today.left === 0 ? 'Bell day' : `${today.left} days left`}:</b> {today.text}{#if today.pressure}{' '}<i>{today.pressure}</i>{/if}</span>{/if}
-    <span class="dim">Players can see {shownCount} of {buildingIds.length} buildings.</span>
+    <span class="dim">Players can see {streetCount} of {streetIds.length} street names and {shownCount} of {buildingIds.length} buildings.</span>
   </div>
   <div class="mkey"><MapKey extra={[{ cls: 'shut', label: 'shut now (faded)' }, { cls: 'known', label: 'players can see it' }, { cls: 'crawl', label: 'ritual site' }]} /></div>
   {#if data.district.prompts?.length}
