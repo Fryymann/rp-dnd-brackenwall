@@ -11,5 +11,6 @@ export function load({ params, depends }) {
   const people = (content.byType.person ?? []).map((e) => e.record).filter((p) => p.place === place.id || (place.people ?? []).includes(p.id));
   const links = (place.links ?? []).map((id) => ({ id, name: content.index.get(id)?.record.name ?? id, kind: content.index.get(id)?.record.kind ?? null }));
   const parent = place.parent ? { id: place.parent, name: content.index.get(place.parent)?.record.name ?? place.parent } : null;
-  return { place, people, links, parent };
+  const sale = (content.byType.item ?? []).map((e) => e.record).filter((i) => (i.found ?? []).includes(place.id));
+  return { place, people, links, parent, sale };
 }

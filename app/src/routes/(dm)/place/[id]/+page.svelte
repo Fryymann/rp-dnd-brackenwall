@@ -34,6 +34,10 @@
       <h2>What it offers</h2>
       <ul>{#each p.offers as x, i (i)}<li>{x}</li>{/each}</ul>
     {/if}
+    {#if data.sale.length}
+      <h2>For sale</h2>
+      <ul>{#each data.sale as it (it.id)}<li><b>{it.name}</b>{#if it.value != null}{' '}· {it.value} gp{/if}{#if it.rarity}{' '}· {it.rarity}{/if}{#if it.does}: {it.does}{/if}{#if it.notes}<br /><span class="dim">{it.notes}</span>{/if}</li>{/each}</ul>
+    {/if}
     {#if p.checks?.length}
       <h2>Checks</h2>
       {#each p.checks as c, i (i)}<p><b>{c.skill} {c.dc}</b>: {c.success}<br /><span class="dim">Fail: {c.fail}</span></p>{/each}

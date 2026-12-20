@@ -13,5 +13,6 @@ export function load({ params, depends }) {
   const people = (content.byType.person ?? []).map((e) => e.record).filter((p) => recs.places.some((pl) => pl.id === p.place || (pl.people ?? []).includes(p.id)));
   const crawls = Object.fromEntries((content.byType.place ?? []).filter((e) => e.record.kind === 'crawl').map((e) => [e.id, e.record.name]));
   const knock = content.index.get(`T-${params.district}-KNOCK`)?.type === 'table' ? `T-${params.district}-KNOCK` : null;
-  return { district: recs.district, streets: recs.streets, places: recs.places, people, crawls, geo, knock, districts: districtList(content) };
+  const sale = (content.byType.item ?? []).map((e) => e.record).filter((i) => (i.found ?? []).some((f) => recs.places.some((pl) => pl.id === f)));
+  return { sale, district: recs.district, streets: recs.streets, places: recs.places, people, crawls, geo, knock, districts: districtList(content) };
 }

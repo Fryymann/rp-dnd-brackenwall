@@ -45,3 +45,15 @@ test('keepers, and Tamsin carries the hall\u2019s song', () => {
   assert.ok(fact.carriers.includes('P-TAMSIN-PIKE') && fact.carriers.length === 3);
   assert.ok(content.index.get('EW').record.links.includes('CH'));
 });
+
+test('The Honest Hem: Jeremy Plinvin, three racks, five magic cloaks and boots (Ian, Dec 19)', () => {
+  const hem = content.index.get('BW-N37-09').record;
+  assert.equal(hem.name, 'The Honest Hem');
+  assert.equal(hem.status, 'approved');
+  assert.deepEqual(hem.people, ['P-JEREMY-PLINVIN']);
+  assert.equal(content.index.get('P-JEREMY-PLINVIN').record.name, 'Jeremy Plinvin');
+  assert.ok(!JSON.stringify([hem, content.index.get('P-JEREMY-PLINVIN').record]).includes('Niko'), 'renamed throughout');
+  const sale = content.byType.item.map((e) => e.record).filter((i) => (i.found ?? []).includes('BW-N37-09'));
+  assert.deepEqual(sale.map((i) => [i.name, i.value]), [['Cloak of Billowing', 45], ['Cloak of Many Fashions', 65], ['Hearthstitch Cloak', 75], ['Cloak of Elvenkind', 175], ['Boots of the Winterlands', 190]]);
+  assert.ok(hem.offers.some((o) => o.includes('Full winter kit, 10 gp')));
+});

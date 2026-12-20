@@ -163,6 +163,7 @@ try {
   assert.match(await (await get('/crawl/CH')).text(), /Turntable vault/);
   assert.match(await (await get('/crawl/CH/brief')).text(), /Ansel at the Waystone/);
   assert.match(await (await get('/place/BW-N39-L01')).text(), /Mara Venn/);
+  assert.match(await (await get('/place/BW-N37-09')).text(), /Hearthstitch Cloak/);
 
   // The district map: the DM page draws the ward; the table display switches to it on the DM's
   // word; players get footprints and only the names they have earned; a knock is rolled and logged.

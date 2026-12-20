@@ -160,6 +160,10 @@
             </div>
           {/each}
           {#if record.offers?.length}<h3>Offers</h3><ul>{#each record.offers as x, i (i)}<li>{x}</li>{/each}</ul>{/if}
+          {#if data.sale.some((i) => i.found.includes(record.id))}
+            <h3>For sale</h3>
+            <ul>{#each data.sale.filter((i) => i.found.includes(record.id)) as it (it.id)}<li><b>{it.name}</b>{#if it.value != null}{' '}· {it.value} gp{/if}{#if it.rarity}{' '}· {it.rarity}{/if}{#if it.does}: {it.does}{/if}{#if it.notes}<br /><span class="dim">{it.notes}</span>{/if}</li>{/each}</ul>
+          {/if}
           {#if record.notes}<h3>DM notes</h3><p class="notes">{record.notes}</p>{/if}
           {#if crawlOf(record)}<p><b>Ritual site:</b> <a href="/crawl/{crawlOf(record)}">{data.crawls[crawlOf(record)]} binder</a> · <a href="/crawl/{crawlOf(record)}/brief">brief</a></p>{/if}
           {#if record.kind !== 'street'}<p><a href="/place/{record.id}">Full card</a></p>{/if}
