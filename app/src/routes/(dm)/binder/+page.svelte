@@ -13,7 +13,7 @@
       {/each}
     </ul>
   {:else}
-    <p class="dim">No crawls in content/ yet. Carters' Hall arrives with the pilot (milestone 7).{data.samples ? '' : ' To try the binder now, run the app with BW_SAMPLES=1 for the sample crawl.'}</p>
+    <p class="dim">No crawls in content/crawls/.{data.samples ? '' : ' To try the binder now, run the app with BW_SAMPLES=1 for the sample crawl.'}</p>
   {/if}
 </main>
 

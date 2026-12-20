@@ -3,6 +3,7 @@
   // order from the first entrance, with E for an entrance, R for a rest and a star on the climax.
   let { brief } = $props();
   const CELL = 9;
+  const SCALE = 1.25; // screen px per SVG unit at most
   const PAD = 1.5;
 
   const order = $derived(new Map((brief.spines[0]?.path ?? []).map((id, i) => [id, i + 1])));
@@ -53,7 +54,7 @@
   {#each floors as fl (fl.f.id)}
     <figure>
       <figcaption>Floor {fl.n} · {fl.f.name}</figcaption>
-      <svg viewBox={fl.view} style="max-width: {fl.w * 1.6}px" role="img" aria-label="Floor {fl.n}, {fl.f.name}: {fl.rooms.length} rooms">
+      <svg viewBox={fl.view} style="max-width: {fl.w * SCALE}px; --w: {fl.w}" role="img" aria-label="Floor {fl.n}, {fl.f.name}: {fl.rooms.length} rooms">
         {#each fl.rooms as m (m.r.id)}
           <path d={fill(m.cells)} class="floor" class:spine={m.step} />
           <path d={outline(m.cells)} class="wall" />
@@ -78,6 +79,8 @@
   figure { margin: 0; }
   figcaption { font: 600 0.72rem Inter, system-ui, sans-serif; text-transform: uppercase; letter-spacing: 0.06em; color: #6b5f50; }
   svg { display: block; width: 100%; height: auto; }
+  /* Print: every floor at one scale, small. */
+  @media print { svg { width: calc(var(--w) * 0.78px); max-width: 100%; } }
   .floor { fill: #ece5d8; }
   .floor.spine { fill: #e3cfa2; }
   .wall { stroke: #3d342b; stroke-width: 1.2; fill: none; stroke-linecap: square; }

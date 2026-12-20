@@ -8,9 +8,12 @@
   const live = getContext('dm');
   const br = $derived(data.brief);
   const clock = $derived(live.dm?.state.clock);
+  // Fights (with XP) and people to talk to are listed apart.
+  const fights = $derived(br.who.filter((w) => w.xp));
+  const talkers = $derived(br.who.filter((w) => !w.xp));
   const spotlightNames = $derived(Object.keys(br.spotlights));
   const p = $derived(br.prizes);
-  const hasPrizes = $derived(p.coin || p.items.length || p.tables.length || p.keepsakes.length);
+  const hasPrizes = $derived(p.coin || p.valuables || p.items.length || p.tables.length || p.keepsakes.length);
   const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
   const statusTag = { draft: 'draft lore', sample: 'sample, not canon', superseded: 'superseded', approved: 'approved' };
 </script>
@@ -41,7 +44,7 @@
   {/if}
 
   <div class="grid">
-    <div class="col">
+    <div class="col c1">
       <section>
         <h2>The way down</h2>
         <BriefMap brief={br} />
@@ -52,30 +55,32 @@
         </p>
       </section>
 
-      {#if br.who.length}
+      {#if fights.length}
         <section>
           <h2>Who is here</h2>
           <ul>
-            {#each br.who as w, i (i)}
-              <li><b>{w.name}</b>{#if w.where}{' '}<span class="where">({w.where})</span>{/if}{#if w.xp}{' '}<span class="xp">{w.xp} XP, {w.band}</span>{/if}. {w.line}</li>
+            {#each fights as w, i (i)}
+              <li><b>{w.name}</b>{#if w.where}{' '}<span class="where">({w.where})</span>{/if}{' '}<span class="xp">{w.xp} XP, {w.band}</span>. {w.line}</li>
             {/each}
           </ul>
         </section>
       {/if}
+    </div>
 
+    <div class="col c2">
       {#if br.climax}
         <section class="climax">
           <h2>The climax</h2>
-          <p><b>{br.climax.room}</b>, floor {br.climax.floor}.{#if br.climax.what}{' '}{br.climax.what}{/if}</p>
+          <p><b>{br.climax.room}</b>, floor {br.climax.floor}{#if br.climax.guardRoom}, behind the {br.climax.guardRoom}{/if}.{#if br.climax.what}{' '}{br.climax.what}{/if}</p>
+          {#if br.climax.people.length}
+            <p>Held here: {br.climax.people.join(', ')}.</p>
+          {/if}
           {#if br.climax.encounter}
             <p><b>{br.climax.encounter.name}:</b> {br.climax.encounter.who}{#if br.climax.encounter.xp}{' '}<span class="xp">{br.climax.encounter.xp} XP, {br.climax.encounter.band}</span>{/if}.</p>
           {/if}
           {#if br.climax.ways.length}<p>Other ways: {br.climax.ways.join(' · ')}</p>{/if}
         </section>
       {/if}
-    </div>
-
-    <div class="col">
       {#if br.learned.length}
         <section>
           <h2>What can be learned</h2>
@@ -84,6 +89,7 @@
               <li>{f.text} <span class="ids">{f.id}{#if f.supports.length}{' '}→ {f.supports.join(', ')}{/if}</span></li>
             {/each}
           </ul>
+          {#if br.lore.length}<p class="small">Lore: {br.lore.join(' · ')}.</p>{/if}
         </section>
       {/if}
 
@@ -91,7 +97,7 @@
         <section>
           <h2>Prizes</h2>
           <ul>
-            {#if p.coin}<li>{p.coin} gp in coin.</li>{/if}
+            {#if p.coin || p.valuables}<li>{[p.coin && `${p.coin} gp in coin`, p.valuables && `${p.valuables} gp in gems and art`].filter(Boolean).join(', ')}.</li>{/if}
             {#if p.items.length}<li>{p.items.join('; ')}.</li>{/if}
             {#if p.keepsakes.length}<li>Keepsake: {p.keepsakes.join('; ')}.</li>{/if}
             {#if p.tables.length}<li>Roll on {p.tables.join(', ')} after fights.</li>{/if}
@@ -99,6 +105,19 @@
         </section>
       {/if}
 
+      {#if talkers.length}
+        <section>
+          <h2>People to talk to</h2>
+          <ul>
+            {#each talkers as w, i (i)}
+              <li><b>{w.name}</b>{#if w.where}{' '}<span class="where">({w.where})</span>{/if}. {w.line}</li>
+            {/each}
+          </ul>
+        </section>
+      {/if}
+    </div>
+
+    <div class="col c3">
       {#if br.danger.length}
         <section>
           <h2>Danger</h2>
@@ -145,10 +164,13 @@
   section { margin-bottom: 0.85rem; break-inside: avoid; }
   section p { margin: 0 0 0.3rem; }
   .situation p { font-size: 1.05rem; }
-  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.6rem; }
+  /* Screen: the map and the people on the left, the rest stacked on the right. Print: three columns. */
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.6rem; align-items: start; }
+  .c1 { grid-row: span 2; }
+  .c3 { grid-column: 2; }
   ul { margin: 0; padding-left: 1rem; }
   li { margin-bottom: 0.25rem; }
-  .small { font-size: 0.85rem; margin-top: 0.3rem; }
+  .small { font-size: 0.92em; margin-top: 0.3rem; }
   .key { display: block; color: #6b5f50; font-size: 0.78rem; }
   .where, .ids { color: #6b5f50; font-size: 0.85em; }
   .xp { font: 600 0.72rem Inter, system-ui, sans-serif; color: #4a4036; background: #ece5d8; border-radius: 3px; padding: 0 0.3rem; white-space: nowrap; }
@@ -158,12 +180,23 @@
   @media (max-width: 700px) {
     .paper { padding: 22px 18px; border-radius: 0; font-size: 15px; }
     .grid { grid-template-columns: 1fr; }
+    .c1 { grid-row: auto; }
+    .c3 { grid-column: auto; }
   }
   @media print {
-    @page { size: letter; margin: 0.45in; }
+    @page { size: letter; margin: 0.4in; }
     .noprint { display: none !important; }
-    .paper { max-width: none; margin: 0; padding: 0; box-shadow: none; background: #fff; font-size: 10pt; }
+    .paper { max-width: none; margin: 0; padding: 0; box-shadow: none; background: #fff; font-size: 8.8pt; line-height: 1.28; }
+    section { margin-bottom: 0.55rem; break-inside: auto; }
+    li { margin-bottom: 0.12rem; }
+    .situation p { font-size: 10pt; }
     h1 { font-size: 18pt; }
-    .grid { grid-template-columns: 1fr 1fr; }
+    /* Three columns side by side fit an 18-room crawl on one letter page; a longer one runs on. */
+    .grid { grid-template-columns: 1fr 1fr 1fr; gap: 0 0.22in; }
+    .c1 { grid-row: auto; }
+    .c3 { grid-column: auto; }
+    h2 { break-after: avoid; }
+    li, figure, .climax { break-inside: avoid; }
+    .key { display: none; }
   }
 </style>

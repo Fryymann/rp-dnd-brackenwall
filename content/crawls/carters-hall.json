@@ -1,0 +1,2589 @@
+{
+  "$schema": "../schema/file.json",
+  "meta": {
+    "title": "Carters' Hall: the Lower Stores",
+    "status": "draft",
+    "party": {
+      "size": 2,
+      "level": 6
+    },
+    "sources": [
+      "Carters' Hall lore, Claude Doc (approved by Ian, Dec 19): https://claude.ai/artifact/3yvAc3v3YVtLMbnQjJUYU3"
+    ],
+    "notes": [
+      "The pilot crawl (milestone 7). Lore approved; this build of it is draft until Ian reviews the binder and brief.",
+      "Laid out by hand on the 5-ft grid rather than with hud/lib/lair.js: the generator draws corridors, and the binder’s door model wants rooms one wall apart."
+    ]
+  },
+  "places": [
+    {
+      "id": "CH",
+      "kind": "crawl",
+      "name": "Carters' Hall: the Lower Stores",
+      "status": "draft",
+      "what": "Under Eastgate Carters' Hall, Voss's cult has reopened the bricked-up guild cellars and the ossuary below them, and raised the first wagon master, Ansel Pike, to guard three living captives at the Waystone. Vale Logistics hands work the top floor for pay and do not ask what the cargo is; robed handlers keep the working on the floors below. Getting all three captives out darkens this point of the ring (HM-06); Ansel is the obstacle, not the goal. Ways in: the lower stores key opens a hidden arch behind the harness rack at the hall's rear stair, or lift the North Freight Street grate and wade the culvert. The escaped cultist from the Aid House has warned them: doors that were open are barred, and the floor 2 post has a horn.",
+      "entrances": [
+        "CH-F1-R01",
+        "CH-F1-R08"
+      ],
+      "goal": "CH-F3-R16",
+      "guide": "P-EDGE",
+      "notes": "Lore approved by Ian, Dec 19 (Claude Doc 'Carters' Hall lore'). Rooms, numbers and wording here are Claude's build of that lore and stay draft until Ian reviews the binder and brief. Open calls taken from the lore doc's recommendations: the key's link to the Aid House door is usable; if Edge has not come back yet, he is found in the Bone pit (floor 2), worn out and hauling for the cult, and joins as guide once freed. Character facts for Barklar and Merriweather are left for Ian. Entry beat: the hall's morning bustle (carters, the countdown board to the last caravan south) or the cold breath of the grate at night.",
+      "player": {
+        "name": "Carters' Hall",
+        "what": "Something under the carters’ hall breathes cold air."
+      }
+    },
+    {
+      "id": "CH-F1",
+      "kind": "floor",
+      "parent": "CH",
+      "name": "The Lower Stores",
+      "level": 1,
+      "status": "draft",
+      "player": {
+        "name": "Cellars"
+      }
+    },
+    {
+      "id": "CH-F2",
+      "kind": "floor",
+      "parent": "CH",
+      "name": "The Drivers' Rest",
+      "level": 2,
+      "status": "draft",
+      "player": {
+        "name": "Ossuary"
+      }
+    },
+    {
+      "id": "CH-F3",
+      "kind": "floor",
+      "parent": "CH",
+      "name": "The Waystone",
+      "level": 3,
+      "status": "draft",
+      "player": {
+        "name": "Cave"
+      }
+    },
+    {
+      "id": "CH-F1-R01",
+      "kind": "room",
+      "parent": "CH-F1",
+      "name": "Turntable vault",
+      "status": "draft",
+      "shape": {
+        "x": 0,
+        "y": 0,
+        "rows": [
+          ".####.",
+          "######",
+          "######",
+          "######",
+          "######",
+          ".####."
+        ]
+      },
+      "spine": true,
+      "what": "The round vault where the guild’s carts were turned. The way in from the hall’s rear stair comes out here, behind a door of new iron.",
+      "prompts": [
+        "an iron turntable sunk in the floor, a laden cart on it",
+        "chalk tallies on every pillar",
+        "fresh lime dust on sixty-year-old flagstones",
+        "the hall’s floorboards creaking overhead"
+      ],
+      "draws": [
+        "turntable",
+        "tallies",
+        "lime dust"
+      ],
+      "matters": "turntable",
+      "layers": [
+        {
+          "step": "notice",
+          "passive": 12,
+          "text": "The cart on the turntable is stencilled VALE and wedged with an iron rod, not a wooden chock."
+        },
+        {
+          "step": "study",
+          "skill": "Investigation",
+          "dc": 13,
+          "minutes": 10,
+          "text": "Tally marks change hand a third of the way up each pillar: guild chalk below, the crew’s counts above. Someone counts cargo in threes."
+        },
+        {
+          "step": "find",
+          "skill": "Perception",
+          "dc": 14,
+          "minutes": 10,
+          "text": "A waybill caught under the turntable rim, for “three crates, live, festival eve”.",
+          "carries": "IT-CH-WAYBILLS"
+        }
+      ],
+      "features": [
+        {
+          "kind": "problem",
+          "name": "The jammed turntable",
+          "dc": 13,
+          "text": "Goal: turn the cart off the line so the Long vault door opens wide (and quietly). Obstacle: a laden cart wedged by an iron rod that will not budge. How it works: press the rod’s button and it drops free; then two people push the turntable round (Athletics DC 13, advantage with the hall’s hoist chain). Tools nearby: the rod itself, the hoist chain, a crowbar on the wall. Gear: a crowbar gives advantage; Barklar’s wild shape can squeeze past the cart.",
+          "fallback": "Unload the cart by hand: 20 minutes (two rounds), and the crew next door hear it."
+        }
+      ],
+      "loot": [
+        "IT-CH-ROD"
+      ],
+      "guideLine": "At the hidden arch upstairs: “That plaster’s newer than the rest of the wall. Who replasters a cart barn?” Here, he taps the rod: “That’s no wagon chock.”",
+      "spotlight": {
+        "Merriweather": "Stonecunning: the plaster behind the harness rack upstairs is newer, and this vault’s stone is older than the hall."
+      },
+      "player": {
+        "name": "Round vault",
+        "what": "A round stone vault with an old cart turntable."
+      },
+      "exits": [
+        {
+          "id": "CH-F1-D01",
+          "to": "CH-F1-R02",
+          "kind": "door",
+          "at": [
+            6,
+            1
+          ],
+          "scout": {
+            "listen": "sacks dropped, someone counting under his breath",
+            "peek": "lamplight and a cart piled with white sacks"
+          }
+        },
+        {
+          "id": "CH-F1-D05",
+          "to": "CH-F1-R06",
+          "kind": "door",
+          "at": [
+            3,
+            6
+          ],
+          "lock": {
+            "kind": "barred",
+            "text": "Barred from the guard post side since the Aid House raid."
+          },
+          "scout": {
+            "listen": "dice on a crate lid"
+          }
+        }
+      ]
+    },
+    {
+      "id": "CH-F1-R02",
+      "kind": "room",
+      "parent": "CH-F1",
+      "name": "Long vault",
+      "status": "draft",
+      "shape": {
+        "x": 7,
+        "y": 0,
+        "rows": [
+          "############",
+          "############",
+          "############",
+          "############"
+        ]
+      },
+      "spine": true,
+      "encounter": "EN-CH-01",
+      "what": "The guild’s long store, now the cult’s working stock: quicklime, chain, crates for Vale Logistics.",
+      "prompts": [
+        "sacks of quicklime stacked to the vault",
+        "coils of new chain",
+        "crates stencilled for festival eve",
+        "a pay ledger open on a barrel"
+      ],
+      "layers": [
+        {
+          "step": "study",
+          "skill": "Investigation",
+          "dc": 12,
+          "minutes": 10,
+          "text": "The crates are marked for delivery “on festival eve, no later”.",
+          "carries": "LF-CH-03"
+        }
+      ],
+      "loot": [
+        "IT-CH-OIL",
+        "IT-CH-WAYBILLS"
+      ],
+      "question": "Do the crew know the “cargo” breathes?",
+      "player": {
+        "name": "Long vault",
+        "what": "A long cellar full of sacks and crates."
+      },
+      "exits": [
+        {
+          "id": "CH-F1-D01",
+          "to": "CH-F1-R01",
+          "kind": "door",
+          "at": [
+            6,
+            1
+          ]
+        },
+        {
+          "id": "CH-F1-D02",
+          "to": "CH-F1-R03",
+          "kind": "door",
+          "at": [
+            19,
+            2
+          ],
+          "lock": {
+            "kind": "locked",
+            "dc": 13,
+            "text": "Murrow keeps the key on his belt."
+          }
+        },
+        {
+          "id": "CH-F1-D04",
+          "to": "CH-F1-R05",
+          "kind": "opening",
+          "at": [
+            12,
+            4
+          ],
+          "scout": {
+            "smell": "quicklime: dry, sharp, catches the throat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "CH-F1-R03",
+      "kind": "room",
+      "parent": "CH-F1",
+      "name": "Tally office",
+      "status": "draft",
+      "shape": {
+        "x": 20,
+        "y": 0,
+        "rows": [
+          "####",
+          "####",
+          "####",
+          "####"
+        ]
+      },
+      "people": [
+        "P-CH-MURROW"
+      ],
+      "what": "The guild’s counting room. Murrow works the crew’s books here.",
+      "prompts": [
+        "a board of key tags, one hook empty",
+        "a ring of identical blank keys",
+        "a sealed order with the seal cut away",
+        "shelves of old tally boards"
+      ],
+      "layers": [
+        {
+          "step": "notice",
+          "passive": 14,
+          "text": "One shelf of tally boards sits a finger’s width out from the wall."
+        },
+        {
+          "step": "study",
+          "skill": "Investigation",
+          "dc": 13,
+          "minutes": 10,
+          "text": "The blank keys are cut from the same pattern as the lower stores key.",
+          "carries": "IT-CH-BLANKS"
+        },
+        {
+          "step": "find",
+          "skill": "Investigation",
+          "dc": 14,
+          "minutes": 10,
+          "text": "In the drawer: the order, its seal cut away, in a good hand: “Hold all cargo until the bell.”",
+          "carries": "IT-CH-ORDER"
+        }
+      ],
+      "loot": [
+        "IT-CH-PAY",
+        "IT-CH-BLANKS",
+        "IT-CH-ORDER"
+      ],
+      "checks": [
+        {
+          "skill": "Insight",
+          "dc": 12,
+          "success": "Murrow is frightened of his own employers, not of you.",
+          "fail": "He reads you as watch and clams up until offered a way out."
+        }
+      ],
+      "player": {
+        "name": "Counting room",
+        "what": "A small office with a board of key tags."
+      },
+      "exits": [
+        {
+          "id": "CH-F1-D02",
+          "to": "CH-F1-R02",
+          "kind": "door",
+          "at": [
+            19,
+            2
+          ],
+          "lock": {
+            "kind": "locked",
+            "dc": 13
+          }
+        },
+        {
+          "id": "CH-F1-D03",
+          "to": "CH-F1-R04",
+          "kind": "secret",
+          "at": [
+            21,
+            4
+          ],
+          "secret": {
+            "dc": 15,
+            "text": "A shelf of tally boards swings out on an iron pin; the floor behind it is scuffed in an arc."
+          }
+        },
+        {
+          "id": "CH-S2",
+          "to": "CH-F2-R14",
+          "kind": "stairs",
+          "lock": {
+            "kind": "sealed",
+            "text": "The old guild stair, bricked over at the top twenty years ago. Not visible from here."
+          },
+          "note": "Opens only when knocked through from below."
+        }
+      ]
+    },
+    {
+      "id": "CH-F1-R04",
+      "kind": "room",
+      "parent": "CH-F1",
+      "name": "Guild strongroom",
+      "status": "draft",
+      "shape": {
+        "x": 20,
+        "y": 5,
+        "rows": [
+          "####",
+          "####",
+          "####"
+        ]
+      },
+      "what": "The guild’s strongroom, forgotten when the stairs were bricked over. The cult never found it.",
+      "prompts": [
+        "dust undisturbed for twenty years",
+        "an old guild ledger on a lectern",
+        "harness brass hung in rows"
+      ],
+      "features": [
+        {
+          "id": "CH-F1-SECRET-ROOM",
+          "kind": "secret",
+          "name": "The forgotten strongroom",
+          "text": "A whole room the cult does not know about: quiet, dry, and out of every patrol.",
+          "dc": 15,
+          "tell": "A draught through the tally shelves in the office."
+        }
+      ],
+      "layers": [
+        {
+          "step": "study",
+          "skill": "History",
+          "dc": 12,
+          "minutes": 10,
+          "text": "The ledger’s last entry: “Stores removed to the new granary, by order of the works. Stair closed.” Twenty years ago.",
+          "carries": "IT-CH-LEDGER"
+        }
+      ],
+      "loot": [
+        "IT-CH-LEDGER",
+        "IT-CH-BRASS"
+      ],
+      "player": {
+        "name": "Hidden strongroom",
+        "what": "A dusty strongroom nobody has opened in years."
+      },
+      "exits": [
+        {
+          "id": "CH-F1-D03",
+          "to": "CH-F1-R03",
+          "kind": "secret",
+          "at": [
+            21,
+            4
+          ],
+          "secret": {
+            "dc": 15
+          }
+        }
+      ]
+    },
+    {
+      "id": "CH-F1-R05",
+      "kind": "room",
+      "parent": "CH-F1",
+      "name": "Lime store",
+      "status": "draft",
+      "shape": {
+        "x": 9,
+        "y": 5,
+        "rows": [
+          "########",
+          "########",
+          "########",
+          "########",
+          "########"
+        ]
+      },
+      "spine": true,
+      "people": [
+        "P-CH-NELL"
+      ],
+      "what": "Where the quicklime is broken out of sacks into buckets. The cult’s new stair goes down from the far corner.",
+      "prompts": [
+        "white dust over everything",
+        "a girl hauling buckets with a rag over her mouth",
+        "a stair cut new into old stone",
+        "a sack hung from a beam over the walkway"
+      ],
+      "features": [
+        {
+          "kind": "trap",
+          "name": "Lime sack tripwire",
+          "text": "A cord at ankle height drops the hung sack: everyone in a 10-ft square makes the save or takes the damage and is blinded until the end of its next turn.",
+          "tell": "A clean line through the white dust on the floor, where nobody steps.",
+          "save": {
+            "ability": "dex",
+            "dc": 13
+          },
+          "damage": {
+            "dice": "2d6",
+            "type": "acid"
+          }
+        }
+      ],
+      "spotlight": {
+        "Barklar": "Druidcraft-style tricks: a puff of wind blows the lime off the tripwire line, or settles the dust before a fight."
+      },
+      "player": {
+        "name": "Lime store",
+        "what": "A cellar white with lime dust."
+      },
+      "exits": [
+        {
+          "id": "CH-F1-D04",
+          "to": "CH-F1-R02",
+          "kind": "opening",
+          "at": [
+            12,
+            4
+          ]
+        },
+        {
+          "id": "CH-F1-D06",
+          "to": "CH-F1-R06",
+          "kind": "opening",
+          "at": [
+            8,
+            8
+          ]
+        },
+        {
+          "id": "CH-S1",
+          "to": "CH-F2-R09",
+          "kind": "stairs",
+          "note": "The cult’s reopened stair: steep, cut new into old stone.",
+          "scout": {
+            "smell": "cold, and old bones"
+          }
+        }
+      ]
+    },
+    {
+      "id": "CH-F1-R06",
+      "kind": "room",
+      "parent": "CH-F1",
+      "name": "Guard post",
+      "status": "draft",
+      "shape": {
+        "x": 2,
+        "y": 7,
+        "rows": [
+          "######",
+          "######",
+          "######",
+          "######"
+        ]
+      },
+      "spine": true,
+      "encounter": "EN-CH-02",
+      "what": "The cult’s guard post over the culvert way in. Since the Aid House raid it faces both ways.",
+      "prompts": [
+        "a brazier and a crate lid of dice",
+        "two crossbows on a rack",
+        "a whistle on a cord"
+      ],
+      "player": {
+        "name": "Guard post",
+        "what": "A guard post with a brazier."
+      },
+      "exits": [
+        {
+          "id": "CH-F1-D05",
+          "to": "CH-F1-R01",
+          "kind": "door",
+          "at": [
+            3,
+            6
+          ],
+          "lock": {
+            "kind": "barred",
+            "text": "A new bar, dropped into old brackets."
+          }
+        },
+        {
+          "id": "CH-F1-D06",
+          "to": "CH-F1-R05",
+          "kind": "opening",
+          "at": [
+            8,
+            8
+          ]
+        },
+        {
+          "id": "CH-F1-D07",
+          "to": "CH-F1-R07",
+          "kind": "door",
+          "at": [
+            4,
+            11
+          ],
+          "scout": {
+            "listen": "water dripping a long way down"
+          }
+        }
+      ]
+    },
+    {
+      "id": "CH-F1-R07",
+      "kind": "room",
+      "parent": "CH-F1",
+      "name": "Grain chute",
+      "status": "draft",
+      "shape": {
+        "x": 2,
+        "y": 12,
+        "rows": [
+          "#####",
+          "#####",
+          "#####",
+          "#####"
+        ]
+      },
+      "spine": true,
+      "what": "The bottom of the guild’s old grain chute. The culvert climb comes up here; a second chute drops to the ossuary.",
+      "prompts": [
+        "a lime-crusted hopper hanging from the ceiling",
+        "a dark chute that drops away",
+        "wet footprints coming up from below"
+      ],
+      "features": [
+        {
+          "kind": "problem",
+          "name": "The grain chute climb",
+          "dc": 13,
+          "text": "Goal: climb 15 ft from the culvert up into this room. Obstacle: the chute is slick with lime-wet slime. How it works: Athletics DC 13 each, or one climbs and lowers the hoist chain for the rest. Tools nearby: the hopper chain, iron rungs (two missing). Gear: a rope, pitons or climbing kit makes it automatic; a spider climb or wild shape walks it.",
+          "fallback": "Scramble up anyway: a fall on a failure (1d6 bludgeoning) and the guards hear (roll Who heard that?)."
+        },
+        {
+          "kind": "trap",
+          "name": "Lime hopper",
+          "text": "The hopper above the door can be dumped by its chain: the 10-ft square below makes the save or takes the damage and is blinded until the end of its next turn. Usable against enemies: drop it on the guards when they come through.",
+          "tell": "A lime-crusted chain looped to a hook by the door.",
+          "save": {
+            "ability": "dex",
+            "dc": 14
+          },
+          "damage": {
+            "dice": "2d6",
+            "type": "acid"
+          }
+        }
+      ],
+      "guideLine": "Edge eyes the hopper chain: “If they come through that door, we could give them a faceful.”",
+      "player": {
+        "name": "Chute room",
+        "what": "A small room under an old grain chute."
+      },
+      "exits": [
+        {
+          "id": "CH-F1-D07",
+          "to": "CH-F1-R06",
+          "kind": "door",
+          "at": [
+            4,
+            11
+          ],
+          "scout": {
+            "peek": "a brazier and two crossbows leaning on a crate"
+          }
+        },
+        {
+          "id": "CH-F1-D08",
+          "to": "CH-F1-R08",
+          "kind": "opening",
+          "at": [
+            7,
+            13
+          ],
+          "note": "The old grain chute: a 15-ft slick climb down to the culvert."
+        },
+        {
+          "id": "CH-SH1",
+          "to": "CH-F2-R11",
+          "kind": "shaft",
+          "oneWay": true,
+          "note": "Slide down the old bone chute into the Bone pit: fast, 1d6 bludgeoning, and loud (roll Who heard that?). No way back up."
+        }
+      ]
+    },
+    {
+      "id": "CH-F1-R08",
+      "kind": "room",
+      "parent": "CH-F1",
+      "name": "Culvert",
+      "status": "draft",
+      "shape": {
+        "x": 8,
+        "y": 13,
+        "rows": [
+          "###############",
+          "###############"
+        ]
+      },
+      "spine": true,
+      "encounter": "EN-CH-W2",
+      "what": "150 ft of knee-deep culvert from the North Freight Street grate. Cold air pours along it.",
+      "prompts": [
+        "knee-deep black water",
+        "a lime-white crust along the waterline",
+        "cart ruts in the silt under the grate",
+        "something pale moving in the water further on"
+      ],
+      "features": [
+        {
+          "kind": "hazard",
+          "name": "Cold water",
+          "text": "Knee-deep the whole way. Gear soaks and stops counting as Warm (the ready check) until dried by a fire. Rats and a lime ooze live along it (roll on the culvert results when the party wades).",
+          "tell": "Frost on the grate even at noon."
+        }
+      ],
+      "layers": [
+        {
+          "step": "study",
+          "skill": "Survival",
+          "dc": 13,
+          "minutes": 10,
+          "text": "The ruts under the grate are iron tyres with a nick in the left wheel: Cart 4.",
+          "carries": "LF-CH-04"
+        }
+      ],
+      "spotlight": {
+        "Merriweather": "Tracking: the ruts under the grate fit Cart 4’s nicked tyre, and the footprints say three carried, four carrying."
+      },
+      "player": {
+        "name": "Culvert",
+        "what": "A knee-deep culvert under North Freight Street."
+      },
+      "exits": [
+        {
+          "id": "CH-F1-D08",
+          "to": "CH-F1-R07",
+          "kind": "opening",
+          "at": [
+            7,
+            13
+          ],
+          "note": "Up the old grain chute: a 15-ft slick climb (problem card)."
+        }
+      ]
+    },
+    {
+      "id": "CH-F2-R09",
+      "kind": "room",
+      "parent": "CH-F2",
+      "name": "Drag hall",
+      "status": "draft",
+      "shape": {
+        "x": 0,
+        "y": 0,
+        "rows": [
+          "######",
+          "######",
+          "######",
+          "######",
+          "######"
+        ]
+      },
+      "spine": true,
+      "what": "The foot of the cult’s stair. Drag marks lead every way.",
+      "prompts": [
+        "drag marks in the frost",
+        "pried-off plaques heaped in a corner",
+        "frost on the stone though the air is still"
+      ],
+      "layers": [
+        {
+          "step": "notice",
+          "passive": 13,
+          "text": "Three sets of drag marks lead toward the barred door: heels, not crates."
+        }
+      ],
+      "player": {
+        "name": "Stair foot",
+        "what": "A cold hall at the foot of a stair."
+      },
+      "exits": [
+        {
+          "id": "CH-S1",
+          "to": "CH-F1-R05",
+          "kind": "stairs",
+          "note": "Up to the Lime store."
+        },
+        {
+          "id": "CH-F2-D01",
+          "to": "CH-F2-R10",
+          "kind": "opening",
+          "at": [
+            6,
+            1
+          ],
+          "scout": {
+            "peek": "horseshoes nailed in rows into the dark"
+          }
+        },
+        {
+          "id": "CH-F2-D03",
+          "to": "CH-F2-R12",
+          "kind": "door",
+          "at": [
+            2,
+            5
+          ],
+          "lock": {
+            "kind": "barred",
+            "text": "Barred from the post side."
+          },
+          "scout": {
+            "peek": "candlelight, a horn on a nail"
+          }
+        }
+      ]
+    },
+    {
+      "id": "CH-F2-R10",
+      "kind": "room",
+      "parent": "CH-F2",
+      "name": "Hall of Niches",
+      "status": "draft",
+      "shape": {
+        "x": 7,
+        "y": 0,
+        "rows": [
+          "##############",
+          "##############",
+          "##############",
+          "##############"
+        ]
+      },
+      "people": [
+        "P-CH-HESKETH"
+      ],
+      "what": "The Drivers’ Rest: rows of wall niches, each with a plaque and an iron horseshoe. Some are empty, plaques pried off.",
+      "prompts": [
+        "horseshoes nailed above every niche",
+        "harness-brass offerings on the ledges",
+        "empty niches, drag marks leading down",
+        "one driver’s eyes follow you"
+      ],
+      "draws": [
+        "horseshoes",
+        "plaques",
+        "eyes"
+      ],
+      "matters": "eyes",
+      "features": [
+        {
+          "kind": "trap",
+          "name": "Horseshoe alarm",
+          "text": "Black thread strung between the horseshoes along the hall. Brush it and they ring down the row: the Handlers’ post is alerted and the next wander roll comes now.",
+          "tell": "The horseshoes hang at odd angles, all leaning the same way.",
+          "save": {
+            "ability": "dex",
+            "dc": 12
+          }
+        },
+        {
+          "kind": "puzzle",
+          "name": "Hesketh’s plaque",
+          "text": "His plaque is in the heap in the Drag hall with forty others. Each names a driver, a home town and the road where they fell. Hints: his horseshoe is a mule shoe (narrow); his niche says only “H”; he taps once for yes. The match is “Hesketh Marr, of Thornfield, fell on the Greycairn road”, the only mule-shoe road. Nail it back and he is at peace.",
+          "fallback": "Try plaques one by one while he taps: an hour (six rounds) and the quiet dead stir (roll a wander check)."
+        }
+      ],
+      "layers": [
+        {
+          "step": "study",
+          "skill": "Religion",
+          "dc": 12,
+          "minutes": 10,
+          "text": "The plaques match the Wayside Shrine’s wall of names on Eastgate Street, name for name: the shrine is a copy.",
+          "carries": "LF-CH-07"
+        }
+      ],
+      "loot": [
+        "IT-CH-GRAVE"
+      ],
+      "guideLine": "Edge stops at the horseshoes and quietly says the drivers’ prayer. Old Hesketh’s eyes follow him.",
+      "player": {
+        "name": "Hall of niches",
+        "what": "An ossuary of wall niches and horseshoes."
+      },
+      "exits": [
+        {
+          "id": "CH-F2-D01",
+          "to": "CH-F2-R09",
+          "kind": "opening",
+          "at": [
+            6,
+            1
+          ]
+        },
+        {
+          "id": "CH-F2-D02",
+          "to": "CH-F2-R11",
+          "kind": "opening",
+          "at": [
+            9,
+            4
+          ],
+          "scout": {
+            "listen": "picks, slow and steady, never stopping"
+          }
+        },
+        {
+          "id": "CH-F2-D05",
+          "to": "CH-F2-R13",
+          "kind": "door",
+          "at": [
+            17,
+            4
+          ],
+          "scout": {
+            "smell": "beeswax, very old"
+          }
+        },
+        {
+          "id": "CH-F2-D06",
+          "to": "CH-F2-R14",
+          "kind": "opening",
+          "at": [
+            21,
+            1
+          ],
+          "note": "Choked with fallen niche stones (problem card)."
+        }
+      ]
+    },
+    {
+      "id": "CH-F2-R11",
+      "kind": "room",
+      "parent": "CH-F2",
+      "name": "Bone pit",
+      "status": "draft",
+      "shape": {
+        "x": 7,
+        "y": 5,
+        "rows": [
+          "#######",
+          "#######",
+          "#######",
+          "#######",
+          "#######"
+        ]
+      },
+      "encounter": "EN-CH-03",
+      "what": "Where the cult digs the ossuary deeper and the raised road-dead haul. The bone chute from the Lower Stores lands here.",
+      "prompts": [
+        "raised drivers in drovers’ coats, digging",
+        "a mound of spoil and broken niche stone",
+        "the mouth of a chute in the ceiling",
+        "a worn man in chains among the haulers?"
+      ],
+      "question": "If Edge has not come back yet: is that him, hauling in chains?",
+      "spotlight": {
+        "Barklar": "Frost and earth: shape the spoil heap into cover, or slick the floor under the diggers."
+      },
+      "player": {
+        "name": "Bone pit",
+        "what": "A pit where the dead are digging."
+      },
+      "exits": [
+        {
+          "id": "CH-F2-D02",
+          "to": "CH-F2-R10",
+          "kind": "opening",
+          "at": [
+            9,
+            4
+          ]
+        },
+        {
+          "id": "CH-F2-D04",
+          "to": "CH-F2-R12",
+          "kind": "opening",
+          "at": [
+            6,
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CH-F2-R12",
+      "kind": "room",
+      "parent": "CH-F2",
+      "name": "Handlers’ post",
+      "status": "draft",
+      "shape": {
+        "x": 0,
+        "y": 6,
+        "rows": [
+          "######",
+          "######",
+          "######",
+          "######"
+        ]
+      },
+      "spine": true,
+      "encounter": "EN-CH-04",
+      "what": "The handlers’ post over the stair to the Waystone. A schedule is nailed to the wall.",
+      "prompts": [
+        "a horn on a nail",
+        "a schedule nailed up, days crossed off",
+        "a feeding rota in a careful hand",
+        "the stair down hums faintly"
+      ],
+      "layers": [
+        {
+          "step": "notice",
+          "passive": 12,
+          "text": "The schedule counts down to the festival bell; every day before it is crossed off.",
+          "carries": "LF-CH-03"
+        },
+        {
+          "step": "study",
+          "skill": "Investigation",
+          "dc": 12,
+          "minutes": 10,
+          "text": "The rota: “Three. Alive. Water twice a day.”",
+          "carries": "IT-CH-ROTA"
+        }
+      ],
+      "features": [
+        {
+          "kind": "trap",
+          "name": "Frost glyph",
+          "text": "Netherese-style letters cut into the third step down. Step on it and everyone on the stair makes the save or takes the damage. Arcana DC 15 reads and spoils it.",
+          "tell": "Frost on the third step grows in the shape of letters.",
+          "save": {
+            "ability": "con",
+            "dc": 15
+          },
+          "damage": {
+            "dice": "3d6",
+            "type": "cold"
+          }
+        }
+      ],
+      "loot": [
+        "IT-CH-ROTA",
+        "IT-CH-RELIQUARY"
+      ],
+      "player": {
+        "name": "Guard room",
+        "what": "A guard room over a stair going down."
+      },
+      "exits": [
+        {
+          "id": "CH-S3",
+          "to": "CH-F3-R15",
+          "kind": "stairs",
+          "scout": {
+            "listen": "a few notes of a hummed tune, over and over"
+          }
+        },
+        {
+          "id": "CH-F2-D03",
+          "to": "CH-F2-R09",
+          "kind": "door",
+          "at": [
+            2,
+            5
+          ],
+          "lock": {
+            "kind": "barred"
+          }
+        },
+        {
+          "id": "CH-F2-D04",
+          "to": "CH-F2-R11",
+          "kind": "opening",
+          "at": [
+            6,
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CH-F2-R13",
+      "kind": "room",
+      "parent": "CH-F2",
+      "name": "Chapel of the Rest",
+      "status": "draft",
+      "shape": {
+        "x": 15,
+        "y": 5,
+        "rows": [
+          "######",
+          "######",
+          "######",
+          "######",
+          "######"
+        ]
+      },
+      "what": "The founders’ little chapel. The quiet dead will not let the raised ones in, and the cult has stopped trying.",
+      "prompts": [
+        "an altar of road stone with an inscription",
+        "a founders’ carving of a caravan and a standing stone",
+        "beeswax stubs, very old",
+        "a hand-wide shaft in the floor, breathing cold"
+      ],
+      "features": [
+        {
+          "kind": "rest",
+          "name": "Watched by the quiet dead",
+          "text": "A short or long rest here is safe: nothing raised will enter, and wander results that would come here turn away at the door."
+        }
+      ],
+      "layers": [
+        {
+          "step": "notice",
+          "passive": 13,
+          "text": "The carving shows the first caravan stopping at a standing stone, a tall man at its head with a bell on his harness.",
+          "carries": "LF-CH-08"
+        },
+        {
+          "step": "study",
+          "skill": "Religion",
+          "dc": 12,
+          "minutes": 10,
+          "text": "The inscription: “They came home under the wheels.” Brackenwall buried its road-dead here.",
+          "carries": "LF-CH-07"
+        },
+        {
+          "step": "find",
+          "skill": "Perception",
+          "dc": 16,
+          "minutes": 10,
+          "text": "Behind the altar a slab lifts out: a dry well shaft down to the Waystone."
+        }
+      ],
+      "spotlight": {
+        "Barklar": "The air shaft is made for a small wild shape: down to the captives’ vault, and the bar lifts from inside."
+      },
+      "player": {
+        "name": "Old chapel",
+        "what": "A tiny chapel with an altar of road stone."
+      },
+      "exits": [
+        {
+          "id": "CH-S4",
+          "to": "CH-F3-R18",
+          "kind": "secret",
+          "secret": {
+            "dc": 16,
+            "text": "Behind the altar a slab lifts out: a dry well shaft with iron rungs, 40 ft down. Old Hesketh can tap it out."
+          }
+        },
+        {
+          "id": "CH-SH2",
+          "to": "CH-F3-R16",
+          "kind": "shaft",
+          "note": "An old air shaft, a hand span wide: too narrow for a person, wide enough for a cat-sized creature. Comes out in the captives’ vault."
+        },
+        {
+          "id": "CH-F2-D05",
+          "to": "CH-F2-R10",
+          "kind": "door",
+          "at": [
+            17,
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CH-F2-R14",
+      "kind": "room",
+      "parent": "CH-F2",
+      "name": "Collapsed niche row",
+      "status": "draft",
+      "shape": {
+        "x": 22,
+        "y": 0,
+        "rows": [
+          "####",
+          "####",
+          "####"
+        ]
+      },
+      "what": "A side row of niches that fell in. Behind the rubble, the old guild stair climbs to the Lower Stores.",
+      "prompts": [
+        "niche stones fallen across the way",
+        "a pair of drover’s boots sticking out of the rubble",
+        "a stair going up into bricks"
+      ],
+      "features": [
+        {
+          "kind": "problem",
+          "name": "The fallen niches",
+          "dc": 14,
+          "text": "Goal: clear a way to the old guild stair. Obstacle: a slope of niche stones, some holding bones. How it works: Athletics DC 14 to shift the big slab, or three rounds of steady work. Tools nearby: the diggers’ picks in the Bone pit. Gear: a crowbar gives advantage; the Immovable Rod holds the slab up.",
+          "fallback": "Pull it down: loud (roll Who heard that?) and a 1d6 bludgeoning slide."
+        },
+        {
+          "id": "CH-F2-SHORTCUT",
+          "kind": "shortcut",
+          "name": "The old guild stair",
+          "text": "Knock through the bricks at the top (10 minutes, loud) and you come out behind the tally shelves in the Tally office: a way back up that skips the Lime store.",
+          "tell": "Fresh air from above the rubble."
+        }
+      ],
+      "loot": [
+        "IT-CH-BOOTS"
+      ],
+      "player": {
+        "name": "Fallen niches",
+        "what": "A row of niches that has fallen in."
+      },
+      "exits": [
+        {
+          "id": "CH-S2",
+          "to": "CH-F1-R03",
+          "kind": "stairs",
+          "lock": {
+            "kind": "sealed",
+            "text": "Bricks at the top of the stair; knock through from below (10 minutes, loud) to come out behind the tally shelves."
+          }
+        },
+        {
+          "id": "CH-F2-D06",
+          "to": "CH-F2-R10",
+          "kind": "opening",
+          "at": [
+            21,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CH-F3-R15",
+      "kind": "room",
+      "parent": "CH-F3",
+      "name": "Waystone cave",
+      "status": "draft",
+      "shape": {
+        "x": 0,
+        "y": 0,
+        "rows": [
+          "..######..",
+          ".########.",
+          "##########",
+          "##########",
+          "#########.",
+          ".########.",
+          "..########"
+        ]
+      },
+      "spine": true,
+      "encounter": "EN-CH-05",
+      "what": "A dry cave around a standing stone older than the town. Ansel Pike was buried at its foot; now he stands guard, humming.",
+      "prompts": [
+        "a standing stone cut with three marks in Netherese-style script",
+        "an open grave at its foot",
+        "a tall figure in a rotted greatcoat, humming and stopping",
+        "a circle of dried blood on the floor",
+        "chalk on the stone: “to the bridge, 214°”"
+      ],
+      "draws": [
+        "three marks",
+        "grave",
+        "blood circle"
+      ],
+      "matters": "three marks",
+      "features": [
+        {
+          "kind": "puzzle",
+          "name": "The three anchor marks",
+          "dc": 14,
+          "text": "One mark for each captive. Each can be chiselled or burned out with holy water or a radiant spell: an action and a DC 14 check (Arcana, Religion or thieves’ tools). Each mark broken removes one of Ansel’s lair actions; with all three gone he stops and stands still. Hints: the marks glow when a captive moves; the Aid House circle needed three people.",
+          "fallback": "Smash the stone face: three rounds, and each round the stone hums at everyone nearby."
+        },
+        {
+          "kind": "problem",
+          "name": "The sealed vault",
+          "dc": 18,
+          "text": "Goal: reach the captives. Obstacle: the vault door has no handle this side, and the bar is inside. How it works: the cult’s blood circle carries whoever stands in it into the vault and back, for three people’s blood (1d6 necrotic each, no save); or a small creature down the air shaft from the chapel lifts the bar; or force it. Tools nearby: the blood circle, the handlers’ keyring (fits nothing here). Gear: a crowbar for forcing; wild shape for the shaft.",
+          "fallback": "Force the door: Strength DC 18 with a crowbar, loud, and the stone hums."
+        },
+        {
+          "kind": "keepsake",
+          "name": "Ansel’s harness bell",
+          "text": "At the foot of the Waystone once Ansel stops, however that happens."
+        }
+      ],
+      "layers": [
+        {
+          "step": "notice",
+          "passive": 12,
+          "text": "A surveyor’s chalk bearing on the stone: “to the bridge, 214°”, toward Festival Square.",
+          "carries": "LF-CH-02"
+        },
+        {
+          "step": "study",
+          "skill": "History",
+          "dc": 13,
+          "minutes": 10,
+          "text": "The grave marker: “Ansel Pike, who led us here and bade us stop.”",
+          "carries": "LF-CH-08"
+        }
+      ],
+      "loot": [
+        "IT-CH-BELL"
+      ],
+      "guideLine": "“Three marks. Three people at the Aid House circle. That isn’t a coincidence.” In the fight: “He keeps humming the same few notes. Like he’s waiting for the rest.”",
+      "spotlight": {
+        "Merriweather": "Thieves’ tools on the anchor marks, as on the Aid House shackles."
+      },
+      "question": "Who taught Tamsin the driving song, and does she know whose it was?",
+      "player": {
+        "name": "Standing stone cave",
+        "what": "A cave around an old standing stone."
+      },
+      "exits": [
+        {
+          "id": "CH-S3",
+          "to": "CH-F2-R12",
+          "kind": "stairs",
+          "note": "Up to the Handlers’ post."
+        },
+        {
+          "id": "CH-F3-D01",
+          "to": "CH-F3-R16",
+          "kind": "door",
+          "at": [
+            10,
+            2
+          ],
+          "lock": {
+            "kind": "sealed",
+            "dc": 18,
+            "text": "An iron door with no handle on this side, cold enough to burn. The bar is inside. Ways in: the blood circle, the air shaft, or Strength DC 18 and a crowbar (loud, and the stone hums)."
+          }
+        },
+        {
+          "id": "CH-F3-D02",
+          "to": "CH-F3-R17",
+          "kind": "opening",
+          "at": [
+            4,
+            7
+          ],
+          "scout": {
+            "smell": "stale air; a lamp flame leans toward it"
+          }
+        },
+        {
+          "id": "CH-F3-D03",
+          "to": "CH-F3-R18",
+          "kind": "opening",
+          "at": [
+            10,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CH-F3-R16",
+      "kind": "room",
+      "parent": "CH-F3",
+      "name": "Captives’ vault",
+      "status": "draft",
+      "shape": {
+        "x": 11,
+        "y": 1,
+        "rows": [
+          "####",
+          "####",
+          "####",
+          "####"
+        ]
+      },
+      "spine": true,
+      "people": [
+        "P-CH-PIM",
+        "P-CH-TOBIN",
+        "P-CH-WIL"
+      ],
+      "what": "A sealed vault cut beside the Waystone. Three captives, alive, shackled, blindfolded, thirsty and weak.",
+      "prompts": [
+        "three people shackled to the wall, blindfolded",
+        "a water bucket, nearly dry",
+        "the bar on the door, with a locksmith’s mark",
+        "a hand-wide shaft in the ceiling"
+      ],
+      "checks": [
+        {
+          "skill": "Sleight of Hand",
+          "dc": 13,
+          "success": "A shackle opens (thieves’ tools; one each). The handlers’ keyring opens all three.",
+          "fail": "A minute lost, and the chain rattles."
+        }
+      ],
+      "notes": "Getting them out: none can walk fast and Tobin cannot walk at all. Helping or carrying them halves the party’s speed back up the spine, and the return trip is where an alarm raised earlier comes due.",
+      "layers": [
+        {
+          "step": "notice",
+          "passive": 11,
+          "text": "The bar carries a locksmith’s mark, the same as the cult’s key blanks.",
+          "carries": "LF-CH-06"
+        }
+      ],
+      "spotlight": {
+        "Merriweather": "Picking the shackles, as at the Aid House.",
+        "Barklar": "Settle the captives’ panic; Speak with Animals is no help here, but a calm hand is."
+      },
+      "player": {
+        "name": "Sealed vault",
+        "what": "A small vault with three prisoners."
+      },
+      "exits": [
+        {
+          "id": "CH-SH2",
+          "to": "CH-F2-R13",
+          "kind": "shaft",
+          "note": "Air shaft up to the chapel; too narrow for a person."
+        },
+        {
+          "id": "CH-F3-D01",
+          "to": "CH-F3-R15",
+          "kind": "door",
+          "at": [
+            10,
+            2
+          ],
+          "lock": {
+            "kind": "barred",
+            "text": "The bar lifts from inside; it carries a locksmith’s mark."
+          }
+        }
+      ]
+    },
+    {
+      "id": "CH-F3-R17",
+      "kind": "room",
+      "parent": "CH-F3",
+      "name": "Line tunnel",
+      "status": "draft",
+      "shape": {
+        "x": 0,
+        "y": 8,
+        "rows": [
+          "....##",
+          "...##.",
+          "..##..",
+          ".##...",
+          "##....",
+          "##...."
+        ]
+      },
+      "what": "A tunnel cut along the line toward Festival Square. Thirty feet on it stops at solid rock: the line is magic, not a passage.",
+      "prompts": [
+        "a straight tunnel to nowhere",
+        "a lamp flame that leans toward the end",
+        "the rock face at the end, scored with the same script"
+      ],
+      "features": [
+        {
+          "kind": "hazard",
+          "name": "Bad air",
+          "text": "Each round in the tunnel past the first 10 ft, a creature makes a DC 12 Constitution save or is poisoned until it gets out. Lamps burn blue and low.",
+          "tell": "A lamp flame leaning toward the dead end."
+        }
+      ],
+      "layers": [
+        {
+          "step": "study",
+          "skill": "Arcana",
+          "dc": 13,
+          "minutes": 10,
+          "text": "The tunnel runs exactly along the bearing chalked on the stone: the line goes on through the rock to the square.",
+          "carries": "LF-CH-02"
+        }
+      ],
+      "player": {
+        "name": "Dead-end tunnel",
+        "what": "A tunnel that ends at bare rock."
+      },
+      "exits": [
+        {
+          "id": "CH-F3-D02",
+          "to": "CH-F3-R15",
+          "kind": "opening",
+          "at": [
+            4,
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CH-F3-R18",
+      "kind": "room",
+      "parent": "CH-F3",
+      "name": "Well bottom",
+      "status": "draft",
+      "shape": {
+        "x": 11,
+        "y": 6,
+        "rows": [
+          "####",
+          "####",
+          "####",
+          "####"
+        ]
+      },
+      "what": "The bottom of the old dry well, where the handlers sleep in shifts.",
+      "prompts": [
+        "iron rungs going up into the dark",
+        "two bedrolls and a brazier",
+        "a stone decanter that never runs dry",
+        "a half-burned diagram pinned to a bedroll"
+      ],
+      "features": [
+        {
+          "kind": "cache",
+          "name": "Handlers’ purse",
+          "text": "Under a loose stone by the brazier: the handlers’ purse.",
+          "dc": 13,
+          "tell": "The only stone not furred with frost."
+        }
+      ],
+      "layers": [
+        {
+          "step": "notice",
+          "passive": 13,
+          "text": "A half-burned diagram: a ring of points around a square with a bridge.",
+          "carries": "IT-CH-DIAGRAM"
+        }
+      ],
+      "loot": [
+        "IT-CH-PURSE",
+        "IT-CH-DECANTER",
+        "IT-CH-DIAGRAM"
+      ],
+      "player": {
+        "name": "Well bottom",
+        "what": "The bottom of a dry well."
+      },
+      "exits": [
+        {
+          "id": "CH-S4",
+          "to": "CH-F2-R13",
+          "kind": "secret",
+          "secret": {
+            "dc": 12,
+            "text": "Iron rungs up the well, plain from below."
+          }
+        },
+        {
+          "id": "CH-F3-D03",
+          "to": "CH-F3-R15",
+          "kind": "opening",
+          "at": [
+            10,
+            6
+          ]
+        }
+      ]
+    }
+  ],
+  "people": [
+    {
+      "id": "P-CH-MURROW",
+      "name": "Dace Murrow",
+      "status": "draft",
+      "place": "CH-F1-R03",
+      "statline": "SL-DACE-MURROW",
+      "look": "Big, tired, chalk on his sleeves.",
+      "manner": "Blunt; would rather talk than fight.",
+      "voice": "Counts everything under his breath.",
+      "want": "To get out alive and paid, on the last caravan south.",
+      "offers": [
+        "The crew’s shift times.",
+        "The patrol route on floor 2.",
+        "“The boss’s boss came down once, in a good coat, with two men who didn’t breathe right.”",
+        "The crew are booked to be “done by the bell”."
+      ],
+      "knows": [
+        "Vale moved the cargo through the hall’s own bookings.",
+        "Garrick takes orders from someone above him."
+      ],
+      "winsOver": "A way out of town, or proof that “cargo” means people.",
+      "step": "stranger",
+      "personalQuestion": "“You lot from the ward? Then you’ve had a free drink on carters’ night. That was us.”",
+      "player": {
+        "name": "The foreman",
+        "look": "A big, tired man with chalk on his sleeves."
+      }
+    },
+    {
+      "id": "P-CH-NELL",
+      "name": "Nell Coaker",
+      "status": "draft",
+      "place": "CH-F1-R05",
+      "look": "A stable hand, thin, a rag tied over her mouth against the lime.",
+      "manner": "Quick and watchful; answers a question with a question.",
+      "voice": "Whispers, eyes on the stair.",
+      "want": "Her brother Pim out first.",
+      "offers": [
+        "Where the captives are held: the vault beside the stone, two floors down.",
+        "How the handlers feed them: water twice a day, through the blood circle."
+      ],
+      "knows": [
+        "There are three of them, kept alive on purpose."
+      ],
+      "winsOver": "A promise she believes.",
+      "step": "stranger",
+      "personalQuestion": "Have you seen Pim? Is he still breathing?",
+      "player": {
+        "name": "A girl hauling lime",
+        "look": "A thin stable hand with a rag over her mouth."
+      }
+    },
+    {
+      "id": "P-CH-HESKETH",
+      "name": "Old Hesketh",
+      "status": "draft",
+      "place": "CH-F2-R10",
+      "look": "A road-dead driver who did not fully rise: pinned in his niche, jaw wired shut by the cult, eyes still aware.",
+      "manner": "Patient; taps once for yes, twice for no.",
+      "voice": "Taps on the stone.",
+      "want": "His plaque put back so the wheels “find him”.",
+      "offers": [
+        "The secret way down: a dry well shaft behind the chapel altar.",
+        "A warning about the Waystone: don’t fight the stone, fight the marks.",
+        "Call for Kin, once (if freed properly)."
+      ],
+      "knows": [
+        "The Rest is where the town buried its road-dead.",
+        "Ansel led the first caravan."
+      ],
+      "winsOver": "Restoring his plaque, or a cleric’s prayer.",
+      "step": "stranger",
+      "notes": "Ally (Call for Kin): if the party restores his plaque, the quiet dead of the Rest owe them once. When called, a line of frost-white drivers rises from their niches and holds one passage closed for a minute. Usable once. He asks for the grave goods back if the party took them.",
+      "player": {
+        "name": "A pinned driver",
+        "look": "A dead driver in a niche whose eyes still follow you."
+      }
+    },
+    {
+      "id": "P-CH-PIM",
+      "name": "Pim Coaker",
+      "status": "draft",
+      "look": "Stable hand at the hall, about 17.",
+      "want": "To see his sister Nell.",
+      "notes": "Captive. His sister Nell hauls for the crew on floor 1.",
+      "player": {
+        "name": "A young stable hand"
+      }
+    },
+    {
+      "id": "P-CH-TOBIN",
+      "name": "Tobin Reed",
+      "status": "draft",
+      "look": "Water carrier, taken from the North Drawhouse queue. Cannot walk.",
+      "want": "Water, and to go home.",
+      "notes": "Captive. Gunther’s note named the draw houses as pickup points; the queue still talks about him.",
+      "player": {
+        "name": "A water carrier"
+      }
+    },
+    {
+      "id": "P-CH-WIL",
+      "name": "Wil Venn",
+      "status": "draft",
+      "look": "Pot boy at The Bent Nail.",
+      "want": "To get back to his aunt Mara.",
+      "notes": "Captive. Mara Venn has noticed he hasn’t come in and will ask the party.",
+      "player": {
+        "name": "A pot boy"
+      }
+    }
+  ],
+  "encounters": [
+    {
+      "id": "EN-CH-01",
+      "name": "Crew at the Long vault",
+      "status": "draft",
+      "place": "CH-F1-R02",
+      "who": [
+        {
+          "statline": "SL-VALE-CREWHAND",
+          "count": 4
+        },
+        {
+          "statline": "SL-BRUISER",
+          "count": 2,
+          "note": "Crew muscle"
+        }
+      ],
+      "doing": "Loading quicklime onto a cart and grumbling about being done by the bell.",
+      "reaction": "Bar the doors and shout for Murrow, then argue about running; the bruisers fight, the crewhands break when one falls.",
+      "preset": "standard",
+      "loot": [
+        "T-CH-LOOT"
+      ],
+      "ways": [
+        "Show them proof that the cargo is people: half of them walk.",
+        "Talk to Murrow first; he calls them off for a way out.",
+        "Wait out the shift change (Murrow knows when)."
+      ]
+    },
+    {
+      "id": "EN-CH-02",
+      "name": "Guard post",
+      "status": "draft",
+      "place": "CH-F1-R06",
+      "who": [
+        {
+          "statline": "SL-SERGEANT",
+          "count": 1
+        },
+        {
+          "statline": "SL-CROSSBOW-GUARD",
+          "count": 2
+        }
+      ],
+      "doing": "Dicing by the brazier, crossbows racked, one eye on the barred door to the Turntable vault.",
+      "reaction": "One blows the whistle (the crew bar their doors), the crossbows take the chute door, the sergeant holds the opening to the Lime store.",
+      "preset": "standard",
+      "loot": [
+        "T-CH-LOOT"
+      ],
+      "ways": [
+        "Drop the lime hopper on them as they come through the chute door.",
+        "Come up the chute quietly and catch them facing the wrong way."
+      ]
+    },
+    {
+      "id": "EN-CH-03",
+      "name": "Road-dead diggers",
+      "status": "draft",
+      "place": "CH-F2-R11",
+      "who": [
+        {
+          "statline": "SL-ROAD-DEAD",
+          "count": 3
+        },
+        {
+          "statline": "SL-BONE-HAULER",
+          "count": 3
+        }
+      ],
+      "doing": "Digging and hauling in a slow loop, never stopping, never looking up.",
+      "reaction": "Converge on the noise; they follow whoever made it, at a walk.",
+      "preset": "standard",
+      "ways": [
+        "Walk past quietly: they only react to noise.",
+        "Call for Kin: the quiet dead hold them back.",
+        "Turn Undead (Edge, if he is with you)."
+      ]
+    },
+    {
+      "id": "EN-CH-04",
+      "name": "Handlers’ post",
+      "status": "draft",
+      "place": "CH-F2-R12",
+      "who": [
+        {
+          "statline": "SL-ROBED-HANDLER",
+          "count": 2
+        },
+        {
+          "statline": "SL-ROAD-DEAD",
+          "count": 2
+        }
+      ],
+      "doing": "One handler writes up the rota; the other prays to “the one who returns”; two road-dead stand by the stair like posts.",
+      "reaction": "One blows the horn (the Waystone handlers wake Ansel) and runs down the stair; the other slows whoever chases.",
+      "preset": "standard",
+      "loot": [
+        "T-CH-LOOT"
+      ],
+      "ways": [
+        "Take the horn first: grab it, or hit the one reaching for it.",
+        "Go round by the secret well and leave the post behind you."
+      ]
+    },
+    {
+      "id": "EN-CH-05",
+      "name": "Ansel at the Waystone",
+      "status": "draft",
+      "place": "CH-F3-R15",
+      "who": [
+        {
+          "statline": "SL-ANSEL-PIKE",
+          "count": 1
+        },
+        {
+          "statline": "SL-ROBED-HANDLER",
+          "count": 1
+        }
+      ],
+      "doing": "Ansel walks a slow circle round the stone, humming the first bars of a song and stopping; a handler kneels by the blood circle.",
+      "reaction": "The handler tries the blood circle to send a warning and slows whoever runs for the vault; Ansel goes for whoever touches the stone or the vault door.",
+      "preset": "standard",
+      "ways": [
+        "Break the three anchor marks: each removes a lair action; with all gone he stands still.",
+        "Sing the Pike driving song (Performance DC 13): he stops a round and listens. Tamsin Pike, touching the stone and singing it whole, lays him to rest.",
+        "Skip him: the air shaft or the blood circle into the vault."
+      ]
+    },
+    {
+      "id": "EN-CH-W1",
+      "name": "Drain rats",
+      "status": "draft",
+      "random": true,
+      "who": [
+        {
+          "statline": "SL-DRAIN-RAT",
+          "count": 4
+        }
+      ],
+      "doing": "Swimming along the waterline in a pack.",
+      "reaction": "Swarm whoever is in the water; scatter if one burns."
+    },
+    {
+      "id": "EN-CH-W2",
+      "name": "Lime ooze",
+      "status": "draft",
+      "random": true,
+      "place": "CH-F1-R08",
+      "who": [
+        {
+          "statline": "SL-GREY-OOZE",
+          "count": 1
+        }
+      ],
+      "doing": "Lying flat under the water, fat on quicklime-burned scraps.",
+      "reaction": "Rises under whoever wades past; ignores anyone out of the water.",
+      "ways": [
+        "Keep out of the water: walk the ledge (Acrobatics DC 12)."
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "LF-CH-01",
+      "name": "Three alive at the Waystone",
+      "status": "draft",
+      "kind": "plot",
+      "text": "Three living captives and the raised wagon master feed one working at the Waystone.",
+      "supports": [
+        "HM-06"
+      ],
+      "carriers": [
+        "CH-F3-R15",
+        "IT-CH-ROTA",
+        "P-CH-NELL"
+      ],
+      "player": {
+        "text": "Three people are being kept alive under the hall for a reason."
+      }
+    },
+    {
+      "id": "LF-CH-02",
+      "name": "One point of a ring",
+      "status": "draft",
+      "kind": "plot",
+      "text": "This site is one point of a ring; its line runs southwest to Festival Square.",
+      "supports": [
+        "HM-05"
+      ],
+      "carriers": [
+        "CH-F3-R17",
+        "CH-F3-R15",
+        "IT-CH-DIAGRAM"
+      ],
+      "player": {
+        "text": "The hall is one of several points, and they all aim at the square."
+      }
+    },
+    {
+      "id": "LF-CH-03",
+      "name": "Held until the bell",
+      "status": "draft",
+      "kind": "plot",
+      "text": "Everything is held until the festival bell.",
+      "supports": [
+        "HM-04"
+      ],
+      "carriers": [
+        "CH-F2-R12",
+        "P-CH-MURROW",
+        "CH-F1-R02"
+      ],
+      "player": {
+        "text": "Whatever this is, it happens at the festival bell."
+      }
+    },
+    {
+      "id": "LF-CH-04",
+      "name": "Vale moved them",
+      "status": "draft",
+      "kind": "plot",
+      "text": "Vale Logistics moved the captives, through the hall’s own bookings.",
+      "supports": [
+        "HM-01",
+        "HM-03"
+      ],
+      "carriers": [
+        "IT-CH-WAYBILLS",
+        "P-CH-MURROW",
+        "CH-F1-R08"
+      ],
+      "player": {
+        "text": "Vale Logistics carts carried the captives."
+      }
+    },
+    {
+      "id": "LF-CH-05",
+      "name": "Someone above Garrick",
+      "status": "draft",
+      "kind": "plot",
+      "text": "Someone above Garrick gives the orders.",
+      "supports": [
+        "HM-07"
+      ],
+      "carriers": [
+        "P-CH-MURROW",
+        "IT-CH-ORDER",
+        "EN-CH-04"
+      ],
+      "carrierNotes": [
+        "A hint only: none of these proves Voss."
+      ],
+      "player": {
+        "text": "Garrick takes orders from someone else."
+      }
+    },
+    {
+      "id": "LF-CH-06",
+      "name": "One master pattern",
+      "status": "draft",
+      "kind": "plot",
+      "text": "The cult’s keys are cut from one master pattern used at every site.",
+      "supports": [
+        "HM-05"
+      ],
+      "carriers": [
+        "IT-CH-KEY",
+        "IT-CH-BLANKS",
+        "CH-F3-R16"
+      ],
+      "player": {
+        "text": "The same locksmith cut keys for the Aid House and the hall."
+      }
+    },
+    {
+      "id": "LF-CH-07",
+      "name": "The Drivers’ Rest",
+      "status": "draft",
+      "kind": "world",
+      "text": "The Drivers’ Rest is where Brackenwall buried its road-dead; the Wayside Shrine’s wall of names copies it.",
+      "carriers": [
+        "CH-F2-R10",
+        "P-CH-HESKETH",
+        "CH-F2-R13"
+      ],
+      "player": {
+        "text": "The town once buried its road-dead under the cart yard."
+      }
+    },
+    {
+      "id": "LF-CH-08",
+      "name": "Ansel Pike",
+      "status": "draft",
+      "kind": "world",
+      "text": "Ansel Pike led the founding caravan and chose the Waystone as the place to stop.",
+      "carriers": [
+        "CH-F3-R15",
+        "CH-F2-R13"
+      ],
+      "carrierNotes": [
+        "Also carried by the Pike driving song, which Tamsin Pike sings on North Freight Street (ward slice)."
+      ],
+      "player": {
+        "text": "The first wagon master chose where the town would stand."
+      }
+    },
+    {
+      "id": "LF-CH-09",
+      "name": "Bricked over twenty years ago",
+      "status": "draft",
+      "kind": "world",
+      "text": "Twenty years ago, the stairs down were bricked over when the yard was roofed.",
+      "carriers": [
+        "CH-F1-R01",
+        "IT-CH-LEDGER"
+      ],
+      "carrierNotes": [
+        "A quiet hint at Voss. Also carried by Tamsin Pike, whose family drove for the guild then (ward slice)."
+      ],
+      "player": {
+        "text": "The cellars were closed up twenty years ago, when the yard was roofed."
+      }
+    }
+  ],
+  "quests": [
+    {
+      "id": "Q-CH-PLAQUE",
+      "title": "Put Hesketh back",
+      "status": "draft",
+      "goal": "Find Old Hesketh’s plaque and nail it back over his niche.",
+      "giver": "P-CH-HESKETH",
+      "pins": [
+        "CH-F2-R10",
+        "CH-F2-R09"
+      ],
+      "steps": [
+        {
+          "id": "FIND",
+          "text": "Find his plaque in the heap in the Drag hall."
+        },
+        {
+          "id": "NAIL",
+          "text": "Nail it back over his niche."
+        }
+      ],
+      "notes": "Reward: he taps out the secret well behind the chapel altar, and the quiet dead owe the party one Call for Kin.",
+      "player": {
+        "title": "The pinned driver",
+        "goal": "Help a dead driver find his rest."
+      }
+    },
+    {
+      "id": "Q-CH-PIM",
+      "title": "Pim first",
+      "status": "draft",
+      "goal": "Get Nell Coaker’s brother Pim out of the vault.",
+      "giver": "P-CH-NELL",
+      "pins": [
+        "CH-F3-R16"
+      ],
+      "steps": [
+        {
+          "id": "FIND",
+          "text": "Reach the captives’ vault."
+        },
+        {
+          "id": "OUT",
+          "text": "Bring Pim up to Nell."
+        }
+      ],
+      "notes": "Reward: Nell shows the crew’s blind spot at the guard post and keeps the crew from barring the doors behind the party.",
+      "player": {
+        "title": "Nell’s brother",
+        "goal": "Bring Nell’s brother out alive."
+      }
+    }
+  ],
+  "tables": [
+    {
+      "id": "T-CH-WANDER",
+      "name": "Carters’ Hall wanderers",
+      "status": "draft",
+      "kind": "overloaded",
+      "dice": "3d6",
+      "suggestOnly": true,
+      "when": "Every 6 dungeon rounds (an hour) and after a loud event.",
+      "rows": [
+        {
+          "range": [
+            3,
+            5
+          ],
+          "text": "Nothing but the hall settling overhead."
+        },
+        {
+          "range": [
+            6,
+            7
+          ],
+          "text": "Drain rats along a wet floor.",
+          "encounter": "EN-CH-W1"
+        },
+        {
+          "range": [
+            8,
+            9
+          ],
+          "text": "Two Vale crewhands with a crate.",
+          "who": [
+            {
+              "statline": "SL-VALE-CREWHAND",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "range": [
+            10,
+            11
+          ],
+          "text": "A road-dead hauler with a sack of spoil.",
+          "who": [
+            {
+              "statline": "SL-ROAD-DEAD",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "range": [
+            12,
+            13
+          ],
+          "text": "A robed handler on rounds with a bone hauler.",
+          "who": [
+            {
+              "statline": "SL-ROBED-HANDLER",
+              "count": 1
+            },
+            {
+              "statline": "SL-BONE-HAULER",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "range": [
+            14,
+            15
+          ],
+          "text": "Nell Coaker carrying water, alone."
+        },
+        {
+          "range": [
+            16,
+            17
+          ],
+          "text": "The lime ooze, out of a drain.",
+          "encounter": "EN-CH-W2"
+        },
+        {
+          "range": [
+            18,
+            18
+          ],
+          "text": "Dace Murrow himself, looking for a way out."
+        }
+      ],
+      "middle": [
+        {
+          "range": [
+            1,
+            2
+          ],
+          "text": "Hostile"
+        },
+        {
+          "range": [
+            3,
+            4
+          ],
+          "text": "Wary"
+        },
+        {
+          "range": [
+            5,
+            6
+          ],
+          "text": "Curious"
+        }
+      ]
+    },
+    {
+      "id": "T-CH-F1-SEARCH",
+      "name": "Lower Stores search",
+      "status": "draft",
+      "kind": "range",
+      "dice": "1d20",
+      "suggestOnly": true,
+      "rows": [
+        {
+          "range": [
+            1,
+            6
+          ],
+          "text": "Old grain husks and rat droppings."
+        },
+        {
+          "range": [
+            7,
+            10
+          ],
+          "text": "A guild tally board, sixty years old."
+        },
+        {
+          "range": [
+            11,
+            13
+          ],
+          "text": "A coil of good rope."
+        },
+        {
+          "range": [
+            14,
+            16
+          ],
+          "text": "2d6 sp dropped by a crewhand."
+        },
+        {
+          "range": [
+            17,
+            18
+          ],
+          "text": "A harness brass worth 5 gp."
+        },
+        {
+          "range": [
+            19,
+            19
+          ],
+          "text": "A curio.",
+          "table": "T-CURIO"
+        },
+        {
+          "range": [
+            20,
+            20
+          ],
+          "text": "A waybill for “three crates, live”.",
+          "item": "IT-CH-WAYBILLS"
+        }
+      ]
+    },
+    {
+      "id": "T-CH-F2-SEARCH",
+      "name": "Drivers’ Rest search",
+      "status": "draft",
+      "kind": "range",
+      "dice": "1d20",
+      "suggestOnly": true,
+      "rows": [
+        {
+          "range": [
+            1,
+            6
+          ],
+          "text": "Frost, bone dust, a nail."
+        },
+        {
+          "range": [
+            7,
+            10
+          ],
+          "text": "A worn horseshoe; the quiet dead seem to approve if it is left."
+        },
+        {
+          "range": [
+            11,
+            13
+          ],
+          "text": "A beeswax candle stub."
+        },
+        {
+          "range": [
+            14,
+            16
+          ],
+          "text": "A pewter mug with a driver’s initials (2 gp)."
+        },
+        {
+          "range": [
+            17,
+            18
+          ],
+          "text": "A silver harness bell from an offering ledge (10 gp; the quiet dead notice)."
+        },
+        {
+          "range": [
+            19,
+            20
+          ],
+          "text": "A curio.",
+          "table": "T-CURIO"
+        }
+      ]
+    },
+    {
+      "id": "T-CH-F3-SEARCH",
+      "name": "Waystone search",
+      "status": "draft",
+      "kind": "range",
+      "dice": "1d20",
+      "suggestOnly": true,
+      "rows": [
+        {
+          "range": [
+            1,
+            8
+          ],
+          "text": "Grit and a bloodied rag."
+        },
+        {
+          "range": [
+            9,
+            13
+          ],
+          "text": "A handler’s spare candle and flint."
+        },
+        {
+          "range": [
+            14,
+            17
+          ],
+          "text": "A scrap of the ring diagram.",
+          "item": "IT-CH-DIAGRAM"
+        },
+        {
+          "range": [
+            18,
+            19
+          ],
+          "text": "A jet chip (5 gp)."
+        },
+        {
+          "range": [
+            20,
+            20
+          ],
+          "text": "A curio.",
+          "table": "T-CURIO"
+        }
+      ]
+    },
+    {
+      "id": "T-CH-LOOT",
+      "name": "Encounter loot",
+      "status": "draft",
+      "kind": "range",
+      "dice": "1d6",
+      "suggestOnly": true,
+      "rows": [
+        {
+          "range": [
+            1,
+            2
+          ],
+          "text": "3d6 sp in a purse."
+        },
+        {
+          "range": [
+            3,
+            4
+          ],
+          "text": "A pouch of 2d6 gp."
+        },
+        {
+          "range": [
+            5,
+            5
+          ],
+          "text": "A curio.",
+          "table": "T-CURIO"
+        },
+        {
+          "range": [
+            6,
+            6
+          ],
+          "text": "A copy of the lower stores key.",
+          "item": "IT-CH-BLANKS"
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "IT-CH-KEY",
+      "name": "Lower stores key",
+      "status": "draft",
+      "kind": "clue",
+      "value": 0,
+      "does": "Opens the iron door behind the bricked arch at the hall’s rear stair. Newer than its tag: a fresh copy from the same blank as the Aid House locks (locksmith or thieves’ tools DC 15 sees it). Already opened a keyed room under the Aid House.",
+      "player": {
+        "name": "“Lower stores” key",
+        "does": "A key on an old tag reading “lower stores”."
+      }
+    },
+    {
+      "id": "IT-CH-ROD",
+      "name": "Immovable Rod",
+      "status": "draft",
+      "kind": "magic",
+      "rarity": "uncommon",
+      "srd": true,
+      "value": 0,
+      "does": "The guild’s wagon chock, wedging the cart on the turntable.",
+      "found": [
+        "CH-F1-R01"
+      ],
+      "player": {
+        "name": "Iron rod with a button",
+        "does": "An iron rod that holds fast where it is put."
+      }
+    },
+    {
+      "id": "IT-CH-OIL",
+      "name": "Crate of good lamp oil",
+      "status": "draft",
+      "kind": "gear",
+      "value": 10,
+      "does": "Keeps the whole party Lit for a week.",
+      "found": [
+        "CH-F1-R02"
+      ],
+      "player": {
+        "name": "Crate of lamp oil",
+        "does": "Enough good oil for a week of lamps."
+      }
+    },
+    {
+      "id": "IT-CH-WAYBILLS",
+      "name": "Vale waybills",
+      "status": "draft",
+      "kind": "clue",
+      "value": 0,
+      "does": "Vale Logistics waybills booked through the hall: “three crates, live, festival eve”, signed for Cart 4.",
+      "found": [
+        "CH-F1-R01",
+        "CH-F1-R02"
+      ],
+      "player": {
+        "name": "Waybills",
+        "does": "Vale Logistics waybills for “three crates, live”."
+      }
+    },
+    {
+      "id": "IT-CH-PAY",
+      "name": "Crew pay chest",
+      "status": "draft",
+      "kind": "coin",
+      "value": 90,
+      "does": "About 90 gp in silver: the crew’s wages.",
+      "found": [
+        "CH-F1-R03"
+      ]
+    },
+    {
+      "id": "IT-CH-BLANKS",
+      "name": "Ring of key blanks",
+      "status": "draft",
+      "kind": "clue",
+      "value": 0,
+      "does": "Identical blanks from one master pattern, the same as the lower stores key and the Aid House locks.",
+      "found": [
+        "CH-F1-R03"
+      ],
+      "player": {
+        "name": "Ring of key blanks",
+        "does": "A ring of uncut keys, all alike."
+      }
+    },
+    {
+      "id": "IT-CH-ORDER",
+      "name": "Sealed order",
+      "status": "draft",
+      "kind": "clue",
+      "value": 0,
+      "does": "“Hold all cargo until the bell.” Good paper, a good hand, the seal cut away.",
+      "found": [
+        "CH-F1-R03"
+      ],
+      "player": {
+        "name": "An order with its seal cut off",
+        "does": "“Hold all cargo until the bell.”"
+      }
+    },
+    {
+      "id": "IT-CH-LEDGER",
+      "name": "Old guild ledger",
+      "status": "draft",
+      "kind": "clue",
+      "value": 0,
+      "does": "Last entry, twenty years ago: “Stores removed to the new granary, by order of the works. Stair closed.”",
+      "found": [
+        "CH-F1-R04"
+      ],
+      "player": {
+        "name": "Old guild ledger",
+        "does": "The carters’ guild’s last store book."
+      }
+    },
+    {
+      "id": "IT-CH-BRASS",
+      "name": "Guild harness brass",
+      "status": "draft",
+      "kind": "art",
+      "value": 25,
+      "does": "Guild-era harness brasses; a collector pays well.",
+      "found": [
+        "CH-F1-R04"
+      ]
+    },
+    {
+      "id": "IT-CH-GRAVE",
+      "name": "Grave goods",
+      "status": "draft",
+      "kind": "art",
+      "value": 120,
+      "does": "A silver drover’s whistle, pewter mugs, a garnet ring. Taking them is allowed; the quiet dead notice, and Old Hesketh asks for them back.",
+      "found": [
+        "CH-F2-R10"
+      ]
+    },
+    {
+      "id": "IT-CH-BOOTS",
+      "name": "Boots of the Winterlands",
+      "status": "draft",
+      "kind": "magic",
+      "rarity": "uncommon",
+      "srd": true,
+      "value": 0,
+      "does": "Old drover’s boots: warm in any cold, sure-footed on ice.",
+      "found": [
+        "CH-F2-R14"
+      ],
+      "player": {
+        "name": "Old drover’s boots",
+        "does": "Fur-lined boots, warm even down here."
+      }
+    },
+    {
+      "id": "IT-CH-ROTA",
+      "name": "Feeding rota",
+      "status": "draft",
+      "kind": "clue",
+      "value": 0,
+      "does": "“Three. Alive. Water twice a day.”",
+      "found": [
+        "CH-F2-R12"
+      ],
+      "player": {
+        "name": "A rota",
+        "does": "“Three. Alive. Water twice a day.”"
+      }
+    },
+    {
+      "id": "IT-CH-RELIQUARY",
+      "name": "Jet reliquary",
+      "status": "draft",
+      "kind": "art",
+      "value": 30,
+      "does": "A handler’s reliquary set with chips of jet.",
+      "found": [
+        "CH-F2-R12"
+      ]
+    },
+    {
+      "id": "IT-CH-PURSE",
+      "name": "Handlers’ purse",
+      "status": "draft",
+      "kind": "coin",
+      "value": 60,
+      "does": "About 60 gp.",
+      "found": [
+        "CH-F3-R18"
+      ]
+    },
+    {
+      "id": "IT-CH-DECANTER",
+      "name": "Decanter of Endless Water",
+      "status": "draft",
+      "kind": "magic",
+      "rarity": "uncommon",
+      "srd": true,
+      "value": 0,
+      "does": "The cult used it to keep the captives alive.",
+      "found": [
+        "CH-F3-R18"
+      ],
+      "player": {
+        "name": "Stone decanter",
+        "does": "A stoppered decanter that never runs dry."
+      }
+    },
+    {
+      "id": "IT-CH-DIAGRAM",
+      "name": "Half-burned ring diagram",
+      "status": "draft",
+      "kind": "clue",
+      "value": 0,
+      "does": "A ring of points around a square with a bridge; the hall’s point is marked.",
+      "found": [
+        "CH-F3-R18"
+      ],
+      "player": {
+        "name": "Burned diagram",
+        "does": "A half-burned drawing of a ring of points around a square."
+      }
+    },
+    {
+      "id": "IT-CH-BELL",
+      "name": "Ansel’s harness bell",
+      "status": "draft",
+      "kind": "keepsake",
+      "value": 0,
+      "does": "At the final rite (proposal): ring it once when a necrotic wall is about to fire and every creature of the party’s choosing within 30 ft can move up to its speed away from the wall as a reaction, without provoking. One use. Until then it is just a bell, though dogs and horses calm near it.",
+      "found": [
+        "CH-F3-R15"
+      ],
+      "player": {
+        "name": "Dented harness bell",
+        "does": "An old brass harness bell; horses calm near it."
+      }
+    }
+  ]
+}
