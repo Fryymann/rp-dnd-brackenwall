@@ -138,7 +138,13 @@
       {/if}
       <div class="row"><a class="button" href="/map">Move the party…</a></div>
       <h3>Fight</h3>
-      <p class="sub">The fight tracker arrives in the next milestone.</p>
+      {#if dm.state.fight}
+        <p><b>{dm.state.fight.name}</b>, round {dm.state.fight.round}</p>
+        <div class="row"><a class="button" href="/tracker?tab=fight">Open the fight</a></div>
+      {:else}
+        <p class="sub">No fight running{dm.state.rounds.round ? `; ${dm.state.rounds.round} dungeon rounds so far` : ''}.</p>
+        <div class="row"><a class="button" href="/tracker">Open the tracker</a></div>
+      {/if}
     </section>
 
     <section class="card" aria-labelledby="h-recent">

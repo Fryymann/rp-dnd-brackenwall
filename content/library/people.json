@@ -13,6 +13,20 @@
       "guide": true,
       "notes": "Ian, Dec 19: Edge returns as the optional guide NPC. He points at things worth a look, nudges toward a lead when play stalls and gives reasons to study a room; he is not counted in encounter budgets. How he returns is still open.",
       "player": { "name": "Edge" }
+    },
+    {
+      "id": "P-BARKLAR", "name": "Barklar", "status": "draft",
+      "what": "Josh's tiefling druid, a player character.",
+      "pc": { "player": "Josh", "dndBeyond": "174113810", "level": 6 },
+      "notes": "The export is level 5 (Nov 28); the tracker adds a level's average HP until a level 6 export or an hp here replaces it.",
+      "player": { "name": "Barklar" }
+    },
+    {
+      "id": "P-MERRIWEATHER", "name": "Merriweather", "status": "draft",
+      "what": "Ryan's dwarf ranger, a player character.",
+      "pc": { "player": "Ryan", "dndBeyond": "173864588", "level": 6 },
+      "notes": "The export is level 5 (Nov 28); the tracker adds a level's average HP until a level 6 export or an hp here replaces it.",
+      "player": { "name": "Merriweather" }
     }
   ]
 }

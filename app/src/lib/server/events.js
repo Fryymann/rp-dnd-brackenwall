@@ -1,6 +1,7 @@
 // One append-only log of what happened at the table. Current state is replayed from it, so every
 // change has a time, the newest can be undone, and a session summary comes for free.
 import { clockOf } from '../clock.js';
+import { trackerTypes } from './tracker-events.js';
 
 const SCHEMA = `
   CREATE TABLE IF NOT EXISTS events (seq INTEGER PRIMARY KEY AUTOINCREMENT, at INTEGER NOT NULL,
@@ -62,11 +63,17 @@ const TYPES = {
     },
     describe: (d, ctx) => `${ctx.name(d.record)} ${d.on ? '' : 'not '}${d.tick}`,
   },
+  ...trackerTypes({ need, isInt, isId }),
 };
 
 export const EVENT_TYPES = Object.keys(TYPES);
 
-const blank = () => ({ minute: 0, bell: null, party: null, fog: {}, ticks: {} });
+const blank = () => ({
+  minute: 0, bell: null, party: null, fog: {}, ticks: {},
+  fight: null, lastFight: null, pcs: {}, budgetParty: null,
+  rounds: { round: 0, pool: 0, prompt: null, log: [], lastRoll: null },
+  guide: false, near: [],
+});
 
 export function openEvents(db, { now = Date.now } = {}) {
   db.exec(SCHEMA);
@@ -85,7 +92,8 @@ export function openEvents(db, { now = Date.now } = {}) {
       if (e.type === 'undo' || undone.has(e.seq)) continue;
       const type = TYPES[e.type];
       if (!type) continue; // a type from a newer version of the app: kept in the log, not applied
-      type.apply(state, e.data, e);
+      const before = structuredClone(state);
+      try { type.apply(state, e.data, e); } catch { Object.assign(state, before); continue; } // never stop the replay
       live.push(e);
     }
     return { state, live, last: all.at(-1)?.seq ?? 0 };
@@ -98,6 +106,10 @@ export function openEvents(db, { now = Date.now } = {}) {
       need(t, `Unknown event: ${type}`);
       need(data && typeof data === 'object' && !Array.isArray(data), 'Event data is an object.');
       t.check(data, ctx);
+      // Try it on a copy of the current state first: an event that does not fit (a hit on someone
+      // not in the fight) is refused here rather than skipped silently on replay.
+      const { state, last } = current();
+      t.apply(structuredClone(state), structuredClone(data), { seq: last + 1, at: now(), by, type, data });
       insert.run(now(), by, type, JSON.stringify(data));
       cache = null;
       return current().last;

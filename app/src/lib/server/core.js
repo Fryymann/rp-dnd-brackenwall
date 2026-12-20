@@ -4,6 +4,8 @@
 //   BW_CONTENT_DIR  the content folder (default ../content)
 //   BW_DM_PASSWORD  the DM login (the DM account is made or updated from it on start)
 //   BW_OPEN_DISPLAY 0 puts the table display behind the DM login (default: open)
+//   BW_EXPORTS_DIR  the D&D Beyond exports (default ../dnd_beyond_exports)
+//   BW_SAMPLES      1 also loads content/samples/, to try the tools on the sample crawl
 import { DatabaseSync } from 'node:sqlite';
 import { mkdirSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -11,8 +13,9 @@ import { checkContent } from '../content/checks.js';
 import { loadContent } from '../content/load.js';
 import { openAuth } from './auth.js';
 import { openEvents } from './events.js';
+import { partyFrom, readExports } from './party.js';
 
-export function createCore({ dataDir, contentDir, dmPassword, openDisplay = true, now = Date.now }) {
+export function createCore({ dataDir, contentDir, exportsDir = null, dmPassword, openDisplay = true, samples = false, now = Date.now }) {
   mkdirSync(dataDir, { recursive: true });
   const db = new DatabaseSync(resolve(dataDir, 'brackenwall.db'));
   db.exec('PRAGMA journal_mode = WAL; PRAGMA synchronous = FULL; PRAGMA foreign_keys = ON;');
@@ -24,7 +27,7 @@ export function createCore({ dataDir, contentDir, dmPassword, openDisplay = true
   let content = null;
   let contentReport = { errors: [], warnings: [], loadedAt: null };
   function reloadContent() {
-    const loaded = loadContent(contentDir, { samples: false });
+    const loaded = loadContent(contentDir, { samples });
     const checked = loaded.errors.length ? { errors: [], warnings: [] } : checkContent(loaded);
     const errors = [...loaded.errors, ...checked.errors];
     if (!errors.length) content = loaded;
@@ -32,6 +35,11 @@ export function createCore({ dataDir, contentDir, dmPassword, openDisplay = true
       files: loaded.files.length, records: loaded.index.size, keptOld: Boolean(errors.length && content) };
     return contentReport;
   }
+  // The party: PC records in content, numbers from the newest D&D Beyond export of each.
+  let exports = { byId: new Map(), problems: [] };
+  const reloadExports = () => { exports = exportsDir ? readExports(exportsDir) : exports; };
+  try { reloadExports(); } catch (e) { exports = { byId: new Map(), problems: [e.message] }; }
+
   try { reloadContent(); } catch (e) { contentReport = { errors: [`Cannot read ${contentDir}: ${e.message}`], warnings: [], loadedAt: null }; }
 
   const ctx = () => ({
@@ -47,7 +55,10 @@ export function createCore({ dataDir, contentDir, dmPassword, openDisplay = true
     auth, events, openDisplay,
     content: () => content,
     contentReport: () => contentReport,
-    reloadContent() { const r = reloadContent(); changed(); return r; },
+    samples,
+    reloadContent() { const r = reloadContent(); try { reloadExports(); } catch {} changed(); return r; },
+    party: () => partyFrom(content, exports, events.state().pcs),
+    exportProblems: () => exports.problems,
     append(type, data, by) { const seq = events.append(type, data, { by, ctx: ctx() }); changed(); return seq; },
     undo(by) { const e = events.undo({ by }); if (e) changed(); return e; },
     recent: (n) => events.recent(n, ctx()),
@@ -63,6 +74,8 @@ export function getCore() {
   core ||= createCore({
     dataDir: resolve(process.env.BW_DATA_DIR || 'data'),
     contentDir: resolve(process.env.BW_CONTENT_DIR || '../content'),
+    exportsDir: resolve(process.env.BW_EXPORTS_DIR || '../dnd_beyond_exports'),
+    samples: process.env.BW_SAMPLES === '1',
     dmPassword: process.env.BW_DM_PASSWORD || '',
     openDisplay: process.env.BW_OPEN_DISPLAY !== '0',
   });

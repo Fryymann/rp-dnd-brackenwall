@@ -9,6 +9,7 @@ Build spec: [`docs/2026-12-19-table-tools-build-spec.md`](../docs/2026-12-19-tab
 | Page | Who | What |
 | --- | --- | --- |
 | `/` Home | DM | clock and bell, party, what just happened (undo), crawls, content status, player sign-ins |
+| `/tracker` | DM | Fight, Rounds and Near; three tabs on a phone, three columns on a laptop |
 | `/discoveries` | DM | the discovery tracker |
 | `/map` | DM | put the party marker on the city map |
 | `/display` | open | the table display: the map and the marker (`BW_OPEN_DISPLAY=0` puts it behind the DM sign-in) |
@@ -76,6 +77,29 @@ Home shows the campaign day and time and the days left to the bell. **+10 min**,
 entry in an append-only log (`app/data/brackenwall.db`), listed under **Just happened**: the
 newest can be undone, and an undo is logged too, so nothing is ever erased.
 
+## The tracker
+
+Open **Tracker** on the phone. Everything on it goes through the same log as the clock, so the
+laptop shows the same fight within a second, and **Just happened** on Home can undo the newest step.
+
+- **Fight.** Start an encounter from the list, or build one from the stat lines. Barklar and
+  Merriweather come in from their D&D Beyond exports (`content/library/people.json` links them);
+  the players each say their initiative, and all the NPCs share one roll. Tap a row (or a lettered
+  member of a group) and use −1, −5, −10, **Type** or +5; **Conditions** toggles them. Quick,
+  Standard and Hard rescale the NPCs mid-fight and the XP readout follows. **End fight · loot** rolls
+  the encounter's loot once and marks its room cleared.
+- **Party numbers.** The exports are level 5 (Nov 28), so AC and HP are estimates, marked as such
+  on the Fight tab's party list. **Edit** sets the real numbers; a fresh level 6 export also fixes them.
+- **Rounds.** Each Study, Find, scout, search or move is a 10-minute round on the campaign clock.
+  Every 6 rounds, or after **Loud event**, it asks whether to roll for wanderers (3d6 on the
+  crawl's `T-<crawl>-WANDER` table); a result can start a fight or go on the Near list. The risk
+  pool also shows on the table display.
+- **Near.** Exits from the party's room with their scouting lines, alarms and timers you add, loot
+  left in rooms already entered, and the guide switch (Edge).
+
+To try it before Carters' Hall exists, run with `BW_SAMPLES=1` and the sample crawl's encounters
+appear in the list.
+
 ## Where it is saved
 
 In `app/data/`: `brackenwall.db` (sign-ins and the event log), `tracker.db` (discoveries) and
@@ -110,6 +134,8 @@ npm run dev         # http://127.0.0.1:4850
 | `PORT` | `4850` |
 | `BW_OPEN_DISPLAY` | `1`; `0` puts `/display` behind the DM sign-in |
 | `BW_CONTENT_DIR` | `../content` |
+| `BW_EXPORTS_DIR` | `../dnd_beyond_exports` |
+| `BW_SAMPLES` | `0`; `1` also loads `content/samples/` to try the tracker |
 | `BW_DATA_DIR` | `data` (never committed) |
 | `BW_OUTLINE` | `outline/active.md` |
 | `BW_PLAYER_MAP` | `../assets/Working/A-v4-brackenwall-illustrated.png` |

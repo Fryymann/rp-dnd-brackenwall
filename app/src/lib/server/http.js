@@ -2,6 +2,8 @@
 import { getCore } from './core.js';
 import { getMap } from './map.js';
 import { playerView } from './projection.js';
+import { nearView } from './crawl.js';
+import { budgetParty } from '../tracker.js';
 
 export const refuse = (status, error) => Response.json({ error }, { status, headers: { 'cache-control': 'no-store' } });
 export const json = (body) => Response.json(body, { headers: { 'cache-control': 'no-store' } });
@@ -23,6 +25,10 @@ export function dmState() {
     content: core.contentReport(),
     crawls: (core.content()?.byType.place ?? []).filter((e) => e.record.kind === 'crawl').map((e) => ({ id: e.id, name: e.record.name, status: e.record.status ?? 'draft' })),
     players: core.auth.players(),
+    members: core.party(),
+    budgetParty: budgetParty(state, core.party()),
+    near: nearView(core.content(), state),
+    samples: core.samples,
     marker: getMap().location.get(),
     openDisplay: core.openDisplay,
   };

@@ -93,6 +93,47 @@
       "type": "boolean",
       "description": "Can join the party as the guide NPC."
     },
+    "pc": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "player",
+        "dndBeyond"
+      ],
+      "description": "A player character: stats come from the newest D&D Beyond export with this character ID; ac, hp and level here override it.",
+      "properties": {
+        "player": {
+          "$ref": "common.json#/$defs/text",
+          "description": "Who plays them."
+        },
+        "dndBeyond": {
+          "type": "string",
+          "pattern": "^[0-9]+$",
+          "description": "The D&D Beyond character ID (the number in the export's file name)."
+        },
+        "level": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20
+        },
+        "ac": {
+          "type": "integer",
+          "minimum": 5,
+          "maximum": 30
+        },
+        "hp": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 400
+        },
+        "initiative": {
+          "type": "integer",
+          "minimum": -5,
+          "maximum": 15
+        }
+      },
+      "title": "Player character"
+    },
     "player": {
       "type": "object",
       "additionalProperties": false,

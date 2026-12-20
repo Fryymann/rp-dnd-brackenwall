@@ -27,6 +27,7 @@ export function playerView({ state, content, party = null, account = null }) {
     party: party ? { x: party.x, y: party.y, ...(typeof party.label === 'string' && party.label && { label: party.label }) } : null,
     clock: state ? { day: state.clock.day, time: state.clock.time } : null,
     places,
+    risk: state?.rounds?.round > 0 ? { pool: Math.min(state.rounds.pool, 6), at: 6 } : null,
     you: account?.role === 'player' ? { name: account.name, character: account.character ?? null } : null,
   };
 }

@@ -4,10 +4,11 @@
 
   // The table display: the map and the party marker, pushed live from the player-safe view.
   let party = $state(null);
+  let risk = $state(null);
   let ratio = $state(1.5);
   let lost = $state(false);
 
-  onMount(() => follow('/api/play/stream', (view) => { party = view.party; }, (ok) => (lost = !ok)));
+  onMount(() => follow('/api/play/stream', (view) => { party = view.party; risk = view.risk; }, (ok) => (lost = !ok)));
 </script>
 
 <svelte:head><title>Brackenwall</title></svelte:head>
@@ -22,6 +23,11 @@
       </div>
     {/if}
   </div>
+  {#if risk}
+    <div class="risk" aria-label="Risk: {risk.pool} of {risk.at}">
+      {#each Array(risk.at) as _, i (i)}<span class:full={i < risk.pool}></span>{/each}
+    </div>
+  {/if}
   {#if lost}<span class="lost" title="Reconnecting"></span>{/if}
 </div>
 
@@ -35,5 +41,8 @@
   .ring { position: absolute; width: 5vmin; height: 5vmin; left: -2.5vmin; top: -2.5vmin; border-radius: 50%; border: 0.5vmin solid #ffd34d; box-shadow: 0 0 1.5vmin #000; animation: pulse 1.8s ease-out infinite; }
   .label { position: absolute; top: 3.2vmin; left: 0; transform: translateX(-50%); white-space: nowrap; font: 700 2.6vmin/1.2 system-ui, sans-serif; color: #fff; text-shadow: 0 0 0.6vmin #000, 0 0 0.6vmin #000, 0 0 1.2vmin #000; }
   .lost { position: fixed; right: 1vmin; bottom: 1vmin; width: 1.2vmin; height: 1.2vmin; border-radius: 50%; background: #7f2a22; opacity: 0.6; }
+  .risk { position: fixed; left: 1.5vmin; bottom: 1.5vmin; display: flex; gap: 0.8vmin; padding: 1vmin; background: rgba(20, 17, 15, 0.8); border-radius: 1.2vmin; }
+  .risk span { width: 3.2vmin; height: 3.2vmin; border-radius: 0.7vmin; border: 0.3vmin dashed #8a7350; box-sizing: border-box; }
+  .risk span.full { background: #d4a650; border: 0; }
   @keyframes pulse { from { transform: scale(0.45); opacity: 1; } to { transform: scale(1.25); opacity: 0; } }
 </style>
