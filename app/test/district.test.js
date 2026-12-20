@@ -33,7 +33,7 @@ test('the ward: 21 blocks, every prepared door drawn, ten streets named and labe
   assert.ok(geo.buildings.length > 150 && geo.buildings.length < 230, `${geo.buildings.length} buildings`);
   const drawn = new Set(geo.buildings.map((b) => b.id));
   for (const p of recs.places) assert.ok(drawn.has(p.shape.atlas), `${p.name} (${p.id}) is drawn`);
-  assert.equal(recs.places.filter((p) => p.kind === 'building').length, 22, 'the 22 venues of the ward plan');
+  assert.equal(recs.places.filter((p) => p.kind === 'building').length, 23, 'the 22 venues of the ward plan and The Honest Hem');
   assert.equal(recs.streets.length, 10);
   for (const s of geo.streets) {
     assert.ok(s.segs.length >= 3, `${s.id} has a line`);

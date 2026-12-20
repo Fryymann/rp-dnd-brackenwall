@@ -88,7 +88,7 @@
       ],
       "prompts": [
         "Ready check before the hall or the gate: each player reads out Warm, Fed, Watered, Lit and their Supplies count.",
-        "Warm: winter cloak, gloves, boots. Tailor and Cloth Shop, Leatherworker (boots, gloves), Miners’ Supply (furs). Missing in hard cold: DC 10 Con save each hour or 1 Exhaustion. Fed: a few days of trail rations. Old Town Provisioner, East Ward Kitchen (trail packs). A day without food ends with 1 Exhaustion.",
+        "Warm: winter cloak, gloves, boots. The Honest Hem (full winter kit 10 gp), Tailor and Cloth Shop, Leatherworker (boots, gloves), Miners’ Supply (furs). Missing in hard cold: DC 10 Con save each hour or 1 Exhaustion. Fed: a few days of trail rations. Old Town Provisioner, East Ward Kitchen (trail packs). A day without food ends with 1 Exhaustion.",
         "Watered: a full waterskin. North Drawhouse on Terrace Lane, one street north (an abduction site; the queue talks). Waterskins at the Leatherworker. Sewer water: Con save or Poisoned. Lit: a light and spare oil. Street Lantern Store (Darin Moss), Glass and Lamp Shop (Edda Glim).",
         "Running a walk: players name the route; one sense detail and one thing in motion per new stretch; one open door per walk; a stop is about 10 minutes. A walked street goes fast after.",
         "Teach it in the world first: the gate guard asks “You dressed for that?”, Rusk won’t sell a lantern without asking about oil, Mara presses bread on them."
@@ -264,6 +264,45 @@
       "player": {
         "name": "Street Lantern Store",
         "what": "Eastgate Street."
+      }
+    },
+    {
+      "id": "BW-N37-09",
+      "kind": "building",
+      "use": "shop",
+      "parent": "EW",
+      "name": "The Honest Hem",
+      "status": "approved",
+      "shape": {
+        "atlas": "BW-N37-09"
+      },
+      "what": "Brackenwall clothier: everyday clothes, winter gear and a rack of magical clothing.",
+      "hours": {
+        "open": "08:00",
+        "close": "18:00"
+      },
+      "people": [
+        "P-JEREMY-PLINVIN"
+      ],
+      "offers": [
+        "Everyday rack. Common clothes, 5 sp: linen shirt, trousers or skirt, and a sash.",
+        "Everyday rack. Traveler’s clothes, 2 gp: sturdy layers with reinforced seams and deep pockets.",
+        "Everyday rack. Hooded wool cloak, 2 gp: charcoal, moss green or rust red; plain brass clasp.",
+        "Everyday rack. Waxed rain cloak, 4 gp: sheds rain and river spray; smells faintly of pine wax.",
+        "Everyday rack. Fine clothes, 15 gp: a fitted coat or gown, embroidered cuffs, and a sash in your choice of colour.",
+        "Winter rack. Hat, scarf and mittens, 1 gp: sold as a set; Jeremy will not let you buy the three in the same colour.",
+        "Winter rack. Fur-lined boots, 4 gp: warm, sturdy boots; no magical grip on ice.",
+        "Winter rack. Shearling-lined cloak, 6 gp: heavy wool, deep hood, and a clasp you can work with mittens on.",
+        "Winter rack. Full winter kit, 10 gp (Warm): lined cloak, wool layers, boots, gloves and hat. Tailoring included, horns and tails no problem.",
+        "The good rack: magical clothing (see For sale). Suggested shop prices: put one of each out, or pick three if you want the stop to go fast."
+      ],
+      "notes": "DM shortcut: a dry full winter kit counts as suitable protection against ordinary extreme cold. It doesn’t grant Cold Resistance or cancel magical cold. The other winter pieces are useful layers, not a substitute for the whole kit. Pick for the scene: have Jeremy demonstrate Billowing, then show them Many Fashions while asking what they’re wearing to the festival. Keep Elvenkind behind the counter for when someone asks whether he sells anything less conspicuous: “Less conspicuous? Absolutely. Hold this ribbon while I find it.”",
+      "sources": [
+        "Ian, Dec 19 9:21 PM PT (written for the table)."
+      ],
+      "player": {
+        "name": "The Honest Hem",
+        "what": "Eastgate Street. Brackenwall clothier."
       }
     },
     {
@@ -1144,6 +1183,27 @@
         "name": "Old Mags"
       },
       "notes": "Established in play (Ian, Dec 19): Old Mags is the party’s black-market fence; she buys and sells magic items for them, and they have built up a few reputation points with her."
+    },
+    {
+      "id": "P-JEREMY-PLINVIN",
+      "name": "Jeremy Plinvin",
+      "status": "approved",
+      "place": "BW-N37-09",
+      "look": "Talks to the clothes as much as he talks to the customers.",
+      "manner": "Fast, flirty, and personally offended by a bad fit. He’ll upsell the lining, then throw in free tailoring because he refuses to let his work leave the shop looking wrong.",
+      "voice": "“Oh, honey. That cloak hasn’t kept you warm since it was a sheep. Come here. Arms out. And is that your tail, or do we need to talk about the way you’re wearing your belt?”",
+      "want": "For nothing he made to leave the shop looking wrong.",
+      "offers": [
+        "Upsells the lining, then tailors for free.",
+        "Keeps a Cloak of Elvenkind behind the counter for anyone asking for something less conspicuous."
+      ],
+      "step": "stranger",
+      "sources": [
+        "Ian, Dec 19 9:21 PM PT."
+      ],
+      "player": {
+        "name": "Jeremy Plinvin"
+      }
     }
   ],
   "tables": [
@@ -1297,6 +1357,98 @@
           "text": "A frightened neighbour who saw a cart take someone at night, last week. Wants protection before she says more."
         }
       ]
+    }
+  ],
+  "items": [
+    {
+      "id": "IT-EW-HEM-BILLOWING",
+      "name": "Cloak of Billowing",
+      "status": "approved",
+      "kind": "magic",
+      "value": 45,
+      "rarity": "common",
+      "does": "As a Bonus Action, make it billow dramatically for 1 minute. No wind required.",
+      "srd": false,
+      "found": [
+        "BW-N37-09"
+      ],
+      "notes": "Jeremy uses his own to walk from the fitting room to the till.",
+      "player": {
+        "name": "Cloak of Billowing",
+        "does": "As a Bonus Action, make it billow dramatically for 1 minute. No wind required."
+      }
+    },
+    {
+      "id": "IT-EW-HEM-FASHIONS",
+      "name": "Cloak of Many Fashions",
+      "status": "approved",
+      "kind": "magic",
+      "value": 65,
+      "rarity": "common",
+      "does": "As a Bonus Action, change its style, colour and apparent quality. It’s still the same cloak: looking fur-lined doesn’t make it warmer.",
+      "srd": false,
+      "found": [
+        "BW-N37-09"
+      ],
+      "notes": "Go from a muddy traveler’s cloak to festival velvet without changing clothes.",
+      "player": {
+        "name": "Cloak of Many Fashions",
+        "does": "As a Bonus Action, change its style, colour and apparent quality. It’s still the same cloak: looking fur-lined doesn’t make it warmer."
+      }
+    },
+    {
+      "id": "IT-EW-HEM-HEARTHSTITCH",
+      "name": "Hearthstitch Cloak",
+      "status": "approved",
+      "kind": "magic",
+      "value": 75,
+      "rarity": "common",
+      "does": "Once per dawn, rub the clasp to warm the cloak for 1 hour. It keeps you and one willing creature sharing it comfortable in ordinary cold. No Cold Resistance.",
+      "srd": false,
+      "found": [
+        "BW-N37-09"
+      ],
+      "notes": "Homebrew. Made for a rooftop stakeout or wrapping up someone pulled from the river.",
+      "player": {
+        "name": "Hearthstitch Cloak",
+        "does": "Once per dawn, rub the clasp to warm the cloak for 1 hour. It keeps you and one willing creature sharing it comfortable in ordinary cold. No Cold Resistance."
+      }
+    },
+    {
+      "id": "IT-EW-HEM-ELVENKIND",
+      "name": "Cloak of Elvenkind",
+      "status": "approved",
+      "kind": "magic",
+      "value": 175,
+      "rarity": "uncommon",
+      "does": "Requires attunement. Advantage on Dexterity (Stealth) checks; creatures have Disadvantage on Wisdom (Perception) checks to perceive you.",
+      "srd": true,
+      "found": [
+        "BW-N37-09"
+      ],
+      "notes": "Jeremy pins a bright ribbon to it because he’s lost it twice. Kept behind the counter.",
+      "player": {
+        "name": "Cloak of Elvenkind",
+        "does": "Requires attunement. Advantage on Dexterity (Stealth) checks; creatures have Disadvantage on Wisdom (Perception) checks to perceive you."
+      }
+    },
+    {
+      "id": "IT-EW-HEM-WINTERLANDS",
+      "name": "Boots of the Winterlands",
+      "status": "approved",
+      "kind": "magic",
+      "value": 190,
+      "rarity": "uncommon",
+      "does": "Requires attunement. Cold Resistance, protection from extreme cold, and no Difficult Terrain from ice or snow.",
+      "srd": true,
+      "found": [
+        "BW-N37-09"
+      ],
+      "notes": "The splurge if winter is going to matter beyond this shopping trip.",
+      "player": {
+        "name": "Boots of the Winterlands",
+        "does": "Requires attunement. Cold Resistance, protection from extreme cold, and no Difficult Terrain from ice or snow."
+      }
     }
   ]
 }
