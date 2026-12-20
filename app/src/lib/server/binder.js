@@ -3,6 +3,7 @@
 import { encounterXp } from '../content/statline.js';
 import { rollTable } from '../content/dice.js';
 import { crawlOf, floorOf } from './crawl.js';
+import { layerId, checkId } from '../binder.js';
 
 const rec = (content, id) => content?.index.get(id)?.record ?? null;
 const typeOf = (content, id) => content?.index.get(id)?.type ?? null;
@@ -13,6 +14,9 @@ export function subIds(content) {
   for (const { record: r } of content?.byType.place ?? []) {
     for (const x of r.exits ?? []) if (x.id && !out.has(x.id)) out.set(x.id, `${x.kind === 'secret' ? 'Secret way' : 'Way'} from ${r.name} to ${rec(content, x.to)?.name ?? x.to}`);
     for (const f of r.features ?? []) if (f.id) out.set(f.id, f.name);
+    // Checks the room panel can mark as passed: <room>-L1.. for layers, <room>-K1.. for checks.
+    (r.layers ?? []).forEach((l, i) => out.set(layerId(r, i), `${r.name}: ${l.action ?? l.text.slice(0, 40)}`));
+    (r.checks ?? []).forEach((c, i) => out.set(checkId(r, i), `${r.name}: ${c.skill} check`));
   }
   return out;
 }

@@ -53,6 +53,7 @@
         "skill": { "$ref": "#/$defs/skill" },
         "dc": { "$ref": "#/$defs/dc" },
         "minutes": { "type": "integer", "minimum": 0, "maximum": 240 },
+        "action": { "$ref": "#/$defs/text", "description": "What the players do, in plain words (Read the ledger). The room panel shows it instead of Notice / Study / Find." },
         "text": { "$ref": "#/$defs/text" },
         "carries": { "$ref": "#/$defs/ref", "description": "A fact or item this layer reveals." }
       }
