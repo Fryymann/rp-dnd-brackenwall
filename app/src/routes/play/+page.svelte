@@ -3,6 +3,7 @@
   import { follow } from '#lib/live.js';
   import DistrictMap from '#lib/ui/map/DistrictMap.svelte';
   import MapKey from '#lib/ui/map/MapKey.svelte';
+  import FightOrder from '#lib/ui/fight/FightOrder.svelte';
 
   // The players' phone view: day and time, where the party is, and the places they have seen.
   let { data } = $props();
@@ -23,6 +24,8 @@
   </header>
 
   {#if !online}<p class="off" role="status">Reconnecting…</p>{/if}
+
+  {#if view.fight}<FightOrder fight={view.fight} />{/if}
 
   {#if view.clock}
     <section>

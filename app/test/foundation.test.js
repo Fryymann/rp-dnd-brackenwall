@@ -167,7 +167,7 @@ test('player view: allowlisted fields only, fogged places only', () => {
     state: { fog: { 'SM-F1-R01': 'entered', 'SM-F1-R02': 'entered' }, clock: clockOf(100) },
     content, party: { x: 0.5, y: 0.25, label: 'The quay', secret: 'x' }, account: DM,
   });
-  assert.deepEqual(Object.keys(view).sort(), ['clock', 'display', 'district', 'party', 'places', 'risk', 'you']);
+  assert.deepEqual(Object.keys(view).sort(), ['clock', 'display', 'district', 'fight', 'party', 'places', 'risk', 'you']);
   assert.equal(view.display, 'city');
   assert.equal(view.district, null);
   assert.deepEqual(view.party, { x: 0.5, y: 0.25, label: 'The quay' });

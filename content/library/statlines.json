@@ -85,6 +85,9 @@
     {
       "id": "SL-HIRED-BLADE",
       "name": "Hired blade",
+      "player": {
+        "name": "Hired blade"
+      },
       "status": "draft",
       "chassis": "fodder",
       "reskinOf": "Any thug, cutthroat or guard for hire",
@@ -119,6 +122,9 @@
     {
       "id": "SL-VALE-CREWHAND",
       "name": "Vale crewhand",
+      "player": {
+        "name": "Crewhand"
+      },
       "status": "draft",
       "chassis": "fodder",
       "reskinOf": "Hired labourer with a cudgel",
@@ -155,6 +161,9 @@
     {
       "id": "SL-DRAIN-RAT",
       "name": "Drain rat",
+      "player": {
+        "name": "Drain rat"
+      },
       "status": "draft",
       "chassis": "fodder",
       "reskinOf": "Dog-sized sewer rat",
@@ -198,6 +207,9 @@
     {
       "id": "SL-BONE-HAULER",
       "name": "Bone hauler",
+      "player": {
+        "name": "Walking bones"
+      },
       "status": "draft",
       "chassis": "fodder",
       "reskinOf": "Simplified skeleton",
@@ -230,6 +242,9 @@
     {
       "id": "SL-CROSSBOW-GUARD",
       "name": "Crossbow guard",
+      "player": {
+        "name": "Crossbow guard"
+      },
       "status": "draft",
       "chassis": "skirmisher",
       "reskinOf": "Lookout or watch archer",
@@ -279,6 +294,9 @@
     {
       "id": "SL-SCAVENGER",
       "name": "Scavenger",
+      "player": {
+        "name": "Scavenger"
+      },
       "status": "draft",
       "chassis": "skirmisher",
       "reskinOf": "The Toolkit's ready reskin (goblin-like scavenger), at level 6 numbers",
@@ -325,6 +343,9 @@
     {
       "id": "SL-BRUISER",
       "name": "Bruiser",
+      "player": {
+        "name": "Bruiser"
+      },
       "status": "draft",
       "chassis": "brute",
       "reskinOf": "Hired muscle, ogre-ish thug",
@@ -366,6 +387,9 @@
     {
       "id": "SL-ROAD-DEAD",
       "name": "Road-dead",
+      "player": {
+        "name": "Frozen dead"
+      },
       "status": "draft",
       "chassis": "brute",
       "reskinOf": "Simplified zombie",
@@ -408,6 +432,9 @@
     {
       "id": "SL-GREY-OOZE",
       "name": "Lime ooze",
+      "player": {
+        "name": "Grey slick"
+      },
       "status": "draft",
       "chassis": "brute",
       "reskinOf": "Grey ooze, simplified",
@@ -457,6 +484,9 @@
     {
       "id": "SL-SERGEANT",
       "name": "Sergeant",
+      "player": {
+        "name": "Sergeant"
+      },
       "status": "draft",
       "chassis": "leader",
       "reskinOf": "Armoured captain of a small band",
@@ -505,6 +535,9 @@
     {
       "id": "SL-DACE-MURROW",
       "name": "Dace Murrow, Vale foreman",
+      "player": {
+        "name": "Big foreman"
+      },
       "status": "draft",
       "chassis": "leader",
       "reskinOf": "Foreman with a cargo hook",
@@ -547,6 +580,9 @@
     {
       "id": "SL-HEDGE-CASTER",
       "name": "Hedge caster",
+      "player": {
+        "name": "Caster"
+      },
       "status": "draft",
       "chassis": "caster",
       "reskinOf": "Cult adept, apprentice wizard, village witch",
@@ -612,6 +648,9 @@
     {
       "id": "SL-ROBED-HANDLER",
       "name": "Robed handler",
+      "player": {
+        "name": "Robed handler"
+      },
       "status": "draft",
       "chassis": "caster",
       "reskinOf": "Cultist keeper of a ritual site",
@@ -662,6 +701,9 @@
     {
       "id": "SL-ANSEL-PIKE",
       "name": "Ansel Pike, the first wagon master",
+      "player": {
+        "name": "Dead drover in harness"
+      },
       "status": "draft",
       "chassis": "solo",
       "reskinOf": "Raised ancestor guardian (a site's champion)",

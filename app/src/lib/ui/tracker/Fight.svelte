@@ -101,6 +101,9 @@
             <button role="radio" aria-checked={view.preset === id} disabled={busy} onclick={() => view.preset !== id && ev('fight.preset', { preset: id })}>{p.label}</button>
           {/each}
         </div>
+        <button type="button" class="show" class:on={view.shown !== false} aria-pressed={view.shown !== false} disabled={busy}
+          title="The turn order and how hurt each foe looks, in words, on the table display and players' phones"
+          onclick={() => ev('fight.show', { on: view.shown === false }, view.shown === false ? 'Players can see the turn order.' : 'Turn order hidden from players.')}>{view.shown !== false ? 'Players see it ✓' : 'Show players'}</button>
         {#if view.readout}<span class="xp">{view.readout.xp} XP · <b>{view.readout.band}</b></span>{/if}
       </div>
     </header>
@@ -297,6 +300,8 @@
   .head { padding: 0.8rem 1rem 0.6rem; display: flex; flex-direction: column; gap: 0.5rem; border-bottom: 1px solid #2a241d; }
   .title { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
   .round { color: #d4a650; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .show { min-height: 38px; font-size: 0.9rem; }
+  .show.on { border-color: #d4a650; color: #d4a650; }
   .presets { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
   .seg { display: flex; border: 1px solid #3a3128; border-radius: 8px; overflow: hidden; }
   .seg button { border: 0; border-radius: 0; background: none; color: #a89c88; min-height: 38px; padding: 0 0.7rem; }

@@ -346,6 +346,17 @@
     },
     "notes": {
       "$ref": "common.json#/$defs/text"
+    },
+    "player": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "The only fields players may ever be sent (the fight display). Everything else is DM-only.",
+      "properties": {
+        "name": {
+          "$ref": "common.json#/$defs/text",
+          "description": "What players call it on the fight display, before they learn more."
+        }
+      }
     }
   },
   "title": "Stat line: a homebrew enemy built from a Combat Toolkit chassis"

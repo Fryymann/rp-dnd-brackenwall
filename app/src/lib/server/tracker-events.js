@@ -72,6 +72,12 @@ export function trackerTypes({ need, isInt, isId }) {
       apply: (s, d) => { need(s.fight, 'No fight is running.'); s.fight.preset = d.preset; },
       describe: (d) => `Fight set to ${PRESETS[d.preset].label}`,
     },
+    // Whether the table display and phones show the fight (on by default).
+    'fight.show': {
+      check: (d) => need(typeof d.on === 'boolean', 'on is true or false.'),
+      apply: (s, d) => { need(s.fight, 'No fight is running.'); s.fight.shown = d.on; },
+      describe: (d) => (d.on ? 'Fight shown to the players' : 'Fight hidden from the players'),
+    },
     // The client works out who acts next (it knows the order); the server only records it.
     'fight.turn': {
       check: (d) => { need(typeof d.key === 'string', 'key names who acts.'); need(isInt(d.round, 1, 999), 'round is a number.'); },

@@ -1,6 +1,7 @@
 // What players may be sent, built on the server from an allowlist (AGENTS.md contract 3). Nothing
 // here copies a whole record: only a record's `player` block, the fog state of places the party
 // has seen, the party marker and the day and time. Signed-in players also get their own name.
+import { fightView } from '../tracker.js';
 
 // The fields each record type may show players; anything else in a player block is dropped too.
 const PLAYER_FIELDS = {
@@ -42,6 +43,35 @@ function playerDistrict(state, map) {
   };
 }
 
+// How hurt a foe looks, from the share of its hit points left. Players get the word, never numbers.
+export const HEALTH = Object.freeze([
+  { word: 'Unhurt', above: 1 },
+  { word: 'Scratched', above: 0.75 },
+  { word: 'Wounded', above: 0.5 },
+  { word: 'Bloodied', above: 0.25 },
+  { word: 'Near death', above: 0 },
+]);
+export function healthWord(hp, maxHp) {
+  if (hp <= 0) return 'Down';
+  if (hp >= maxHp) return 'Unhurt';
+  return HEALTH.find((h) => h.above < 1 && hp / maxHp > h.above)?.word ?? 'Near death';
+}
+
+// The fight as players may see it: the turn order (rows with initiative), who acts, and how hurt
+// each foe and ally looks. Foes go by their stat line's player name, else their creature type;
+// rows are keyed by position, so stat line IDs and names never leave the server.
+function playerFight(fight) {
+  if (!fight || fight.shown === false) return null;
+  const view = fightView(fight);
+  const rows = view.rows.filter((r) => r.init !== null).map((r, i) => {
+    const name = r.side === 'npc' ? r.line?.player?.name ?? r.line?.creatureType ?? 'Foe' : r.name;
+    const row = { id: `f${i}`, side: r.side, name, acting: view.turn === r.key };
+    if (r.side !== 'pc') row.members = r.members.map((m) => ({ label: m.label, health: healthWord(m.hp, r.maxHp) }));
+    return row;
+  });
+  return { round: view.round, started: Boolean(view.turn), rows, waiting: view.rows.length - rows.length };
+}
+
 // Which district a player screen shows: the one on the table display, else the one the party is in.
 export function shownDistrict(state, content) {
   if (state?.display?.view === 'district') return state.display.district;
@@ -79,6 +109,7 @@ export function playerView({ state, content, party = null, account = null, distr
     you: account?.role === 'player' ? { name: account.name, character: account.character ?? null } : null,
     display: state?.display?.view === 'district' ? 'district' : 'city',
     district: district ? playerDistrict(state, district) : null,
+    fight: playerFight(state?.fight),
   };
 }
 
