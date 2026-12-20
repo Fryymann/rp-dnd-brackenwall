@@ -97,6 +97,7 @@
     {
       "id": "BW-N56-06",
       "kind": "building",
+      "use": "watch",
       "parent": "EW",
       "name": "Central Watch House",
       "status": "draft",
@@ -130,6 +131,7 @@
     {
       "id": "BW-N39-L01",
       "kind": "building",
+      "use": "food",
       "parent": "EW",
       "name": "The Bent Nail",
       "status": "draft",
@@ -194,6 +196,7 @@
     {
       "id": "BW-N40-02",
       "kind": "building",
+      "use": "travel",
       "parent": "EW",
       "name": "Eastgate Carters’ Hall",
       "status": "draft",
@@ -238,6 +241,7 @@
     {
       "id": "BW-N37-08",
       "kind": "building",
+      "use": "shop",
       "parent": "EW",
       "name": "Street Lantern Store",
       "status": "draft",
@@ -265,6 +269,7 @@
     {
       "id": "BW-N37-06",
       "kind": "building",
+      "use": "shop",
       "parent": "EW",
       "name": "Glass and Lamp Shop",
       "status": "draft",
@@ -291,6 +296,7 @@
     {
       "id": "BW-N50-01",
       "kind": "building",
+      "use": "shop",
       "parent": "EW",
       "name": "Miners’ Supply Shop",
       "status": "draft",
@@ -318,6 +324,7 @@
     {
       "id": "BW-N38-12",
       "kind": "building",
+      "use": "shop",
       "parent": "EW",
       "name": "Leatherworker",
       "status": "draft",
@@ -345,6 +352,7 @@
     {
       "id": "BW-N36-10",
       "kind": "building",
+      "use": "shop",
       "parent": "EW",
       "name": "Old Town Provisioner",
       "status": "draft",
@@ -371,6 +379,7 @@
     {
       "id": "BW-N36-01",
       "kind": "building",
+      "use": "shop",
       "parent": "EW",
       "name": "Tailor and Cloth Shop",
       "status": "draft",
@@ -585,6 +594,7 @@
     {
       "id": "BW-N37-02",
       "kind": "building",
+      "use": "shop",
       "parent": "EW",
       "name": "Potter’s Shop",
       "status": "draft",
@@ -612,6 +622,7 @@
     {
       "id": "BW-N37-01",
       "kind": "building",
+      "use": "shop",
       "parent": "EW",
       "name": "Pot Mender",
       "status": "draft",
@@ -639,6 +650,7 @@
     {
       "id": "BW-N26-07",
       "kind": "building",
+      "use": "healing",
       "parent": "EW",
       "name": "North Ward Physic Pantry",
       "status": "draft",
@@ -662,6 +674,7 @@
     {
       "id": "BW-N38-07",
       "kind": "building",
+      "use": "food",
       "parent": "EW",
       "name": "East Ward Kitchen",
       "status": "draft",
@@ -689,6 +702,7 @@
     {
       "id": "BW-N28-08",
       "kind": "building",
+      "use": "other",
       "parent": "EW",
       "name": "East Ward Rest House",
       "status": "draft",
@@ -712,6 +726,7 @@
     {
       "id": "BW-N36-12",
       "kind": "building",
+      "use": "shop",
       "parent": "EW",
       "name": "Secondhand Goods Shop",
       "status": "draft",
@@ -738,6 +753,7 @@
     {
       "id": "BW-N39-02",
       "kind": "building",
+      "use": "faith",
       "parent": "EW",
       "name": "Wayside Shrine",
       "status": "draft",
@@ -761,6 +777,7 @@
     {
       "id": "BW-N49-03",
       "kind": "building",
+      "use": "travel",
       "parent": "EW",
       "name": "Eastgate Stables",
       "status": "draft",
@@ -784,6 +801,7 @@
     {
       "id": "BW-N49-04",
       "kind": "building",
+      "use": "other",
       "parent": "EW",
       "name": "Eastgate Public Privy",
       "status": "draft",
@@ -807,6 +825,7 @@
     {
       "id": "BW-N59-05",
       "kind": "building",
+      "use": "travel",
       "parent": "EW",
       "name": "Eastgate Cart House",
       "status": "draft",
@@ -831,6 +850,7 @@
     {
       "id": "BW-N50-02",
       "kind": "building",
+      "use": "watch",
       "parent": "EW",
       "name": "Eastern Gate Watch",
       "status": "draft",
@@ -854,6 +874,7 @@
     {
       "id": "BW-N16-08",
       "kind": "building",
+      "use": "healing",
       "parent": "EW",
       "name": "Town Infirmary",
       "status": "draft",
@@ -877,6 +898,7 @@
     {
       "id": "BW-N26-03",
       "kind": "building",
+      "use": "other",
       "parent": "EW",
       "name": "North Reading Room",
       "status": "draft",

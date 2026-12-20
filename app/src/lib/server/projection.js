@@ -25,7 +25,7 @@ function playerDistrict(state, map) {
   // Buildings go out by position only (b0, b1, ...): atlas addresses stay on the DM side.
   const slot = new Map(geo.buildings.map((b, i) => [b.id, `b${i}`]));
   const marks = recs.places.filter((p) => SEEN.has(fog[p.id]) && p.player?.name && slot.has(p.shape?.atlas))
-    .map((p) => ({ at: slot.get(p.shape.atlas), fog: fog[p.id], kind: p.kind === 'home' ? 'home' : 'building', ...pick(p.player, PLAYER_FIELDS.place) }));
+    .map((p) => ({ at: slot.get(p.shape.atlas), fog: fog[p.id], kind: p.kind === 'home' ? 'home' : 'building', use: p.kind === 'home' ? 'home' : p.use ?? 'other', ...pick(p.player, PLAYER_FIELDS.place) }));
   let party = null;
   if (state?.party?.scale === 'district') {
     const place = recs.places.find((p) => p.id === state.party.place) ?? recs.streets.find((p) => p.id === state.party.place);

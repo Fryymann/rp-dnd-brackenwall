@@ -421,6 +421,18 @@
           }
         }
       }
+    },
+    "use": {
+      "enum": [
+        "shop",
+        "food",
+        "watch",
+        "healing",
+        "faith",
+        "travel",
+        "other"
+      ],
+      "description": "A building only: what kind of place it is, for the map colours (shop, food and drink, watch, healing, shrine, travel, other). Players see it once the building is glimpsed."
     }
   },
   "title": "Place: a city, district, street, building, crawl, floor, room or passage"
