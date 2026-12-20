@@ -169,7 +169,7 @@
       {#if dm.crawls.length}
         <ul class="plain">{#each dm.crawls as c (c.id)}<li><b>{c.name}</b> <span class="tag">{c.status}</span> <a href="/crawl/{c.id}">Binder</a> · <a href="/crawl/{c.id}/brief">Brief</a></li>{/each}</ul>
       {:else}
-        <p class="sub">No crawls in content/ yet. Carters' Hall is written in milestone 7.</p>
+        <p class="sub">No crawls in content/crawls/.</p>
       {/if}
       <h3>Content</h3>
       {#if report.errors.length}

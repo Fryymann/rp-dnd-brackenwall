@@ -56,7 +56,7 @@ async function signIn(name, password, origin = base) {
   return { res, cookie: (res.headers.get('set-cookie') ?? '').split(';')[0] };
 }
 
-const DM_PATHS = ['/', '/binder', '/tracker', '/api/tracker/library', '/discoveries', '/map', '/api/core', '/api/state', '/api/stream', '/api/party-location'];
+const DM_PATHS = ['/', '/crawl/CH', '/crawl/CH/brief', '/crawl/CH/print', '/tracker', '/api/tracker/library', '/discoveries', '/map', '/api/core', '/api/state', '/api/stream', '/api/party-location'];
 const OPEN_PATHS = ['/play', '/display', '/display/map.png', '/api/play/state', '/api/health', '/login', '/manifest.webmanifest'];
 
 try {
@@ -156,14 +156,20 @@ try {
   assert.equal(dmNow.state.rounds.prompt.why, 'hour', `undo of "${lastText}" brings the prompt back`);
   await ev('rounds.dismiss', {});
   await ev('rounds.reset', {});
-  // The binder: no crawls without samples, so a list; an unknown crawl is a 404; rolls are logged.
-  assert.match(await (await get('/binder')).text(), /No crawls in content/);
+  // The binder: Carters' Hall is the only crawl, so the binder opens it; its brief renders; an
+  // unknown crawl is a 404; rolls are logged and search uses the floor's table.
+  const toCrawl = await get('/binder');
+  assert.ok([302, 303, 307].includes(toCrawl.status) && toCrawl.headers.get('location') === '/crawl/CH', `binder opens the only crawl (${toCrawl.status})`);
+  assert.match(await (await get('/crawl/CH')).text(), /Turntable vault/);
+  assert.match(await (await get('/crawl/CH/brief')).text(), /Ansel at the Waystone/);
   assert.equal((await get('/crawl/NOPE')).status, 404);
   assert.equal((await get('/crawl/NOPE', { accept: 'text/html' })).status, 404);
   assert.equal((await get('/crawl/NOPE/brief', { accept: 'text/html' })).status, 404);
   dmNow = await (await postJson('/api/binder/roll', { kind: 'reaction' })).json();
   assert.equal(dmNow.state.rolls[0].table, 'T-REACTION');
   assert.equal((await postJson('/api/binder/roll', { kind: 'nope' })).status, 400);
+  dmNow = await (await postJson('/api/binder/roll', { kind: 'search', floor: 'CH-F2', crawl: 'CH' })).json();
+  assert.equal(dmNow.state.rolls[0].table, 'T-CH-F2-SEARCH');
   const playClock = (await (await fetch(`${base}/api/play/state`)).json()).clock.time;
 
   // Leak scan: no DM-only content text in the open pages, open data, or any built browser file.

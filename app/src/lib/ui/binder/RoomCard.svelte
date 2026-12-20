@@ -59,7 +59,7 @@
         {#each room.layers as l, i (i)}
           <dt>{STEP[l.step]}</dt>
           <dd>
-            {#if l.step === 'notice' && l.passive}PP {l.passive}: {:else if l.skill}{l.skill} {l.dc ?? ''}{l.minutes ? ` · ${l.minutes} min` : ''}: {:else if l.minutes}{l.minutes} min: {/if}{l.text}
+            {#if l.step === 'notice' && l.passive}PP {l.passive}:{:else if l.skill}{l.skill} {l.dc ?? ''}{l.minutes ? ` · ${l.minutes} min` : ''}:{:else if l.minutes}{l.minutes} min:{/if}{' '}{l.text}
             {#if l.carries}
               <label class="carry"><input type="checkbox" checked={found(l.carries)} disabled={busy} onchange={(e) => ev('tick.set', { record: l.carries, tick: 'found', on: e.currentTarget.checked })} /> {name(l.carries)} found</label>
             {/if}

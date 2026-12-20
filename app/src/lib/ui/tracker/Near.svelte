@@ -21,7 +21,7 @@
     {#if near.here}
       <div class="where">Party in the <b>{near.here.name}</b>{near.here.floor ? ` · ${near.here.floor}` : ''}</div>
     {:else}
-      <div class="where">The party is not in a crawl place. The binder (next milestone) moves them room to room.</div>
+      <div class="where">The party is not in a crawl place. Use Party here on a room card in the binder, or drag the party marker.</div>
     {/if}
   </header>
 

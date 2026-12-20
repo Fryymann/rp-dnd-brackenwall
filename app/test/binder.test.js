@@ -12,7 +12,7 @@ const content = loadContent(join(import.meta.dirname, '../../content'), { sample
 const seq = (...xs) => { let i = 0; return () => xs[i++ % xs.length]; };
 
 test('crawl list and bundle: floors in order, rooms on each, the crawl\'s records', () => {
-  assert.deepEqual(crawlList(content).map((c) => c.id), ['SM']);
+  assert.deepEqual(crawlList(content).map((c) => c.id).sort(), ['CH', 'SM']);
   const b = crawlBundle(content, 'SM', { size: 2, level: 6 });
   assert.deepEqual(b.floors.map((f) => f.id), ['SM-F1', 'SM-F2']);
   assert.equal(b.floors[0].rooms.length, 5);

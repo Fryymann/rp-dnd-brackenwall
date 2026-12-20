@@ -129,8 +129,16 @@ laptop shows the same fight within a second, and **Just happened** on Home can u
 - **Near.** Exits from the party's room with their scouting lines, alarms and timers you add, loot
   left in rooms already entered, and the guide switch (Edge).
 
-To try it before Carters' Hall exists, run with `BW_SAMPLES=1` and the sample crawl's encounters
-appear in the list.
+Carters' Hall's encounters are in the list. `BW_SAMPLES=1` adds the sample crawl's too.
+
+## Carters' Hall
+
+The pilot crawl is `content/crawls/carters-hall.json`: three floors (the Lower Stores, the Drivers'
+Rest, the Waystone), 18 rooms, two ways in (the lower stores key's hidden arch, and the North
+Freight Street culvert), spines of 7 and 8 rooms to the captives' vault, five planned fights, four
+traps, two hazards, four secrets, two shortcuts, three people to talk to, the Hesketh plaque and
+Pim quests, nine lore facts, about 300 gp, and Ansel's harness bell. It is built from the lore Ian
+approved on Dec 19 and stays `draft` until he has read the binder and the brief.
 
 ## Where it is saved
 
