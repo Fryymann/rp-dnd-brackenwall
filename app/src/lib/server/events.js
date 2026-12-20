@@ -63,6 +63,15 @@ const TYPES = {
     },
     describe: (d, ctx) => `${ctx.name(d.record)} ${d.on ? '' : 'not '}${d.tick}`,
   },
+  // What the table display shows: the city picture, or one district's map.
+  'display.set': {
+    check: (d, ctx) => {
+      need(['city', 'district'].includes(d.view), 'view is city or district.');
+      if (d.view === 'district') need(isId(d.district) && ctx.known(d.district), `Unknown district: ${d.district}`);
+    },
+    apply: (s, d) => { s.display = d.view === 'district' ? { view: 'district', district: d.district } : { view: 'city' }; },
+    describe: (d, ctx) => (d.view === 'district' ? `Table display: ${ctx.name(d.district)} map` : 'Table display: city map'),
+  },
   ...trackerTypes({ need, isInt, isId }),
 };
 
@@ -72,7 +81,7 @@ const blank = () => ({
   minute: 0, bell: null, party: null, fog: {}, ticks: {},
   fight: null, lastFight: null, pcs: {}, budgetParty: null,
   rounds: { round: 0, pool: 0, prompt: null, log: [], lastRoll: null },
-  guide: false, near: [], rolls: [],
+  guide: false, near: [], rolls: [], display: { view: 'city' },
 });
 
 export function openEvents(db, { now = Date.now } = {}) {

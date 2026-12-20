@@ -29,7 +29,7 @@ test('open and closed by the campaign clock', () => {
 test('the slice the pilot walks through, every building on the atlas', () => {
   const ids = ward.map((p) => p.id).sort();
   for (const id of ['BW-N56-06', 'BW-N39-L01', 'BW-N40-02', 'BW-N57-11', 'BW-N27-10', 'BW-N37-08', 'BW-N37-06', 'BW-N50-01', 'BW-N38-12', 'BW-N36-10', 'BW-N36-01']) assert.ok(ids.includes(id), id);
-  for (const p of ward) {
+  for (const p of ward.filter((x) => x.kind !== 'street')) {
     assert.ok(atlasIds.has(p.id), `${p.id} is on Map A v4`);
     assert.equal(p.shape.atlas, p.id);
     if (p.kind === 'building') assert.ok(p.hours, `${p.name} has hours`);

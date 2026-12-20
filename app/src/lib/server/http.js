@@ -4,6 +4,7 @@ import { getMap } from './map.js';
 import { playerView } from './projection.js';
 import { nearView } from './crawl.js';
 import { budgetParty } from '../tracker.js';
+import { districtList, districtRecords, geometryFor } from './district.js';
 
 export const refuse = (status, error) => Response.json({ error }, { status, headers: { 'cache-control': 'no-store' } });
 export const json = (body) => Response.json(body, { headers: { 'cache-control': 'no-store' } });
@@ -34,6 +35,7 @@ export function dmState() {
     content: core.contentReport(),
     crawls: (core.content()?.byType.place ?? []).filter((e) => e.record.kind === 'crawl').map((e) => ({ id: e.id, name: e.record.name, status: e.record.status ?? 'draft' })),
     ward: wardList(core.content()),
+    districts: districtList(core.content()),
     players: core.auth.players(),
     members: core.party(),
     budgetParty: budgetParty(state, core.party()),
@@ -45,7 +47,14 @@ export function dmState() {
 }
 
 // Everything a player screen may see (see projection.js).
-export const playerState = (account) => playerView({ state: getCore().events.state(), content: getCore().content(), party: getMap().location.get(), account });
+export function districtMapOf(content, id) {
+  const geo = geometryFor(content, id);
+  return geo ? { geo, recs: districtRecords(content, id) } : null;
+}
+export function playerState(account) {
+  const content = getCore().content();
+  return playerView({ state: getCore().events.state(), content, party: getMap().location.get(), account, districtMap: (id) => districtMapOf(content, id) });
+}
 
 // Server-Sent Events: sends `payload()` now and after every change, with a keep-alive comment so
 // phones and proxies do not drop a quiet connection.

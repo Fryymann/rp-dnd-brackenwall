@@ -113,6 +113,41 @@
             }
           },
           "title": "Atlas shape"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "atlasBlocks"
+          ],
+          "title": "Atlas blocks",
+          "properties": {
+            "atlasBlocks": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "pattern": "^BW-[A-Z][0-9]+$"
+              },
+              "description": "A district drawn from these atlas blocks (block_id in assets/DM-Only/A-v4-street-atlas.coords.json): every building in them, and the streets that touch them."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "atlasStreet"
+          ],
+          "title": "Atlas street",
+          "properties": {
+            "atlasStreet": {
+              "type": "string",
+              "pattern": "^[A-Z]+[0-9]+$",
+              "description": "Street ID in the atlas (streets[].id), such as NR5 for Eastgate Street."
+            }
+          }
         }
       ]
     },
@@ -359,6 +394,31 @@
         },
         "what": {
           "$ref": "common.json#/$defs/text"
+        }
+      }
+    },
+    "days": {
+      "type": "array",
+      "description": "A district only: how it looks with this many days left to the festival bell.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "left",
+          "text"
+        ],
+        "properties": {
+          "left": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 30
+          },
+          "text": {
+            "$ref": "common.json#/$defs/text"
+          },
+          "pressure": {
+            "$ref": "common.json#/$defs/text"
+          }
         }
       }
     }

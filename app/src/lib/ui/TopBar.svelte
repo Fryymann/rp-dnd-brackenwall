@@ -8,7 +8,7 @@
     { href: '/binder', label: 'Binder' },
     { href: '/tracker', label: 'Tracker' },
     { href: '/discoveries', label: 'Discoveries' },
-    { href: '/map', label: 'Party map' },
+    { href: '/map', label: 'Map' },
   ];
   const here = (href) => (href === '/' ? page.url.pathname === '/' : page.url.pathname.startsWith(href) || (href === '/binder' && page.url.pathname.startsWith('/crawl/')));
   const urgent = $derived(clock?.daysToBell !== null && clock?.daysToBell !== undefined && clock.daysToBell <= 2);
