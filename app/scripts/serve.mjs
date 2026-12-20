@@ -49,6 +49,17 @@ server.listen(port, host, () => {
   console.log(`Brackenwall is listening on ${where.join('  ')}`);
 });
 
-const stop = () => server.close(() => process.exit(0));
+// server.close() alone waits for every open connection, and the live-update streams never end, so a
+// restart used to hang until systemd killed the process (90 s). Stop taking requests, drop idle
+// connections now, give requests in flight 2 s, then drop the streams (open pages reconnect).
+let stopping = false;
+const stop = () => {
+  if (stopping) return;
+  stopping = true;
+  server.close(() => process.exit(0));
+  server.closeIdleConnections();
+  setTimeout(() => server.closeAllConnections(), 2000);
+  setTimeout(() => process.exit(0), 5000);
+};
 process.on('SIGTERM', stop);
 process.on('SIGINT', stop);
