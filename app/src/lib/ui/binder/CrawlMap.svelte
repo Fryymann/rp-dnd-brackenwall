@@ -71,8 +71,26 @@
     for (const m of rooms) for (const x of m.r.exits ?? []) if (x.at && !seen.has(x.id ?? `${m.r.id}-${x.to}`)) seen.set(x.id ?? `${m.r.id}-${x.to}`, { ...x, from: m.r.id });
     return [...seen.values()].filter((d) => d.kind !== 'secret' || layers.secrets || st.ticks[d.id]?.found);
   });
-  // Stairs and shafts lead off the floor: a note in the room.
-  const offFloor = (r) => (r.exits ?? []).filter((x) => !x.at && (x.kind === 'stairs' || x.kind === 'shaft' || x.kind === 'passage'));
+  // Ways off this floor (stairs, shafts, a secret well): a labelled pill in the room saying up or
+  // down and to where. Secret ones show with the Secrets layer or once found.
+  const levelOf = $derived(Object.fromEntries(bundle.floors.flatMap((f, i) => f.rooms.map((r) => [r.id, f.level ?? i + 1]))));
+  const floorLevel = $derived(floor.level ?? bundle.floors.findIndex((f) => f.id === floor.id) + 1);
+  function offFloor(r) {
+    return (r.exits ?? []).filter((x) => !x.at && levelOf[x.to] !== undefined && levelOf[x.to] !== floorLevel)
+      .filter((x) => x.kind !== 'secret' || layers.secrets || st.ticks[x.id]?.found)
+      .map((x) => {
+        const up = levelOf[x.to] < floorLevel;
+        const what = x.kind === 'shaft' ? (x.oneWay ? 'Chute' : 'Shaft') : x.kind === 'secret' ? 'Secret way' : 'Stairs';
+        const lock = x.lock && x.lock.kind !== 'none' ? ` (${x.lock.kind})` : '';
+        const to = bundle.names[x.to] ?? x.to;
+        return { id: x.id ?? x.to, secret: x.kind === 'secret', up, text: `${up ? '▲' : '▼'} ${what} ${up ? 'up' : 'down'} to ${to}${x.oneWay ? ', one way' : ''}${lock}`, short: `${up ? '▲' : '▼'} ${to}${lock}` };
+      });
+  }
+  const isEntrance = (r) => (bundle.crawl.entrances ?? []).includes(r.id);
+  const isGoal = (r) => bundle.crawl.goal === r.id;
+  // A pill of text that fits the room: cut with an ellipsis, full text on hover.
+  // The long label if it fits the room, else the short one, which may run past a small room's wall.
+  const fit = (text, width, short = text) => (text.length * 5.7 + 16 <= width ? text : short);
 
   // Dragging: the party marker into a room, or the mat window around the floor.
   let svg = $state(null);
@@ -119,7 +137,7 @@
 
   {#each rooms as m (m.r.id)}
     {@const fog = fogOf(m.r.id)}
-    <g class="room {fog}" class:here={m.r.id === partyRoom} class:sel={m.r.id === selected} class:spine={m.r.spine}
+    <g class="room {fog}" class:entry={isEntrance(m.r)} class:goalroom={isGoal(m.r)} class:here={m.r.id === partyRoom} class:sel={m.r.id === selected} class:spine={m.r.spine}
       role="button" tabindex="0" aria-label="{m.r.name}, {fog}{m.r.id === partyRoom ? ', party here' : ''}"
       onclick={() => onselect?.(m.r.id)} onkeydown={(e) => key(e, m.r.id)}>
       {#if layers.secrets && hasUnfoundSecret(m.r)}
@@ -129,6 +147,15 @@
       {#each m.cells as [x, y] (`g${x},${y}`)}<rect x={x * CELL} y={y * CELL} width={CELL} height={CELL} fill="url(#grid)" pointer-events="none" />{/each}
       <path d={m.path} class="wall" />
       <text x={m.x0 * CELL + 7} y={m.y0 * CELL + 16} class="name">{m.r.name}</text>
+      {#if isEntrance(m.r) || isGoal(m.r)}
+        {@const w = (m.x1 - m.x0) * CELL - 12}
+        {@const label = isEntrance(m.r) ? `➜ WAY IN${m.r.wayIn ? `: ${m.r.wayIn}` : ''}` : '★ GOAL: the captives'}
+        {@const t = fit(label, w, isEntrance(m.r) ? '➜ WAY IN' : '★ GOAL')}
+        <g class="pill {isEntrance(m.r) ? 'in' : 'goal'}" pointer-events="none">
+          <rect x={m.x0 * CELL + 6} y={m.y0 * CELL + (ahead.has(m.r.id) ? 46 : 24)} width={t.length * 5.7 + 16} height="18" rx="4" /><title>{label}</title>
+          <text x={m.x0 * CELL + 13} y={m.y0 * CELL + (ahead.has(m.r.id) ? 59 : 37)}>{t}</text>
+        </g>
+      {/if}
       {#if ahead.has(m.r.id)}
         {@const room = Math.floor(((m.x1 - m.x0) * CELL - 26) / 5.6)}
         {@const t = ahead.get(m.r.id).length > room ? `${ahead.get(m.r.id).slice(0, Math.max(4, room - 1))}…` : ahead.get(m.r.id)}
@@ -141,8 +168,13 @@
         {#each [layers.people && (m.r.encounter && !st.ticks[m.r.encounter]?.done ? '⚔' : m.r.people?.length ? '☺' : ''), layers.traps && (m.r.features ?? []).some((f) => f.kind === 'trap' || f.kind === 'hazard') && !st.ticks[m.r.id]?.sprung ? '⚠' : '', layers.loot && m.r.loot?.length && !st.ticks[m.r.id]?.looted ? '◆' : ''].filter(Boolean) as mark, i (i)}
           <text x={m.x1 * CELL - 10 - i * 16} y={m.y1 * CELL - 8} class="mark mark-{mark === '⚠' ? 'trap' : mark === '◆' ? 'loot' : 'who'}" text-anchor="end">{mark}</text>
         {/each}
-        {#each offFloor(m.r) as x (x.to)}
-          <text x={m.x0 * CELL + 7} y={m.y1 * CELL - 8} class="stair">{x.kind === 'shaft' ? '⇕' : '⇅'} {bundle.names[x.to] ?? x.to}</text>
+        {#each offFloor(m.r) as x, i (x.id)}
+          {@const w = (m.x1 - m.x0) * CELL - 44}
+          {@const t = fit(x.text, w, x.short)}
+          <g class="pill way" class:secret={x.secret}>
+            <rect x={m.x0 * CELL + 6} y={m.y1 * CELL - 24 - i * 21} width={t.length * 5.7 + 16} height="18" rx="4" /><title>{x.text}</title>
+            <text x={m.x0 * CELL + 13} y={m.y1 * CELL - 11 - i * 21}>{t}</text>
+          </g>
         {/each}
       </g>
     </g>
@@ -177,6 +209,14 @@
     </g>
   {/if}
 </svg>
+<ul class="key" aria-label="Map key">
+  <li><i class="k in"></i>Way in from outside</li>
+  <li><i class="k way"></i>▲▼ Stairs or shaft to another floor</li>
+  <li><i class="k door"></i>Door or opening</li>
+  <li><i class="k locked"></i>Locked or barred</li>
+  <li><i class="k secret"></i>Secret (Secrets layer)</li>
+  {#if bundle.crawl.goal && bundle.floors.some((f) => f.id === floor.id && f.rooms.some((r) => r.id === bundle.crawl.goal))}<li><i class="k goal"></i>Goal</li>{/if}
+</ul>
 {#if mat}
   <div class="matkey" role="status">
     <b>Mat window</b> · 25 × 25, keep the outer 2 clear.
@@ -206,7 +246,27 @@
   .mark-who { fill: #e8dfcf; }
   .mark-trap { fill: #e0655a; }
   .mark-loot { fill: #d4a650; }
-  .stair { font: 600 10px Inter, system-ui, sans-serif; fill: #b5d0ea; }
+  .pill rect { stroke-width: 1.2; }
+  .pill text { font: 700 10px Inter, system-ui, sans-serif; }
+  .pill.way rect { fill: #16222e; stroke: #7fb0e0; }
+  .pill.way text { fill: #cfe4f7; }
+  .pill.way.secret rect { fill: #2a2218; stroke: #d4a650; stroke-dasharray: 3 2; }
+  .pill.way.secret text { fill: #f0d79c; }
+  .pill.in rect { fill: #15281c; stroke: #6fcf8f; }
+  .pill.in text { fill: #c8f0d4; }
+  .pill.goal rect { fill: #2e1614; stroke: #e0655a; }
+  .pill.goal text { fill: #fbd5cf; }
+  .room.entry .wall { stroke: #6fcf8f; stroke-width: 3; }
+  .room.goalroom .wall { stroke: #e0655a; stroke-width: 3; }
+  .key { list-style: none; margin: 0; padding: 0.45rem 0.8rem; display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; font-size: 0.82rem; color: #c9bfae; border-top: 1px solid #2a241d; }
+  .key li { display: inline-flex; align-items: center; gap: 0.35rem; }
+  .k { display: inline-block; width: 0.85rem; height: 0.85rem; border-radius: 3px; box-sizing: border-box; }
+  .k.in { background: #15281c; border: 2px solid #6fcf8f; }
+  .k.way { background: #16222e; border: 2px solid #7fb0e0; }
+  .k.door { background: #14110f; border: 2px solid #8a7350; }
+  .k.locked { background: #3a1d19; border: 2px solid #e0655a; }
+  .k.secret { background: #2a2218; border: 2px dashed #d4a650; }
+  .k.goal { background: #2e1614; border: 2px solid #e0655a; }
   .door { fill: #14110f; stroke: #8a7350; stroke-width: 1.5; }
   .door.locked { fill: #3a1d19; stroke: #e0655a; }
   .door.secret { fill: #2a2218; stroke: #d4a650; stroke-dasharray: 2 2; }

@@ -433,6 +433,10 @@
         "other"
       ],
       "description": "A building only: what kind of place it is, for the map colours (shop, food and drink, watch, healing, shrine, travel, other). Players see it once the building is glimpsed."
+    },
+    "wayIn": {
+      "$ref": "common.json#/$defs/text",
+      "description": "A crawl entrance room only: where the way in comes from, in a few words (shown on the map)."
     }
   },
   "title": "Place: a city, district, street, building, crawl, floor, room or passage"
