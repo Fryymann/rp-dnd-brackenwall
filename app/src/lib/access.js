@@ -9,6 +9,8 @@ const ALWAYS_OPEN = [
   /^\/api\/play(\/.*)?$/,
   /^\/api\/health\/?$/,
 ];
+// The versioned API for other programs, such as a player's own character sheet: an API key, not a sign-in.
+const API = [/^\/api\/v1(\/.*)?$/];
 const DISPLAY = [/^\/display(\/.*)?$/];
 
 // SvelteKit's own client files (built JavaScript and CSS) and the web manifest carry no campaign data.
@@ -21,16 +23,18 @@ export function moved(pathname) {
   return null;
 }
 
-// 'open', 'dm', or 'display' (open unless BW_OPEN_DISPLAY=0, then DM only).
+// 'open', 'dm', 'api' (an API key, or the DM), or 'display' (open unless BW_OPEN_DISPLAY=0, then DM only).
 export function levelFor(pathname) {
   if (ASSETS.some((r) => r.test(pathname)) || ALWAYS_OPEN.some((r) => r.test(pathname))) return 'open';
   if (DISPLAY.some((r) => r.test(pathname))) return 'display';
+  if (API.some((r) => r.test(pathname))) return 'api';
   return 'dm';
 }
 
-export function allowed(pathname, user, { openDisplay = true } = {}) {
+export function allowed(pathname, user, { openDisplay = true, apiKey = null } = {}) {
   const level = levelFor(pathname);
   if (level === 'open') return true;
   if (level === 'display' && openDisplay) return true;
+  if (level === 'api' && apiKey) return true;
   return user?.role === 'dm';
 }

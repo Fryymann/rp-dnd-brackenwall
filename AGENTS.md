@@ -108,7 +108,8 @@ resources/           LEGACY intake from the first Codex pack; see below
    (a Raspberry Pi 5, Callisto as fallback) on plain HTTP, local only. Every route is DM-only and
    behind the login unless it is opened on purpose; the table display and the players' view are
    open. Open routes are built from an allowlist of player fields on the server (contract 3), and a
-   test checks that no DM-only text reaches them.
+   test checks that no DM-only text reaches them. `/api/v1` is for players' own programs (Ian,
+   2026-12-21): it needs an API key and serves player-safe data only.
 
 ## Working rules
 

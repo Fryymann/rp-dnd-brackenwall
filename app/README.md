@@ -17,6 +17,7 @@ Build spec: [`docs/2026-12-19-table-tools-build-spec.md`](../docs/2026-12-19-tab
 | `/map` | DM | the city picture: put the party marker on it |
 | `/display` | open | the table display: the city picture and marker, or the district map when the DM shows it, plus the turn order during a fight (`BW_OPEN_DISPLAY=0` puts it behind the DM sign-in) |
 | `/play` | open | the players' phone view: the turn order during a fight, day, time, the district map (walked streets and seen places only), places they have seen |
+| `/api/v1/…` | API key | data for other programs, such as a player's own character sheet: see [The API](#the-api) |
 
 Everything is DM only unless [`src/lib/access.js`](src/lib/access.js) lists it as open. Player
 screens are sent only what [`src/lib/server/projection.js`](src/lib/server/projection.js) allows.
@@ -226,6 +227,35 @@ traps, two hazards, four secrets, two shortcuts, three people to talk to, the He
 Pim quests, nine lore facts, about 300 gp, and Ansel's harness bell. It is built from the lore Ian
 approved on Dec 19 and stays `draft` until he has read the binder and the brief.
 
+## The API
+
+For programs outside the app. Every request sends a key: `Authorization: Bearer <key>`. All answers
+are JSON; an error is `{ "error": "what went wrong" }`. Web pages on any site may call it.
+
+| Request | Answer |
+| --- | --- |
+| `GET /api/v1/characters` | `{ "characters": [{ "id", "name", "player", "className", "level", "exportedAt" }] }` |
+| `GET /api/v1/characters/<id>` | the newest D&D Beyond export of that character, exactly as exported; `<id>` is the D&D Beyond character ID |
+
+```bash
+curl -H "Authorization: Bearer $KEY" http://brackenwall.local:4850/api/v1/characters/173864588
+```
+
+`401` means the key is missing or wrong, `404` that no player character has that ID. An export is
+about 800 KB: keep the `ETag` it came with and send it back as `If-None-Match`, and the answer is an
+empty `304` until there is a newer export.
+
+Only player characters are served (people with a `pc` block in `content/library/people.json`), never
+the DM's on-hand characters. New exports show after a restart or **Reload content** on Home.
+
+**Keys.** Make one with `openssl rand -hex 24` and add it to `BW_API_KEYS` as `ryan:<key>`, with
+commas between several, then restart. Remove it and restart to turn it off. A key opens `/api/v1`
+only, never a DM page. A key written into a web page can be read by anyone who opens that page.
+
+**Adding an endpoint.** Put it under `src/routes/api/v1/`; the key check and cross-site headers
+already cover that path. Build the answer from named player-safe fields, as `characters.js` and
+`projection.js` do, and add it to the smoke test. Change `v1` answers only by adding fields.
+
 ## Where it is saved
 
 In `app/data/`: `brackenwall.db` (sign-ins and the event log), `tracker.db` (discoveries) and
@@ -259,6 +289,7 @@ npm run dev         # http://127.0.0.1:4850
 | `BW_HOST` | `127.0.0.1`; `0.0.0.0` for the home network |
 | `PORT` | `4850` |
 | `BW_OPEN_DISPLAY` | `1`; `0` puts `/display` behind the DM sign-in |
+| `BW_API_KEYS` | none: only the DM can use `/api/v1`; `name:key,name:key` |
 | `BW_CONTENT_DIR` | `../content` |
 | `BW_EXPORTS_DIR` | `../dnd_beyond_exports` |
 | `BW_SAMPLES` | `0`; `1` also loads `content/samples/` to try the tracker |
