@@ -1,6 +1,7 @@
 // Who may open which path. Deny by default: a path is DM only unless it is listed here as open.
 // AGENTS.md contract 7: the table display and the players' view are open on the home network;
-// everything else needs the DM login. On a public address (BW_PUBLIC=1) both need a sign-in too.
+// everything else needs the DM login. Callers from outside the home need a
+// sign-in for both (hooks.server.js passes openDisplay and openPlay as false).
 
 const ALWAYS_OPEN = [
   /^\/login\/?$/,
@@ -22,8 +23,8 @@ export function moved(pathname) {
   return null;
 }
 
-// 'open', 'dm', 'api' (an API key, or the DM), 'play' (open unless BW_OPEN_PLAY=0, then any sign-in),
-// or 'display' (open unless BW_OPEN_DISPLAY=0, then DM only).
+// 'open', 'dm', 'api' (an API key, or the DM), 'play' (open at home; any sign-in from outside),
+// or 'display' (open at home unless BW_OPEN_DISPLAY=0; otherwise DM only).
 export function levelFor(pathname) {
   if (ASSETS.some((r) => r.test(pathname)) || ALWAYS_OPEN.some((r) => r.test(pathname))) return 'open';
   if (DISPLAY.some((r) => r.test(pathname))) return 'display';

@@ -53,7 +53,7 @@ export function dmState() {
     samples: core.samples,
     marker: getMap().location.get(),
     openDisplay: core.openDisplay,
-    openPlay: core.openPlay,
+    outside: core.outside,
     minPassword: core.auth.minPassword,
   };
 }

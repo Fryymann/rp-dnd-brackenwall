@@ -5,9 +5,8 @@
 //   BW_DM_PASSWORD  the DM login (the DM account is made or updated from it on start)
 //   BW_OPEN_DISPLAY 0 puts the table display behind the DM login (default: open)
 //   BW_EXPORTS_DIR  the D&D Beyond exports (default ../dnd_beyond_exports)
-//   BW_OPEN_PLAY    0 puts the players' view behind a sign-in, a player's or the DM's (default: open)
-//   BW_PUBLIC       1 when the app is on a public address behind HTTPS: the display and the players'
-//                   view need a sign-in unless set open, and player passwords need 8 characters
+//   BW_PUBLIC_PORT  set when the app is also reached from outside (serve.mjs): player passwords then
+//                   need 8 characters
 //   BW_API_KEYS     keys for /api/v1, as name:key,name:key (default: none, so only the DM can use it)
 //   BW_SAMPLES      1 also loads content/samples/, to try the tools on the sample crawl
 import { DatabaseSync } from 'node:sqlite';
@@ -22,11 +21,11 @@ import { openEvents } from './events.js';
 import { partyFrom, readExports } from './party.js';
 import { subIds } from './binder.js';
 
-export function createCore({ dataDir, contentDir, exportsDir = null, dmPassword, openDisplay = true, openPlay = true, minPassword = 4, apiKeys = '', samples = false, now = Date.now }) {
+export function createCore({ dataDir, contentDir, exportsDir = null, dmPassword, openDisplay = true, outside = false, apiKeys = '', samples = false, now = Date.now }) {
   mkdirSync(dataDir, { recursive: true });
   const db = new DatabaseSync(resolve(dataDir, 'brackenwall.db'));
   db.exec('PRAGMA journal_mode = WAL; PRAGMA synchronous = FULL; PRAGMA foreign_keys = ON;');
-  const auth = openAuth(db, { now, minPassword });
+  const auth = openAuth(db, { now, minPassword: outside ? 8 : 4 });
   const events = openEvents(db, { now });
   auth.ensureDm(dmPassword);
   const keys = openApiKeys(apiKeys);
@@ -62,7 +61,7 @@ export function createCore({ dataDir, contentDir, exportsDir = null, dmPassword,
   const changed = () => { const seq = events.seq(); for (const fn of listeners) { try { fn(seq); } catch {} } };
 
   return {
-    auth, events, openDisplay, openPlay,
+    auth, events, openDisplay, outside,
     content: () => content,
     contentReport: () => contentReport,
     samples,
@@ -84,8 +83,6 @@ export function createCore({ dataDir, contentDir, exportsDir = null, dmPassword,
 
 let core = null;
 export function getCore() {
-  const isPublic = process.env.BW_PUBLIC === '1';
-  const open = (setting) => (setting ? setting !== '0' : !isPublic);
   core ||= createCore({
     dataDir: resolve(process.env.BW_DATA_DIR || 'data'),
     contentDir: resolve(process.env.BW_CONTENT_DIR || '../content'),
@@ -93,9 +90,8 @@ export function getCore() {
     samples: process.env.BW_SAMPLES === '1',
     dmPassword: process.env.BW_DM_PASSWORD || '',
     apiKeys: process.env.BW_API_KEYS || '',
-    openDisplay: open(process.env.BW_OPEN_DISPLAY),
-    openPlay: open(process.env.BW_OPEN_PLAY),
-    minPassword: isPublic ? 8 : 4,
+    openDisplay: process.env.BW_OPEN_DISPLAY !== '0',
+    outside: Boolean(process.env.BW_PUBLIC_PORT),
   });
   return core;
 }

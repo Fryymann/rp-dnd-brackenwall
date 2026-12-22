@@ -218,7 +218,7 @@
 
     <section class="card wide" aria-labelledby="h-players">
       <h2 id="h-players">Player sign-ins</h2>
-      <p class="sub">{dm.openPlay ? 'Optional. Players see the same open view either way; signing in adds their name.' : 'Players need one to open the player view.'} The table display {dm.openDisplay ? 'is open' : 'needs the DM sign-in'}.</p>
+      <p class="sub">Optional at home, where players see the same open view either way; signing in adds their name. The table display {dm.openDisplay ? 'is open on the home network' : 'needs the DM sign-in'}.{dm.outside ? ' From outside, players need a sign-in for the player view.' : ''}</p>
       {#if dm.players.length}
         <ul class="plain players">
           {#each dm.players as p (p.id)}

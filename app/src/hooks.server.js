@@ -20,13 +20,16 @@ export async function handle({ event, resolve }) {
   const forPrograms = levelFor(pathname) === 'api';
   if (forPrograms && event.request.method === 'OPTIONS') return new Response(null, { status: 204, headers: PREFLIGHT });
 
+  // serve.mjs marks what came through the HTTPS front as https; everything at home is plain http.
+  const outside = event.url.protocol === 'https:';
+  event.locals.outside = outside;
   const core = getCore();
   const token = event.cookies.get(COOKIE);
   event.locals.account = token ? core.auth.accountFor(token) : null;
   event.locals.token = token ?? null;
 
   const apiKey = forPrograms ? core.apiKeyHolder(event.request.headers.get('authorization')) : null;
-  if (!allowed(pathname, event.locals.account, { openDisplay: core.openDisplay, openPlay: core.openPlay, apiKey })) {
+  if (!allowed(pathname, event.locals.account, { openDisplay: core.openDisplay && !outside, openPlay: !outside, apiKey })) {
     if (forPrograms) return Response.json({ error: 'Send your API key as "Authorization: Bearer <key>".' }, { status: 401, headers: { ...CORS, 'www-authenticate': 'Bearer', 'cache-control': 'no-store' } });
     const api = pathname.startsWith('/api/') || !(event.request.headers.get('accept') ?? '').includes('text/html');
     if (api) return Response.json({ error: 'Sign in first.' }, { status: 401, headers: { 'cache-control': 'no-store' } });

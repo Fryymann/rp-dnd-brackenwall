@@ -240,21 +240,32 @@ try {
   assert.equal((await fetch(`${base}/play`)).status, 200);
   await kill();
 
-  // On a public address (behind an HTTPS proxy): only the sign-in, health and the keyed API answer a
-  // stranger, the sign-in cookie is HTTPS only, and one address's wrong tries do not lock out another.
-  await start('scripts/serve.mjs', { BW_PUBLIC: '1', BW_OPEN_DISPLAY: '' });
-  for (const p of ['/', '/play', '/display', '/api/play/state', '/api/play/stream', '/api/v1/characters']) assert.equal((await fetch(base + p)).status, 401, `${p} on a public address`);
-  assert.equal((await fetch(`${base}/api/health`)).status, 200);
-  assert.equal((await api('/api/v1/characters')).status, 200);
-  const from = (address, password) => fetch(`${base}/login`, {
+  // Callers from outside come in on a second port, behind an HTTPS proxy: only the sign-in, health and
+  // the keyed API answer a stranger there, the cookie is HTTPS only, and one address's wrong tries do
+  // not lock out another. The home port stays as it was.
+  const probe2 = createServer().listen(0, '127.0.0.1');
+  await once(probe2, 'listening');
+  const outPort = probe2.address().port;
+  probe2.close();
+  await start('scripts/serve.mjs', { BW_PUBLIC_PORT: String(outPort) });
+  const out = `http://127.0.0.1:${outPort}`;
+  for (const p of ['/', '/play', '/display', '/api/play/state', '/api/play/stream', '/api/v1/characters']) assert.equal((await fetch(out + p)).status, 401, `${p} from outside`);
+  for (const p of ['/play', '/display']) assert.equal((await fetch(base + p, { headers: { 'x-brackenwall-proto': 'https' } })).status, 200, `${p} at home`);
+  assert.equal((await fetch(`${out}/play`, { headers: { 'x-brackenwall-proto': 'http' } })).status, 401, 'a caller cannot claim to be at home');
+  assert.equal((await fetch(`${out}/api/health`)).status, 200);
+  assert.equal((await fetch(`${out}/api/v1/characters`, { headers: { authorization: `Bearer ${API_KEY}` } })).status, 200);
+  const from = (address, password) => fetch(`${out}/login`, {
     method: 'POST', redirect: 'manual', body: new URLSearchParams({ name: 'DM', password }),
-    headers: { 'content-type': 'application/x-www-form-urlencoded', accept: 'text/html', origin: base.replace('http:', 'https:'), 'x-forwarded-for': address },
+    headers: { 'content-type': 'application/x-www-form-urlencoded', accept: 'text/html', origin: out.replace('http:', 'https:'), 'x-forwarded-for': address },
   });
   for (let i = 0; i < 5; i++) assert.equal((await from(`10.0.0.${i}, 203.0.113.9`, 'nope')).status, 400);
   assert.match(await (await from('10.9.9.9, 203.0.113.9', PASSWORD)).text(), /Too many wrong tries/, 'a made-up address does not dodge the lockout');
-  const publicDm = await from('198.51.100.7', PASSWORD);
-  assert.equal(publicDm.status, 303);
-  assert.match(publicDm.headers.get('set-cookie'), /Secure/);
+  const outsideDm = await from('198.51.100.7', PASSWORD);
+  assert.equal(outsideDm.status, 303);
+  assert.match(outsideDm.headers.get('set-cookie'), /Secure/);
+  const homeDm = await signIn('DM', PASSWORD);
+  assert.equal(homeDm.res.status, 303, 'the lockout outside does not reach home');
+  assert.doesNotMatch(homeDm.res.headers.get('set-cookie'), /Secure/);
   await kill();
 
   // npm start listens on this machine only, whatever BW_HOST says.

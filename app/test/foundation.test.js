@@ -37,7 +37,7 @@ test('the table display is open unless BW_OPEN_DISPLAY=0', () => {
   assert.equal(moved('/display'), null);
 });
 
-test('on a public address the player view needs a sign-in too', () => {
+test('from outside, the player view needs a sign-in too', () => {
   for (const p of ['/play', '/api/play/state', '/api/play/stream']) {
     assert.equal(allowed(p, null, { openPlay: false }), false, p);
     assert.equal(allowed(p, PLAYER, { openPlay: false }), true, p);

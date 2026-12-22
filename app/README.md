@@ -48,9 +48,10 @@ Player sign-ins are optional; players see the same open view either way.
 The first time, tick what the party already knows, then press **Done setting up**. Everything
 ticked before that is recorded as "before tracking".
 
-## On Google Cloud
+## With Docker, or reached from outside
 
-To run it on a public address instead, with HTTPS, see [`deploy/gcp`](../deploy/gcp/README.md).
+[`deploy/home`](../deploy/home/README.md) runs the app in containers beside other services, and can give
+it an HTTPS address for callers from outside, such as Ryan's character sheet.
 
 ## Update
 
@@ -293,8 +294,7 @@ npm run dev         # http://127.0.0.1:4850
 | `BW_HOST` | `127.0.0.1`; `0.0.0.0` for the home network |
 | `PORT` | `4850` |
 | `BW_OPEN_DISPLAY` | `1`; `0` puts `/display` behind the DM sign-in |
-| `BW_OPEN_PLAY` | `1`; `0` puts `/play` behind a sign-in (a player's or the DM's) |
-| `BW_PUBLIC` | `0`; `1` only behind an HTTPS proxy on a public address, as [`deploy/gcp`](../deploy/gcp/README.md) sets it: `/display` and `/play` then need a sign-in unless set open |
+| `BW_PUBLIC_PORT` | none; a second port for an HTTPS proxy that lets in callers from outside, as [`deploy/home`](../deploy/home/README.md) sets it. On it, `/display` and `/play` need a sign-in |
 | `BW_API_KEYS` | none: only the DM can use `/api/v1`; `name:key,name:key` |
 | `BW_CONTENT_DIR` | `../content` |
 | `BW_EXPORTS_DIR` | `../dnd_beyond_exports` |
