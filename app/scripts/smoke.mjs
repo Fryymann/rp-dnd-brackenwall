@@ -21,12 +21,13 @@ const { port } = probe.address();
 probe.close();
 const base = `http://127.0.0.1:${port}`;
 const PASSWORD = 'smoke-test-password';
+const API_KEY = 'smoke-test-api-key-'.padEnd(40, 'x');
 let server = null;
 
 async function start(script = 'scripts/serve.mjs', extra = {}) {
   server = spawn(process.execPath, [script], {
     cwd: app,
-    env: { ...process.env, PORT: String(port), BW_HOST: '127.0.0.1', BW_DATA_DIR: dir, BW_DM_PASSWORD: PASSWORD, BW_OPEN_DISPLAY: '1', ...extra },
+    env: { ...process.env, PORT: String(port), BW_HOST: '127.0.0.1', BW_DATA_DIR: dir, BW_DM_PASSWORD: PASSWORD, BW_OPEN_DISPLAY: '1', BW_API_KEYS: `ryan:${API_KEY}`, ...extra },
     stdio: ['ignore', 'pipe', 'inherit'],
   });
   const [said] = await once(server.stdout, 'data');
@@ -56,7 +57,7 @@ async function signIn(name, password, origin = base) {
   return { res, cookie: (res.headers.get('set-cookie') ?? '').split(';')[0] };
 }
 
-const DM_PATHS = ['/', '/place/BW-N40-02', '/map/EW', '/crawl/CH', '/crawl/CH/brief', '/crawl/CH/print', '/tracker', '/api/tracker/library', '/discoveries', '/map', '/api/core', '/api/state', '/api/stream', '/api/party-location'];
+const DM_PATHS = ['/', '/place/BW-N40-02', '/map/EW', '/crawl/CH', '/crawl/CH/brief', '/crawl/CH/print', '/tracker', '/api/tracker/library', '/discoveries', '/map', '/api/core', '/api/state', '/api/stream', '/api/party-location', '/api/v1/characters'];
 const OPEN_PATHS = ['/play', '/display', '/display/map.png', '/api/play/state', '/api/health', '/login', '/manifest.webmanifest'];
 
 try {
@@ -127,6 +128,23 @@ try {
   for (const p of DM_PATHS) assert.equal((await get(p)).status, 401, `${p} as a player`);
   assert.deepEqual((await (await get('/api/play/state')).json()).you, { name: 'Josh', character: 'Merriweather' });
   cookie = dmCookie;
+
+  // The versioned API: a key opens it from any site, the newest export comes back as exported, and
+  // the key opens nothing else. The DM's on-hand characters are not in it.
+  const api = (path, headers = {}) => fetch(base + path, { headers: { authorization: `Bearer ${API_KEY}`, ...headers } });
+  assert.equal((await fetch(`${base}/api/v1/characters`, { headers: { authorization: 'Bearer nope' } })).status, 401);
+  const { characters } = await (await api('/api/v1/characters')).json();
+  assert.deepEqual(characters.map((c) => c.id).sort(), ['173864588', '174113810']);
+  const sheet = await api('/api/v1/characters/173864588');
+  assert.equal(sheet.status, 200);
+  assert.equal(sheet.headers.get('access-control-allow-origin'), '*');
+  assert.equal((await sheet.json()).characterId, '173864588');
+  assert.equal((await api('/api/v1/characters/173864588', { 'if-none-match': sheet.headers.get('etag') })).status, 304);
+  for (const id of ['173870453', '1', '..%2F..%2FAGENTS.md']) assert.equal((await api(`/api/v1/characters/${id}`)).status, 404, `${id} is not served`);
+  assert.equal((await api('/api/core')).status, 401, 'an API key does not open DM data');
+  const preflight = await fetch(`${base}/api/v1/characters`, { method: 'OPTIONS', headers: { origin: 'http://localhost:5173', 'access-control-request-method': 'GET', 'access-control-request-headers': 'authorization' } });
+  assert.equal(preflight.status, 204);
+  assert.match(preflight.headers.get('access-control-allow-headers'), /authorization/);
 
   // The tracker: a fight from the stat lines, a hit, the next turn, the end; an hour of rounds and a roll.
   assert.equal((await get('/tracker')).status, 200);

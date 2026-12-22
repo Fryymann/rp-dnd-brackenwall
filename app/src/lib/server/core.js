@@ -5,24 +5,29 @@
 //   BW_DM_PASSWORD  the DM login (the DM account is made or updated from it on start)
 //   BW_OPEN_DISPLAY 0 puts the table display behind the DM login (default: open)
 //   BW_EXPORTS_DIR  the D&D Beyond exports (default ../dnd_beyond_exports)
+//   BW_API_KEYS     keys for /api/v1, as name:key,name:key (default: none, so only the DM can use it)
 //   BW_SAMPLES      1 also loads content/samples/, to try the tools on the sample crawl
 import { DatabaseSync } from 'node:sqlite';
 import { mkdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { checkContent } from '../content/checks.js';
 import { loadContent } from '../content/load.js';
+import { openApiKeys } from './api-keys.js';
 import { openAuth } from './auth.js';
+import { characterExport, characterList } from './characters.js';
 import { openEvents } from './events.js';
 import { partyFrom, readExports } from './party.js';
 import { subIds } from './binder.js';
 
-export function createCore({ dataDir, contentDir, exportsDir = null, dmPassword, openDisplay = true, samples = false, now = Date.now }) {
+export function createCore({ dataDir, contentDir, exportsDir = null, dmPassword, openDisplay = true, apiKeys = '', samples = false, now = Date.now }) {
   mkdirSync(dataDir, { recursive: true });
   const db = new DatabaseSync(resolve(dataDir, 'brackenwall.db'));
   db.exec('PRAGMA journal_mode = WAL; PRAGMA synchronous = FULL; PRAGMA foreign_keys = ON;');
   const auth = openAuth(db, { now });
   const events = openEvents(db, { now });
   auth.ensureDm(dmPassword);
+  const keys = openApiKeys(apiKeys);
+  for (const p of keys.problems) console.warn(p);
 
   // Content: the last copy that passed check-content keeps serving if a later edit breaks it.
   let content = null;
@@ -60,6 +65,9 @@ export function createCore({ dataDir, contentDir, exportsDir = null, dmPassword,
     samples,
     reloadContent() { const r = reloadContent(); try { reloadExports(); } catch {} changed(); return r; },
     party: () => partyFrom(content, exports, events.state().pcs),
+    characters: () => characterList(content, exports),
+    characterExport: (id) => characterExport(content, exports, exportsDir, id),
+    apiKeyHolder: (header) => keys.holderOf(header),
     exportProblems: () => exports.problems,
     append(type, data, by) { const seq = events.append(type, data, { by, ctx: ctx() }); changed(); return seq; },
     undo(by) { const e = events.undo({ by }); if (e) changed(); return e; },
@@ -79,6 +87,7 @@ export function getCore() {
     exportsDir: resolve(process.env.BW_EXPORTS_DIR || '../dnd_beyond_exports'),
     samples: process.env.BW_SAMPLES === '1',
     dmPassword: process.env.BW_DM_PASSWORD || '',
+    apiKeys: process.env.BW_API_KEYS || '',
     openDisplay: process.env.BW_OPEN_DISPLAY !== '0',
   });
   return core;
