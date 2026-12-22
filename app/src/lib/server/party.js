@@ -83,7 +83,8 @@ export function partyFrom(content, exports, overrides = {}) {
     const o = overrides[id] ?? {};
     const pick = (table, own, est) => (table !== undefined ? [table, 'set at the table'] : own !== undefined ? [own, 'content'] : est !== null && est !== undefined ? [est, 'estimate'] : [null, 'missing']);
     const [ac, acFrom] = pick(o.ac, pc.ac, ex?.ac);
-    const [maxHp, hpFrom] = pick(o.maxHp, pc.hp, estHp);
+    const [maxHp, hpPick] = pick(o.maxHp, pc.hp, estHp);
+    const hpFrom = hpPick === 'estimate' && !missing ? 'export' : hpPick; // the export is at this level: its own HP
     return {
       id, name: record.name, player: pc.player, className: ex?.className ?? '', level,
       ac, maxHp, initiative: pc.initiative ?? ex?.initiative ?? 0,

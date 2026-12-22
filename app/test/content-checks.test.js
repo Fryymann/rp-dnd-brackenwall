@@ -35,7 +35,8 @@ test('the committed content passes', () => {
   assert.deepEqual(r.errors, []);
   assert.deepEqual(r.warnings, []);
   assert.ok(r.report.some((l) => /SM: spine from SM-F1-R01 is 8 rooms/.test(l)));
-  assert.ok(r.report.some((l) => /EN-SM-03: Quick \d+ .*Standard \d+ .*Hard \d+ \(Moderate\)/.test(l)));
+  assert.ok(r.report.some((l) => /EN-SM-03: Quick \d+ .*Standard \d+ .*Hard \d+ \((Low|Moderate)\) for 2 level 7/.test(l)));
+  assert.ok(r.report.some((l) => /EN-CH-05: .*Standard \d+ \(Moderate\), .* for 2 level 7/.test(l)), 'Ansel stays Moderate at level 7');
 });
 
 test('the app can load content without the samples', () => {

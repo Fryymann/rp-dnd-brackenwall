@@ -2,6 +2,7 @@
 // change has a time, the newest can be undone, and a session summary comes for free.
 import { clockOf } from '../clock.js';
 import { trackerTypes } from './tracker-events.js';
+import { shopTypes } from './shop-events.js';
 
 const SCHEMA = `
   CREATE TABLE IF NOT EXISTS events (seq INTEGER PRIMARY KEY AUTOINCREMENT, at INTEGER NOT NULL,
@@ -84,6 +85,7 @@ const TYPES = {
     describe: (d, ctx) => (d.view === 'district' ? `Table display: ${ctx.name(d.district)} map` : 'Table display: city map'),
   },
   ...trackerTypes({ need, isInt, isId }),
+  ...shopTypes({ need, isInt, isId }),
 };
 
 export const EVENT_TYPES = Object.keys(TYPES);
@@ -92,7 +94,7 @@ const blank = () => ({
   minute: 0, bell: null, party: null, fog: {}, ticks: {},
   fight: null, lastFight: null, pcs: {}, budgetParty: null,
   rounds: { round: 0, pool: 0, prompt: null, log: [], lastRoll: null },
-  guide: false, near: [], rolls: [], display: { view: 'city' },
+  guide: false, near: [], rolls: [], display: { view: 'city' }, shops: {},
 });
 
 export function openEvents(db, { now = Date.now } = {}) {

@@ -16,15 +16,21 @@ const exportsDir = join(root, 'dnd_beyond_exports');
 const seq = (...xs) => { let i = 0; return () => xs[i++ % xs.length]; };
 const log = () => { const t = { now: 1000 }; return openEvents(new DatabaseSync(':memory:'), { now: () => t.now++ }); };
 
-test('party: the PC records filled in from the newest export, level 6 HP estimated', () => {
+test('party: the PC records filled in from the newest export (level 7, Dec 20)', () => {
   const party = partyFrom(content, readExports(exportsDir));
   assert.deepEqual(party.map((p) => p.name), ['Barklar', 'Merriweather']);
   const m = party.find((p) => p.name === 'Merriweather');
   assert.equal(m.className, 'Ranger');
-  assert.equal(m.level, 6);
+  assert.equal(m.level, 7);
   assert.equal(m.ac, 16, 'studded leather 12 + Dex 3 + 1');
-  assert.equal(m.maxHp, 52, 'level 5 export (44) + d10 average 6 + Con 1 + dwarf 1');
-  assert.equal(m.from.hp, 'estimate');
+  assert.equal(m.maxHp, 60, 'the level 7 export: base 46 + (Con 1 + dwarf 1) x 7');
+  assert.equal(m.from.hp, 'export', 'the export is at this level');
+  const b = party.find((p) => p.name === 'Barklar');
+  assert.deepEqual([b.level, b.maxHp, b.from.hp], [7, 56, 'export'], 'Josh set his max HP on D&D Beyond');
+  const older = { ...readExports(exportsDir) };
+  older.byId = new Map([...older.byId].map(([k, v]) => [k, { ...v, level: 6, maxHp: 52 }]));
+  const est = partyFrom(content, older).find((p) => p.name === 'Merriweather');
+  assert.deepEqual([est.maxHp, est.from.hp], [60, 'estimate'], 'a level behind: + d10 average 6 + Con 1 + dwarf 1');
   const set = partyFrom(content, readExports(exportsDir), { 'P-MERRIWEATHER': { maxHp: 55 } });
   assert.deepEqual([set[1].maxHp, set[1].from.hp], [55, 'set at the table']);
 });
@@ -169,5 +175,5 @@ test('library and budget: encounters carry XP; the budget follows the party unle
   assert.ok(lib.statlines.length >= 14);
   assert.deepEqual(budgetParty({ budgetParty: null }, [{ level: 6 }, { level: 6 }, { level: 7 }]), { size: 3, level: 7 });
   assert.deepEqual(budgetParty({ budgetParty: { size: 2, level: 6 } }, [{ level: 9 }]), { size: 2, level: 6 });
-  assert.deepEqual(budgetParty({ budgetParty: null }, []), { size: 2, level: 6 });
+  assert.deepEqual(budgetParty({ budgetParty: null }, []), { size: 2, level: 7 });
 });

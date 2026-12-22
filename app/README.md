@@ -198,6 +198,25 @@ Players get footprints and street lines with no names, no atlas addresses and no
 names of streets they have walked and places they have seen (`projection.js`, covered by the leak
 tests). Building cards are also at `/place/<atlas id>`.
 
+## Shops
+
+A building with a `shop` block shows a shop card on its page (`/place/<id>`), above "For sale".
+
+- **Old Mags (fence).** Price helper: pick an item from the back room (or type a book price), set how
+  known the party is (Unknown, Known +25%, Famous or the mayor's people +50%; remembered on this
+  device), type her mood roll. Under 10 is +25%, 10 to 14 the asking price, 15 to 19 25% off, 20 or
+  more half price. "Sold at" marks the line sold and writes it to "Old Mags remembers". When a boat
+  comes in, roll stock (1d4+1 lines from `T-EW-MAGS-STOCK`), then roll the next boat (2d6 days on
+  the clock). Every line shows its creative use.
+- **Standard shops** (The Lantern & Quill first): counter at book price, the relationship steps and
+  what each unlocks, a haggle helper (Persuasion against DC 15 / 13 / 11 / 9 by step: meet it for
+  10% off, beat it by 5 for 20% off, a natural 1 offends), and a special slot: put one item out
+  when you want to give the party something.
+- Events: `shop.stock`, `shop.sold`, `shop.boat`, `shop.special`, `shop.remember`. Players never
+  see shop state.
+- Places outside the East Ward (The Lantern & Quill, `content/town/`) are listed on Home under
+  "Elsewhere in town".
+
 ## Carters' Hall
 
 The pilot crawl is `content/crawls/carters-hall.json`: three floors (the Lower Stores, the Drivers'

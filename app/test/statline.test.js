@@ -18,14 +18,16 @@ test('fixed damage is the average rounded down, as the Toolkit prints it', () =>
   assert.equal(fixedDamage({ dice: '1d4', bonus: -3 }), 1);
 });
 
-test('2024 budget for two level 6 characters is 1200 / 2000 / 2800 (Ian, Dec 19)', () => {
-  assert.deepEqual(budget(), { low: 1200, moderate: 2000, high: 2800 });
+test('2024 budget for two level 6 characters is 1200 / 2000 / 2800 (Ian, Dec 19); level 7 by default', () => {
+  const L6 = { size: 2, level: 6 };
+  assert.deepEqual(budget(L6), { low: 1200, moderate: 2000, high: 2800 });
+  assert.deepEqual(budget(), { low: 1500, moderate: 2600, high: 3400 }, 'the party reached level 7 on Dec 20');
   assert.deepEqual(budget({ size: 4, level: 5 }), { low: 2000, moderate: 3000, high: 4400 });
-  assert.equal(band(1199), 'under Low');
-  assert.equal(band(1200), 'Low');
-  assert.equal(band(2000), 'Moderate');
-  assert.equal(band(2800), 'High');
-  assert.equal(band(2801), 'over High');
+  assert.equal(band(1199, L6), 'under Low');
+  assert.equal(band(1200, L6), 'Low');
+  assert.equal(band(2000, L6), 'Moderate');
+  assert.equal(band(2800, L6), 'High');
+  assert.equal(band(2801, L6), 'over High');
   assert.throws(() => budget({ size: 2, level: 21 }), /No 2024 budget/);
 });
 
@@ -64,7 +66,7 @@ test('a set xp is used at Standard only', () => {
 
 test('encounter XP and difficulty', () => {
   const lines = new Map([[blade.id, blade], [boss.id, boss]]);
-  const x = encounterXp({ id: 'EN-1', who: [{ statline: 'SL-A', count: 3 }, { statline: 'SL-B', count: 1 }] }, lines);
+  const x = encounterXp({ id: 'EN-1', who: [{ statline: 'SL-A', count: 3 }, { statline: 'SL-B', count: 1 }] }, lines, { party: { size: 2, level: 6 } });
   assert.equal(x.xp, 3 * 50 + 2050);
   assert.equal(x.band, 'Moderate');
   const doubled = encounterXp({ id: 'EN-1', who: [{ statline: 'SL-A', count: 3 }] }, lines, { multipliers: { count: 2 } });

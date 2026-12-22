@@ -17,15 +17,15 @@
     {
       "id": "P-BARKLAR", "name": "Barklar", "status": "draft",
       "what": "Josh's tiefling druid, a player character.",
-      "pc": { "player": "Josh", "dndBeyond": "174113810", "level": 6 },
-      "notes": "The export is level 5 (Nov 28); the tracker adds a level's average HP until a level 6 export or an hp here replaces it.",
+      "pc": { "player": "Josh", "dndBeyond": "174113810", "level": 7 },
+      "notes": "Level 7 (Dec 20 export). HP comes from the newest export; AC is worked out from the armour it has equipped, so set ac here if the sheet says otherwise.",
       "player": { "name": "Barklar" }
     },
     {
       "id": "P-MERRIWEATHER", "name": "Merriweather", "status": "draft",
       "what": "Ryan's dwarf ranger, a player character.",
-      "pc": { "player": "Ryan", "dndBeyond": "173864588", "level": 6 },
-      "notes": "The export is level 5 (Nov 28); the tracker adds a level's average HP until a level 6 export or an hp here replaces it.",
+      "pc": { "player": "Ryan", "dndBeyond": "173864588", "level": 7 },
+      "notes": "Level 7 (Dec 20 export). HP comes from the newest export; AC is worked out from the armour it has equipped, so set ac here if the sheet says otherwise.",
       "player": { "name": "Merriweather" }
     }
   ]

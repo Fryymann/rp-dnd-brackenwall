@@ -76,7 +76,7 @@ export function nextTurn(view) {
   return null;
 }
 
-// The party the budget is for: the DM's setting, else the PCs in content, else two level 6s.
+// The party the budget is for: the DM's setting, else the PCs in content, else two level 7s.
 export function budgetParty(state, members = []) {
   if (state.budgetParty) return state.budgetParty;
   if (members.length) return { size: members.length, level: Math.max(...members.map((m) => m.level)) };

@@ -603,6 +603,258 @@
           "description": "Temperature, draught, damp."
         }
       }
+    },
+    "shop": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind"
+      ],
+      "description": "A shop card: what it sells and how prices work. fence = Old Mags' rules (fame markup, mood roll, rotating stock, boats); standard = counter, services, buys, hooks.",
+      "properties": {
+        "kind": {
+          "enum": [
+            "fence",
+            "standard"
+          ]
+        },
+        "fame": {
+          "type": "array",
+          "maxItems": 6,
+          "description": "Fence: asking-price markup by how known and flush the party looks.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "label",
+              "pct"
+            ],
+            "properties": {
+              "label": {
+                "$ref": "common.json#/$defs/text"
+              },
+              "pct": {
+                "type": "integer",
+                "minimum": -100,
+                "maximum": 500
+              }
+            }
+          }
+        },
+        "mood": {
+          "type": "array",
+          "maxItems": 8,
+          "description": "Fence: the mood roll (Persuasion) bands and what each does to the asking price.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "min",
+              "pct",
+              "text"
+            ],
+            "properties": {
+              "min": {
+                "type": "integer",
+                "minimum": -10,
+                "maximum": 40
+              },
+              "pct": {
+                "type": "integer",
+                "minimum": -100,
+                "maximum": 500
+              },
+              "text": {
+                "$ref": "common.json#/$defs/text"
+              }
+            }
+          }
+        },
+        "advantage": {
+          "$ref": "common.json#/$defs/texts",
+          "description": "Fence: what gives advantage on the mood roll."
+        },
+        "stock": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "table",
+            "count"
+          ],
+          "description": "Fence: how many back-room items a shipment brings, rolled on which table.",
+          "properties": {
+            "table": {
+              "$ref": "common.json#/$defs/ref"
+            },
+            "count": {
+              "$ref": "common.json#/$defs/dice"
+            }
+          }
+        },
+        "boats": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "dice"
+          ],
+          "description": "Fence: days until the next boat with stock.",
+          "properties": {
+            "dice": {
+              "$ref": "common.json#/$defs/dice"
+            },
+            "note": {
+              "$ref": "common.json#/$defs/text"
+            }
+          }
+        },
+        "counter": {
+          "type": "array",
+          "maxItems": 30,
+          "description": "Standard: what is always on the counter, at book price.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "gp"
+            ],
+            "properties": {
+              "name": {
+                "$ref": "common.json#/$defs/text"
+              },
+              "gp": {
+                "type": "number",
+                "minimum": 0
+              },
+              "note": {
+                "$ref": "common.json#/$defs/text"
+              }
+            }
+          }
+        },
+        "services": {
+          "type": "array",
+          "maxItems": 12,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "price"
+            ],
+            "properties": {
+              "name": {
+                "$ref": "common.json#/$defs/text"
+              },
+              "price": {
+                "$ref": "common.json#/$defs/text"
+              },
+              "note": {
+                "$ref": "common.json#/$defs/text"
+              }
+            }
+          }
+        },
+        "buys": {
+          "$ref": "common.json#/$defs/text"
+        },
+        "wontBuy": {
+          "$ref": "common.json#/$defs/text"
+        },
+        "restock": {
+          "$ref": "common.json#/$defs/text"
+        },
+        "hooks": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "rumor": {
+              "$ref": "common.json#/$defs/text"
+            },
+            "favor": {
+              "$ref": "common.json#/$defs/text"
+            },
+            "knows": {
+              "$ref": "common.json#/$defs/text"
+            }
+          }
+        },
+        "unlocks": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Standard: what each relationship step with the keeper unlocks (a better price, the back shelf, holding an item, credit, rumors).",
+          "properties": {
+            "stranger": {
+              "$ref": "common.json#/$defs/text"
+            },
+            "known": {
+              "$ref": "common.json#/$defs/text"
+            },
+            "regular": {
+              "$ref": "common.json#/$defs/text"
+            },
+            "trusted": {
+              "$ref": "common.json#/$defs/text"
+            }
+          }
+        },
+        "haggleDc": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Standard: the Persuasion DC to haggle at each step (defaults 15 / 13 / 11 / 9).",
+          "properties": {
+            "stranger": {
+              "type": "integer",
+              "minimum": 5,
+              "maximum": 30
+            },
+            "known": {
+              "type": "integer",
+              "minimum": 5,
+              "maximum": 30
+            },
+            "regular": {
+              "type": "integer",
+              "minimum": 5,
+              "maximum": 30
+            },
+            "trusted": {
+              "type": "integer",
+              "minimum": 5,
+              "maximum": 30
+            }
+          }
+        },
+        "special": {
+          "type": "array",
+          "maxItems": 4,
+          "description": "Standard: special items Ian can put out, one at a time, when he wants to give the party something.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "gp"
+            ],
+            "properties": {
+              "name": {
+                "$ref": "common.json#/$defs/text"
+              },
+              "gp": {
+                "type": "number",
+                "minimum": 0
+              },
+              "does": {
+                "$ref": "common.json#/$defs/text"
+              },
+              "use": {
+                "$ref": "common.json#/$defs/text",
+                "description": "One plain-words creative use."
+              }
+            }
+          }
+        }
+      }
     }
   },
   "title": "Place: a city, district, street, building, crawl, floor, room or passage"

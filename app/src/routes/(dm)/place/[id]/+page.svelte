@@ -1,6 +1,8 @@
 <script>
   import { getContext } from 'svelte';
   import { isOpen, hoursLabel } from '#lib/clock.js';
+  import { createActor } from '#lib/ui/actor.svelte.js';
+  import ShopCard from '#lib/ui/shop/ShopCard.svelte';
 
   // One building's card, the same shape as a room card: what it is, open or shut by the campaign
   // clock, who keeps it (look, voice, want, what they offer), hooks and DM notes.
@@ -9,6 +11,8 @@
   const p = $derived(data.place);
   const minute = $derived(live.dm?.state.clock?.minute ?? 0);
   const open = $derived(isOpen(p.hours, minute));
+  const { status, act } = createActor(live);
+  const keeper = $derived(data.people[0] ?? null);
 </script>
 
 <svelte:head><title>{p.name}</title></svelte:head>
@@ -33,6 +37,10 @@
     {#if p.offers?.length}
       <h2>What it offers</h2>
       <ul>{#each p.offers as x, i (i)}<li>{x}</li>{/each}</ul>
+    {/if}
+    {#if p.shop && live.dm?.state}
+      {#if status.message}<p class="banner" class:bad={status.bad} role="status">{status.message}</p>{/if}
+      <ShopCard place={p} stockItems={data.stockItems} st={live.dm.state} {act} busy={status.busy} keeper={keeper?.name ?? 'The keeper'} step={keeper?.step ?? 'stranger'} />
     {/if}
     {#if data.sale.length}
       <h2>For sale</h2>
@@ -72,7 +80,7 @@
 </main>
 
 <style>
-  main { max-width: 44rem; margin: 0 auto; padding: 1rem; }
+  main { max-width: 52rem; margin: 0 auto; padding: 1rem; }
   .crumb a, a { color: #d4a650; }
   .crumb { margin: 0 0 0.6rem; }
   .card { background: #1c1814; border: 1px solid #3a3128; border-radius: 12px; padding: 1.2rem 1.3rem; }
@@ -90,4 +98,6 @@
   .notes { color: #cfc4b2; font-style: italic; }
   ul { margin: 0.2rem 0; padding-left: 1.1rem; }
   li { margin-bottom: 0.2rem; }
+  .banner { margin: 0.8rem 0 0; border: 1px solid #3a3128; border-radius: 8px; padding: 0.45rem 0.8rem; background: #1d1915; font-size: 0.9rem; }
+  .banner.bad { border-color: #e0655a; background: #3a1d19; color: #fde6e1; font-weight: 600; }
 </style>

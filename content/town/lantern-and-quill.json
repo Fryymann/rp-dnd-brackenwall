@@ -1,0 +1,142 @@
+{
+  "$schema": "../schema/file.json",
+  "meta": {
+    "title": "Brackenwall: places outside the East Ward",
+    "status": "draft",
+    "sources": [
+      "Dec 5 session log (Notion 42efe8ec-ae8f-8018-ac30-e6e7946c1d20): the magic shop.",
+      "Ian, Dec 20: name Naevys Quillamar, shop The Lantern & Quill, her look, and the location near the bridge are adopted; the rest is draft."
+    ]
+  },
+  "places": [
+    {
+      "id": "BW-S08-01",
+      "kind": "building",
+      "use": "shop",
+      "name": "The Lantern & Quill",
+      "status": "draft",
+      "shape": {
+        "atlas": "BW-S08-01"
+      },
+      "what": "The magic shop: papered potions and lower-tier magic items, no weapons or armour. Translation, identification and appraisal. On South Quay Walk at the south end of the Freight Bridge, between the Woodgate Aid House and the East Ward: one short travel step from home.",
+      "hours": {
+        "open": "10:00",
+        "close": "19:00"
+      },
+      "people": [
+        "P-NAEVYS"
+      ],
+      "prompts": [
+        "shelves of stoppered glass, every bottle labelled in a neat hand",
+        "a lamp burning in the window with no oil in it",
+        "a ledger open at the counter, a receipt for everything"
+      ],
+      "offers": [
+        "Papered magic only: small stock at book price.",
+        "The place to ask “what does this mean?” between crawls."
+      ],
+      "shop": {
+        "kind": "standard",
+        "counter": [
+          {
+            "name": "Potion of Healing",
+            "gp": 50,
+            "note": "Book price. The party are regulars and she has given them better (Dec 5: 4 greater healing at 10 sp each, as played)."
+          },
+          {
+            "name": "Potion of Greater Healing",
+            "gp": 200,
+            "note": "Book price; see the note above for what she charged the party."
+          },
+          {
+            "name": "Antitoxin",
+            "gp": 50
+          },
+          {
+            "name": "Ink, a quill and 10 sheets of paper",
+            "gp": 10
+          }
+        ],
+        "services": [
+          {
+            "name": "Identify an item",
+            "price": "20 gp",
+            "note": "Draft price; an hour, she casts while she talks."
+          },
+          {
+            "name": "Translate pages",
+            "price": "A favor or rare components, not gold",
+            "note": "Ritual pages are what she wants most."
+          },
+          {
+            "name": "Appraise",
+            "price": "5 gp",
+            "note": "Draft price."
+          }
+        ],
+        "buys": "Papered goods only, at half book price (draft).",
+        "wontBuy": "Anything without papers. She will not say where to take it, and looks as if she knows.",
+        "restock": "Slow: her own brewing and the odd papered lot off a boat.",
+        "hooks": {
+          "rumor": "The Aid House pages were one ritual of a greater one; she had too few pages to say more.",
+          "favor": "Bring her more pages from every ritual site: each set lets her piece more of the greater ritual together.",
+          "knows": "Netherese script, and who in town can read it (nobody else she would trust)."
+        },
+        "unlocks": {
+          "stranger": "Counter stock at book price; she answers questions in as few words as she can.",
+          "known": "She identifies for half price and tells you which page is worth bringing her.",
+          "regular": "She holds a potion for you for a tenday, and sells at the price she gave the party on Dec 5 when she likes the day.",
+          "trusted": "She puts the special item out for you first, and reads you anything you bring, free."
+        },
+        "special": [
+          {
+            "name": "Lantern of Revealing",
+            "gp": 400,
+            "does": "A hooded lantern; while lit, invisible creatures and objects within its bright light are visible.",
+            "use": "Hang it at a crawl stair: anything sneaking past the party shows up in the light."
+          },
+          {
+            "name": "Spell Scroll: Speak with Dead",
+            "gp": 200,
+            "does": "Casts Speak with Dead once (3rd level).",
+            "use": "Ask a raised corpse who raised it, before Ansel gets the chance to answer with a blade."
+          }
+        ]
+      },
+      "links": [
+        "BW-N36-12"
+      ],
+      "notes": "Canon (Dec 5): the party are regulars and she likes them; she sold Merriweather 4 greater healing potions at 10 sp each; she read the papers from under the Aid House as Netherese, called it necromancy, and said the Aid House ritual was one part of a greater ritual. Ian, Dec 20: she had only a few pages and could not learn more (the log’s “six small rituals forming a perimeter” is over-stated). The foil to Old Mags: legal goods only.",
+      "player": {
+        "name": "The Lantern & Quill",
+        "what": "South Quay Walk, by the Freight Bridge. The magic shop."
+      }
+    }
+  ],
+  "people": [
+    {
+      "id": "P-NAEVYS",
+      "name": "Naevys Quillamar",
+      "status": "draft",
+      "place": "BW-S08-01",
+      "look": "An elf, alluringly beautiful but never flirty. She does not dress modestly, and she does not flaunt it either.",
+      "manner": "A scholar: dry and precise, until someone tells a crude joke and she laughs out loud.",
+      "voice": "Short sentences. Corrects your Netherese pronunciation without looking up.",
+      "want": "Every page of the greater ritual she can get, and a clean ledger.",
+      "offers": [
+        "Identifies, translates and appraises.",
+        "Papered potions and lower-tier items; no weapons or armour."
+      ],
+      "knows": [
+        "The Aid House pages were Netherese necromancy: one ritual, part of a greater one."
+      ],
+      "winsOver": "More pages, or a good crude joke.",
+      "step": "regular",
+      "personalQuestion": "Did you bring me anything to read?",
+      "player": {
+        "name": "Naevys Quillamar"
+      },
+      "notes": "Adopted by Ian Dec 20: her name, her look, The Lantern & Quill, and the shop near the bridge. Manner, voice, prices and services are draft."
+    }
+  ]
+}
