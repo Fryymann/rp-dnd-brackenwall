@@ -110,6 +110,9 @@ resources/           LEGACY intake from the first Codex pack; see below
    open. Open routes are built from an allowlist of player fields on the server (contract 3), and a
    test checks that no DM-only text reaches them. `/api/v1` is for players' own programs (Ian,
    2026-12-21): it needs an API key and serves player-safe data only.
+   **From outside (Ian, 2026-12-22):** the machine that hosts the app at home may also take callers
+   from the internet through an HTTPS front (`deploy/home/`). There every page needs a login: the
+   table display the DM's, the players' view a player's or the DM's.
 
 ## Working rules
 

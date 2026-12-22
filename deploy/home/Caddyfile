@@ -1,0 +1,11 @@
+{$BW_SITE} {
+	# Only port 443 is forwarded, so the certificate check has to use it too.
+	tls {
+		issuer acme {
+			disable_http_challenge
+		}
+	}
+	@text path *.js *.css *.svg /api/v1/*
+	encode @text gzip
+	reverse_proxy app:4851
+}

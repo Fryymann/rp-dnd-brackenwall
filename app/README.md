@@ -48,6 +48,11 @@ Player sign-ins are optional; players see the same open view either way.
 The first time, tick what the party already knows, then press **Done setting up**. Everything
 ticked before that is recorded as "before tracking".
 
+## With Docker, or reached from outside
+
+[`deploy/home`](../deploy/home/README.md) runs the app in containers beside other services, and can give
+it an HTTPS address for callers from outside, such as Ryan's character sheet.
+
 ## Update
 
 ```bash
@@ -260,7 +265,7 @@ already cover that path. Build the answer from named player-safe fields, as `cha
 
 In `app/data/`: `brackenwall.db` (sign-ins and the event log), `tracker.db` (discoveries) and
 `party-location.json`. None of it is in git, and `git pull` leaves it alone. `npm run backup`
-(nightly, once installed) copies `brackenwall.db` to `app/data/backups/` and keeps the newest 14.
+(nightly, once installed) copies all three to `app/data/backups/` and keeps the newest 14 of each.
 
 ## Change the outline
 
@@ -289,6 +294,7 @@ npm run dev         # http://127.0.0.1:4850
 | `BW_HOST` | `127.0.0.1`; `0.0.0.0` for the home network |
 | `PORT` | `4850` |
 | `BW_OPEN_DISPLAY` | `1`; `0` puts `/display` behind the DM sign-in |
+| `BW_PUBLIC_PORT` | none; a second port for an HTTPS proxy that lets in callers from outside, as [`deploy/home`](../deploy/home/README.md) sets it. On it, `/display` and `/play` need a sign-in |
 | `BW_API_KEYS` | none: only the DM can use `/api/v1`; `name:key,name:key` |
 | `BW_CONTENT_DIR` | `../content` |
 | `BW_EXPORTS_DIR` | `../dnd_beyond_exports` |

@@ -37,6 +37,16 @@ test('the table display is open unless BW_OPEN_DISPLAY=0', () => {
   assert.equal(moved('/display'), null);
 });
 
+test('from outside, the player view needs a sign-in too', () => {
+  for (const p of ['/play', '/api/play/state', '/api/play/stream']) {
+    assert.equal(allowed(p, null, { openPlay: false }), false, p);
+    assert.equal(allowed(p, PLAYER, { openPlay: false }), true, p);
+    assert.equal(allowed(p, DM, { openPlay: false }), true, p);
+  }
+  assert.equal(allowed('/tracker', PLAYER, { openPlay: false }), false);
+  assert.equal(allowed('/login', null, { openPlay: false }), true);
+});
+
 test('clock: labels, days to the bell, reading typed times', () => {
   assert.equal(clockOf(minuteOf(12, '9:40 pm')).label, 'Day 12 · 9:40 pm');
   assert.equal(minuteOf(1, '12:00 am'), 0);
@@ -48,6 +58,12 @@ test('clock: labels, days to the bell, reading typed times', () => {
   assert.equal(clockOf(minuteOf(12, '9:40 pm'), bell).bellLabel, '4 days to the bell');
   assert.equal(clockOf(minuteOf(15, '1:00 am'), bell).bellLabel, '1 day to the bell');
   assert.equal(clockOf(bell, bell).bellLabel, 'the bell has rung');
+});
+
+test('player passwords can be required to be longer', () => {
+  const a = openAuth(new DatabaseSync(':memory:'), { minPassword: 8 });
+  assert.throws(() => a.addPlayer({ name: 'Ryan', password: 'abcdefg' }), /at least 8/);
+  a.addPlayer({ name: 'Ryan', password: 'abcdefgh' });
 });
 
 function auth(t = { now: 1_000_000 }) {

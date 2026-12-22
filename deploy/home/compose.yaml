@@ -1,0 +1,62 @@
+# The table app on a machine at home, with an HTTPS front for callers from outside.
+# Start it with up.sh, which makes the .env file this reads. Steps: README.md here.
+name: brackenwall
+
+services:
+  app:
+    build: { context: ../.., dockerfile: deploy/Dockerfile }
+    image: brackenwall-app
+    restart: unless-stopped
+    user: "${BW_UID:-1000}:${BW_GID:-1000}"
+    environment:
+      BW_DM_PASSWORD: ${BW_DM_PASSWORD:?run up.sh first}
+      BW_API_KEYS: ${BW_API_KEYS:-}
+      BW_OPEN_DISPLAY: ${BW_OPEN_DISPLAY:-1}
+      BW_PUBLIC_PORT: "4851"
+    ports:
+      - "${BW_HOME_PORT:-4850}:4850" # the home network, plain HTTP: never forward the router to this one
+      - "${BW_PROXY_BIND:-127.0.0.1}:${BW_PROXY_PORT:-4851}:4851" # for a reverse proxy you already run
+    volumes: &data
+      - ../../app/data:/data
+      # From the repo, so a git pull and "Read content again" on Home are enough for new content.
+      - ../../content:/repo/content:ro
+      - ../../dnd_beyond_exports:/repo/dnd_beyond_exports:ro
+
+  # A dated copy of the data when it starts and every 24 hours after, in app/data/backups.
+  backup:
+    image: brackenwall-app
+    depends_on: [app]
+    restart: unless-stopped
+    init: true
+    user: "${BW_UID:-1000}:${BW_GID:-1000}"
+    volumes: *data
+    command: [sh, -c, "sleep 30; while true; do node scripts/backup.mjs; sleep 86400; done"]
+
+  # HTTPS for BW_SITE. The router sends outside port 443 to BW_HTTPS_PORT on this machine.
+  https:
+    profiles: [https]
+    image: caddy:2
+    depends_on: [app]
+    restart: unless-stopped
+    environment:
+      BW_SITE: ${BW_SITE:-}
+    ports:
+      - "${BW_HTTPS_PORT:-8443}:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy:/data
+
+  # Keeps a free duckdns.org name pointed at the home address when that changes.
+  duckdns:
+    profiles: [duckdns]
+    image: brackenwall-app
+    depends_on: [app]
+    restart: unless-stopped
+    init: true
+    environment:
+      BW_SITE: ${BW_SITE:-}
+      DUCKDNS_TOKEN: ${DUCKDNS_TOKEN:-}
+    command: [node, scripts/duckdns.mjs]
+
+volumes:
+  caddy:

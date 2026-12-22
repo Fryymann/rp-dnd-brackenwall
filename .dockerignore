@@ -1,0 +1,12 @@
+# Only what deploy/Dockerfile copies. Everything else, .env files included, stays out of the build.
+*
+!app
+!content
+!dnd_beyond_exports
+!assets
+app/node_modules
+app/build
+app/.svelte-kit
+app/data
+**/.env
+**/.env.*
