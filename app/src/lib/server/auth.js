@@ -31,7 +31,7 @@ export function checkPassword(password, stored) {
 const tokenHash = (token) => createHash('sha256').update(token).digest('hex');
 const publicAccount = (row) => row && { id: row.id, name: row.name, role: row.role, character: row.character ?? null };
 
-export function openAuth(db, { now = Date.now } = {}) {
+export function openAuth(db, { now = Date.now, minPassword = 4 } = {}) {
   db.exec(SCHEMA);
   const one = (sql, ...a) => db.prepare(sql).get(...a);
   const all = (sql, ...a) => db.prepare(sql).all(...a);
@@ -45,6 +45,7 @@ export function openAuth(db, { now = Date.now } = {}) {
   }
 
   return {
+    minPassword,
     // Makes the DM account, or updates its password when BW_DM_PASSWORD has changed.
     ensureDm(password) {
       if (!password) return false;
@@ -58,7 +59,7 @@ export function openAuth(db, { now = Date.now } = {}) {
     addPlayer({ name, password, character }) {
       const clean = String(name ?? '').trim();
       if (!/^[\p{L}\p{N} '._-]{1,40}$/u.test(clean)) throw new AuthError('A name is 1 to 40 letters, numbers or spaces.');
-      if (String(password ?? '').length < 4) throw new AuthError('A password needs at least 4 characters.');
+      if (String(password ?? '').length < minPassword) throw new AuthError(`A password needs at least ${minPassword} characters.`);
       if (one('SELECT 1 FROM accounts WHERE name = ?', clean)) throw new AuthError(`There is already an account called ${clean}.`);
       run("INSERT INTO accounts (name, role, character, password, created_at) VALUES (?, 'player', ?, ?, ?)",
         clean, String(character ?? '').trim() || null, hashPassword(String(password)), now());

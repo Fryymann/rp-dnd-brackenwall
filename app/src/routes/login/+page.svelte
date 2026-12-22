@@ -20,7 +20,11 @@
       {#if form?.error}<p class="error" role="alert">{form.error}</p>{/if}
       <button class="primary">Sign in</button>
     </form>
-    <p class="quiet">Players don’t need to sign in: the <a href="/play">player view</a> is open.</p>
+    {#if data.openPlay}
+      <p class="quiet">Players don’t need to sign in: the <a href="/play">player view</a> is open.</p>
+    {:else}
+      <p class="quiet">Players: use the name and password Ian gave you.</p>
+    {/if}
   {/if}
 </main>
 

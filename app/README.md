@@ -48,6 +48,10 @@ Player sign-ins are optional; players see the same open view either way.
 The first time, tick what the party already knows, then press **Done setting up**. Everything
 ticked before that is recorded as "before tracking".
 
+## On Google Cloud
+
+To run it on a public address instead, with HTTPS, see [`deploy/gcp`](../deploy/gcp/README.md).
+
 ## Update
 
 ```bash
@@ -260,7 +264,7 @@ already cover that path. Build the answer from named player-safe fields, as `cha
 
 In `app/data/`: `brackenwall.db` (sign-ins and the event log), `tracker.db` (discoveries) and
 `party-location.json`. None of it is in git, and `git pull` leaves it alone. `npm run backup`
-(nightly, once installed) copies `brackenwall.db` to `app/data/backups/` and keeps the newest 14.
+(nightly, once installed) copies all three to `app/data/backups/` and keeps the newest 14 of each.
 
 ## Change the outline
 
@@ -289,6 +293,8 @@ npm run dev         # http://127.0.0.1:4850
 | `BW_HOST` | `127.0.0.1`; `0.0.0.0` for the home network |
 | `PORT` | `4850` |
 | `BW_OPEN_DISPLAY` | `1`; `0` puts `/display` behind the DM sign-in |
+| `BW_OPEN_PLAY` | `1`; `0` puts `/play` behind a sign-in (a player's or the DM's) |
+| `BW_PUBLIC` | `0`; `1` only behind an HTTPS proxy on a public address, as [`deploy/gcp`](../deploy/gcp/README.md) sets it: `/display` and `/play` then need a sign-in unless set open |
 | `BW_API_KEYS` | none: only the DM can use `/api/v1`; `name:key,name:key` |
 | `BW_CONTENT_DIR` | `../content` |
 | `BW_EXPORTS_DIR` | `../dnd_beyond_exports` |

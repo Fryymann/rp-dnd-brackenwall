@@ -1,7 +1,7 @@
 # Google Cloud and the player API: design
 
-Author: Claude (Brackenwall project). The API part is what Ian asked for on Dec 21 and is built. The
-hosting part is a **draft: nothing is built until Ian picks a setup**.
+Author: Claude (Brackenwall project). The API part is what Ian asked for on Dec 21. The
+hosting part follows the setup he picked on Dec 22.
 
 ## The API (built)
 
@@ -17,40 +17,35 @@ Beyond export; many more will follow. How to call it is in [`app/README.md`](../
   listed or served.
 - **Callable from a web page on any site**, since the sheet's address is not known yet.
 
-## Hosting (draft)
+## Hosting (one small server, picked by Ian Dec 22)
 
-Ian asked for a new Google Cloud project (Dec 21). The app is one Node process that keeps its state in
-SQLite files and holds connections open for live updates.
+The app is one Node process that keeps its state in SQLite files and holds connections open for live
+updates, so it runs unchanged on one small server. How to set it up is in
+[`deploy/gcp/README.md`](../deploy/gcp/README.md).
 
 | Setup | For | Against |
 | --- | --- | --- |
-| **One small server** (Compute Engine `e2-micro`, Oregon). Proposed | Runs the app unchanged; server and disk are in the free tier | A Linux server to keep updated; the public address may be about $3.65 a month |
+| **One small server** (Compute Engine `e2-micro`, Oregon). **Picked** | Runs the app unchanged; server and disk are in the free tier | A Linux server; the public address may be about $3.65 a month |
 | Cloud Run for everything | No server; HTTPS address included | Local files vanish on restart, so SQLite must be copied to storage and restored; two copies can overlap during a deploy |
 | Cloud Run for the API, app stays home | Game night works with the internet down | Later endpoints cannot read live state without a sync |
 
-### The proposed setup
+- **A new project of its own**, made by `deploy/gcp/deploy.sh`. The same script updates it.
+- **The app in a container, Caddy in front** for HTTPS. The image is built off the server and kept in
+  a private registry, because it holds DM-only content.
+- **Its data on a disk that outlives the server**, copied to a bucket every night.
+- **Passwords and keys in Secret Manager**, made by the script and never printed.
 
-- The app in a container, built off the server (1 GB of memory is tight for the build).
-- Caddy in front for HTTPS. It needs a hostname that points at the server.
-- The database on the server's disk, with a nightly copy to a Cloud Storage bucket. Today's backup
-  copies only `brackenwall.db`; it must also take `tracker.db` and `party-location.json`.
-- `BW_DM_PASSWORD` and `BW_API_KEYS` in Secret Manager.
+What changed in the app for a public address (`BW_PUBLIC=1`; the home setup is unchanged):
 
-### What must change before the app is on the public internet
-
-The app was written for the home network, over plain HTTP:
-
-1. The sign-in cookie must be marked Secure, and the app must know it is behind HTTPS.
-2. The wrong-password lockout must see the caller's real address. Behind a proxy every caller looks
-   the same, so one stranger could lock the DM out.
-3. `/play` and `/display` are open to anyone on the home Wi-Fi. On the internet that means anyone with
-   the address, so they need a decision. Proposed: player sign-in for `/play`, DM sign-in for `/display`.
+1. The sign-in cookie is HTTPS only.
+2. The wrong-password lockout sees the caller's own address, not the proxy's.
+3. `/play` needs a player or DM sign-in and `/display` needs the DM's. **(Claude's call)**
+   `BW_OPEN_PLAY=1` and `BW_OPEN_DISPLAY=1` open them.
+4. The DM password needs 12 characters and player passwords 8.
 
 ### Open for Ian
 
-- Which setup.
-- A domain or hostname, if it is the small server.
-- Whether the Raspberry Pi stays as a fallback for a night without internet.
+- Whether the Raspberry Pi stays as a fallback for a night without internet. The two do not share data.
 
 ## Sources
 

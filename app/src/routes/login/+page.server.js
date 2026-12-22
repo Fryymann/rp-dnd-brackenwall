@@ -4,7 +4,7 @@ import { getCore } from '#lib/server/core.js';
 import { COOKIE, cookieOptions, safeNext } from '#lib/server/session.js';
 
 export function load({ locals, url }) {
-  return { account: locals.account, next: safeNext(url.searchParams.get('next'), ''), hasDm: getCore().auth.hasDm() };
+  return { account: locals.account, next: safeNext(url.searchParams.get('next'), ''), hasDm: getCore().auth.hasDm(), openPlay: getCore().openPlay };
 }
 
 export const actions = {

@@ -5,6 +5,8 @@
 //   PORT            default 4850
 //   BW_DM_PASSWORD  the DM sign-in
 //   BW_OPEN_DISPLAY 0 puts the table display behind the DM sign-in
+//   BW_PUBLIC       1 only behind an HTTPS proxy on a public address (deploy/gcp): sign-ins are then
+//                   HTTPS only, and the caller's address comes from the proxy
 //   BW_DATA_DIR     where the database lives (default app/data)
 import { existsSync } from 'node:fs';
 import { createServer } from 'node:http';
@@ -24,6 +26,18 @@ const port = Number(process.env.PORT || 4850);
 // comes from a header this file sets on every request; anything a client sends in it is replaced.
 const PROTO = 'x-brackenwall-proto';
 process.env.PROTOCOL_HEADER = PROTO;
+// Behind the proxy, the wrong-password lockout needs the caller's own address: the last one in
+// X-Forwarded-For, which the proxy writes. Without a proxy anyone could write it, so it is ignored.
+const isPublic = process.env.BW_PUBLIC === '1';
+delete process.env.ADDRESS_HEADER;
+delete process.env.XFF_DEPTH;
+if (isPublic) {
+  process.env.ADDRESS_HEADER = 'x-forwarded-for';
+  if ((process.env.BW_DM_PASSWORD ?? '').length < 12) {
+    console.error('On a public address BW_DM_PASSWORD needs at least 12 characters.');
+    process.exit(1);
+  }
+}
 delete process.env.ORIGIN;
 delete process.env.HOST_HEADER;
 
@@ -34,7 +48,7 @@ if (!existsSync('build/handler.js')) {
 const { handler } = await import(join(app, 'build/handler.js'));
 
 const server = createServer((req, res) => {
-  req.headers[PROTO] = 'http';
+  req.headers[PROTO] = isPublic ? 'https' : 'http';
   handler(req, res);
 });
 server.requestTimeout = 0; // live updates hold a request open; the app sends a keep-alive every 25 s

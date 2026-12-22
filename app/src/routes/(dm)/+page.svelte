@@ -218,7 +218,7 @@
 
     <section class="card wide" aria-labelledby="h-players">
       <h2 id="h-players">Player sign-ins</h2>
-      <p class="sub">Optional. Players see the same open view either way; signing in adds their name. The table display {dm.openDisplay ? 'is open on the home network' : 'needs the DM sign-in'}.</p>
+      <p class="sub">{dm.openPlay ? 'Optional. Players see the same open view either way; signing in adds their name.' : 'Players need one to open the player view.'} The table display {dm.openDisplay ? 'is open' : 'needs the DM sign-in'}.</p>
       {#if dm.players.length}
         <ul class="plain players">
           {#each dm.players as p (p.id)}
@@ -229,7 +229,7 @@
       <form class="row" onsubmit={addPlayer}>
         <label>Name <input bind:value={pName} autocomplete="off" required maxlength="40" /></label>
         <label>Character <input bind:value={pCharacter} autocomplete="off" maxlength="60" /></label>
-        <label>Password <input bind:value={pPassword} type="password" autocomplete="new-password" required minlength="4" /></label>
+        <label>Password <input bind:value={pPassword} type="password" autocomplete="new-password" required minlength={dm.minPassword} /></label>
         <button disabled={busy}>Add player</button>
       </form>
       <div class="row end">
